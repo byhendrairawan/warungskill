@@ -4,6 +4,7 @@ import { obrolanAI } from "@/lib/ai";
 import { useAuth } from "@/components/AuthProvider";
 import { PerluMasuk } from "@/components/ui";
 import { Send } from "lucide-react";
+import { Markdown } from "@/components/Markdown";
 
 type Pesan = { role: "user" | "assistant"; content: string };
 
@@ -29,7 +30,8 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
       await obrolanAI({ mode, pesan: baru, ...ekstra }, (t) => setPesan([...baru, { role: "assistant", content: t }]));
     } catch (e) {
       setErr((e as Error).message);
-      setPesan(baru);
+      setPesan(pesan);
+      setTeks(isi);
     }
     setProses(false);
   };
@@ -44,8 +46,8 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
           </div>
         )}
         {pesan.map((p, i) => (
-          <div key={i} className={`max-w-[85%] whitespace-pre-wrap rounded-2xl p-3 text-sm ${p.role === "user" ? "ml-auto rounded-tr-sm bg-brand-600 text-white" : "rounded-tl-sm bg-white ring-1 ring-black/5"}`}>
-            {p.content || <span className="animate-pulse text-tinta/50">Sedang mengetik...</span>}
+          <div key={i} className={`max-w-[88%] rounded-2xl p-3 text-sm ${p.role === "user" ? "ml-auto whitespace-pre-wrap rounded-tr-sm bg-brand-600 text-white" : "rounded-tl-sm bg-white ring-1 ring-black/5"}`}>
+            {p.content ? (p.role === "assistant" ? <Markdown teks={p.content} /> : p.content) : <span className="animate-pulse text-tinta/50">Sedang mengetik...</span>}
           </div>
         ))}
         {err && <p className="text-center text-sm text-cabai-500">{err}</p>}
@@ -55,7 +57,7 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
         onSubmit={(e) => { e.preventDefault(); kirim(teks); }}
         className="sticky bottom-20 mt-4 flex gap-2 rounded-2xl bg-krem py-2"
       >
-        <input className="input" placeholder="Tulis pertanyaan..." value={teks} onChange={(e) => setTeks(e.target.value)} />
+        <input className="input" placeholder="Tulis pertanyaan..." value={teks} maxLength={1500} onChange={(e) => setTeks(e.target.value)} />
         <button className="tombol px-4" disabled={proses || !teks.trim()} aria-label="Kirim"><Send size={18} /></button>
       </form>
     </div>

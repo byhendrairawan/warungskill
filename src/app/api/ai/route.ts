@@ -28,17 +28,31 @@ function bolehLanjut(id: string) {
 export async function POST(req: Request) {
   const token = req.headers.get("authorization")?.replace("Bearer ", "");
   if (!token) return Response.json({ error: "Masuk dulu untuk memakai fitur AI." }, { status: 401 });
-  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
+  const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    auth: { persistSession: false },
+    global: { headers: { Authorization: `Bearer ${token}` } },
+  });
   const { data: u } = await sb.auth.getUser(token);
   if (!u.user) return Response.json({ error: "Sesi habis, silakan masuk lagi." }, { status: 401 });
   if (!bolehLanjut(u.user.id)) return Response.json({ error: "Batas pemakaian AI per jam tercapai. Coba lagi nanti ya." }, { status: 429 });
+  // Kuota harian per akun (disimpan di database, berlaku di semua server)
+  const { data: boleh, error: errKuota } = await sb.rpc("pakai_ai", { batas: 40 });
+  if (!errKuota && boleh === false) return Response.json({ error: "Kuota AI harian kamu sudah habis (40x). Coba lagi besok ya." }, { status: 429 });
 
-  const body = await req.json();
-  const mode = body.mode as string;
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json({ error: "Permintaan tidak valid." }, { status: 400 });
+  }
+  if (JSON.stringify(body).length > 20000) return Response.json({ error: "Teks terlalu panjang." }, { status: 413 });
+  const mode = String(body.mode ?? "");
+  const t = (v: unknown, max = 300) => String(v ?? "").slice(0, max);
 
   try {
     if (mode === "nama") {
-      const { jualan, kesan, kata, kota } = body;
+      const jualan = t(body.jualan), kesan = t(body.kesan, 60), kata = t(body.kata, 60), kota = t(body.kota, 60);
+      if (!jualan.trim()) return Response.json({ error: "Isi dulu kamu mau jualan apa." }, { status: 400 });
       const r = await generateText({
         model: MODEL,
         system: DASAR,
@@ -59,7 +73,8 @@ Untuk tiap ide beri tagline pendek (maks 8 kata) dan alasan singkat 1 kalimat. H
     }
 
     if (mode === "konten") {
-      const { menu, harga, platform, tujuan, gaya } = body;
+      const menu = t(body.menu, 150), harga = t(body.harga, 60), platform = t(body.platform, 60), tujuan = t(body.tujuan, 100), gaya = t(body.gaya, 60);
+      if (!menu.trim()) return Response.json({ error: "Isi dulu nama menunya." }, { status: 400 });
       const r = await generateText({
         model: MODEL,
         system: DASAR,
@@ -82,7 +97,7 @@ Berikan: 3 caption siap posting (dengan emoji secukupnya dan ajakan pesan via Wh
     }
 
     if (mode === "desain") {
-      const { menu, harga, promo } = body;
+      const menu = t(body.menu, 150), harga = t(body.harga, 60), promo = t(body.promo, 150);
       const r = await generateText({
         model: MODEL,
         system: DASAR,
@@ -98,10 +113,16 @@ judul: maks 4 kata, menggoda. subjudul: maks 10 kata. ajakan: maks 5 kata (mis. 
     }
 
     if (mode === "tanya-resep" || mode === "mentor") {
-      const pesan = (body.pesan as Pesan[]).slice(-12);
+      const mentah = Array.isArray(body.pesan) ? (body.pesan as Pesan[]) : [];
+      const pesan: Pesan[] = mentah
+        .filter((p) => p && (p.role === "user" || p.role === "assistant") && typeof p.content === "string" && p.content.trim())
+        .slice(-12)
+        .map((p) => ({ role: p.role, content: p.content.slice(0, 2000) }));
+      if (!pesan.length || pesan[pesan.length - 1].role !== "user") return Response.json({ error: "Tulis pertanyaan dulu." }, { status: 400 });
       let system = DASAR;
       if (mode === "tanya-resep") {
-        const r = body.resep ? RESEP_MAP[String(body.resep)] : undefined;
+        const kunci = String(body.resep ?? "");
+        const r = Object.hasOwn(RESEP_MAP, kunci) ? RESEP_MAP[kunci] : undefined;
         system += `\nKamu ahli resep jajanan dan masakan rumahan. Bantu soal substitusi bahan, menekan modal, mengubah porsi, memperbaiki hasil masakan yang gagal, dan daya tahan makanan.`;
         if (r) {
           system += `\nResep yang sedang dibahas: ${r.nama} (hasil ${r.hasil} ${r.satuan}, jual ${r.hargaJual}/${r.satuan}).
@@ -110,15 +131,39 @@ Langkah: ${r.langkah.map((l, i) => `${i + 1}. ${l.t}`).join(" ")}`;
         }
       } else {
         system += `\nKamu mentor bisnis kuliner rumahan. Bantu soal memilih menu, menentukan harga, strategi promosi di WhatsApp/Instagram/TikTok, sistem pre-order, titip jual, bazar, pelayanan pelanggan, dan mengatur keuangan usaha kecil. Ajukan pertanyaan balik bila informasinya kurang.`;
-        if (body.konteks) system += `\nInfo usaha pengguna: ${body.konteks}`;
+        if (body.konteks) system += `\nInfo usaha pengguna: ${t(body.konteks, 300)}`;
       }
-      const s = streamText({ model: MODEL, system, messages: pesan, maxOutputTokens: 1500 });
-      return s.toTextStreamResponse();
+      // Cek dulu respons pertama agar error (mis. kuota AI) bisa dikirim sebagai pesan yang jelas
+      let gagal: unknown = null;
+      const s = streamText({ model: MODEL, system, messages: pesan, maxOutputTokens: 1500, onError: ({ error }) => { gagal = error; } });
+      const reader = s.textStream[Symbol.asyncIterator]();
+      const pertama = await reader.next().catch((e) => { gagal = e; return { done: true, value: "" } as IteratorResult<string>; });
+      if (gagal || (pertama.done && !pertama.value)) throw gagal ?? new Error("kosong");
+      const enc = new TextEncoder();
+      const stream = new ReadableStream({
+        async start(c) {
+          if (pertama.value) c.enqueue(enc.encode(pertama.value));
+          try {
+            for (;;) {
+              const n = await reader.next();
+              if (n.done) break;
+              c.enqueue(enc.encode(n.value));
+            }
+          } catch {
+            c.enqueue(enc.encode("\n\n(Maaf, jawaban terputus. Coba kirim ulang.)"));
+          }
+          c.close();
+        },
+      });
+      return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
     }
 
     return Response.json({ error: "Mode tidak dikenal" }, { status: 400 });
   } catch (e) {
-    console.error("AI error", e);
-    return Response.json({ error: "AI sedang tidak tersedia. Coba lagi sebentar lagi." }, { status: 500 });
+    const pesan = String((e as Error)?.message ?? e);
+    console.error("AI error", pesan.slice(0, 300));
+    if (/credit card|customer_verification|insufficient|quota|credit/i.test(pesan))
+      return Response.json({ error: "Fitur AI belum aktif atau kuotanya habis. Pemilik aplikasi perlu mengaktifkannya di Vercel." }, { status: 503 });
+    return Response.json({ error: "AI sedang sibuk. Coba lagi sebentar lagi." }, { status: 502 });
   }
 }

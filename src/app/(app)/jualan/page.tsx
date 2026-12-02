@@ -13,9 +13,11 @@ export default function CatatJualan() {
   const { user, siap } = useAuth();
   const [menu, setMenu] = useState<Menu[] | null>(null);
   const [tgl, setTgl] = useState(tglLokal());
-  const [qty, setQty] = useState<Record<string, number>>({});
+  const [qty, setQtyRaw] = useState<Record<string, number>>({});
   const [riwayat, setRiwayat] = useState<Penjualan[]>([]);
-  const [status, setStatus] = useState("");
+  const [status, setStatusRaw] = useState("");
+  const setStatus = (v: string) => setStatusRaw(v);
+  const setQty = (q: Record<string, number>) => { setQtyRaw(q); setStatusRaw(""); };
 
   const muat = useCallback(async () => {
     const sb = supabase();
@@ -35,10 +37,11 @@ export default function CatatJualan() {
 
   useEffect(() => {
     if (!user) return;
+    setStatusRaw("");
     supabase().from("penjualan").select("menu_id,jumlah").eq("tanggal", tgl).then(({ data }) => {
       const q: Record<string, number> = {};
       (data ?? []).forEach((r) => { if (r.menu_id) q[r.menu_id] = (q[r.menu_id] ?? 0) + r.jumlah; });
-      setQty(q);
+      setQtyRaw(q);
     });
   }, [tgl, user]);
 
@@ -51,7 +54,8 @@ export default function CatatJualan() {
   const simpan = async () => {
     setStatus("Menyimpan...");
     const sb = supabase();
-    await sb.from("penjualan").delete().eq("tanggal", tgl);
+    const { error: eDel } = await sb.from("penjualan").delete().eq("tanggal", tgl);
+    if (eDel) return setStatus("Gagal: periksa koneksi internet");
     const rows = menu.filter((m) => (qty[m.id] ?? 0) > 0).map((m) => ({ menu_id: m.id, nama_menu: m.nama, tanggal: tgl, jumlah: qty[m.id], harga: m.harga, modal: m.modal }));
     if (rows.length) {
       const { error } = await sb.from("penjualan").insert(rows);

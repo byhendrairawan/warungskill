@@ -49,6 +49,18 @@ export default function Beranda() {
         </Link>
       </div>
 
+      {!user && (
+        <section className="mb-4 overflow-hidden rounded-3xl bg-kunyit-100 p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-kunyit-500">Gratis untuk pemula</p>
+          <h1 className="mt-1 text-2xl font-extrabold leading-tight">Mulai jualan makanan dari dapur rumah, tanpa tebak-tebakan.</h1>
+          <p className="mt-2 text-sm text-tinta/70">Resep siap jual lengkap dengan modal & untung, kalkulator HPP, catat jualan, toko online ke WhatsApp, dan asisten AI.</p>
+          <div className="mt-4 flex gap-2">
+            <Link href="/masuk" className="tombol flex-1">Daftar gratis</Link>
+            <Link href="/resep" className="tombol-2 flex-1">Lihat resep</Link>
+          </div>
+        </section>
+      )}
+
       <section className="rounded-3xl bg-brand-600 p-5 text-white">
         <p className="text-sm text-white/80">Langkah mulai usaha</p>
         <p className="text-2xl font-extrabold">{selesai}/{LANGKAH.length} selesai</p>

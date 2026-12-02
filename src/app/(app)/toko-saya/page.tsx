@@ -43,12 +43,15 @@ export default function TokoSaya() {
     e.preventDefault();
     setPesan("");
     const wa = t.whatsapp.replace(/[^0-9]/g, "").replace(/^0/, "62");
-    const row = { ...t, whatsapp: wa, slug: keSlug(t.slug) };
+    if (!/^[0-9]{9,15}$/.test(wa)) return setPesan("Nomor WhatsApp tidak valid. Contoh: 081234567890");
+    const slug = keSlug(t.slug);
+    if (slug.length < 3) return setPesan("Alamat link minimal 3 huruf/angka.");
+    const row = { slug, nama: t.nama.trim().slice(0, 100), tagline: (t.tagline ?? "").slice(0, 150), whatsapp: wa, area: (t.area ?? "").slice(0, 150), cara_pesan: (t.cara_pesan ?? "").slice(0, 400), warna: t.warna, aktif: t.aktif };
     const sb = supabase();
     const { error } = ada ? await sb.from("toko").update(row).eq("user_id", user!.id) : await sb.from("toko").insert(row);
     if (error) return setPesan(error.code === "23505" ? "Alamat toko sudah dipakai orang lain, coba nama lain." : error.message);
     setAda(true);
-    setT(row);
+    setT({ ...t, ...row });
     setPesan("Toko tersimpan ✓");
   };
 

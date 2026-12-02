@@ -6,12 +6,25 @@ import Keranjang from "./Keranjang";
 
 export const revalidate = 30;
 
+type MenuPublik = { id: string; nama: string; harga: number; deskripsi: string | null; emoji: string | null; foto_url: string | null };
+
 async function ambil(slug: string) {
+  if (!/^[a-z0-9-]{3,40}$/.test(slug)) return null;
   const sb = supabasePublik();
+  const { data: t, error } = await sb.rpc("toko_publik", { p_slug: slug });
+  if (!error) {
+    const toko = Array.isArray(t) ? t[0] : null;
+    if (!toko) return null;
+    const { data: menu } = await sb.rpc("menu_toko", { p_slug: slug });
+    return { toko, menu: (menu ?? []) as MenuPublik[] };
+  }
+  // Cadangan sementara bila fungsi database belum terpasang: hanya kolom aman.
   const { data: toko } = await sb.from("toko").select("user_id,slug,nama,tagline,whatsapp,area,cara_pesan,warna").eq("slug", slug).eq("aktif", true).maybeSingle();
   if (!toko) return null;
-  const { data: menu } = await sb.from("menu").select("id,nama,harga,deskripsi,emoji,foto_url").eq("user_id", toko.user_id).eq("tampil_toko", true).order("urutan").order("created_at");
-  return { toko, menu: menu ?? [] };
+  const { data: menu } = await sb.from("menu").select("id,nama,harga,deskripsi,emoji,foto_url").eq("user_id", toko.user_id).eq("tampil_toko", true).order("urutan").order("nama").limit(200);
+  const { user_id: _u, ...aman } = toko;
+  void _u;
+  return { toko: aman, menu: (menu ?? []) as MenuPublik[] };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

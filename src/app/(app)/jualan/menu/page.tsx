@@ -8,6 +8,17 @@ import { rupiah } from "@/lib/hitung";
 import type { Menu } from "@/lib/menu";
 import { Plus, Trash2, ImagePlus, Pencil } from "lucide-react";
 
+/** Perkecil foto ke maks 1080px & JPEG agar hemat kuota dan cepat dibuka pembeli */
+async function kecilkanFoto(file: File): Promise<Blob> {
+  const bmp = await createImageBitmap(file);
+  const skala = Math.min(1, 1080 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * skala);
+  c.height = Math.round(bmp.height * skala);
+  c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+  return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("gagal"))), "image/jpeg", 0.82));
+}
+
 const KOSONG = { nama: "", harga: 0, modal: 0, deskripsi: "", emoji: "🍽️", foto_url: null as string | null, tampil_toko: true };
 
 function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: () => void; onBatal: () => void }) {
@@ -18,11 +29,18 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
 
   const unggah = async (file: File) => {
     if (!user) return;
-    if (file.size > 3 * 1024 * 1024) return setErr("Foto maksimal 3 MB.");
+    if (!file.type.startsWith("image/")) return setErr("File harus berupa foto.");
+    setErr("");
     setProses(true);
-    const ext = file.name.split(".").pop() || "jpg";
-    const path = `${user.id}/${Date.now()}.${ext}`;
-    const { error } = await supabase().storage.from("foto-menu").upload(path, file, { upsert: true });
+    let blob: Blob;
+    try {
+      blob = await kecilkanFoto(file);
+    } catch {
+      setProses(false);
+      return setErr("Foto tidak bisa dibaca. Coba foto lain (JPG/PNG).");
+    }
+    const path = `${user.id}/${Date.now()}.jpg`;
+    const { error } = await supabase().storage.from("foto-menu").upload(path, blob, { contentType: "image/jpeg", upsert: false });
     if (error) setErr("Gagal unggah foto: " + error.message);
     else setF({ ...f, foto_url: supabase().storage.from("foto-menu").getPublicUrl(path).data.publicUrl });
     setProses(false);
@@ -31,7 +49,8 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
     setProses(true);
-    const row = { nama: f.nama, harga: f.harga, modal: f.modal, deskripsi: f.deskripsi, emoji: f.emoji, foto_url: f.foto_url, tampil_toko: f.tampil_toko };
+    if (f.harga < 0 || f.modal < 0) { setProses(false); return setErr("Harga tidak boleh minus."); }
+    const row = { nama: f.nama.trim().slice(0, 120), harga: f.harga, modal: f.modal, deskripsi: (f.deskripsi ?? "").slice(0, 500), emoji: (f.emoji ?? "").slice(0, 8), foto_url: f.foto_url, tampil_toko: f.tampil_toko };
     const sb = supabase();
     const { error } = awal.id ? await sb.from("menu").update(row).eq("id", awal.id) : await sb.from("menu").insert(row);
     setProses(false);
@@ -47,7 +66,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
           <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
         </label>
         <div className="flex-1 space-y-2">
-          <input className="input" placeholder="Nama menu" value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} required />
+          <input className="input" placeholder="Nama menu" maxLength={120} value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} required />
           <input className="input" placeholder="Emoji (opsional)" value={f.emoji ?? ""} onChange={(e) => setF({ ...f, emoji: e.target.value })} maxLength={4} />
         </div>
       </div>
@@ -55,7 +74,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
         <div><label className="label">Harga jual</label><input type="number" inputMode="numeric" className="input" value={f.harga || ""} onChange={(e) => setF({ ...f, harga: Number(e.target.value) })} required /></div>
         <div><label className="label">Modal (HPP)</label><input type="number" inputMode="numeric" className="input" value={f.modal || ""} onChange={(e) => setF({ ...f, modal: Number(e.target.value) })} /></div>
       </div>
-      <textarea className="input" rows={2} placeholder="Deskripsi singkat untuk toko online" value={f.deskripsi ?? ""} onChange={(e) => setF({ ...f, deskripsi: e.target.value })} />
+      <textarea className="input" rows={2} placeholder="Deskripsi singkat untuk toko online" maxLength={500} value={f.deskripsi ?? ""} onChange={(e) => setF({ ...f, deskripsi: e.target.value })} />
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-5 accent-brand-600" checked={f.tampil_toko} onChange={(e) => setF({ ...f, tampil_toko: e.target.checked })} />Tampilkan di toko online</label>
       {err && <p className="text-sm text-cabai-500">{err}</p>}
       <div className="grid grid-cols-2 gap-3">
