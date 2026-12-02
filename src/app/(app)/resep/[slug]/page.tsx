@@ -66,9 +66,9 @@ export default function DetailResep() {
       </section>
 
       <div className="mt-4 grid grid-cols-3 gap-2">
-        <Link href={`/resep/${r.slug}/masak`} className="tombol flex-col gap-1 px-2 py-3 text-sm"><ChefHat size={20} />Mode Masak</Link>
-        <Link href={`/resep/${r.slug}/rencana`} className="tombol-2 flex-col gap-1 px-2 py-3 text-sm"><ClipboardList size={20} />Rencana Jualan</Link>
-        <Link href={`/hpp/baru?dari=${r.slug}`} className="tombol-2 flex-col gap-1 px-2 py-3 text-sm"><Calculator size={20} />Ubah HPP</Link>
+        <Link href={`/resep/${r.slug}/masak`} className="tombol flex-col gap-1 px-2 py-3 text-center text-sm leading-tight"><ChefHat size={20} />Mode Masak</Link>
+        <Link href={`/resep/${r.slug}/rencana`} className="tombol-2 flex-col gap-1 px-2 py-3 text-center text-sm leading-tight"><ClipboardList size={20} />Rencana Jualan</Link>
+        <Link href={`/hpp/baru?dari=${r.slug}`} className="tombol-2 flex-col gap-1 px-2 py-3 text-center text-sm leading-tight"><Calculator size={20} />Ubah HPP</Link>
       </div>
 
       <section className="kartu mt-5 p-4">

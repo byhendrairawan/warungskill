@@ -288,7 +288,7 @@ export default function Desain() {
           {input("badge", "Label kecil")}
           {input("ajakan", "Ajakan")}
         </div>
-        <div className="grid grid-cols-[1fr_auto] gap-3">
+        <div className="grid grid-cols-[1fr_6rem] gap-3">
           {input("wa", "Nomor WhatsApp", "0812xxxx")}
           {input("emoji", "Emoji")}
         </div>
