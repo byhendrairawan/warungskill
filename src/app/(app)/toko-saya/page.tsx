@@ -5,6 +5,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { Memuat, PerluMasuk } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
+import { pesanGalat } from "@/lib/galat";
 import { Copy, ExternalLink, Share2, Store } from "lucide-react";
 
 type Toko = { slug: string; nama: string; tagline: string; whatsapp: string; area: string; cara_pesan: string; warna: string; aktif: boolean };
@@ -49,10 +50,10 @@ export default function TokoSaya() {
     const row = { slug, nama: t.nama.trim().slice(0, 100), tagline: (t.tagline ?? "").slice(0, 150), whatsapp: wa, area: (t.area ?? "").slice(0, 150), cara_pesan: (t.cara_pesan ?? "").slice(0, 400), warna: t.warna, aktif: t.aktif };
     const sb = supabase();
     const { error } = ada ? await sb.from("toko").update(row).eq("user_id", user!.id) : await sb.from("toko").insert(row);
-    if (error) return setPesan(error.code === "23505" ? "Alamat toko sudah dipakai orang lain, coba nama lain." : error.message);
+    if (error) return setPesan(error.code === "23505" ? "Alamat toko sudah dipakai orang lain, coba nama lain." : pesanGalat(error));
     setAda(true);
     setT({ ...t, ...row });
-    setPesan("Toko tersimpan ✓");
+    setPesan("Toko tersimpan");
   };
 
   return (

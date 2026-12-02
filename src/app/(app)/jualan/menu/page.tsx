@@ -4,6 +4,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { Memuat, PerluMasuk } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
+import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
 import type { Menu } from "@/lib/menu";
 import { Plus, Trash2, ImagePlus, Pencil, Wallet } from "lucide-react";
@@ -41,7 +42,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
     }
     const path = `${user.id}/${Date.now()}.jpg`;
     const { error } = await supabase().storage.from("foto-menu").upload(path, blob, { contentType: "image/jpeg", upsert: false });
-    if (error) setErr("Gagal unggah foto: " + error.message);
+    if (error) setErr(pesanGalat(error, "Gagal unggah foto"));
     else setF({ ...f, foto_url: supabase().storage.from("foto-menu").getPublicUrl(path).data.publicUrl });
     setProses(false);
   };
@@ -54,7 +55,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
     const sb = supabase();
     const { error } = awal.id ? await sb.from("menu").update(row).eq("id", awal.id) : await sb.from("menu").insert(row);
     setProses(false);
-    if (error) return setErr(error.message);
+    if (error) return setErr(pesanGalat(error));
     onSelesai();
   };
 

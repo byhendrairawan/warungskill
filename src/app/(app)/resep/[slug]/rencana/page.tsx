@@ -1,126 +1,21 @@
-"use client";
-import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
-import { useAuth } from "@/components/AuthProvider";
-import { Header } from "@/components/Nav";
-import { Stat } from "@/components/ui";
-import { RESEP_MAP } from "@/data/resep";
-import { balikModal, hitungResep, rupiah, angka } from "@/lib/hitung";
-import { supabase } from "@/lib/supabase";
-import { Share2, Store } from "lucide-react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { cariResep, SEMUA_SLUG } from "@/data/katalog";
+import RencanaJualan from "./Rencana";
 
-export default function RencanaJualan() {
-  const { slug } = useParams<{ slug: string }>();
-  const r = RESEP_MAP[slug];
-  const { harga, user } = useAuth();
-  const router = useRouter();
-  const [belumPunya, setBelumPunya] = useState<Set<string>>(new Set());
-  const [hargaJual, setHargaJual] = useState(r?.hargaJual ?? 0);
-  const [simpan, setSimpan] = useState<"" | "proses" | "ok">("");
-  if (!r) return null;
-  const h = hitungResep(r, harga, hargaJual);
-  const modalAlat = h.alat.filter((a) => belumPunya.has(a.key)).reduce((s, a) => s + a.harga, 0);
-  const modalMulai = h.totalBelanja + modalAlat;
-  const bep = balikModal(modalMulai, h.untungPerPorsi);
+type Props = { params: Promise<{ slug: string }> };
 
-  const teksWA = () => {
-    const baris = h.belanja.map((b) => `• ${b.nama}: ${b.beli} x ${b.kemasanBeli} = ${rupiah(b.harga)}`);
-    const alat = h.alat.filter((a) => belumPunya.has(a.key)).map((a) => `• ${a.nama}: ${rupiah(a.harga)}`);
-    return [
-      `*Rencana Jualan: ${r.nama}*`,
-      `Modal mulai: ${rupiah(modalMulai)}`,
-      `Untung per ${r.satuan}: ${rupiah(h.untungPerPorsi)} (jual ${rupiah(hargaJual)})`,
-      `Balik modal setelah ±${bep} ${r.satuan} laku`,
-      "",
-      "*Daftar belanja:*",
-      ...baris,
-      `• Gas: ${rupiah(h.biayaGas)}`,
-      ...(alat.length ? ["", "*Alat yang perlu dibeli:*", ...alat] : []),
-      "",
-      "Dibuat dengan WarungSkill",
-    ].join("\n");
-  };
+// Halaman resep dibuat statis saat build: cepat dibuka dan tidak memuat semua resep ke browser.
+export const generateStaticParams = () => SEMUA_SLUG.map((slug) => ({ slug }));
+export const dynamicParams = false;
 
-  const jadikanMenu = async () => {
-    if (!user) return router.push("/masuk");
-    setSimpan("proses");
-    await supabase().from("menu").insert({ nama: r.nama, harga: hargaJual, modal: Math.round(h.hppPerPorsi), emoji: r.emoji, deskripsi: r.deskripsi });
-    setSimpan("ok");
-  };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const r = cariResep((await params).slug);
+  return r ? { title: `Rencana jualan ${r.nama}`, description: r.deskripsi } : {};
+}
 
-  return (
-    <main>
-      <Header judul="Rencana Jualan" kembali={`/resep/${r.slug}`} />
-      <section className="kartu overflow-hidden">
-        <div className="bg-brand-600 p-4 text-white">
-          <p className="text-xs uppercase tracking-wide text-white/70">Nota rencana jualan</p>
-          <p className="text-xl font-extrabold">{r.emoji} {r.nama}</p>
-        </div>
-        <div className="grid grid-cols-3 gap-2 p-3">
-          <Stat label="Modal mulai" nilai={rupiah(modalMulai)} />
-          <Stat label={`Untung/${r.satuan}`} nilai={rupiah(h.untungPerPorsi)} warna="text-brand-600" />
-          <Stat label="Balik modal" nilai={Number.isFinite(bep) ? `${angka(bep)} ${r.satuan}` : "Rugi"} warna={Number.isFinite(bep) ? "text-tinta" : "text-cabai-500"} kecil={Number.isFinite(bep) ? `±${Math.ceil(bep / r.hasil)}x masak` : "Naikkan harga jual"} />
-        </div>
-        <div className="px-4 pb-4">
-          <label className="label">Harga jual per {r.satuan}</label>
-          <input type="number" inputMode="numeric" className="input" value={hargaJual || ""} onChange={(e) => setHargaJual(Number(e.target.value))} />
-          <p className="mt-1 text-xs text-tinta/70">Harga pasaran {rupiah(r.hargaPasar[0])} sampai {rupiah(r.hargaPasar[1])}. HPP {rupiah(h.hppPerPorsi)}.</p>
-        </div>
-      </section>
-
-      <section className="kartu mt-4 p-4">
-        <h3 className="font-extrabold">Daftar belanja</h3>
-        <ul className="mt-2 divide-y divide-black/5 text-sm">
-          {h.belanja.map((b) => (
-            <li key={b.key} className="flex items-center justify-between gap-2 py-2">
-              <span>
-                {b.nama}
-                <span className="block text-xs text-tinta/65">Beli {b.beli} x {b.kemasanBeli}{b.jenis === "kemasan" ? " · kemasan" : ""}</span>
-              </span>
-              <b className="whitespace-nowrap">{rupiah(b.harga)}</b>
-            </li>
-          ))}
-          <li className="flex justify-between py-2"><span>Gas sekali masak</span><b>{rupiah(h.biayaGas)}</b></li>
-        </ul>
-        <div className="mt-2 flex justify-between border-t border-dashed border-black/20 pt-2 font-bold">
-          <span>Total belanja</span><span>{rupiah(h.totalBelanja)}</span>
-        </div>
-        <p className="mt-1 text-xs text-tinta/65">Sisa bahan (mis. sisa tepung) bisa dipakai untuk masak berikutnya, jadi modal masak kedua lebih kecil: ±{rupiah(h.totalBatch)}.</p>
-      </section>
-
-      <section className="kartu mt-4 p-4">
-        <h3 className="font-extrabold">Alat yang dibutuhkan</h3>
-        <p className="text-xs text-tinta/70">Centang alat yang <b>belum</b> kamu punya, biayanya ikut dihitung ke modal mulai.</p>
-        <ul className="mt-2 space-y-1">
-          {h.alat.map((a) => (
-            <li key={a.key}>
-              <label className="flex items-center gap-3 py-1.5 text-sm">
-                <input
-                  type="checkbox"
-                  className="size-5 accent-brand-600"
-                  checked={belumPunya.has(a.key)}
-                  onChange={() => {
-                    const s = new Set(belumPunya);
-                    if (s.has(a.key)) s.delete(a.key);
-                    else s.add(a.key);
-                    setBelumPunya(s);
-                  }}
-                />
-                <span className="flex-1">{a.nama}</span>
-                <span className="text-tinta/70">{rupiah(a.harga)}</span>
-              </label>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teksWA())}`} target="_blank" rel="noreferrer"><Share2 size={18} />Kirim ke WA</a>
-        <button className="tombol" onClick={jadikanMenu} disabled={simpan !== ""}>
-          <Store size={18} />{simpan === "ok" ? "Masuk menu ✓" : simpan === "proses" ? "Menyimpan..." : "Jadikan menu jualan"}
-        </button>
-      </div>
-      {simpan === "ok" && <p className="mt-2 text-center text-sm text-brand-600">Menu ditambahkan. Atur di Catat Jualan atau Toko Online.</p>}
-    </main>
-  );
+export default async function Halaman({ params }: Props) {
+  const r = cariResep((await params).slug);
+  if (!r) notFound();
+  return <RencanaJualan r={r} />;
 }

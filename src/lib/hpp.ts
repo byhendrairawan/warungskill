@@ -1,4 +1,4 @@
-import { RESEP_MAP } from "@/data/resep";
+import type { ResepKartu } from "@/data/kategori";
 import { bahanDenganHarga, type HargaOverride } from "@/lib/hitung";
 
 export type ItemHpp = {
@@ -38,15 +38,14 @@ export function hitungHpp(d: DataHpp) {
   return { total, bahan: perJenis("bahan"), kemasan: perJenis("kemasan"), lain: perJenis("lain"), hpp };
 }
 
-export function dariResep(slug: string, ov: HargaOverride): DataHpp | null {
-  const r = RESEP_MAP[slug];
+export function dariResep(r: ResepKartu | null | undefined, ov: HargaOverride): DataHpp | null {
   if (!r) return null;
   const items: ItemHpp[] = [...r.bahan, ...r.kemasan].map(([k, q]) => {
     const b = bahanDenganHarga(k, ov)!;
     return { id: uid(), nama: b.nama, jenis: b.jenis, pakai: q, satuan: b.satuan, isiBeli: b.isiBeli, hargaBeli: b.hargaBeli };
   });
   items.push({ id: uid(), nama: "Gas", jenis: "lain", pakai: 1, satuan: "", isiBeli: 1, hargaBeli: r.gasPerMasak });
-  return { nama: r.nama, porsi: r.hasil, satuan: r.satuan, items, target_margin: 40, harga_jual: r.hargaJual, modal_alat: 0, dari_resep: slug };
+  return { nama: r.nama, porsi: r.hasil, satuan: r.satuan, items, target_margin: 40, harga_jual: r.hargaJual, modal_alat: 0, dari_resep: r.slug };
 }
 
 export const HPP_KOSONG: DataHpp = {

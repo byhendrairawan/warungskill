@@ -1,5 +1,5 @@
 import { BAHAN_MAP, ALAT_MAP, type Bahan } from "@/data/bahan";
-import type { Resep } from "@/data/resep";
+import type { ResepKartu } from "@/data/kategori";
 
 export type HargaOverride = Record<string, { isiBeli: number; hargaBeli: number }>;
 
@@ -30,7 +30,7 @@ export type HitungResep = {
   totalAlat: number;
 };
 
-export function hitungResep(r: Resep, ov?: HargaOverride, hargaJual = r.hargaJual): HitungResep {
+export function hitungResep(r: ResepKartu, ov?: HargaOverride, hargaJual = r.hargaJual): HitungResep {
   const biayaBahan = r.bahan.reduce((s, [k, q]) => s + biayaPakai(k, q, ov), 0);
   const biayaKemasan = r.kemasan.reduce((s, [k, q]) => s + biayaPakai(k, q, ov), 0);
   const biayaGas = r.gasPerMasak;

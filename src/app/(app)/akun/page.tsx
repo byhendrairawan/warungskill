@@ -13,6 +13,7 @@ export default function Akun() {
   const router = useRouter();
   const [f, setF] = useState({ nama: "", nama_usaha: "", whatsapp: "", kota: "" });
   const [ok, setOk] = useState(false);
+  const [gagal, setGagal] = useState("");
   useEffect(() => {
     if (profil) setF({ nama: profil.nama ?? "", nama_usaha: profil.nama_usaha ?? "", whatsapp: profil.whatsapp ?? "", kota: profil.kota ?? "" });
   }, [profil]);
@@ -25,20 +26,23 @@ export default function Akun() {
         className="kartu space-y-3 p-4"
         onSubmit={async (e) => {
           e.preventDefault();
-          await simpanProfil(f);
-          setOk(true);
+          setGagal("");
+          const g = await simpanProfil({ ...f, whatsapp: f.whatsapp.replace(/[^\d+]/g, "") });
+          if (g) setGagal(g);
+          else setOk(true);
         }}
       >
         <p className="text-sm text-tinta/70">{user.email}</p>
         {([["nama", "Nama panggilan"], ["nama_usaha", "Nama usaha"], ["whatsapp", "Nomor WhatsApp"], ["kota", "Kota"]] as const).map(([k, l]) => (
           <div key={k}>
-            <label className="label">{l}</label>
-            <input className="input" value={f[k]} onChange={(e) => { setF({ ...f, [k]: e.target.value }); setOk(false); }} inputMode={k === "whatsapp" ? "tel" : undefined} />
+            <label htmlFor={`akun-${k}`} className="label">{l}</label>
+            <input id={`akun-${k}`} className="input" value={f[k]} onChange={(e) => { setF({ ...f, [k]: e.target.value }); setOk(false); }} inputMode={k === "whatsapp" ? "tel" : undefined} placeholder={k === "whatsapp" ? "08123456789" : undefined} autoComplete={k === "whatsapp" ? "tel" : k === "nama" ? "nickname" : k === "kota" ? "address-level2" : "organization"} />
           </div>
         ))}
-        <button className="tombol w-full">{ok ? "Tersimpan ✓" : "Simpan"}</button>
+        {gagal && <p role="alert" className="text-sm font-semibold text-cabai-600">{gagal}</p>}
+        <button className="tombol w-full">{ok ? "Tersimpan" : "Simpan"}</button>
       </form>
-      <div className="kartu mt-4 divide-y divide-black/5">
+      <div className="kartu mt-4 divide-y divide-garis">
         <Link href="/harga-bahan" className="flex items-center gap-3 p-4"><Tags size={20} />Harga bahan di kotaku</Link>
         <Link href="/favorit" className="flex items-center gap-3 p-4"><Heart size={20} />Resep favorit</Link>
         <Link href="/toko-saya" className="flex items-center gap-3 p-4"><Store size={20} />Toko online</Link>

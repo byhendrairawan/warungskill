@@ -1,4 +1,5 @@
 "use client";
+import { pesanGalat } from "@/lib/galat";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -54,14 +55,20 @@ export default function CatatJualan() {
   const simpan = async () => {
     setStatus("Menyimpan...");
     const sb = supabase();
-    const { error: eDel } = await sb.from("penjualan").delete().eq("tanggal", tgl);
-    if (eDel) return setStatus("Gagal: periksa koneksi internet");
+    // Simpan dulu catatan baru, baru hapus yang lama: kalau gagal di tengah, data hari ini tidak hilang.
+    const { data: lama, error: eLama } = await sb.from("penjualan").select("id").eq("tanggal", tgl);
+    if (eLama) return setStatus(pesanGalat(eLama));
     const rows = menu.filter((m) => (qty[m.id] ?? 0) > 0).map((m) => ({ menu_id: m.id, nama_menu: m.nama, tanggal: tgl, jumlah: qty[m.id], harga: m.harga, modal: m.modal }));
     if (rows.length) {
       const { error } = await sb.from("penjualan").insert(rows);
-      if (error) return setStatus("Gagal: " + error.message);
+      if (error) return setStatus(pesanGalat(error));
     }
-    setStatus("Tersimpan ✓");
+    const idLama = (lama ?? []).map((x: { id: string }) => x.id);
+    if (idLama.length) {
+      const { error: eDel } = await sb.from("penjualan").delete().in("id", idLama);
+      if (eDel) return setStatus(pesanGalat(eDel));
+    }
+    setStatus("Tersimpan");
     muat();
   };
 
