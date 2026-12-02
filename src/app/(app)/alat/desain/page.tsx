@@ -58,7 +58,7 @@ function Badge({ teks, t, size }: { teks: string; t: Tema; size: number }) {
   return <span style={{ display: "inline-block", background: t.aksen, color: t.bg === "#F5B400" ? "#fff" : "#1d1d1d", fontWeight: 800, fontSize: size, padding: `${size * 0.3}px ${size * 0.8}px`, borderRadius: 999, textTransform: "uppercase", letterSpacing: 1 }}>{teks}</span>;
 }
 
-function WA({ wa, t, size }: { wa: string; t: Tema; size: number }) {
+function WA({ wa, size }: { wa: string; t?: Tema; size: number }) {
   if (!wa) return null;
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: size * 0.4, background: "#25D366", color: "#fff", fontWeight: 800, fontSize: size, padding: `${size * 0.45}px ${size * 0.9}px`, borderRadius: size * 0.6 }}>

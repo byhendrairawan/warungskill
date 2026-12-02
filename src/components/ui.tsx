@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { KATEGORI, type Kategori, type Resep } from "@/data/resep";
+import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
 import { LockKeyhole, CheckCircle2, Drumstick, Cookie, Soup, CupSoda, Snowflake, Globe, GlassWater, type LucideIcon } from "lucide-react";
@@ -17,9 +17,14 @@ const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
 };
 
 /** Foto resep, atau bidang polos berikon kategori bila fotonya belum ada */
-export function FotoResep({ r, className = "", besar }: { r: Resep; className?: string; besar?: boolean }) {
-  const src = fotoResep(r.slug);
-  if (src) return <img src={src} alt={besar ? r.nama : ""} loading={besar ? "eager" : "lazy"} decoding="async" width={besar ? 1024 : 160} height={besar ? 768 : 160} className={`object-cover ${className}`} />;
+export function FotoResep({ r, className = "", besar, prioritas }: { r: ResepKartu; className?: string; besar?: boolean; prioritas?: boolean }) {
+  const asli = fotoResep(r.slug);
+  if (asli) {
+    // Daftar & kartu memakai foto mini 320px (dibuat otomatis saat build), detail memakai foto asli.
+    const src = besar ? asli : asli.replace("/resep/", "/resep/kecil/");
+    const cepat = besar || prioritas;
+    return <img src={src} alt={besar ? r.nama : ""} loading={cepat ? "eager" : "lazy"} fetchPriority={cepat ? "high" : "auto"} decoding="async" width={besar ? 1024 : 160} height={besar ? 768 : 160} className={`object-cover ${className}`} />;
+  }
   const Ikon = IKON_KATEGORI[r.kategori];
   return (
     <div className={`grid place-items-center bg-kertas text-tinta/35 ${className}`} aria-hidden>
@@ -28,12 +33,12 @@ export function FotoResep({ r, className = "", besar }: { r: Resep; className?: 
   );
 }
 
-export function KartuResep({ r, harga }: { r: Resep; harga: HargaOverride }) {
+export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: HargaOverride; prioritas?: boolean }) {
   const h = hitungResep(r, harga);
   const k = KATEGORI[r.kategori];
   return (
-    <Link href={`/resep/${r.slug}`} className="kartu-tekan -mx-1 flex gap-3 rounded-xl px-1 py-3">
-      <FotoResep r={r} className="size-[88px] shrink-0 rounded-lg" />
+    <Link href={`/resep/${r.slug}`} className="kartu-tekan -mx-1 flex gap-3 rounded-xl px-1 py-3 [content-visibility:auto] [contain-intrinsic-size:auto_112px]">
+      <FotoResep r={r} prioritas={prioritas} className="size-[88px] shrink-0 rounded-lg" />
       <div className="min-w-0 flex-1">
         <p className="text-xs text-tinta/65">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</p>
         <h3 className="mt-0.5 truncate font-bold leading-tight">{r.nama}</h3>

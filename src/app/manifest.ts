@@ -9,6 +9,19 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#FFF9EF",
     theme_color: "#1F7A4D",
-    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+    lang: "id",
+    orientation: "portrait",
+    categories: ["food", "business", "productivity"],
+    icons: [
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/ikon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/ikon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/ikon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+    shortcuts: [
+      { name: "Cari resep", url: "/resep" },
+      { name: "Hitung HPP", url: "/hpp/baru" },
+      { name: "Catat jualan", url: "/jualan" },
+    ],
   };
 }

@@ -43,7 +43,7 @@ export default function HargaBahan() {
               </div>
               <label className="relative">
                 <span className="sr-only">Harga {b.nama} per {b.kemasanBeli}</span>
-                <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-tinta/55">Rp</span>
+                <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-tinta/65">Rp</span>
                 <input
                   type="number"
                   inputMode="numeric"

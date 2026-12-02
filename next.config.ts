@@ -11,7 +11,13 @@ const keamanan = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: keamanan }];
+    return [
+      { source: "/:path*", headers: keamanan },
+      // Foto resep jarang berubah: simpan di cache browser 1 hari (+7 hari sambil diperbarui di belakang)
+      { source: "/resep/:file*.webp", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      // Service worker harus selalu dicek ulang agar pembaruan cepat sampai
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
+    ];
   },
 };
 

@@ -3,12 +3,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { Header } from "@/components/Nav";
+import { tujuanAman } from "@/lib/aman";
 import { Eye, EyeOff, BookOpen, Calculator, Store } from "lucide-react";
-
-/** Hanya izinkan tujuan internal (cegah open redirect) */
-function tujuanAman(v: string | null) {
-  return v && v.startsWith("/") && !v.startsWith("//") && !v.startsWith("/masuk") ? v : "/";
-}
 
 export default function Masuk() {
   const router = useRouter();

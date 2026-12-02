@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
+import { pesanGalat } from "@/lib/galat";
 import type { HargaOverride } from "@/lib/hitung";
 
 export type Profil = {
@@ -19,7 +20,8 @@ type Ctx = {
   siap: boolean;
   harga: HargaOverride;
   muatUlang: () => Promise<void>;
-  simpanProfil: (p: Partial<Profil>) => Promise<void>;
+  /** Mengembalikan pesan galat bila gagal, atau null bila berhasil */
+  simpanProfil: (p: Partial<Profil>) => Promise<string | null>;
   setHarga: (key: string, isiBeli: number, hargaBeli: number) => Promise<void>;
   resetHarga: (key: string) => Promise<void>;
 };
@@ -91,11 +93,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!user) {
       if (p.checklist) tulisLS(LS_CHECK, p.checklist);
       setProfil((old) => (old ? { ...old, ...p } : old));
-      return;
+      return null;
     }
+    const lama = profil;
     const baru = { ...(profil ?? {}), ...p, id: user.id } as Profil;
     setProfil(baru);
-    await supabase().from("profiles").upsert(baru);
+    const { error } = await supabase().from("profiles").upsert(baru);
+    if (error) {
+      setProfil(lama);
+      return pesanGalat(error);
+    }
+    return null;
   };
 
   const setHarga = async (key: string, isiBeli: number, hargaBeli: number) => {

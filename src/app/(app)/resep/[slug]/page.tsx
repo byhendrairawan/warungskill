@@ -1,138 +1,21 @@
-"use client";
-import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useAuth } from "@/components/AuthProvider";
-import { Header } from "@/components/Nav";
-import { FotoResep } from "@/components/ui";
-import { KATEGORI, RESEP_MAP } from "@/data/resep";
-import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
-import { supabase } from "@/lib/supabase";
-import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles } from "lucide-react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { cariResep, SEMUA_SLUG } from "@/data/katalog";
+import DetailResep from "./DetailResep";
 
-export default function DetailResep() {
-  const { slug } = useParams<{ slug: string }>();
-  const r = RESEP_MAP[slug];
-  const { harga, user } = useAuth();
-  const [fav, setFav] = useState(false);
+type Props = { params: Promise<{ slug: string }> };
 
-  useEffect(() => {
-    if (!user || !r) return;
-    supabase().from("favorit").select("resep_slug").eq("resep_slug", r.slug).maybeSingle().then(({ data }) => setFav(!!data));
-  }, [user, r]);
+// Halaman resep dibuat statis saat build: cepat dibuka dan tidak memuat semua resep ke browser.
+export const generateStaticParams = () => SEMUA_SLUG.map((slug) => ({ slug }));
+export const dynamicParams = false;
 
-  if (!r) return <main><Header judul="Resep tidak ditemukan" kembali="/resep" /></main>;
-  const h = hitungResep(r, harga);
-  const k = KATEGORI[r.kategori];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const r = cariResep((await params).slug);
+  return r ? { title: r.nama, description: r.deskripsi } : {};
+}
 
-  const toggleFav = async () => {
-    if (!user) return (window.location.href = "/masuk");
-    setFav(!fav);
-    if (fav) await supabase().from("favorit").delete().eq("resep_slug", r.slug);
-    else await supabase().from("favorit").insert({ resep_slug: r.slug });
-  };
-
-  return (
-    <main>
-      <Header
-        judul={r.nama}
-        kembali="/resep"
-        kanan={
-          <button onClick={toggleFav} aria-label={fav ? "Hapus dari favorit" : "Simpan ke favorit"} aria-pressed={fav} className="grid size-10 place-items-center rounded-full hover:bg-black/5">
-            <Heart size={22} className={fav ? "fill-cabai-500 text-cabai-500" : ""} />
-          </button>
-        }
-      />
-      <FotoResep r={r} besar className="-mx-4 aspect-[4/3] w-[calc(100%+2rem)] max-w-none" />
-      <p className="mt-4 text-sm text-tinta/65">{k.nama}{r.asal && <> · Tren dari {r.asal}</>}</p>
-      {r.nonHalal && (
-        <p role="note" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-800 ring-1 ring-red-200">
-          Menu NON-HALAL (mengandung babi). Pasang label jelas di lapak & menu online, dan pisahkan alat masaknya dari menu halal.
-        </p>
-      )}
-      <h2 className="text-[26px] font-extrabold leading-tight">{r.nama}</h2>
-      <p className="mt-1 text-tinta/75">{r.deskripsi}</p>
-      <div className="mt-3 flex gap-4 text-sm text-tinta/70">
-        <span className="flex items-center gap-1"><Clock size={16} />{r.durasiMenit} menit</span>
-        <span className="flex items-center gap-1"><Gauge size={16} />{r.kesulitan}</span>
-        <span className="flex items-center gap-1"><Users size={16} />{r.hasil} {r.satuan}</span>
-      </div>
-
-      <section className="nota mt-5" aria-label={`Hitungan per ${r.satuan}`}>
-        <p className="pt-1 text-center text-xs font-semibold tracking-wide text-tinta/65">HITUNGAN PER {r.satuan.toUpperCase()}</p>
-        <div className="nota-garis mt-2" />
-        <div className="nota-baris"><span className="text-tinta/75">Modal</span><span className="font-semibold">{rupiah(h.hppPerPorsi)}</span></div>
-        <div className="nota-baris"><span className="text-tinta/75">Harga jual</span><span className="font-semibold">{rupiah(r.hargaJual)}</span></div>
-        <div className="nota-garis" />
-        <div className="nota-baris text-base"><span className="font-bold">Untung</span><span className="font-extrabold text-brand-700">{rupiah(h.untungPerPorsi)} <span className="text-xs font-semibold text-tinta/65">({angka(h.marginPersen)}%)</span></span></div>
-        <p className="mt-1 border-t border-dashed border-tinta/25 pt-2 text-xs text-tinta/70">
-          Harga pasaran {rupiah(r.hargaPasar[0])}–{rupiah(r.hargaPasar[1])}. Sekali masak {r.hasil} {r.satuan}, untung ±{rupiah(h.untungPerPorsi * r.hasil)}.
-        </p>
-      </section>
-
-      <Link href={`/resep/${r.slug}/masak`} className="tombol mt-4 w-full"><ChefHat size={20} />Mulai mode masak</Link>
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        <Link href={`/resep/${r.slug}/rencana`} className="tombol-2 text-sm"><ClipboardList size={18} />Rencana jualan</Link>
-        <Link href={`/hpp/baru?dari=${r.slug}`} className="tombol-2 text-sm"><Calculator size={18} />Ubah HPP</Link>
-      </div>
-
-      <section className="mt-7">
-        <h3 className="judul text-lg font-bold">Bahan ({r.hasil} {r.satuan})</h3>
-        <ul className="mt-1 divide-y divide-garis">
-          {r.bahan.map(([key, q]) => {
-            const b = bahanDenganHarga(key, harga);
-            if (!b) return null;
-            return (
-              <li key={key} className="flex justify-between py-2 text-sm">
-                <span>{b.nama}</span>
-                <span className="text-right">
-                  <b>{angka(q)} {b.satuan}</b>
-                  <span className="block text-xs text-tinta/65">{rupiah(biayaPakai(key, q, harga))}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-        <h4 className="mt-3 text-sm font-bold text-tinta/70">Kemasan</h4>
-        <ul className="divide-y divide-garis">
-          {r.kemasan.map(([key, q]) => {
-            const b = bahanDenganHarga(key, harga)!;
-            return (
-              <li key={key} className="flex justify-between py-2 text-sm">
-                <span>{b.nama}</span>
-                <span><b>{q} {b.satuan}</b> <span className="text-xs text-tinta/65">{rupiah(biayaPakai(key, q, harga))}</span></span>
-              </li>
-            );
-          })}
-          <li className="flex justify-between py-2 text-sm"><span>Gas (perkiraan)</span><span className="text-xs text-tinta/65">{rupiah(r.gasPerMasak)}</span></li>
-        </ul>
-        <div className="mt-2 flex justify-between border-t border-dashed border-tinta/25 pt-2 font-bold">
-          <span>Total modal sekali masak</span><span>{rupiah(h.totalBatch)}</span>
-        </div>
-      </section>
-
-      <section className="mt-7">
-        <h3 className="judul text-lg font-bold">Cara membuat</h3>
-        <ol className="mt-3 space-y-4">
-          {r.langkah.map((l, i) => (
-            <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
-              <span className="judul w-6 shrink-0 text-lg font-bold leading-snug text-brand-700">{i + 1}</span>
-              <span>{l.t}{l.menit ? <span className="ml-1.5 inline-flex items-center gap-0.5 text-xs font-semibold text-tinta/65"><Clock size={12} />{l.menit} mnt</span> : null}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mt-7 border-l-[3px] border-kunyit-400 pl-4">
-        <h3 className="judul flex items-center gap-2 text-lg font-bold"><Lightbulb size={18} />Tips jualan</h3>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-          {r.tips.map((t) => <li key={t}>{t}</li>)}
-        </ul>
-      </section>
-
-      <Link href={`/alat/tanya-resep?resep=${r.slug}`} className="tombol-2 mt-7 w-full">
-        <Sparkles size={18} /> Tanya AI: ganti bahan, tekan modal, atau ubah porsi
-      </Link>
-    </main>
-  );
+export default async function Halaman({ params }: Props) {
+  const r = cariResep((await params).slug);
+  if (!r) notFound();
+  return <DetailResep r={r} />;
 }
