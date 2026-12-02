@@ -12,12 +12,21 @@
   --color-kunyit-400: #FFC83D;
   --color-kunyit-500: #F5B400;
   --color-cabai-500: #E5484D;
+  --color-cabai-600: #C2373C;
   --color-krem: #FFF9EF;
   --color-tinta: #1D2A23;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-html { -webkit-tap-highlight-color: transparent; }
+html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 4.5rem; }
+::placeholder { color: color-mix(in srgb, var(--color-tinta) 50%, transparent); }
+a:focus-visible, button:focus-visible, [role="tab"]:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 0.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* Gulir horizontal: sembunyikan scrollbar & pudarkan tepi sebagai petunjuk ada isi lain */
+.gulir-x { scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); }
+.gulir-x::-webkit-scrollbar { display: none; }
 body {
   background: var(--color-krem);
   color: var(--color-tinta);
@@ -29,6 +38,7 @@ body {
   .tombol-2 { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-brand-700 ring-1 ring-brand-200 transition active:scale-[.98] hover:bg-brand-50 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500; }
   .input { @apply w-full rounded-xl border border-black/10 bg-white px-3 py-2.5 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
   .label { @apply mb-1 block text-sm font-medium text-tinta/80; }
-  .chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium ring-1 ring-black/10 bg-white whitespace-nowrap; }
+  .chip { @apply inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 py-1.5 transition active:scale-[.97] text-sm font-medium ring-1 ring-black/10 bg-white whitespace-nowrap; }
+  .kartu-tekan { @apply transition hover:ring-brand-200 active:scale-[.99] active:bg-brand-50/40; }
   .chip-aktif { @apply bg-brand-600 text-white ring-brand-600; }
 }

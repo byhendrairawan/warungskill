@@ -6,7 +6,7 @@ export default function Galat({ reset }: { error: Error; reset: () => void }) {
       <div>
         <p className="text-6xl">😵</p>
         <h1 className="mt-3 text-2xl font-extrabold">Ups, ada yang error</h1>
-        <p className="mt-1 text-tinta/60">Coba muat ulang. Kalau masih terjadi, periksa koneksi internetmu.</p>
+        <p className="mt-1 text-tinta/70">Coba muat ulang. Kalau masih terjadi, periksa koneksi internetmu.</p>
         <button onClick={reset} className="tombol mt-5">Coba lagi</button>
       </div>
     </main>

@@ -6,7 +6,7 @@ import { Memuat, PerluMasuk } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
 import { rupiah } from "@/lib/hitung";
 import type { Menu } from "@/lib/menu";
-import { Plus, Trash2, ImagePlus, Pencil } from "lucide-react";
+import { Plus, Trash2, ImagePlus, Pencil, Wallet } from "lucide-react";
 
 /** Perkecil foto ke maks 1080px & JPEG agar hemat kuota dan cepat dibuka pembeli */
 async function kecilkanFoto(file: File): Promise<Blob> {
@@ -61,7 +61,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
   return (
     <form onSubmit={simpan} className="kartu space-y-3 p-4 ring-brand-200">
       <div className="flex gap-3">
-        <label className="grid size-20 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-xl bg-black/5 text-tinta/50">
+        <label className="grid size-20 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-xl bg-black/5 text-tinta/65">
           {f.foto_url ? <img src={f.foto_url} alt="" className="size-full object-cover" /> : <ImagePlus />}
           <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
         </label>
@@ -92,7 +92,7 @@ export default function KelolaMenu() {
   const muat = () => supabase().from("menu").select("*").order("urutan").order("created_at").then(({ data }) => setMenu((data as Menu[]) ?? []));
   useEffect(() => { if (user) muat(); }, [user]);
 
-  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Masuk untuk mengatur menu" /></main>;
+  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Daftar gratis untuk mengatur menu jualan" ikon={Wallet} manfaat={["Simpan menu beserta harga dan modalnya", "Dipakai otomatis saat catat jualan & di toko online"]} /></main>;
   if (!menu) return <main><Header judul="Menu Jualan" kembali="/jualan" /><Memuat /></main>;
 
   return (
@@ -108,15 +108,15 @@ export default function KelolaMenu() {
               {m.foto_url ? <img src={m.foto_url} alt="" className="size-12 rounded-lg object-cover" /> : <span className="grid size-12 place-items-center text-2xl">{m.emoji || "🍽️"}</span>}
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{m.nama}</p>
-                <p className="text-xs text-tinta/60">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}{m.tampil_toko ? "" : " · disembunyikan dari toko"}</p>
+                <p className="text-xs text-tinta/70">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}{m.tampil_toko ? "" : " · disembunyikan dari toko"}</p>
               </div>
-              <button aria-label="Ubah" className="p-2 text-tinta/50" onClick={() => setEdit(m.id)}><Pencil size={18} /></button>
-              <button aria-label="Hapus" className="p-2 text-tinta/40 hover:text-cabai-500" onClick={async () => { if (confirm(`Hapus ${m.nama}?`)) { await supabase().from("menu").delete().eq("id", m.id); muat(); } }}><Trash2 size={18} /></button>
+              <button aria-label="Ubah" className="p-2 text-tinta/65" onClick={() => setEdit(m.id)}><Pencil size={18} /></button>
+              <button aria-label="Hapus" className="p-2 text-tinta/55 hover:text-cabai-500" onClick={async () => { if (confirm(`Hapus ${m.nama}?`)) { await supabase().from("menu").delete().eq("id", m.id); muat(); } }}><Trash2 size={18} /></button>
             </li>
           ),
         )}
       </ul>
-      {menu.length === 0 && edit === null && <p className="kartu p-4 text-sm text-tinta/60">Belum ada menu. Tekan Tambah, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</p>}
+      {menu.length === 0 && edit === null && <p className="kartu p-4 text-sm text-tinta/70">Belum ada menu. Tekan Tambah, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</p>}
     </main>
   );
 }

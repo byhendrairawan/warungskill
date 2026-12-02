@@ -276,7 +276,7 @@ export default function Desain() {
             <Sparkles size={16} className="text-kunyit-500" />{proses === "ai" ? "Menulis..." : "Tulis pakai AI"}
           </button>
         </div>
-        {!user && <p className="text-xs text-tinta/60">Masuk untuk memakai tulisan otomatis AI. Kamu tetap bisa mengisi manual.</p>}
+        {!user && <p className="text-xs text-tinta/70">Masuk untuk memakai tulisan otomatis AI. Kamu tetap bisa mengisi manual.</p>}
         {input("usaha", "Nama usaha")}
         <div className="grid grid-cols-2 gap-3">
           {input("menu", "Menu")}
@@ -295,7 +295,7 @@ export default function Desain() {
         <label className="tombol-2 w-full cursor-pointer"><ImagePlus size={18} />{d.foto ? "Ganti foto makanan" : "Pakai foto makanan"}<input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && pilihFoto(e.target.files[0])} /></label>
         {d.foto && <button className="w-full text-sm text-cabai-500" onClick={() => setD({ ...d, foto: null })}>Hapus foto</button>}
         {(fmt === "brosur" || fmt === "papan") && (
-          <p className="text-xs text-tinta/60">
+          <p className="text-xs text-tinta/70">
             Daftar menu diambil dari menu jualanmu ({menuList.length} menu). {menuList.length === 0 && "Tambahkan menu di Catat Jualan > Menu."}
           </p>
         )}

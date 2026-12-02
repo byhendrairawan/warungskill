@@ -14,7 +14,7 @@ const ITEMS = [
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-black/5 bg-white/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-40 border-t border-black/5 bg-white/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
       <ul className="mx-auto grid max-w-xl grid-cols-5">
         {ITEMS.map(({ href, label, icon: Icon }) => {
           const aktif = href === "/" ? path === "/" : path.startsWith(href);
@@ -22,9 +22,12 @@ export function BottomNav() {
             <li key={href}>
               <Link
                 href={href}
-                className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold ${aktif ? "text-brand-600" : "text-tinta/50"}`}
+                aria-current={aktif ? "page" : undefined}
+                className={`flex flex-col items-center gap-1 pt-2 pb-2.5 text-xs font-semibold ${aktif ? "text-brand-700" : "text-tinta/65"}`}
               >
-                <Icon size={22} strokeWidth={aktif ? 2.5 : 2} />
+                <span className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${aktif ? "bg-brand-100" : ""}`}>
+                  <Icon size={22} strokeWidth={aktif ? 2.4 : 2} />
+                </span>
                 {label}
               </Link>
             </li>
@@ -37,9 +40,9 @@ export function BottomNav() {
 
 export function Header({ judul, kembali, kanan }: { judul: string; kembali?: string; kanan?: React.ReactNode }) {
   return (
-    <header className="sticky top-0 z-30 -mx-4 mb-4 flex items-center gap-2 bg-krem/95 px-4 py-3 backdrop-blur">
+    <header className="sticky top-0 z-30 -mx-4 mb-4 flex min-h-14 items-center gap-2 bg-krem/95 px-4 py-2 backdrop-blur">
       {kembali && (
-        <Link href={kembali} aria-label="Kembali" className="-ml-2 rounded-full p-2 hover:bg-black/5">
+        <Link href={kembali} aria-label="Kembali" className="-ml-2 grid size-10 place-items-center rounded-full hover:bg-black/5 active:bg-black/10">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
         </Link>
       )}

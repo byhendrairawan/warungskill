@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { obrolanAI } from "@/lib/ai";
 import { useAuth } from "@/components/AuthProvider";
 import { PerluMasuk } from "@/components/ui";
-import { Send } from "lucide-react";
+import { Send, Sparkles } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
 
 type Pesan = { role: "user" | "assistant"; content: string };
@@ -17,7 +17,7 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
   const bawah = useRef<HTMLDivElement>(null);
   useEffect(() => bawah.current?.scrollIntoView({ behavior: "smooth" }), [pesan]);
 
-  if (siap && !user) return <PerluMasuk pesan="Masuk untuk memakai asisten AI" />;
+  if (siap && !user) return <PerluMasuk pesan="Daftar gratis untuk ngobrol dengan asisten AI" ikon={Sparkles} manfaat={["Jawaban khusus usaha kuliner rumahan", "Tanya kapan saja, dalam Bahasa Indonesia", "Riwayat obrolan tersimpan di akunmu"]} />;
 
   const kirim = async (isi: string) => {
     if (!isi.trim() || proses) return;
@@ -47,7 +47,7 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
         )}
         {pesan.map((p, i) => (
           <div key={i} className={`max-w-[88%] rounded-2xl p-3 text-sm ${p.role === "user" ? "ml-auto whitespace-pre-wrap rounded-tr-sm bg-brand-600 text-white" : "rounded-tl-sm bg-white ring-1 ring-black/5"}`}>
-            {p.content ? (p.role === "assistant" ? <Markdown teks={p.content} /> : p.content) : <span className="animate-pulse text-tinta/50">Sedang mengetik...</span>}
+            {p.content ? (p.role === "assistant" ? <Markdown teks={p.content} /> : p.content) : <span className="animate-pulse text-tinta/65">Sedang mengetik...</span>}
           </div>
         ))}
         {err && <p className="text-center text-sm text-cabai-500">{err}</p>}

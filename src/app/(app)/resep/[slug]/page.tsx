@@ -87,7 +87,7 @@ export default function DetailResep() {
                 <span>{b.nama}</span>
                 <span className="text-right">
                   <b>{angka(q)} {b.satuan}</b>
-                  <span className="block text-xs text-tinta/50">{rupiah(biayaPakai(key, q, harga))}</span>
+                  <span className="block text-xs text-tinta/65">{rupiah(biayaPakai(key, q, harga))}</span>
                 </span>
               </li>
             );
@@ -100,11 +100,11 @@ export default function DetailResep() {
             return (
               <li key={key} className="flex justify-between py-2 text-sm">
                 <span>{b.nama}</span>
-                <span><b>{q} {b.satuan}</b> <span className="text-xs text-tinta/50">{rupiah(biayaPakai(key, q, harga))}</span></span>
+                <span><b>{q} {b.satuan}</b> <span className="text-xs text-tinta/65">{rupiah(biayaPakai(key, q, harga))}</span></span>
               </li>
             );
           })}
-          <li className="flex justify-between py-2 text-sm"><span>Gas (perkiraan)</span><span className="text-xs text-tinta/50">{rupiah(r.gasPerMasak)}</span></li>
+          <li className="flex justify-between py-2 text-sm"><span>Gas (perkiraan)</span><span className="text-xs text-tinta/65">{rupiah(r.gasPerMasak)}</span></li>
         </ul>
         <div className="mt-2 flex justify-between border-t border-dashed border-black/20 pt-2 font-bold">
           <span>Total modal sekali masak</span><span>{rupiah(h.totalBatch)}</span>

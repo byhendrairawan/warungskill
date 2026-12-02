@@ -7,7 +7,7 @@ import { Memuat, PerluMasuk } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
 import { rupiah } from "@/lib/hitung";
 import { tglLokal, type Menu, type Penjualan } from "@/lib/menu";
-import { Minus, Plus, Settings2, Save } from "lucide-react";
+import { Minus, Plus, Settings2, Save, Wallet } from "lucide-react";
 
 export default function CatatJualan() {
   const { user, siap } = useAuth();
@@ -45,7 +45,7 @@ export default function CatatJualan() {
     });
   }, [tgl, user]);
 
-  if (siap && !user) return <main><Header judul="Catat Jualan" /><PerluMasuk pesan="Masuk untuk mencatat jualan harianmu" /></main>;
+  if (siap && !user) return <main><Header judul="Catat Jualan" /><PerluMasuk pesan="Daftar gratis untuk mencatat jualan harian" ikon={Wallet} manfaat={["Untung harian dihitung otomatis", "Lihat menu paling laku", "Catat dalam beberapa ketukan, cocok di dapur"]} /></main>;
   if (!menu) return <main><Header judul="Catat Jualan" /><Memuat /></main>;
 
   const omzet = menu.reduce((s, m) => s + (qty[m.id] ?? 0) * m.harga, 0);
@@ -86,9 +86,9 @@ export default function CatatJualan() {
         <div className="flex items-end justify-between">
           <div>
             <p className="text-sm font-bold">7 hari terakhir</p>
-            <p className="text-xs text-tinta/60">Untung bersih {rupiah(totalU7)}</p>
+            <p className="text-xs text-tinta/70">Untung bersih {rupiah(totalU7)}</p>
           </div>
-          <div className="flex gap-3 text-[11px] text-tinta/60">
+          <div className="flex gap-3 text-[11px] text-tinta/70">
             <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-brand-200" />Uang masuk</span>
             <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-brand-600" />Untung</span>
           </div>
@@ -100,7 +100,7 @@ export default function CatatJualan() {
                 <div className="absolute inset-x-0 bottom-0 rounded-t-md bg-brand-200" style={{ height: `${(h.o / maks) * 100}%` }} />
                 <div className="absolute inset-x-1 bottom-0 rounded-t-md bg-brand-600" style={{ height: `${(Math.max(0, h.u) / maks) * 100}%` }} />
               </div>
-              <span className={`text-[11px] ${h.k === tgl ? "font-bold text-brand-600" : "text-tinta/50"}`}>{h.label}</span>
+              <span className={`text-[11px] ${h.k === tgl ? "font-bold text-brand-600" : "text-tinta/65"}`}>{h.label}</span>
             </button>
           ))}
         </div>
@@ -114,7 +114,7 @@ export default function CatatJualan() {
       {menu.length === 0 ? (
         <div className="kartu mt-4 p-5 text-center">
           <p className="font-semibold">Belum ada menu jualan</p>
-          <p className="mt-1 text-sm text-tinta/60">Tambahkan menu dan harganya dulu, atau pilih dari resep lalu tekan &quot;Jadikan menu jualan&quot;.</p>
+          <p className="mt-1 text-sm text-tinta/70">Tambahkan menu dan harganya dulu, atau pilih dari resep lalu tekan &quot;Jadikan menu jualan&quot;.</p>
           <Link href="/jualan/menu" className="tombol mt-3">Tambah menu</Link>
         </div>
       ) : (
@@ -124,7 +124,7 @@ export default function CatatJualan() {
               <span className="text-2xl">{m.emoji || "🍽️"}</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{m.nama}</p>
-                <p className="text-xs text-tinta/60">{rupiah(m.harga)} · untung {rupiah(m.harga - m.modal)}</p>
+                <p className="text-xs text-tinta/70">{rupiah(m.harga)} · untung {rupiah(m.harga - m.modal)}</p>
               </div>
               <div className="flex items-center gap-1">
                 <button aria-label="Kurangi" className="grid size-9 place-items-center rounded-full bg-black/5" onClick={() => setQty({ ...qty, [m.id]: Math.max(0, (qty[m.id] ?? 0) - 1) })}><Minus size={16} /></button>

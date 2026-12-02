@@ -17,7 +17,7 @@ export default function NamaUsaha() {
   const [err, setErr] = useState("");
   const [disalin, setDisalin] = useState("");
 
-  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Masuk untuk memakai asisten AI" /></main>;
+  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Daftar gratis untuk mencari nama usaha" ikon={Sparkles} manfaat={["Puluhan ide nama + tagline dalam hitungan detik", "Sesuai menu dan target pembelimu", "Simpan nama favorit ke profil usaha"]} /></main>;
 
   const buat = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,9 +56,9 @@ export default function NamaUsaha() {
               <div className="flex-1">
                 <p className="text-lg font-extrabold">{i.nama}</p>
                 <p className="text-sm font-semibold text-brand-600">“{i.tagline}”</p>
-                <p className="mt-1 text-xs text-tinta/60">{i.alasan}</p>
+                <p className="mt-1 text-xs text-tinta/70">{i.alasan}</p>
               </div>
-              <button aria-label="Salin" className="p-2 text-tinta/50" onClick={() => { navigator.clipboard.writeText(`${i.nama} - ${i.tagline}`); setDisalin(i.nama); }}>
+              <button aria-label="Salin" className="p-2 text-tinta/65" onClick={() => { navigator.clipboard.writeText(`${i.nama} - ${i.tagline}`); setDisalin(i.nama); }}>
                 {disalin === i.nama ? <Check size={18} className="text-brand-600" /> : <Copy size={18} />}
               </button>
             </div>

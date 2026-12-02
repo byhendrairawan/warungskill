@@ -22,14 +22,14 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
     return (
       <div className="flex items-end gap-2 rounded-xl bg-black/[.03] p-2">
         <div className="flex-1">
-          <label className="text-[11px] text-tinta/60">Biaya lain per masak</label>
+          <label className="text-[11px] text-tinta/70">Biaya lain per masak</label>
           <input className="input py-2" value={it.nama} placeholder="Gas, listrik, tenaga..." onChange={(e) => ubah({ nama: e.target.value })} />
         </div>
         <div className="w-28">
-          <label className="text-[11px] text-tinta/60">Rp</label>
+          <label className="text-[11px] text-tinta/70">Rp</label>
           <input type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
         </div>
-        <button onClick={hapus} aria-label="Hapus" className="p-2 text-tinta/40 hover:text-cabai-500"><Trash2 size={18} /></button>
+        <button onClick={hapus} aria-label="Hapus" className="p-2 text-tinta/55 hover:text-cabai-500"><Trash2 size={18} /></button>
       </div>
     );
   }
@@ -37,19 +37,19 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
     <div className="rounded-xl bg-black/[.03] p-2">
       <div className="flex gap-2">
         <input list="katalog-bahan" className="input flex-1 py-2" value={it.nama} placeholder={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} onChange={(e) => pilihKatalog(e.target.value)} />
-        <button onClick={hapus} aria-label="Hapus" className="p-2 text-tinta/40 hover:text-cabai-500"><Trash2 size={18} /></button>
+        <button onClick={hapus} aria-label="Hapus" className="p-2 text-tinta/55 hover:text-cabai-500"><Trash2 size={18} /></button>
       </div>
       <div className="mt-2 grid grid-cols-[1fr_0.9fr_1.5fr] gap-2">
         <div>
-          <label className="text-[11px] text-tinta/60">Harga beli (Rp)</label>
+          <label className="text-[11px] text-tinta/70">Harga beli (Rp)</label>
           <input type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
         </div>
         <div>
-          <label className="text-[11px] text-tinta/60">Isi kemasan beli</label>
+          <label className="text-[11px] text-tinta/70">Isi kemasan beli</label>
           <input type="number" inputMode="decimal" className="input py-2" value={it.isiBeli || ""} onChange={(e) => ubah({ isiBeli: Number(e.target.value) })} />
         </div>
         <div>
-          <label className="text-[11px] text-tinta/60">Dipakai</label>
+          <label className="text-[11px] text-tinta/70">Dipakai</label>
           <div className="flex">
             <input type="number" inputMode="decimal" className="input min-w-0 rounded-r-none px-2 py-2" value={it.pakai || ""} onChange={(e) => ubah({ pakai: Number(e.target.value) })} />
             <select className="w-14 shrink-0 rounded-r-xl border border-l-0 border-black/10 bg-white px-0.5 text-xs" value={it.satuan} onChange={(e) => ubah({ satuan: e.target.value })}>
@@ -58,7 +58,7 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
           </div>
         </div>
       </div>
-      <p className="mt-1 text-right text-xs text-tinta/60">Biaya: <b>{rupiah(biayaItem(it))}</b></p>
+      <p className="mt-1 text-right text-xs text-tinta/70">Biaya: <b>{rupiah(biayaItem(it))}</b></p>
     </div>
   );
 }
@@ -163,7 +163,7 @@ function Editor() {
         <section key={j} className="kartu mt-4 p-4">
           <div className="mb-2 flex items-center justify-between">
             <h3 className="font-extrabold">{j === "bahan" ? "Bahan" : j === "kemasan" ? "Kemasan" : "Biaya lain"}</h3>
-            <span className="text-sm font-bold text-tinta/60">{rupiah(j === "bahan" ? h.bahan : j === "kemasan" ? h.kemasan : h.lain)}</span>
+            <span className="text-sm font-bold text-tinta/70">{rupiah(j === "bahan" ? h.bahan : j === "kemasan" ? h.kemasan : h.lain)}</span>
           </div>
           <div className="space-y-2">
             {d.items.filter((i) => i.jenis === j).map((it) => (
@@ -173,7 +173,7 @@ function Editor() {
           <button onClick={() => tambah(j)} className="mt-2 flex items-center gap-1 text-sm font-semibold text-brand-600">
             <Plus size={16} /> Tambah {j === "lain" ? "biaya" : j}
           </button>
-          {j === "bahan" && <p className="mt-1 text-xs text-tinta/50">Tips: ketik nama bahan, pilih dari daftar agar harga terisi otomatis.</p>}
+          {j === "bahan" && <p className="mt-1 text-xs text-tinta/65">Tips: ketik nama bahan, pilih dari daftar agar harga terisi otomatis.</p>}
         </section>
       ))}
 
@@ -213,7 +213,7 @@ function Editor() {
         {d.id && <button className="tombol-2 text-cabai-500" onClick={hapus}><Trash2 size={18} />Hapus</button>}
       </div>
       {status && <p className="mt-2 text-center text-sm font-semibold text-brand-600">{status}</p>}
-      {!user && <p className="mt-2 text-center text-xs text-tinta/60">Masuk dulu supaya hitungan bisa disimpan.</p>}
+      {!user && <p className="mt-2 text-center text-xs text-tinta/70">Masuk dulu supaya hitungan bisa disimpan.</p>}
     </main>
   );
 }
