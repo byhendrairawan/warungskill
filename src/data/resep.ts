@@ -1,3 +1,4 @@
+import { RESEP_NUSANTARA } from "./resep-nusantara";
 // Resep orisinal WarungSkill. Takaran untuk satu kali masak (1 batch).
 
 export type Kategori = "camilan-gurih" | "camilan-manis" | "makanan-berat" | "minuman" | "frozen" | "jajanan-dunia" | "minuman-dunia";
@@ -20,6 +21,7 @@ export type Resep = {
   kategori: Kategori;
   emoji: string;
   asal?: string; // negara asal tren, mis. "Korea Selatan"
+  nonHalal?: boolean; // mengandung babi / bahan non-halal
   deskripsi: string;
   kesulitan: "Mudah" | "Sedang";
   durasiMenit: number;
@@ -1483,6 +1485,7 @@ export const RESEP: Resep[] = [
     ],
     tips: ["Pakai susu full cream yang sangat dingin agar tidak menggumpal.", "Tambahkan sejumput garam atau daun mint untuk versi khas India."],
   },
+  ...RESEP_NUSANTARA,
 ];
 
 export const RESEP_MAP: Record<string, Resep> = Object.fromEntries(RESEP.map((r) => [r.slug, r]));
