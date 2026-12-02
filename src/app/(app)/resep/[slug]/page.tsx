@@ -1,4 +1,5 @@
 "use client";
+import { fotoResep } from "@/data/foto-resep";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -43,7 +44,11 @@ export default function DetailResep() {
           </button>
         }
       />
-      <div className="grid h-40 place-items-center rounded-3xl text-7xl" style={{ background: k.warna + "1F" }}>{r.emoji}</div>
+      {fotoResep(r.slug) ? (
+        <img src={fotoResep(r.slug)!} alt={r.nama} width={1024} height={768} className="aspect-[4/3] w-full rounded-3xl object-cover" />
+      ) : (
+        <div className="grid h-40 place-items-center rounded-3xl text-7xl" style={{ background: k.warna + "1F" }}>{r.emoji}</div>
+      )}
       <p className="mt-3 text-xs font-bold uppercase tracking-wide" style={{ color: k.warna }}>{k.nama}</p>
       <h2 className="text-2xl font-extrabold leading-tight">{r.nama}</h2>
       <p className="mt-1 text-tinta/70">{r.deskripsi}</p>

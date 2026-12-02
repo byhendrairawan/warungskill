@@ -3,19 +3,24 @@ import Link from "next/link";
 import { KATEGORI, type Resep } from "@/data/resep";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { Clock, Gauge } from "lucide-react";
+import { fotoResep } from "@/data/foto-resep";
 
 export function KartuResep({ r, harga }: { r: Resep; harga: HargaOverride }) {
   const h = hitungResep(r, harga);
   const k = KATEGORI[r.kategori];
   return (
     <Link href={`/resep/${r.slug}`} className="kartu flex gap-3 p-3 transition hover:ring-brand-200">
-      <div
-        className="grid size-20 shrink-0 place-items-center rounded-xl text-4xl"
-        style={{ background: k.warna + "1A" }}
-        aria-hidden
-      >
-        {r.emoji}
-      </div>
+      {fotoResep(r.slug) ? (
+        <img src={fotoResep(r.slug)!} alt="" loading="lazy" decoding="async" width={80} height={80} className="size-20 shrink-0 rounded-xl object-cover" />
+      ) : (
+        <div
+          className="grid size-20 shrink-0 place-items-center rounded-xl text-4xl"
+          style={{ background: k.warna + "1A" }}
+          aria-hidden
+        >
+          {r.emoji}
+        </div>
+      )}
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: k.warna }}>
           {k.nama}
