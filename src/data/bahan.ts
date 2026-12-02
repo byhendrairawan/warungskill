@@ -120,6 +120,10 @@ export const BAHAN: Bahan[] = [
   b("jeruk-peras", "Jeruk peras", "gram", 1000, 20000, "1 kg"),
 
   // Kemasan
+  b("kerupuk-mentah", "Kerupuk mentah (seblak)", "gram", 500, 12000, "1/2 kg"),
+  b("roti-tawar", "Roti tawar tebal (roti bandung)", "lembar", 12, 16000, "1 bungkus (12 lembar)"),
+  b("sirup-merah", "Sirup merah (cocopandan/DHT)", "ml", 620, 18000, "1 botol 620 ml"),
+  b("bumbu-tabur", "Bumbu tabur (balado/keju/jagung)", "gram", 100, 8000, "1 pak 100 g"),
   // Bahan resep kekinian dunia
   b("butter", "Butter (mentega asli)", "gram", 200, 40000, "1 blok 200 g"),
   b("mozzarella", "Keju mozzarella", "gram", 250, 38000, "1 pak 250 g"),
