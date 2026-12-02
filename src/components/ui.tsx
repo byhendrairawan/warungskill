@@ -1,41 +1,44 @@
 "use client";
 import Link from "next/link";
-import { KATEGORI, type Resep } from "@/data/resep";
+import { KATEGORI, type Kategori, type Resep } from "@/data/resep";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
-import { Clock, Gauge, LockKeyhole, CheckCircle2, type LucideIcon } from "lucide-react";
+import { LockKeyhole, CheckCircle2, Drumstick, Cookie, Soup, CupSoda, Snowflake, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
+
+const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
+  "camilan-gurih": Drumstick,
+  "camilan-manis": Cookie,
+  "makanan-berat": Soup,
+  minuman: CupSoda,
+  frozen: Snowflake,
+};
+
+/** Foto resep, atau bidang polos berikon kategori bila fotonya belum ada */
+export function FotoResep({ r, className = "", besar }: { r: Resep; className?: string; besar?: boolean }) {
+  const src = fotoResep(r.slug);
+  if (src) return <img src={src} alt={besar ? r.nama : ""} loading={besar ? "eager" : "lazy"} decoding="async" width={besar ? 1024 : 160} height={besar ? 768 : 160} className={`object-cover ${className}`} />;
+  const Ikon = IKON_KATEGORI[r.kategori];
+  return (
+    <div className={`grid place-items-center bg-kertas text-tinta/35 ${className}`} aria-hidden>
+      <Ikon size={besar ? 56 : 28} strokeWidth={1.5} />
+    </div>
+  );
+}
 
 export function KartuResep({ r, harga }: { r: Resep; harga: HargaOverride }) {
   const h = hitungResep(r, harga);
   const k = KATEGORI[r.kategori];
   return (
-    <Link href={`/resep/${r.slug}`} className="kartu kartu-tekan flex gap-3 p-3">
-      {fotoResep(r.slug) ? (
-        <img src={fotoResep(r.slug)!} alt="" loading="lazy" decoding="async" width={80} height={80} className="size-20 shrink-0 rounded-xl object-cover" />
-      ) : (
-        <div
-          className="grid size-20 shrink-0 place-items-center rounded-xl text-4xl"
-          style={{ background: k.warna + "1A" }}
-          aria-hidden
-        >
-          {r.emoji}
-        </div>
-      )}
+    <Link href={`/resep/${r.slug}`} className="kartu-tekan -mx-1 flex gap-3 rounded-xl px-1 py-3">
+      <FotoResep r={r} className="size-[88px] shrink-0 rounded-lg" />
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-bold uppercase tracking-wide" style={{ color: `color-mix(in srgb, ${k.warna} 72%, black)` }}>
-          {k.nama}
+        <p className="text-xs text-tinta/65">{k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</p>
+        <h3 className="mt-0.5 truncate font-bold leading-tight">{r.nama}</h3>
+        <p className="mt-1.5 text-xs text-tinta/70">
+          Modal {rupiah(h.hppPerPorsi)} <span className="text-tinta/40">→</span> jual {rupiah(r.hargaJual)}
         </p>
-        <h3 className="truncate font-bold leading-tight">{r.nama}</h3>
-        <div className="mt-1 flex gap-3 text-xs text-tinta/70">
-          <span className="flex items-center gap-1"><Clock size={12} />{r.durasiMenit} mnt</span>
-          <span className="flex items-center gap-1"><Gauge size={12} />{r.kesulitan}</span>
-        </div>
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-          <span>Modal <b>{rupiah(h.hppPerPorsi)}</b></span>
-          <span>Jual <b>{rupiah(r.hargaJual)}</b></span>
-          <span className="rounded-full bg-brand-50 px-2 py-0.5 font-bold text-brand-700">Untung {rupiah(h.untungPerPorsi)}</span>
-        </div>
+        <p className="mt-0.5 text-sm font-bold text-brand-700">+{rupiah(h.untungPerPorsi)} <span className="font-medium text-tinta/65">/{r.satuan}</span></p>
       </div>
     </Link>
   );
@@ -43,7 +46,7 @@ export function KartuResep({ r, harga }: { r: Resep; harga: HargaOverride }) {
 
 export function Stat({ label, nilai, warna = "text-tinta", kecil }: { label: string; nilai: string; warna?: string; kecil?: string }) {
   return (
-    <div className="rounded-xl bg-white p-3 ring-1 ring-black/5">
+    <div className="rounded-xl bg-white p-3 ring-1 ring-garis">
       <p className="text-xs text-tinta/70">{label}</p>
       <p className={`text-lg font-extrabold leading-tight ${warna}`}>{nilai}</p>
       {kecil && <p className="text-[11px] text-tinta/65">{kecil}</p>}
@@ -64,10 +67,8 @@ export function PerluMasuk({
   const lanjut = encodeURIComponent(path || "/");
   return (
     <div className="kartu p-5">
-      <div className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-        <Ikon size={24} />
-      </div>
-      <p className="mt-3 text-lg font-extrabold leading-snug">{pesan}</p>
+      <Ikon size={28} strokeWidth={1.75} className="text-brand-700" />
+      <h2 className="mt-3 text-xl font-bold leading-snug">{pesan}</h2>
       <ul className="mt-3 space-y-2">
         {manfaat.map((m) => (
           <li key={m} className="flex items-start gap-2 text-sm text-tinta/80">
@@ -89,7 +90,7 @@ export function Memuat() {
   return (
     <div className="space-y-3">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="h-20 animate-pulse rounded-2xl bg-black/5" />
+        <div key={i} className="h-20 animate-pulse rounded-xl bg-kertas" />
       ))}
     </div>
   );

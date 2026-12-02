@@ -14,7 +14,7 @@ const ITEMS = [
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-40 border-t border-black/5 bg-white/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Menu utama" className="fixed inset-x-0 bottom-0 z-40 border-t border-garis bg-krem/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
       <ul className="mx-auto grid max-w-xl grid-cols-5">
         {ITEMS.map(({ href, label, icon: Icon }) => {
           const aktif = href === "/" ? path === "/" : path.startsWith(href);
@@ -23,9 +23,9 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={aktif ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 pt-2 pb-2.5 text-xs font-semibold ${aktif ? "text-brand-700" : "text-tinta/65"}`}
+                className={`flex flex-col items-center gap-1 pt-2 pb-2.5 text-xs font-semibold ${aktif ? "text-tinta" : "text-tinta/65"}`}
               >
-                <span className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${aktif ? "bg-brand-100" : ""}`}>
+                <span className={`grid h-8 w-14 place-items-center rounded-full transition-colors ${aktif ? "bg-tinta text-krem" : ""}`}>
                   <Icon size={22} strokeWidth={aktif ? 2.4 : 2} />
                 </span>
                 {label}
@@ -46,7 +46,7 @@ export function Header({ judul, kembali, kanan }: { judul: string; kembali?: str
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
         </Link>
       )}
-      <h1 className="flex-1 truncate text-lg font-bold">{judul}</h1>
+      <h1 className="flex-1 truncate text-xl font-bold">{judul}</h1>
       {kanan}
     </header>
   );

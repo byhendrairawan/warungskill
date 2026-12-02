@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { Header } from "@/components/Nav";
+import { fotoResep } from "@/data/foto-resep";
 import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/lib/supabase";
 import { tanyaAI } from "@/lib/ai";
@@ -72,8 +73,9 @@ function Template({ k, d, t }: { k: FormatK; d: Data; t: Tema }) {
   const base: React.CSSProperties = { width: f.w, height: f.h, background: t.bg, color: t.fg, fontFamily: font, position: "relative", overflow: "hidden", boxSizing: "border-box" };
   const deko = (
     <>
-      <div style={{ position: "absolute", width: f.w * 0.7, height: f.w * 0.7, borderRadius: "50%", background: t.fg, opacity: 0.07, right: -f.w * 0.25, top: -f.w * 0.25 }} />
-      <div style={{ position: "absolute", width: f.w * 0.4, height: f.w * 0.4, borderRadius: "50%", background: t.aksen, opacity: 0.18, left: -f.w * 0.12, bottom: -f.w * 0.12 }} />
+      {/* Bingkai ganda ala label kemasan, pengganti gelembung dekoratif */}
+      <div style={{ position: "absolute", inset: Math.min(f.w, f.h) * 0.03, border: `${Math.max(4, f.w * 0.004)}px solid ${t.aksen}`, borderRadius: Math.min(f.w, f.h) * 0.03, opacity: 0.9 }} />
+      <div style={{ position: "absolute", inset: Math.min(f.w, f.h) * 0.045, border: `${Math.max(2, f.w * 0.0018)}px solid ${t.fg}`, borderRadius: Math.min(f.w, f.h) * 0.022, opacity: 0.35 }} />
     </>
   );
 
@@ -165,7 +167,7 @@ export default function Desain() {
   const [proses, setProses] = useState("");
   const [err, setErr] = useState("");
   const [d, setD] = useState<Data>({
-    usaha: "Nama Usahamu", menu: "Risol Mayo", harga: "Rp5.000", wa: "", judul: "Risol Mayo Lumer", subjudul: "Kulit renyah, isi mayo melimpah", ajakan: "Pesan sekarang via WA", badge: "Fresh tiap hari", foto: null, emoji: "🌯", daftar: [],
+    usaha: "Nama Usahamu", menu: "Risol Mayo", harga: "Rp5.000", wa: "", judul: "Risol Mayo Lumer", subjudul: "Kulit renyah, isi mayo melimpah", ajakan: "Pesan sekarang via WA", badge: "Fresh tiap hari", foto: fotoResep("risol-mayo-sosis") ?? null, emoji: "🌯", daftar: [],
   });
   const ref = useRef<HTMLDivElement>(null);
   const wadah = useRef<HTMLDivElement>(null);

@@ -69,8 +69,8 @@ export default function Masuk() {
             { i: Calculator, t: "Kalkulator HPP" },
             { i: Store, t: "Toko online ke WA" },
           ].map(({ i: I, t }) => (
-            <div key={t} className="flex flex-1 flex-col items-center gap-1 rounded-2xl bg-white/70 p-2 ring-1 ring-black/5">
-              <I size={20} className="text-brand-600" />
+            <div key={t} className="flex flex-1 flex-col items-center gap-1 p-2">
+              <I size={22} strokeWidth={1.75} className="text-brand-700" />
               {t}
             </div>
           ))}

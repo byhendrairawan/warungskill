@@ -177,8 +177,8 @@ function Editor() {
         </section>
       ))}
 
-      <section className="mt-4 rounded-3xl bg-kunyit-100 p-4">
-        <h3 className="font-extrabold">Hasil hitungan</h3>
+      <section className="nota mt-6 pb-4">
+        <h3 className="judul pt-2 text-lg font-bold">Hasil hitungan</h3>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Stat label="Modal sekali masak" nilai={rupiah(h.total)} />
           <Stat label={`HPP per ${d.satuan}`} nilai={rupiah(h.hpp)} />

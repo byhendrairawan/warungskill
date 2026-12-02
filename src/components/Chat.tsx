@@ -39,14 +39,14 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
   return (
     <div className="flex flex-col">
       <div className="space-y-3">
-        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white p-3 text-sm ring-1 ring-black/5">{sapaan}</div>
+        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white p-3 text-sm ring-1 ring-garis">{sapaan}</div>
         {pesan.length === 0 && (
           <div className="flex flex-wrap gap-2">
             {saran.map((s) => <button key={s} className="chip text-left text-xs" onClick={() => kirim(s)}>{s}</button>)}
           </div>
         )}
         {pesan.map((p, i) => (
-          <div key={i} className={`max-w-[88%] rounded-2xl p-3 text-sm ${p.role === "user" ? "ml-auto whitespace-pre-wrap rounded-tr-sm bg-brand-600 text-white" : "rounded-tl-sm bg-white ring-1 ring-black/5"}`}>
+          <div key={i} className={`max-w-[88%] rounded-2xl p-3 text-sm ${p.role === "user" ? "ml-auto whitespace-pre-wrap rounded-tr-sm bg-brand-600 text-white" : "rounded-tl-sm bg-white ring-1 ring-garis"}`}>
             {p.content ? (p.role === "assistant" ? <Markdown teks={p.content} /> : p.content) : <span className="animate-pulse text-tinta/65">Sedang mengetik...</span>}
           </div>
         ))}

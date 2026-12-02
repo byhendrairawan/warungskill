@@ -59,7 +59,7 @@ export default function TokoSaya() {
     <main>
       <Header judul="Toko Online" />
       {ada && (
-        <section className="mb-4 rounded-3xl p-4 text-white" style={{ background: t.warna }}>
+        <section className="mb-4 rounded-xl p-4 text-white" style={{ background: t.warna }}>
           <p className="text-sm text-white/80">Link tokomu</p>
           <p className="break-all font-bold">{url}</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
