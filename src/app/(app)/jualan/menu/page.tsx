@@ -1,0 +1,103 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/components/AuthProvider";
+import { Header } from "@/components/Nav";
+import { Memuat, PerluMasuk } from "@/components/ui";
+import { supabase } from "@/lib/supabase";
+import { rupiah } from "@/lib/hitung";
+import type { Menu } from "@/lib/menu";
+import { Plus, Trash2, ImagePlus, Pencil } from "lucide-react";
+
+const KOSONG = { nama: "", harga: 0, modal: 0, deskripsi: "", emoji: "🍽️", foto_url: null as string | null, tampil_toko: true };
+
+function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: () => void; onBatal: () => void }) {
+  const { user } = useAuth();
+  const [f, setF] = useState({ ...KOSONG, ...awal });
+  const [proses, setProses] = useState(false);
+  const [err, setErr] = useState("");
+
+  const unggah = async (file: File) => {
+    if (!user) return;
+    if (file.size > 3 * 1024 * 1024) return setErr("Foto maksimal 3 MB.");
+    setProses(true);
+    const ext = file.name.split(".").pop() || "jpg";
+    const path = `${user.id}/${Date.now()}.${ext}`;
+    const { error } = await supabase().storage.from("foto-menu").upload(path, file, { upsert: true });
+    if (error) setErr("Gagal unggah foto: " + error.message);
+    else setF({ ...f, foto_url: supabase().storage.from("foto-menu").getPublicUrl(path).data.publicUrl });
+    setProses(false);
+  };
+
+  const simpan = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setProses(true);
+    const row = { nama: f.nama, harga: f.harga, modal: f.modal, deskripsi: f.deskripsi, emoji: f.emoji, foto_url: f.foto_url, tampil_toko: f.tampil_toko };
+    const sb = supabase();
+    const { error } = awal.id ? await sb.from("menu").update(row).eq("id", awal.id) : await sb.from("menu").insert(row);
+    setProses(false);
+    if (error) return setErr(error.message);
+    onSelesai();
+  };
+
+  return (
+    <form onSubmit={simpan} className="kartu space-y-3 p-4 ring-brand-200">
+      <div className="flex gap-3">
+        <label className="grid size-20 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-xl bg-black/5 text-tinta/50">
+          {f.foto_url ? <img src={f.foto_url} alt="" className="size-full object-cover" /> : <ImagePlus />}
+          <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
+        </label>
+        <div className="flex-1 space-y-2">
+          <input className="input" placeholder="Nama menu" value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} required />
+          <input className="input" placeholder="Emoji (opsional)" value={f.emoji ?? ""} onChange={(e) => setF({ ...f, emoji: e.target.value })} maxLength={4} />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div><label className="label">Harga jual</label><input type="number" inputMode="numeric" className="input" value={f.harga || ""} onChange={(e) => setF({ ...f, harga: Number(e.target.value) })} required /></div>
+        <div><label className="label">Modal (HPP)</label><input type="number" inputMode="numeric" className="input" value={f.modal || ""} onChange={(e) => setF({ ...f, modal: Number(e.target.value) })} /></div>
+      </div>
+      <textarea className="input" rows={2} placeholder="Deskripsi singkat untuk toko online" value={f.deskripsi ?? ""} onChange={(e) => setF({ ...f, deskripsi: e.target.value })} />
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-5 accent-brand-600" checked={f.tampil_toko} onChange={(e) => setF({ ...f, tampil_toko: e.target.checked })} />Tampilkan di toko online</label>
+      {err && <p className="text-sm text-cabai-500">{err}</p>}
+      <div className="grid grid-cols-2 gap-3">
+        <button type="button" className="tombol-2" onClick={onBatal}>Batal</button>
+        <button className="tombol" disabled={proses}>{proses ? "Sebentar..." : "Simpan"}</button>
+      </div>
+    </form>
+  );
+}
+
+export default function KelolaMenu() {
+  const { user, siap } = useAuth();
+  const [menu, setMenu] = useState<Menu[] | null>(null);
+  const [edit, setEdit] = useState<string | null>(null);
+  const muat = () => supabase().from("menu").select("*").order("urutan").order("created_at").then(({ data }) => setMenu((data as Menu[]) ?? []));
+  useEffect(() => { if (user) muat(); }, [user]);
+
+  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Masuk untuk mengatur menu" /></main>;
+  if (!menu) return <main><Header judul="Menu Jualan" kembali="/jualan" /><Memuat /></main>;
+
+  return (
+    <main>
+      <Header judul="Menu Jualan" kembali="/jualan" kanan={edit === null && <button className="flex items-center gap-1 rounded-full bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white" onClick={() => setEdit("baru")}><Plus size={16} />Tambah</button>} />
+      {edit === "baru" && <div className="mb-3"><Form awal={{}} onBatal={() => setEdit(null)} onSelesai={() => { setEdit(null); muat(); }} /></div>}
+      <ul className="space-y-2">
+        {menu.map((m) =>
+          edit === m.id ? (
+            <li key={m.id}><Form awal={m} onBatal={() => setEdit(null)} onSelesai={() => { setEdit(null); muat(); }} /></li>
+          ) : (
+            <li key={m.id} className="kartu flex items-center gap-3 p-3">
+              {m.foto_url ? <img src={m.foto_url} alt="" className="size-12 rounded-lg object-cover" /> : <span className="grid size-12 place-items-center text-2xl">{m.emoji || "🍽️"}</span>}
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold">{m.nama}</p>
+                <p className="text-xs text-tinta/60">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}{m.tampil_toko ? "" : " · disembunyikan dari toko"}</p>
+              </div>
+              <button aria-label="Ubah" className="p-2 text-tinta/50" onClick={() => setEdit(m.id)}><Pencil size={18} /></button>
+              <button aria-label="Hapus" className="p-2 text-tinta/40 hover:text-cabai-500" onClick={async () => { if (confirm(`Hapus ${m.nama}?`)) { await supabase().from("menu").delete().eq("id", m.id); muat(); } }}><Trash2 size={18} /></button>
+            </li>
+          ),
+        )}
+      </ul>
+      {menu.length === 0 && edit === null && <p className="kartu p-4 text-sm text-tinta/60">Belum ada menu. Tekan Tambah, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</p>}
+    </main>
+  );
+}

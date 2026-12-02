@@ -1,0 +1,1 @@
+-- Lihat migrasi 'init_schema' di project Supabase warungskill (igoqxacdejocpcxpgoqm).

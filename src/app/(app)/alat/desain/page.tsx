@@ -1,0 +1,305 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { toPng } from "html-to-image";
+import { Header } from "@/components/Nav";
+import { useAuth } from "@/components/AuthProvider";
+import { supabase } from "@/lib/supabase";
+import { tanyaAI } from "@/lib/ai";
+import type { Menu } from "@/lib/menu";
+import { Download, Sparkles, ImagePlus, Share2 } from "lucide-react";
+
+type Data = {
+  usaha: string;
+  menu: string;
+  harga: string;
+  wa: string;
+  judul: string;
+  subjudul: string;
+  ajakan: string;
+  badge: string;
+  foto: string | null;
+  emoji: string;
+  daftar: { nama: string; harga: string }[];
+};
+
+const TEMA = [
+  { n: "Daun", bg: "#1F7A4D", fg: "#FFFFFF", aksen: "#FFC83D", lembut: "#ECF7F0" },
+  { n: "Cabai", bg: "#D7263D", fg: "#FFFFFF", aksen: "#FFE066", lembut: "#FFF0F1" },
+  { n: "Kunyit", bg: "#F5B400", fg: "#2B1B00", aksen: "#D7263D", lembut: "#FFF8E1" },
+  { n: "Cokelat", bg: "#5B3A29", fg: "#FFF8EE", aksen: "#F4A261", lembut: "#F8EFE7" },
+  { n: "Ungu", bg: "#5B3CC4", fg: "#FFFFFF", aksen: "#FFD23F", lembut: "#F1EDFF" },
+];
+type Tema = (typeof TEMA)[number];
+
+const FORMAT = [
+  { k: "post", n: "Postingan IG", w: 1080, h: 1080 },
+  { k: "story", n: "Status WA / Story", w: 1080, h: 1920 },
+  { k: "brosur", n: "Brosur Menu", w: 1240, h: 1754 },
+  { k: "papan", n: "Papan Menu", w: 1920, h: 1080 },
+  { k: "spanduk", n: "Spanduk Gerobak", w: 2400, h: 800 },
+  { k: "stiker", n: "Stiker Label", w: 800, h: 800 },
+] as const;
+type FormatK = (typeof FORMAT)[number]["k"];
+
+const font = "var(--font-jakarta), system-ui, sans-serif";
+
+function Visual({ d, t, ukuran }: { d: Data; t: Tema; ukuran: number }) {
+  const s = ukuran;
+  return d.foto ? (
+    <img src={d.foto} alt="" style={{ width: s, height: s, objectFit: "cover", borderRadius: s * 0.08, border: `${s * 0.025}px solid ${t.fg}` }} />
+  ) : (
+    <div style={{ width: s, height: s, borderRadius: "50%", background: t.lembut, display: "grid", placeItems: "center", fontSize: s * 0.55, lineHeight: 1 }}>{d.emoji}</div>
+  );
+}
+
+function Badge({ teks, t, size }: { teks: string; t: Tema; size: number }) {
+  if (!teks) return null;
+  return <span style={{ display: "inline-block", background: t.aksen, color: t.bg === "#F5B400" ? "#fff" : "#1d1d1d", fontWeight: 800, fontSize: size, padding: `${size * 0.3}px ${size * 0.8}px`, borderRadius: 999, textTransform: "uppercase", letterSpacing: 1 }}>{teks}</span>;
+}
+
+function WA({ wa, t, size }: { wa: string; t: Tema; size: number }) {
+  if (!wa) return null;
+  return (
+    <div style={{ display: "inline-flex", alignItems: "center", gap: size * 0.4, background: "#25D366", color: "#fff", fontWeight: 800, fontSize: size, padding: `${size * 0.45}px ${size * 0.9}px`, borderRadius: size * 0.6 }}>
+      <svg width={size * 1.2} height={size * 1.2} viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z" /></svg>
+      {wa}
+    </div>
+  );
+}
+
+function Template({ k, d, t }: { k: FormatK; d: Data; t: Tema }) {
+  const f = FORMAT.find((x) => x.k === k)!;
+  const base: React.CSSProperties = { width: f.w, height: f.h, background: t.bg, color: t.fg, fontFamily: font, position: "relative", overflow: "hidden", boxSizing: "border-box" };
+  const deko = (
+    <>
+      <div style={{ position: "absolute", width: f.w * 0.7, height: f.w * 0.7, borderRadius: "50%", background: t.fg, opacity: 0.07, right: -f.w * 0.25, top: -f.w * 0.25 }} />
+      <div style={{ position: "absolute", width: f.w * 0.4, height: f.w * 0.4, borderRadius: "50%", background: t.aksen, opacity: 0.18, left: -f.w * 0.12, bottom: -f.w * 0.12 }} />
+    </>
+  );
+
+  if (k === "post" || k === "story") {
+    const story = k === "story";
+    return (
+      <div style={{ ...base, padding: story ? 90 : 70, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", justifyContent: "space-between" }}>
+        {deko}
+        <p style={{ fontSize: story ? 44 : 38, fontWeight: 700, opacity: 0.9, position: "relative" }}>{d.usaha}</p>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: story ? 40 : 24 }}>
+          <Badge teks={d.badge} t={t} size={story ? 36 : 28} />
+          <h1 style={{ fontSize: story ? 120 : 96, fontWeight: 800, lineHeight: 1.02, margin: 0 }}>{d.judul || d.menu}</h1>
+          <Visual d={d} t={t} ukuran={story ? 640 : 380} />
+          <p style={{ fontSize: story ? 46 : 36, fontWeight: 600, maxWidth: "90%", margin: 0 }}>{d.subjudul}</p>
+          {d.harga && <p style={{ fontSize: story ? 96 : 72, fontWeight: 800, color: t.aksen, margin: 0 }}>{d.harga}</p>}
+        </div>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+          {d.ajakan && <p style={{ fontSize: story ? 42 : 32, fontWeight: 800, margin: 0 }}>{d.ajakan}</p>}
+          <WA wa={d.wa} t={t} size={story ? 44 : 34} />
+        </div>
+      </div>
+    );
+  }
+
+  if (k === "brosur" || k === "papan") {
+    const papan = k === "papan";
+    const items = d.daftar.length ? d.daftar : [{ nama: d.menu, harga: d.harga }];
+    return (
+      <div style={{ ...base, padding: papan ? 80 : 90, display: "flex", flexDirection: papan ? "row" : "column", gap: papan ? 80 : 50 }}>
+        {deko}
+        <div style={{ position: "relative", flex: papan ? "0 0 38%" : undefined, display: "flex", flexDirection: "column", alignItems: papan ? "flex-start" : "center", textAlign: papan ? "left" : "center", gap: 24, justifyContent: "center" }}>
+          <Badge teks={d.badge} t={t} size={30} />
+          <h1 style={{ fontSize: papan ? 110 : 100, fontWeight: 800, lineHeight: 1, margin: 0 }}>{d.usaha}</h1>
+          <p style={{ fontSize: 40, fontWeight: 600, opacity: 0.9, margin: 0 }}>{d.subjudul || "Menu kami"}</p>
+          {!papan && <Visual d={d} t={t} ukuran={360} />}
+          {papan && <Visual d={d} t={t} ukuran={320} />}
+        </div>
+        <div style={{ position: "relative", flex: 1, background: t.lembut, color: "#1d1d1d", borderRadius: 40, padding: papan ? "50px 60px" : "50px 60px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 6 }}>
+          <p style={{ fontSize: 40, fontWeight: 800, color: t.bg === "#F5B400" ? "#8a5a00" : t.bg, margin: "0 0 12px" }}>DAFTAR MENU</p>
+          {items.slice(0, papan ? 8 : 10).map((m, i) => (
+            <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 16, fontSize: papan ? 44 : 46, padding: "10px 0", borderBottom: "3px dashed rgba(0,0,0,.12)" }}>
+              <span style={{ fontWeight: 700, flexShrink: 1 }}>{m.nama}</span>
+              <span style={{ flex: 1 }} />
+              <span style={{ fontWeight: 800, whiteSpace: "nowrap" }}>{m.harga}</span>
+            </div>
+          ))}
+          <div style={{ marginTop: 30, display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+            <WA wa={d.wa} t={t} size={36} />
+            {d.ajakan && <span style={{ fontSize: 34, fontWeight: 700 }}>{d.ajakan}</span>}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (k === "spanduk") {
+    return (
+      <div style={{ ...base, padding: "60px 120px", display: "flex", alignItems: "center", gap: 90 }}>
+        {deko}
+        <div style={{ position: "relative" }}><Visual d={d} t={t} ukuran={560} /></div>
+        <div style={{ position: "relative", flex: 1, display: "flex", flexDirection: "column", gap: 20 }}>
+          <Badge teks={d.badge} t={t} size={40} />
+          <h1 style={{ fontSize: 190, fontWeight: 800, lineHeight: 0.95, margin: 0 }}>{d.usaha}</h1>
+          <p style={{ fontSize: 64, fontWeight: 700, margin: 0 }}>{d.judul || d.menu}{d.harga ? ` · ${d.harga}` : ""}</p>
+        </div>
+        <div style={{ position: "relative" }}><WA wa={d.wa} t={t} size={60} /></div>
+      </div>
+    );
+  }
+
+  // stiker
+  return (
+    <div style={{ width: f.w, height: f.h, fontFamily: font, display: "grid", placeItems: "center", background: "transparent" }}>
+      <div style={{ width: 760, height: 760, borderRadius: "50%", background: t.bg, color: t.fg, border: `22px solid ${t.aksen}`, boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", gap: 10, padding: 60 }}>
+        <div style={{ fontSize: 150, lineHeight: 1 }}>{d.emoji}</div>
+        <p style={{ fontSize: 86, fontWeight: 800, lineHeight: 1, margin: 0 }}>{d.usaha}</p>
+        <p style={{ fontSize: 38, fontWeight: 600, margin: 0, opacity: 0.9 }}>{d.badge || d.menu}</p>
+        {d.wa && <p style={{ fontSize: 34, fontWeight: 700, margin: "10px 0 0" }}>WA {d.wa}</p>}
+      </div>
+    </div>
+  );
+}
+
+export default function Desain() {
+  const { user, profil } = useAuth();
+  const [menuList, setMenuList] = useState<Menu[]>([]);
+  const [fmt, setFmt] = useState<FormatK>("post");
+  const [tema, setTema] = useState(0);
+  const [proses, setProses] = useState("");
+  const [err, setErr] = useState("");
+  const [d, setD] = useState<Data>({
+    usaha: "Nama Usahamu", menu: "Risol Mayo", harga: "Rp5.000", wa: "", judul: "Risol Mayo Lumer", subjudul: "Kulit renyah, isi mayo melimpah", ajakan: "Pesan sekarang via WA", badge: "Fresh tiap hari", foto: null, emoji: "🌯", daftar: [],
+  });
+  const ref = useRef<HTMLDivElement>(null);
+  const wadah = useRef<HTMLDivElement>(null);
+  const [lebar, setLebar] = useState(340);
+
+  useEffect(() => {
+    if (profil) setD((x) => ({ ...x, usaha: profil.nama_usaha || x.usaha, wa: profil.whatsapp || x.wa }));
+  }, [profil]);
+  useEffect(() => {
+    if (!user) return;
+    supabase().from("menu").select("*").order("urutan").order("created_at").then(({ data }) => {
+      const m = (data as Menu[]) ?? [];
+      setMenuList(m);
+      if (m.length) setD((x) => ({ ...x, daftar: m.map((i) => ({ nama: i.nama, harga: "Rp" + Number(i.harga).toLocaleString("id-ID") })) }));
+    });
+  }, [user]);
+  useEffect(() => {
+    const ob = new ResizeObserver(([e]) => setLebar(e.contentRect.width));
+    if (wadah.current) ob.observe(wadah.current);
+    return () => ob.disconnect();
+  }, []);
+
+  const f = FORMAT.find((x) => x.k === fmt)!;
+  const skala = lebar / f.w;
+  const t = TEMA[tema];
+
+  const isiAI = async () => {
+    setErr("");
+    setProses("ai");
+    try {
+      const r = await tanyaAI<{ judul: string; subjudul: string; ajakan: string; badge: string }>({ mode: "desain", menu: d.menu, harga: d.harga });
+      setD({ ...d, ...r });
+    } catch (e) {
+      setErr((e as Error).message);
+    }
+    setProses("");
+  };
+
+  const ekspor = async (bagikan = false) => {
+    if (!ref.current) return;
+    setProses("unduh");
+    try {
+      const url = await toPng(ref.current, { width: f.w, height: f.h, pixelRatio: 1, cacheBust: true });
+      const nama = `${(d.usaha || "promo").replace(/\s+/g, "-").toLowerCase()}-${fmt}.png`;
+      if (bagikan && navigator.share) {
+        const blob = await (await fetch(url)).blob();
+        const file = new File([blob], nama, { type: "image/png" });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], title: d.usaha });
+          setProses("");
+          return;
+        }
+      }
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nama;
+      a.click();
+    } catch (e) {
+      setErr("Gagal membuat gambar: " + (e as Error).message);
+    }
+    setProses("");
+  };
+
+  const pilihFoto = (file: File) => {
+    const r = new FileReader();
+    r.onload = () => setD({ ...d, foto: r.result as string });
+    r.readAsDataURL(file);
+  };
+
+  const input = (k: keyof Data, label: string, ph?: string) => (
+    <div>
+      <label className="label">{label}</label>
+      <input className="input" value={d[k] as string} placeholder={ph} onChange={(e) => setD({ ...d, [k]: e.target.value })} />
+    </div>
+  );
+
+  return (
+    <main>
+      <Header judul="Desain Promosi" kembali="/alat" />
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2">
+        {FORMAT.map((x) => <button key={x.k} className={`chip ${fmt === x.k ? "chip-aktif" : ""}`} onClick={() => setFmt(x.k)}>{x.n}</button>)}
+      </div>
+
+      <div ref={wadah} className="mt-2 w-full">
+        <div className="overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/10" style={{ width: lebar, height: f.h * skala, background: fmt === "stiker" ? "repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0/20px 20px" : undefined }}>
+          <div style={{ transform: `scale(${skala})`, transformOrigin: "top left", width: f.w, height: f.h }}>
+            <div ref={ref}><Template k={fmt} d={d} t={t} /></div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-center gap-2">
+        {TEMA.map((x, i) => (
+          <button key={x.n} aria-label={x.n} onClick={() => setTema(i)} className={`size-9 rounded-full ring-offset-2 ${tema === i ? "ring-2 ring-tinta" : ""}`} style={{ background: `linear-gradient(135deg, ${x.bg} 60%, ${x.aksen} 60%)` }} />
+        ))}
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <button className="tombol" onClick={() => ekspor(false)} disabled={!!proses}><Download size={18} />{proses === "unduh" ? "Membuat..." : "Unduh PNG"}</button>
+        <button className="tombol-2" onClick={() => ekspor(true)} disabled={!!proses}><Share2 size={18} />Bagikan</button>
+      </div>
+      {err && <p className="mt-2 text-center text-sm text-cabai-500">{err}</p>}
+
+      <section className="kartu mt-4 space-y-3 p-4">
+        <div className="flex items-center justify-between">
+          <h2 className="font-extrabold">Isi desain</h2>
+          <button className="flex items-center gap-1 rounded-full bg-kunyit-100 px-3 py-1.5 text-sm font-bold text-tinta" onClick={isiAI} disabled={!!proses || !user}>
+            <Sparkles size={16} className="text-kunyit-500" />{proses === "ai" ? "Menulis..." : "Tulis pakai AI"}
+          </button>
+        </div>
+        {!user && <p className="text-xs text-tinta/60">Masuk untuk memakai tulisan otomatis AI. Kamu tetap bisa mengisi manual.</p>}
+        {input("usaha", "Nama usaha")}
+        <div className="grid grid-cols-2 gap-3">
+          {input("menu", "Menu")}
+          {input("harga", "Harga", "Rp10.000")}
+        </div>
+        {input("judul", "Judul")}
+        {input("subjudul", "Subjudul")}
+        <div className="grid grid-cols-2 gap-3">
+          {input("badge", "Label kecil")}
+          {input("ajakan", "Ajakan")}
+        </div>
+        <div className="grid grid-cols-[1fr_auto] gap-3">
+          {input("wa", "Nomor WhatsApp", "0812xxxx")}
+          {input("emoji", "Emoji")}
+        </div>
+        <label className="tombol-2 w-full cursor-pointer"><ImagePlus size={18} />{d.foto ? "Ganti foto makanan" : "Pakai foto makanan"}<input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && pilihFoto(e.target.files[0])} /></label>
+        {d.foto && <button className="w-full text-sm text-cabai-500" onClick={() => setD({ ...d, foto: null })}>Hapus foto</button>}
+        {(fmt === "brosur" || fmt === "papan") && (
+          <p className="text-xs text-tinta/60">
+            Daftar menu diambil dari menu jualanmu ({menuList.length} menu). {menuList.length === 0 && "Tambahkan menu di Catat Jualan > Menu."}
+          </p>
+        )}
+      </section>
+    </main>
+  );
+}

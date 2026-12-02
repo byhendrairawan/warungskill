@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-50: #ECF7F0;
+  --color-brand-100: #D3EEDC;
+  --color-brand-200: #A8DCBB;
+  --color-brand-500: #2E9A63;
+  --color-brand-600: #1F7A4D;
+  --color-brand-700: #18613D;
+  --color-brand-900: #0D3822;
+  --color-kunyit-100: #FFF1C7;
+  --color-kunyit-400: #FFC83D;
+  --color-kunyit-500: #F5B400;
+  --color-cabai-500: #E5484D;
+  --color-krem: #FFF9EF;
+  --color-tinta: #1D2A23;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { -webkit-tap-highlight-color: transparent; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-krem);
+  color: var(--color-tinta);
+}
+
+@layer components {
+  .kartu { @apply rounded-2xl bg-white shadow-sm ring-1 ring-black/5; }
+  .tombol { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 font-semibold text-white transition active:scale-[.98] hover:bg-brand-700 disabled:opacity-50; }
+  .tombol-2 { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-brand-700 ring-1 ring-brand-200 transition active:scale-[.98] hover:bg-brand-50 disabled:opacity-50; }
+  .input { @apply w-full rounded-xl border border-black/10 bg-white px-3 py-2.5 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+  .label { @apply mb-1 block text-sm font-medium text-tinta/80; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium ring-1 ring-black/10 bg-white whitespace-nowrap; }
+  .chip-aktif { @apply bg-brand-600 text-white ring-brand-600; }
 }

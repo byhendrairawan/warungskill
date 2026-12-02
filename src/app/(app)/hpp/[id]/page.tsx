@@ -1,0 +1,227 @@
+"use client";
+import { Suspense, useEffect, useState } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useAuth } from "@/components/AuthProvider";
+import { Header } from "@/components/Nav";
+import { Stat, Memuat } from "@/components/ui";
+import { BAHAN } from "@/data/bahan";
+import { supabase } from "@/lib/supabase";
+import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
+import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
+import { Plus, Trash2, Save, Store, Share2 } from "lucide-react";
+
+const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs"];
+
+function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) => void; hapus: () => void }) {
+  const pilihKatalog = (nama: string) => {
+    const b = BAHAN.find((x) => x.nama.toLowerCase() === nama.toLowerCase());
+    if (b) ubah({ nama: b.nama, satuan: b.satuan, isiBeli: b.isiBeli, hargaBeli: b.hargaBeli, jenis: b.jenis });
+    else ubah({ nama });
+  };
+  if (it.jenis === "lain") {
+    return (
+      <div className="flex items-end gap-2 rounded-xl bg-black/[.03] p-2">
+        <div className="flex-1">
+          <label className="text-[11px] text-tinta/60">Biaya lain per masak</label>
+          <input className="input py-2" value={it.nama} placeholder="Gas, listrik, tenaga..." onChange={(e) => ubah({ nama: e.target.value })} />
+        </div>
+        <div className="w-28">
+          <label className="text-[11px] text-tinta/60">Rp</label>
+          <input type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
+        </div>
+        <button onClick={hapus} aria-label="Hapus" className="p-2 text-tinta/40 hover:text-cabai-500"><Trash2 size={18} /></button>
+      </div>
+    );
+  }
+  return (
+    <div className="rounded-xl bg-black/[.03] p-2">
+      <div className="flex gap-2">
+        <input list="katalog-bahan" className="input flex-1 py-2" value={it.nama} placeholder={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} onChange={(e) => pilihKatalog(e.target.value)} />
+        <button onClick={hapus} aria-label="Hapus" className="p-2 text-tinta/40 hover:text-cabai-500"><Trash2 size={18} /></button>
+      </div>
+      <div className="mt-2 grid grid-cols-[1fr_0.9fr_1.5fr] gap-2">
+        <div>
+          <label className="text-[11px] text-tinta/60">Harga beli (Rp)</label>
+          <input type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
+        </div>
+        <div>
+          <label className="text-[11px] text-tinta/60">Isi kemasan beli</label>
+          <input type="number" inputMode="decimal" className="input py-2" value={it.isiBeli || ""} onChange={(e) => ubah({ isiBeli: Number(e.target.value) })} />
+        </div>
+        <div>
+          <label className="text-[11px] text-tinta/60">Dipakai</label>
+          <div className="flex">
+            <input type="number" inputMode="decimal" className="input min-w-0 rounded-r-none px-2 py-2" value={it.pakai || ""} onChange={(e) => ubah({ pakai: Number(e.target.value) })} />
+            <select className="w-14 shrink-0 rounded-r-xl border border-l-0 border-black/10 bg-white px-0.5 text-xs" value={it.satuan} onChange={(e) => ubah({ satuan: e.target.value })}>
+              {SATUAN.map((s) => <option key={s}>{s}</option>)}
+            </select>
+          </div>
+        </div>
+      </div>
+      <p className="mt-1 text-right text-xs text-tinta/60">Biaya: <b>{rupiah(biayaItem(it))}</b></p>
+    </div>
+  );
+}
+
+function Editor() {
+  const { id } = useParams<{ id: string }>();
+  const cari = useSearchParams();
+  const router = useRouter();
+  const { user, harga, siap } = useAuth();
+  const [d, setD] = useState<DataHpp | null>(null);
+  const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    if (!siap) return;
+    if (id === "baru") {
+      const slug = cari.get("dari");
+      setD((slug && dariResep(slug, harga)) || structuredClone(HPP_KOSONG));
+    } else {
+      supabase().from("hpp").select("*").eq("id", id).maybeSingle().then(({ data }) => setD(data ? (data as DataHpp) : structuredClone(HPP_KOSONG)));
+    }
+  }, [id, siap]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!d) return <Memuat />;
+  const h = hitungHpp(d);
+  const saran = hargaSaran(h.hpp, d.target_margin);
+  const jual = d.harga_jual ?? saran;
+  const untung = jual - h.hpp;
+  const modalAwal = h.total + d.modal_alat;
+  const bep = balikModal(modalAwal, untung);
+  const set = (p: Partial<DataHpp>) => setD({ ...d, ...p });
+  const ubahItem = (iid: string, p: Partial<ItemHpp>) => set({ items: d.items.map((i) => (i.id === iid ? { ...i, ...p } : i)) });
+  const tambah = (jenis: ItemHpp["jenis"]) =>
+    set({
+      items: [
+        ...d.items,
+        jenis === "lain"
+          ? { id: uid(), nama: "", jenis, pakai: 1, satuan: "", isiBeli: 1, hargaBeli: 0 }
+          : { id: uid(), nama: "", jenis, pakai: jenis === "kemasan" ? d.porsi : 0, satuan: jenis === "kemasan" ? "pcs" : "gram", isiBeli: jenis === "kemasan" ? 50 : 1000, hargaBeli: 0 },
+      ],
+    });
+
+  const simpan = async () => {
+    if (!user) return router.push("/masuk");
+    setStatus("Menyimpan...");
+    const row = { nama: d.nama || "Tanpa nama", porsi: d.porsi, satuan: d.satuan, items: d.items, target_margin: d.target_margin, harga_jual: jual, modal_alat: d.modal_alat, dari_resep: d.dari_resep, updated_at: new Date().toISOString() };
+    if (d.id) {
+      await supabase().from("hpp").update(row).eq("id", d.id);
+      setStatus("Tersimpan ✓");
+    } else {
+      const { data, error } = await supabase().from("hpp").insert(row).select("id").single();
+      if (error) return setStatus("Gagal menyimpan: " + error.message);
+      setStatus("Tersimpan ✓");
+      router.replace(`/hpp/${data.id}`);
+    }
+  };
+
+  const hapus = async () => {
+    if (!d.id || !confirm("Hapus hitungan ini?")) return;
+    await supabase().from("hpp").delete().eq("id", d.id);
+    router.push("/hpp");
+  };
+
+  const jadikanMenu = async () => {
+    if (!user) return router.push("/masuk");
+    await supabase().from("menu").insert({ nama: d.nama || "Menu baru", harga: jual, modal: Math.round(h.hpp) });
+    setStatus("Ditambahkan ke menu jualan ✓");
+  };
+
+  const teks = [
+    `*HPP ${d.nama || "Resep"}* (${d.porsi} ${d.satuan})`,
+    ...d.items.map((i) => `• ${i.nama || "-"}: ${rupiah(biayaItem(i))}`),
+    `Total modal sekali masak: ${rupiah(h.total)}`,
+    `HPP per ${d.satuan}: ${rupiah(h.hpp)}`,
+    `Harga jual: ${rupiah(jual)} · Untung ${rupiah(untung)}/${d.satuan}`,
+    Number.isFinite(bep) ? `Balik modal setelah ±${bep} ${d.satuan}` : "",
+    "Dihitung dengan WarungSkill",
+  ].filter(Boolean).join("\n");
+
+  return (
+    <main>
+      <Header judul={d.id ? "Ubah Hitungan HPP" : "Hitung HPP"} kembali="/hpp" />
+      <datalist id="katalog-bahan">{BAHAN.map((b) => <option key={b.key} value={b.nama} />)}</datalist>
+
+      <section className="kartu space-y-3 p-4">
+        <div>
+          <label className="label">Nama menu</label>
+          <input className="input" value={d.nama} placeholder="mis. Risol mayo" onChange={(e) => set({ nama: e.target.value })} />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="label">Hasil sekali masak</label>
+            <input type="number" inputMode="numeric" className="input" value={d.porsi || ""} onChange={(e) => set({ porsi: Math.max(0, Number(e.target.value)) })} />
+          </div>
+          <div>
+            <label className="label">Satuan jual</label>
+            <input className="input" value={d.satuan} onChange={(e) => set({ satuan: e.target.value })} placeholder="pcs, porsi, cup" />
+          </div>
+        </div>
+      </section>
+
+      {(["bahan", "kemasan", "lain"] as const).map((j) => (
+        <section key={j} className="kartu mt-4 p-4">
+          <div className="mb-2 flex items-center justify-between">
+            <h3 className="font-extrabold">{j === "bahan" ? "Bahan" : j === "kemasan" ? "Kemasan" : "Biaya lain"}</h3>
+            <span className="text-sm font-bold text-tinta/60">{rupiah(j === "bahan" ? h.bahan : j === "kemasan" ? h.kemasan : h.lain)}</span>
+          </div>
+          <div className="space-y-2">
+            {d.items.filter((i) => i.jenis === j).map((it) => (
+              <Baris key={it.id} it={it} ubah={(p) => ubahItem(it.id, p)} hapus={() => set({ items: d.items.filter((x) => x.id !== it.id) })} />
+            ))}
+          </div>
+          <button onClick={() => tambah(j)} className="mt-2 flex items-center gap-1 text-sm font-semibold text-brand-600">
+            <Plus size={16} /> Tambah {j === "lain" ? "biaya" : j}
+          </button>
+          {j === "bahan" && <p className="mt-1 text-xs text-tinta/50">Tips: ketik nama bahan, pilih dari daftar agar harga terisi otomatis.</p>}
+        </section>
+      ))}
+
+      <section className="mt-4 rounded-3xl bg-kunyit-100 p-4">
+        <h3 className="font-extrabold">Hasil hitungan</h3>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <Stat label="Modal sekali masak" nilai={rupiah(h.total)} />
+          <Stat label={`HPP per ${d.satuan}`} nilai={rupiah(h.hpp)} />
+        </div>
+        <div className="mt-3">
+          <label className="label">Target untung: {d.target_margin}% dari harga jual</label>
+          <input type="range" min={10} max={80} step={5} value={d.target_margin} onChange={(e) => set({ target_margin: Number(e.target.value), harga_jual: null })} className="w-full accent-brand-600" />
+          <p className="text-sm">Harga jual saran: <b>{rupiah(saran)}</b></p>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <div>
+            <label className="label">Harga jual kamu</label>
+            <input type="number" inputMode="numeric" className="input" value={d.harga_jual ?? ""} placeholder={String(saran)} onChange={(e) => set({ harga_jual: e.target.value === "" ? null : Number(e.target.value) })} />
+          </div>
+          <div>
+            <label className="label">Modal alat (opsional)</label>
+            <input type="number" inputMode="numeric" className="input" value={d.modal_alat || ""} placeholder="0" onChange={(e) => set({ modal_alat: Number(e.target.value) })} />
+          </div>
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <Stat label={`Untung/${d.satuan}`} nilai={rupiah(untung)} warna={untung > 0 ? "text-brand-600" : "text-cabai-500"} kecil={jual > 0 ? `${angka((untung / jual) * 100)}%` : ""} />
+          <Stat label="Untung sekali masak" nilai={rupiah(untung * d.porsi)} warna={untung > 0 ? "text-brand-600" : "text-cabai-500"} />
+          <Stat label="Balik modal" nilai={Number.isFinite(bep) ? `${angka(bep)} ${d.satuan}` : "Rugi"} kecil={`modal ${rupiah(modalAwal)}`} />
+        </div>
+        {untung <= 0 && <p className="mt-2 text-sm font-semibold text-cabai-500">Harga jual di bawah modal. Naikkan harga atau kurangi biaya bahan.</p>}
+      </section>
+
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <button className="tombol" onClick={simpan}><Save size={18} />Simpan</button>
+        <button className="tombol-2" onClick={jadikanMenu}><Store size={18} />Jadikan menu</button>
+        <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan</a>
+        {d.id && <button className="tombol-2 text-cabai-500" onClick={hapus}><Trash2 size={18} />Hapus</button>}
+      </div>
+      {status && <p className="mt-2 text-center text-sm font-semibold text-brand-600">{status}</p>}
+      {!user && <p className="mt-2 text-center text-xs text-tinta/60">Masuk dulu supaya hitungan bisa disimpan.</p>}
+    </main>
+  );
+}
+
+export default function Halaman() {
+  return (
+    <Suspense fallback={<Memuat />}>
+      <Editor />
+    </Suspense>
+  );
+}
