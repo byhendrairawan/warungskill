@@ -5,7 +5,7 @@ import { Header } from "@/components/Nav";
 import { KartuResep } from "@/components/ui";
 import { KATEGORI, RESEP, type Kategori } from "@/data/resep";
 import { hitungResep } from "@/lib/hitung";
-import { Search, X, SlidersHorizontal } from "lucide-react";
+import { Search, X, SlidersHorizontal, Check } from "lucide-react";
 
 const FILTER = [
   { k: "mudah", t: "Mudah dibuat" },
@@ -68,8 +68,8 @@ export default function DaftarResep() {
         <div className="gulir-x -mx-4 mt-1.5 flex items-center gap-2 overflow-x-auto px-4 pb-1">
           <SlidersHorizontal size={16} className="shrink-0 text-tinta/55" aria-hidden />
           {FILTER.map(({ k, t }) => (
-            <button key={k} aria-pressed={f.has(k)} className={`chip min-h-9 text-xs ${f.has(k) ? "bg-kunyit-100 font-semibold ring-kunyit-500" : ""}`} onClick={() => toggle(k)}>
-              {f.has(k) ? "✓ " : ""}{t}
+            <button key={k} aria-pressed={f.has(k)} className={`chip min-h-9 text-xs ${f.has(k) ? "bg-kunyit-100 font-semibold ring-kunyit-500 text-tinta" : ""}`} onClick={() => toggle(k)}>
+              {f.has(k) && <Check size={14} strokeWidth={3} />}{t}
             </button>
           ))}
         </div>
@@ -78,12 +78,11 @@ export default function DaftarResep() {
         <p className="text-tinta/70" aria-live="polite"><b className="text-tinta">{hasil.length}</b> resep</p>
         {adaFilter && <button onClick={reset} className="min-h-9 font-semibold text-brand-700">Hapus filter</button>}
       </div>
-      <div className="mt-2 space-y-3">
+      <div className="mt-1 divide-y divide-garis">
         {hasil.map((r) => <KartuResep key={r.slug} r={r} harga={harga} />)}
         {hasil.length === 0 && (
-          <div className="kartu p-6 text-center">
-            <p className="text-3xl" aria-hidden>🍳</p>
-            <p className="mt-2 font-semibold">Belum ada resep yang cocok</p>
+          <div className="py-10 text-center">
+            <p className="font-semibold">Belum ada resep yang cocok</p>
             <p className="mt-1 text-sm text-tinta/70">Coba kata lain atau kurangi filternya.</p>
             <button onClick={reset} className="tombol-2 mt-4">Lihat semua resep</button>
           </div>

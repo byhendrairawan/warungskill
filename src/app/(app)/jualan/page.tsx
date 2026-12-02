@@ -137,7 +137,7 @@ export default function CatatJualan() {
       )}
 
       {menu.length > 0 && (
-        <section className="sticky bottom-20 mt-4 rounded-3xl bg-brand-900 p-4 text-white shadow-lg">
+        <section className="sticky bottom-20 mt-4 rounded-xl bg-brand-900 p-4 text-white shadow-lg">
           <div className="grid grid-cols-3 gap-2 text-center">
             <div><p className="text-[11px] text-white/60">Uang masuk</p><p className="font-extrabold">{rupiah(omzet)}</p></div>
             <div><p className="text-[11px] text-white/60">Modal</p><p className="font-extrabold">{rupiah(modal)}</p></div>

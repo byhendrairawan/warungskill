@@ -59,7 +59,7 @@ export default function Konten() {
             <h2 className="font-extrabold">Ide video pendek</h2>
             {h.hook.map((x, i) => (
               <div key={i} className="kartu mt-2 p-3 text-sm">
-                <div className="flex gap-2"><p className="flex-1 font-bold">🎬 {x.hook}</p><Salin teks={`${x.hook}\n${x.alur}`} /></div>
+                <div className="flex gap-2"><p className="flex-1 font-bold">{x.hook}</p><Salin teks={`${x.hook}\n${x.alur}`} /></div>
                 <p className="mt-1 whitespace-pre-wrap text-tinta/70">{x.alur}</p>
               </div>
             ))}
