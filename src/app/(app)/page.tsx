@@ -59,11 +59,6 @@ export default function Beranda() {
         </Link>
       </div>
 
-      <Link href="/resep" className="mb-4 flex min-h-12 items-center gap-2 rounded-xl border border-black/10 bg-white px-3 text-tinta/55 active:bg-black/5">
-        <Search size={18} />
-        <span className="text-base">Cari resep, mis. cireng, es teh…</span>
-      </Link>
-
       {!user && (
         <section className="-mx-4 mb-5 overflow-hidden bg-brand-900 text-krem">
           <div className="relative h-44">
@@ -174,7 +169,7 @@ export default function Beranda() {
           <p className="font-bold">Harga bahan di kotamu</p>
           <p className="text-xs text-tinta/70">Ubah sesuai pasar terdekat, semua hitungan resep ikut menyesuaikan.</p>
         </div>
-        <ChevronRight size={18} className="text-tinta/55" />
+        <ChevronRight size={18} className="text-tinta/40" />
       </Link>
 
       <p className="mt-6 text-center text-xs text-tinta/65">
