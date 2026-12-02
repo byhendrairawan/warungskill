@@ -5,7 +5,11 @@ import { Header } from "@/components/Nav";
 import { KartuResep } from "@/components/ui";
 import { KATEGORI, RESEP, type Kategori } from "@/data/resep";
 import { hitungResep } from "@/lib/hitung";
-import { Search, X, SlidersHorizontal, Check } from "lucide-react";
+import { Search, X, SlidersHorizontal, Check, Globe } from "lucide-react";
+
+/** "Malaysia, Singapura & Thailand" -> ["Malaysia", "Singapura", "Thailand"]; tanpa asal = Indonesia */
+const negaraDari = (a?: string) => (a ?? "Indonesia").split(/, | & /);
+const NEGARA = ["Indonesia", ...Array.from(new Set(RESEP.flatMap((r) => (r.asal ? negaraDari(r.asal) : [])))).filter((n) => n !== "Indonesia").sort()];
 
 const FILTER = [
   { k: "mudah", t: "Mudah dibuat" },
@@ -19,19 +23,24 @@ export default function DaftarResep() {
   const [q, setQ] = useState("");
   const [kat, setKat] = useState<Kategori | "semua">("semua");
   const [f, setF] = useState<Set<string>>(new Set());
+  const [asal, setAsal] = useState("semua");
 
   const hasil = useMemo(() => {
     return RESEP.filter((r) => {
       const h = hitungResep(r, harga);
       if (kat !== "semua" && r.kategori !== kat) return false;
-      if (q && !r.nama.toLowerCase().includes(q.toLowerCase())) return false;
+      if (asal !== "semua" && !negaraDari(r.asal).includes(asal)) return false;
+      if (q) {
+        const kata = q.toLowerCase();
+        if (!r.nama.toLowerCase().includes(kata) && !(r.asal ?? "Indonesia").toLowerCase().includes(kata)) return false;
+      }
       if (f.has("mudah") && r.kesulitan !== "Mudah") return false;
       if (f.has("murah") && r.hargaJual > 10000) return false;
       if (f.has("modal") && h.totalBelanja >= 150000) return false;
       if (f.has("untung") && h.marginPersen < 50) return false;
       return true;
     });
-  }, [q, kat, f, harga]);
+  }, [q, kat, f, harga, asal]);
 
   const toggle = (k: string) => {
     const s = new Set(f);
@@ -40,8 +49,8 @@ export default function DaftarResep() {
     setF(s);
   };
 
-  const adaFilter = q !== "" || kat !== "semua" || f.size > 0;
-  const reset = () => { setQ(""); setKat("semua"); setF(new Set()); };
+  const adaFilter = q !== "" || kat !== "semua" || f.size > 0 || asal !== "semua";
+  const reset = () => { setQ(""); setKat("semua"); setF(new Set()); setAsal("semua"); };
 
   return (
     <main>
@@ -62,6 +71,14 @@ export default function DaftarResep() {
           {(Object.keys(KATEGORI) as Kategori[]).map((k) => (
             <button key={k} aria-pressed={kat === k} className={`chip ${kat === k ? "chip-aktif" : ""}`} onClick={() => setKat(k)}>
               {KATEGORI[k].nama} ({RESEP.filter((r) => r.kategori === k).length})
+            </button>
+          ))}
+        </div>
+        <div className="gulir-x -mx-4 mt-1.5 flex items-center gap-2 overflow-x-auto px-4 pb-1">
+          <Globe size={16} className="shrink-0 text-tinta/55" aria-hidden />
+          {["semua", ...NEGARA].map((n) => (
+            <button key={n} aria-pressed={asal === n} className={`chip min-h-9 text-xs ${asal === n ? "chip-aktif" : ""}`} onClick={() => setAsal(n)}>
+              {n === "semua" ? "Semua negara" : n}
             </button>
           ))}
         </div>

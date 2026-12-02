@@ -45,6 +45,11 @@ export default function DetailResep() {
       />
       <FotoResep r={r} besar className="-mx-4 aspect-[4/3] w-[calc(100%+2rem)] max-w-none" />
       <p className="mt-4 text-sm text-tinta/65">{k.nama}{r.asal && <> · Tren dari {r.asal}</>}</p>
+      {r.nonHalal && (
+        <p role="note" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-800 ring-1 ring-red-200">
+          Menu NON-HALAL (mengandung babi). Pasang label jelas di lapak & menu online, dan pisahkan alat masaknya dari menu halal.
+        </p>
+      )}
       <h2 className="text-[26px] font-extrabold leading-tight">{r.nama}</h2>
       <p className="mt-1 text-tinta/75">{r.deskripsi}</p>
       <div className="mt-3 flex gap-4 text-sm text-tinta/70">

@@ -1,4 +1,5 @@
 import { RESEP_NUSANTARA } from "./resep-nusantara";
+import { RESEP_ASIA } from "./resep-asia";
 // Resep orisinal WarungSkill. Takaran untuk satu kali masak (1 batch).
 
 export type Kategori = "camilan-gurih" | "camilan-manis" | "makanan-berat" | "minuman" | "frozen" | "jajanan-dunia" | "minuman-dunia";
@@ -1086,7 +1087,7 @@ export const RESEP: Resep[] = [
     nama: "Butter Mochi Panggang",
     kategori: "jajanan-dunia",
     emoji: "🧈",
-    asal: "Shanghai & Korea Selatan",
+    asal: "Tiongkok & Korea Selatan",
     deskripsi: "Kue ketan panggang bermentega: kulit luar garing karamel, dalamnya kenyal lembut. Lagi viral di kafe Korea.",
     kesulitan: "Mudah",
     durasiMenit: 50,
@@ -1138,7 +1139,7 @@ export const RESEP: Resep[] = [
     nama: "Cokelat Dubai Cup",
     kategori: "jajanan-dunia",
     emoji: "🍫",
-    asal: "Dubai (Uni Emirat Arab)",
+    asal: "Uni Emirat Arab",
     deskripsi: "Lapisan cokelat lumer berisi krim pistachio dan serpihan kulit renyah ala kunafa. Versi cup yang lebih terjangkau dari cokelat batangan viral.",
     kesulitan: "Mudah",
     durasiMenit: 60,
@@ -1392,7 +1393,7 @@ export const RESEP: Resep[] = [
     nama: "Es Kopi Kelapa",
     kategori: "minuman-dunia",
     emoji: "🥥",
-    asal: "Tren global (cloud coffee)",
+    asal: "Tiongkok & Korea Selatan",
     deskripsi: "Air kelapa muda dingin dengan kopi dan susu yang mengapung di atasnya. Segar, cocok untuk kota yang panas.",
     kesulitan: "Mudah",
     durasiMenit: 20,
@@ -1486,6 +1487,7 @@ export const RESEP: Resep[] = [
     tips: ["Pakai susu full cream yang sangat dingin agar tidak menggumpal.", "Tambahkan sejumput garam atau daun mint untuk versi khas India."],
   },
   ...RESEP_NUSANTARA,
+  ...RESEP_ASIA,
 ];
 
 export const RESEP_MAP: Record<string, Resep> = Object.fromEntries(RESEP.map((r) => [r.slug, r]));

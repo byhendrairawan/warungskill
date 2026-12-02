@@ -35,8 +35,9 @@ export function KartuResep({ r, harga }: { r: Resep; harga: HargaOverride }) {
     <Link href={`/resep/${r.slug}`} className="kartu-tekan -mx-1 flex gap-3 rounded-xl px-1 py-3">
       <FotoResep r={r} className="size-[88px] shrink-0 rounded-lg" />
       <div className="min-w-0 flex-1">
-        <p className="text-xs text-tinta/65">{k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</p>
+        <p className="text-xs text-tinta/65">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</p>
         <h3 className="mt-0.5 truncate font-bold leading-tight">{r.nama}</h3>
+        {r.nonHalal && <span className="mt-1 inline-block rounded bg-red-100 px-1.5 py-0.5 text-[11px] font-bold text-red-800">NON-HALAL</span>}
         <p className="mt-1.5 text-xs text-tinta/70">
           Modal {rupiah(h.hppPerPorsi)} <span className="text-tinta/40">→</span> jual {rupiah(r.hargaJual)}
         </p>
