@@ -120,6 +120,22 @@ export const BAHAN: Bahan[] = [
   b("jeruk-peras", "Jeruk peras", "gram", 1000, 20000, "1 kg"),
 
   // Kemasan
+  // Bahan resep kekinian dunia
+  b("butter", "Butter (mentega asli)", "gram", 200, 40000, "1 blok 200 g"),
+  b("mozzarella", "Keju mozzarella", "gram", 250, 38000, "1 pak 250 g"),
+  b("matcha", "Bubuk matcha (culinary)", "gram", 100, 70000, "1 pak 100 g"),
+  b("teh-thai", "Bubuk teh Thailand (Thai tea)", "gram", 400, 70000, "1 pak 400 g"),
+  b("ubi-ungu", "Ubi ungu", "gram", 1000, 16000, "1 kg"),
+  b("jagung-manis", "Jagung manis pipil", "gram", 1000, 14000, "1 kg (±4 tongkol)"),
+  b("air-kelapa", "Air kelapa muda", "ml", 1000, 15000, "1 liter"),
+  b("minuman-cola", "Minuman soda cola", "ml", 1500, 17000, "1 botol 1,5 L"),
+  b("soda-lemon", "Minuman soda lemon-lime", "ml", 1500, 17000, "1 botol 1,5 L"),
+  b("sirup-kelapa", "Sirup rasa kelapa", "ml", 500, 25000, "1 botol 500 ml"),
+  b("stroberi", "Stroberi segar", "gram", 250, 22000, "1 pak 250 g"),
+  b("tteok", "Tteok (kue beras Korea) beku", "gram", 500, 32000, "1 pak 500 g"),
+  b("gochujang", "Gochujang (pasta cabai Korea)", "gram", 500, 48000, "1 kotak 500 g"),
+  b("selai-pistachio", "Selai/krim pistachio", "gram", 200, 70000, "1 toples 200 g"),
+  b("puff-pastry", "Lembar croissant/puff pastry beku", "lembar", 10, 45000, "1 pak (10 lembar)"),
   b("kemasan-mika", "Mika plastik/thinwall kecil", "pcs", 25, 25000, "1 pak (25 pcs)", "kemasan"),
   b("kemasan-box-kecil", "Box kertas kecil (snack)", "pcs", 50, 40000, "1 pak (50 pcs)", "kemasan"),
   b("kemasan-box-nasi", "Box kertas nasi / rice bowl", "pcs", 50, 60000, "1 pak (50 pcs)", "kemasan"),
@@ -157,6 +173,7 @@ export const ALAT: Alat[] = [
   { key: "shaker", nama: "Shaker & takaran minuman", harga: 45000 },
   { key: "rice-cooker", nama: "Rice cooker", harga: 300000 },
   { key: "ulekan", nama: "Cobek & ulekan", harga: 50000 },
+  { key: "waffle-maker", nama: "Waffle maker listrik", harga: 220000 },
 ];
 
 export const ALAT_MAP: Record<string, Alat> = Object.fromEntries(ALAT.map((x) => [x.key, x]));

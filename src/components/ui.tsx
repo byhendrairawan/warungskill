@@ -3,7 +3,7 @@ import Link from "next/link";
 import { KATEGORI, type Kategori, type Resep } from "@/data/resep";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
-import { LockKeyhole, CheckCircle2, Drumstick, Cookie, Soup, CupSoda, Snowflake, type LucideIcon } from "lucide-react";
+import { LockKeyhole, CheckCircle2, Drumstick, Cookie, Soup, CupSoda, Snowflake, Globe, GlassWater, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
 
 const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
@@ -12,6 +12,8 @@ const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
   "makanan-berat": Soup,
   minuman: CupSoda,
   frozen: Snowflake,
+  "jajanan-dunia": Globe,
+  "minuman-dunia": GlassWater,
 };
 
 /** Foto resep, atau bidang polos berikon kategori bila fotonya belum ada */
