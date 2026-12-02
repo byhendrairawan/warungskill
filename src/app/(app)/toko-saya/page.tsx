@@ -5,7 +5,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { Memuat, PerluMasuk } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
-import { Copy, ExternalLink, Share2 } from "lucide-react";
+import { Copy, ExternalLink, Share2, Store } from "lucide-react";
 
 type Toko = { slug: string; nama: string; tagline: string; whatsapp: string; area: string; cara_pesan: string; warna: string; aktif: boolean };
 const WARNA = ["#1F7A4D", "#E5484D", "#F97316", "#8B5CF6", "#0EA5E9", "#DB2777", "#854D0E"];
@@ -34,7 +34,7 @@ export default function TokoSaya() {
     });
   }, [user, profil]);
 
-  if (siap && !user) return <main><Header judul="Toko Online" /><PerluMasuk pesan="Masuk untuk membuat toko online gratis" /></main>;
+  if (siap && !user) return <main><Header judul="Toko Online" /><PerluMasuk pesan="Buka toko online gratis, pesanan langsung ke WhatsApp" ikon={Store} manfaat={["Link toko sendiri untuk dibagikan ke pelanggan", "Pembeli pilih menu, pesanan masuk ke WA-mu", "Tanpa biaya bulanan dan tanpa potongan"]} /></main>;
   if (!t) return <main><Header judul="Toko Online" /><Memuat /></main>;
 
   const url = typeof window !== "undefined" ? `${window.location.origin}/toko/${t.slug}` : "";
@@ -75,7 +75,7 @@ export default function TokoSaya() {
         <div><label className="label">Nama toko</label><input className="input" value={t.nama} required onChange={(e) => setT({ ...t, nama: e.target.value, slug: ada ? t.slug : keSlug(e.target.value) })} /></div>
         <div>
           <label className="label">Alamat link</label>
-          <div className="flex items-center rounded-xl border border-black/10 bg-white pl-3 text-sm text-tinta/50">
+          <div className="flex items-center rounded-xl border border-black/10 bg-white pl-3 text-sm text-tinta/65">
             /toko/<input className="w-full rounded-r-xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function TokoSaya() {
         <button className="tombol w-full">{ada ? "Simpan perubahan" : "Buat toko"}</button>
         {pesan && <p className="text-center text-sm font-semibold text-brand-600">{pesan}</p>}
       </form>
-      <p className="mt-3 text-center text-sm text-tinta/60">
+      <p className="mt-3 text-center text-sm text-tinta/70">
         {jumlahMenu} menu tampil di toko. <Link href="/jualan/menu" className="font-semibold text-brand-600">Atur menu & foto</Link>
       </p>
     </main>

@@ -64,7 +64,7 @@ export default function RencanaJualan() {
         <div className="px-4 pb-4">
           <label className="label">Harga jual per {r.satuan}</label>
           <input type="number" inputMode="numeric" className="input" value={hargaJual || ""} onChange={(e) => setHargaJual(Number(e.target.value))} />
-          <p className="mt-1 text-xs text-tinta/60">Harga pasaran {rupiah(r.hargaPasar[0])} sampai {rupiah(r.hargaPasar[1])}. HPP {rupiah(h.hppPerPorsi)}.</p>
+          <p className="mt-1 text-xs text-tinta/70">Harga pasaran {rupiah(r.hargaPasar[0])} sampai {rupiah(r.hargaPasar[1])}. HPP {rupiah(h.hppPerPorsi)}.</p>
         </div>
       </section>
 
@@ -75,7 +75,7 @@ export default function RencanaJualan() {
             <li key={b.key} className="flex items-center justify-between gap-2 py-2">
               <span>
                 {b.nama}
-                <span className="block text-xs text-tinta/50">Beli {b.beli} x {b.kemasanBeli}{b.jenis === "kemasan" ? " · kemasan" : ""}</span>
+                <span className="block text-xs text-tinta/65">Beli {b.beli} x {b.kemasanBeli}{b.jenis === "kemasan" ? " · kemasan" : ""}</span>
               </span>
               <b className="whitespace-nowrap">{rupiah(b.harga)}</b>
             </li>
@@ -85,12 +85,12 @@ export default function RencanaJualan() {
         <div className="mt-2 flex justify-between border-t border-dashed border-black/20 pt-2 font-bold">
           <span>Total belanja</span><span>{rupiah(h.totalBelanja)}</span>
         </div>
-        <p className="mt-1 text-xs text-tinta/50">Sisa bahan (mis. sisa tepung) bisa dipakai untuk masak berikutnya, jadi modal masak kedua lebih kecil: ±{rupiah(h.totalBatch)}.</p>
+        <p className="mt-1 text-xs text-tinta/65">Sisa bahan (mis. sisa tepung) bisa dipakai untuk masak berikutnya, jadi modal masak kedua lebih kecil: ±{rupiah(h.totalBatch)}.</p>
       </section>
 
       <section className="kartu mt-4 p-4">
         <h3 className="font-extrabold">Alat yang dibutuhkan</h3>
-        <p className="text-xs text-tinta/60">Centang alat yang <b>belum</b> kamu punya, biayanya ikut dihitung ke modal mulai.</p>
+        <p className="text-xs text-tinta/70">Centang alat yang <b>belum</b> kamu punya, biayanya ikut dihitung ke modal mulai.</p>
         <ul className="mt-2 space-y-1">
           {h.alat.map((a) => (
             <li key={a.key}>
@@ -107,7 +107,7 @@ export default function RencanaJualan() {
                   }}
                 />
                 <span className="flex-1">{a.nama}</span>
-                <span className="text-tinta/60">{rupiah(a.harga)}</span>
+                <span className="text-tinta/70">{rupiah(a.harga)}</span>
               </label>
             </li>
           ))}

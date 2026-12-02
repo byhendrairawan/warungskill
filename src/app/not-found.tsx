@@ -6,7 +6,7 @@ export default function TidakDitemukan() {
       <div>
         <p className="text-6xl">🍳</p>
         <h1 className="mt-3 text-2xl font-extrabold">Halaman tidak ditemukan</h1>
-        <p className="mt-1 text-tinta/60">Mungkin link-nya salah atau tokonya sedang tutup.</p>
+        <p className="mt-1 text-tinta/70">Mungkin link-nya salah atau tokonya sedang tutup.</p>
         <Link href="/" className="tombol mt-5">Ke beranda WarungSkill</Link>
       </div>
     </main>

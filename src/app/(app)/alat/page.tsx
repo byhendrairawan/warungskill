@@ -16,20 +16,29 @@ export default function Alat() {
   return (
     <main>
       <Header judul="Alat Bantu" />
-      <ul className="space-y-2">
-        {ALAT.map(({ href, t, d, icon: Icon, c, ai }) => (
-          <li key={href}>
-            <Link href={href} className="kartu flex items-center gap-3 p-4 transition hover:ring-brand-200">
-              <div className="grid size-11 shrink-0 place-items-center rounded-xl" style={{ background: c + "1F", color: c }}><Icon size={22} /></div>
-              <div className="flex-1">
-                <p className="font-bold">{t} {ai && <span className="ml-1 rounded bg-kunyit-100 px-1.5 py-0.5 text-[10px] font-bold text-kunyit-500 align-middle">AI</span>}</p>
-                <p className="text-xs text-tinta/60">{d}</p>
-              </div>
-              <ChevronRight size={18} className="text-tinta/40" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {[
+        { judul: "Asisten AI", sub: "Tulis, rancang, dan tanya apa saja soal usahamu", isi: ALAT.filter((x) => x.ai) },
+        { judul: "Hitung & harga", sub: "Pastikan setiap porsi tetap untung", isi: ALAT.filter((x) => !x.ai) },
+      ].map((g) => (
+        <section key={g.judul} className="mb-6">
+          <h2 className="font-extrabold">{g.judul}</h2>
+          <p className="mb-2 text-xs text-tinta/70">{g.sub}</p>
+          <ul className="space-y-2">
+            {g.isi.map(({ href, t, d, icon: Icon, c }) => (
+              <li key={href}>
+                <Link href={href} className="kartu kartu-tekan flex items-center gap-3 p-4">
+                  <div className="grid size-11 shrink-0 place-items-center rounded-xl" style={{ background: c + "1F", color: c }}><Icon size={22} /></div>
+                  <div className="flex-1">
+                    <p className="font-bold">{t}</p>
+                    <p className="text-xs text-tinta/70">{d}</p>
+                  </div>
+                  <ChevronRight size={18} className="text-tinta/55" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </main>
   );
 }

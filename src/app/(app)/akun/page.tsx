@@ -6,7 +6,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { PerluMasuk } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
-import { Tags, Store, Heart, LogOut } from "lucide-react";
+import { Tags, Store, Heart, LogOut, UserCircle2 } from "lucide-react";
 
 export default function Akun() {
   const { user, profil, simpanProfil } = useAuth();
@@ -16,7 +16,7 @@ export default function Akun() {
   useEffect(() => {
     if (profil) setF({ nama: profil.nama ?? "", nama_usaha: profil.nama_usaha ?? "", whatsapp: profil.whatsapp ?? "", kota: profil.kota ?? "" });
   }, [profil]);
-  if (!user) return <main><Header judul="Akun" kembali="/" /><PerluMasuk pesan="Masuk untuk mengatur profil usaha" /></main>;
+  if (!user) return <main><Header judul="Akun" kembali="/" /><PerluMasuk pesan="Daftar gratis untuk mengatur profil usaha" ikon={UserCircle2} manfaat={["Nama usaha & nomor WA tampil di desain promosi", "Harga bahan kotamu tersimpan di akun", "Semua data hanya bisa dilihat olehmu"]} /></main>;
 
   return (
     <main>
@@ -29,7 +29,7 @@ export default function Akun() {
           setOk(true);
         }}
       >
-        <p className="text-sm text-tinta/60">{user.email}</p>
+        <p className="text-sm text-tinta/70">{user.email}</p>
         {([["nama", "Nama panggilan"], ["nama_usaha", "Nama usaha"], ["whatsapp", "Nomor WhatsApp"], ["kota", "Kota"]] as const).map(([k, l]) => (
           <div key={k}>
             <label className="label">{l}</label>
