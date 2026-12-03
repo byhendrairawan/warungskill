@@ -35,7 +35,7 @@ function Timer({ menit }: { menit: number }) {
   const mm = String(Math.floor(sisa / 60)).padStart(2, "0");
   const ss = String(sisa % 60).padStart(2, "0");
   return (
-    <div className={`mt-6 rounded-xl p-5 text-center ${sisa === 0 ? "bg-cabai-500 text-white" : "bg-kunyit-100"}`}>
+    <div className={`mt-6 rounded-2xl p-5 text-center ${sisa === 0 ? "bg-cabai-500 text-white" : "bg-kunyit-100"}`}>
       <p className="text-sm font-semibold">{sisa === 0 ? "Waktu habis!" : "Timer"}</p>
       <p className="font-mono text-5xl font-extrabold tabular-nums">{mm}:{ss}</p>
       <div className="mt-3 flex justify-center gap-3">
@@ -96,7 +96,7 @@ export default function ModeMasak({ r }: { r: Resep }) {
           </>
         )}
       </div>
-      <div className="sticky bottom-24 -mx-4 mt-6 grid grid-cols-2 gap-3 bg-krem/95 px-4 py-2 backdrop-blur">
+      <div className="sticky bottom-[92px] -mx-4 mt-6 grid grid-cols-2 gap-3 bg-krem/95 px-4 py-2 backdrop-blur">
         <button className="tombol-2" disabled={i === -1} onClick={() => setI(i - 1)}><ChevronLeft size={18} />Sebelumnya</button>
         {i < total - 1 ? (
           <button className="tombol" onClick={() => setI(i + 1)}>{i === -1 ? "Mulai masak" : "Berikutnya"}<ChevronRight size={18} /></button>

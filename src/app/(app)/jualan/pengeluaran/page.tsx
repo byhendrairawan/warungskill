@@ -93,7 +93,7 @@ export default function HalamanPengeluaran() {
           <input id="ket-keluar" className="input" maxLength={120} placeholder="mis. tepung 5 kg di pasar" value={f.keterangan} onChange={(e) => setF({ ...f, keterangan: e.target.value })} />
         </div>
         <button className="tombol w-full" disabled={proses}><Plus size={18} />{proses ? "Menyimpan..." : "Catat pengeluaran"}</button>
-        {status && <p role="status" className={`text-center text-sm font-semibold ${status === "Tersimpan" ? "text-brand-700" : "text-cabai-600"}`}>{status}</p>}
+        {status && <p role="status" className={`text-center text-sm font-semibold ${status === "Tersimpan" ? "text-untung" : "text-cabai-600"}`}>{status}</p>}
       </form>
 
       <section className="mt-6">
@@ -107,7 +107,7 @@ export default function HalamanPengeluaran() {
         </div>
 
         {daftar.length === 0 ? (
-          <p className="mt-4 rounded-xl bg-kertas p-4 text-center text-sm text-tinta/70">Belum ada pengeluaran bulan ini. Catat setiap belanja bahan, gas, atau sewa supaya untung bersihmu kelihatan jelas.</p>
+          <p className="mt-4 rounded-2xl bg-kertas p-4 text-center text-sm text-tinta/70">Belum ada pengeluaran bulan ini. Catat setiap belanja bahan, gas, atau sewa supaya untung bersihmu kelihatan jelas.</p>
         ) : (
           Object.entries(perTanggal).map(([tgl, isi]) => (
             <div key={tgl} className="mt-4">

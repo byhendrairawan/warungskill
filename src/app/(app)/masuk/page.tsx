@@ -61,19 +61,19 @@ export default function Masuk() {
       {mode === "daftar" && (
         <div className="mb-4 flex justify-between gap-2 text-center text-xs font-semibold text-tinta/80">
           {[
-            { i: BookOpen, t: "29 resep siap jual" },
+            { i: BookOpen, t: "140+ resep siap jual" },
             { i: Calculator, t: "Kalkulator HPP" },
             { i: Store, t: "Toko online ke WA" },
           ].map(({ i: I, t }) => (
             <div key={t} className="flex flex-1 flex-col items-center gap-1 p-2">
-              <I size={22} strokeWidth={1.75} className="text-brand-700" />
+              <span className="grid size-11 place-items-center rounded-2xl bg-brand-100 text-brand-700"><I size={22} strokeWidth={2} /></span>
               {t}
             </div>
           ))}
         </div>
       )}
       <div className="kartu p-5">
-        <div role="tablist" aria-label="Pilih daftar atau masuk" className="mb-4 grid grid-cols-2 rounded-xl bg-black/5 p-1">
+        <div role="tablist" aria-label="Pilih daftar atau masuk" className="mb-4 grid grid-cols-2 rounded-full bg-brand-50 p-1">
           {(["daftar", "masuk"] as const).map((m) => (
             <button
               key={m}
@@ -81,7 +81,7 @@ export default function Masuk() {
               role="tab"
               aria-selected={mode === m}
               onClick={() => { setMode(m); setPesan(""); }}
-              className={`min-h-10 rounded-lg text-sm font-semibold transition ${mode === m ? "bg-white shadow" : "text-tinta/70"}`}
+              className={`min-h-11 rounded-full text-sm font-bold transition ${mode === m ? "bg-white text-brand-700 shadow-lembut" : "text-tinta/70"}`}
             >
               {m === "daftar" ? "Daftar baru" : "Sudah punya akun"}
             </button>
@@ -124,7 +124,7 @@ export default function Masuk() {
             </div>
             {mode === "daftar" && <p id="sandi-info" className="mt-1 text-xs text-tinta/65">Campur huruf & angka supaya lebih aman.</p>}
           </div>
-          {pesan && <p role="alert" className="rounded-xl bg-cabai-500/10 px-3 py-2 text-sm font-semibold text-cabai-600">{pesan}</p>}
+          {pesan && <p role="alert" className="rounded-2xl bg-cabai-500/10 px-3 py-2 text-sm font-semibold text-cabai-600">{pesan}</p>}
           <button className="tombol w-full" disabled={proses}>{proses ? "Sebentar..." : mode === "daftar" ? "Buat akun gratis" : "Masuk"}</button>
         </form>
       </div>

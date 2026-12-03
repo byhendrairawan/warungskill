@@ -43,7 +43,7 @@ function Baris({ k, v, tebal, warna }: { k: string; v: string; tebal?: boolean; 
   );
 }
 
-const warnaUntung = (n: number) => (n > 0 ? "text-brand-700" : "text-cabai-500");
+const warnaUntung = (n: number) => (n > 0 ? "text-untung" : "text-cabai-600");
 
 const angkaAman = (v: string | null) => {
   const n = Number(v);

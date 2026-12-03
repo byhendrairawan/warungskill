@@ -8,7 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { hitungHpp, type DataHpp } from "@/lib/hpp";
 import { rupiah } from "@/lib/hitung";
 import type { ResepKartu } from "@/data/kategori";
-import { Plus, ChevronRight, ChevronDown } from "lucide-react";
+import { Plus, ChevronRight, ChevronDown, Calculator } from "lucide-react";
 
 
 export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
@@ -25,20 +25,21 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
   return (
     <main>
       <Header judul="Kalkulator HPP" />
-      <section className="rounded-xl bg-brand-900 p-5 text-krem">
-        <p className="judul text-[22px] font-bold leading-tight">Hitung modal, harga jual & balik modal untuk resepmu sendiri</p>
-        <p className="mt-2 text-sm text-krem/75">Masukkan bahan, harga beli, dan takaran. Semua dihitung otomatis.</p>
-        <Link href="/hpp/baru" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-kunyit-400 px-4 py-3 font-bold text-brand-900 transition active:scale-[.98] hover:bg-kunyit-500">
+      <section className="relative overflow-hidden rounded-[28px] bg-brand-600 p-5 text-white shadow-angkat">
+        <Calculator size={120} strokeWidth={1.25} className="absolute -right-6 -top-4 text-white/10" aria-hidden />
+        <p className="judul relative text-[22px] leading-tight">Hitung modal, harga jual & balik modal untuk resepmu sendiri</p>
+        <p className="relative mt-2 text-sm text-white/90">Masukkan bahan, harga beli, dan takaran. Semua dihitung otomatis.</p>
+        <Link href="/hpp/baru" className="relative mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 py-3 font-extrabold text-brand-700 shadow-lembut transition active:scale-[.98] hover:bg-brand-50">
           <Plus size={18} /> Hitung resep baru
         </Link>
       </section>
 
-      <h2 className="mt-7 text-lg font-bold">Hitungan tersimpan</h2>
+      <h2 className="mt-7 text-lg font-extrabold">Hitungan tersimpan</h2>
       <div className="mt-2 space-y-2">
         {list === null ? (
           <Memuat />
         ) : list.length === 0 ? (
-          <p className="border-y border-dashed border-tinta/25 py-4 text-sm text-tinta/70">
+          <p className="rounded-2xl border-2 border-dashed border-garis p-4 text-sm text-tinta/75">
             {user ? "Belum ada hitungan. Mulai dari resep baru atau dari resep bawaan di bawah." : "Kamu tetap bisa menghitung tanpa akun. Daftar gratis kalau ingin hitunganmu tersimpan."}
           </p>
         ) : (
@@ -49,7 +50,8 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
               <Link key={d.id} href={`/hpp/${d.id}`} className="kartu kartu-tekan flex items-center gap-3 p-4">
                 <div className="flex-1">
                   <p className="font-bold">{d.nama || "Tanpa nama"}</p>
-                  <p className="text-xs text-tinta/70">HPP {rupiah(h.hpp)}/{d.satuan} · Jual {rupiah(jual)} · Untung {rupiah(jual - h.hpp)}</p>
+                  <p className="text-xs text-tinta/70">HPP {rupiah(h.hpp)}/{d.satuan} · Jual {rupiah(jual)}</p>
+                  <p className={`mt-0.5 text-sm font-extrabold ${jual - h.hpp > 0 ? "text-untung" : "text-cabai-600"}`}>{jual - h.hpp > 0 ? "+" : ""}{rupiah(jual - h.hpp)}/{d.satuan}</p>
                 </div>
                 <ChevronRight size={18} className="text-tinta/55" />
               </Link>
@@ -58,14 +60,14 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
         )}
       </div>
 
-      <h2 className="mt-7 text-lg font-bold">Mulai dari resep bawaan</h2>
+      <h2 className="mt-7 text-lg font-extrabold">Mulai dari resep bawaan</h2>
       <p className="text-xs text-tinta/70">Salin takaran resep lalu ubah bahan, porsi, atau harganya.</p>
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-3">
         {(semua ? RESEP : RESEP.slice(0, 6)).map((r) => {
           return (
-            <Link key={r.slug} href={`/hpp/baru?dari=${r.slug}`} className="kartu kartu-tekan flex items-center gap-2 p-2">
-              <FotoResep r={r} className="size-10 shrink-0 rounded-lg" />
-              <span className="line-clamp-2 text-sm font-semibold leading-tight">{r.nama}</span>
+            <Link key={r.slug} href={`/hpp/baru?dari=${r.slug}`} className="kartu kartu-tekan flex items-center gap-2.5 p-2">
+              <FotoResep r={r} className="size-12 shrink-0 rounded-2xl" />
+              <span className="line-clamp-2 text-sm font-bold leading-tight">{r.nama}</span>
             </Link>
           );
         })}

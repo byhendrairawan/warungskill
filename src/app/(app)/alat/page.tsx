@@ -22,13 +22,13 @@ export default function Alat() {
         { judul: "Hitung & harga", sub: "Pastikan setiap porsi tetap untung", isi: ALAT.filter((x) => !x.ai) },
       ].map((g) => (
         <section key={g.judul} className="mb-6">
-          <h2 className="text-lg font-bold">{g.judul}</h2>
+          <h2 className="text-lg font-extrabold">{g.judul}</h2>
           <p className="mb-2 text-xs text-tinta/70">{g.sub}</p>
-          <ul className="divide-y divide-garis border-y border-garis">
+          <ul className="kartu divide-y divide-garis overflow-hidden">
             {g.isi.map(({ href, t, d, icon: Icon }) => (
               <li key={href}>
-                <Link href={href} className="kartu-tekan flex items-center gap-4 py-4">
-                  <Icon size={24} strokeWidth={1.75} className="shrink-0 text-brand-700" />
+                <Link href={href} className="kartu-tekan flex items-center gap-3 px-4 py-3.5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Icon size={22} strokeWidth={2} aria-hidden /></span>
                   <div className="flex-1">
                     <p className="font-bold">{t}</p>
                     <p className="text-xs text-tinta/70">{d}</p>

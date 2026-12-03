@@ -60,13 +60,13 @@ export default function TokoSaya() {
     <main>
       <Header judul="Toko Online" />
       {ada && (
-        <section className="mb-4 rounded-xl p-4 text-white" style={{ background: t.warna }}>
+        <section className="mb-4 rounded-2xl p-4 text-white" style={{ background: t.warna }}>
           <p className="text-sm text-white/80">Link tokomu</p>
           <p className="break-all font-bold">{url}</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
-            <button className="flex items-center justify-center gap-1 rounded-xl bg-white/20 py-2" onClick={() => navigator.clipboard.writeText(url).then(() => setPesan("Link disalin ✓"))}><Copy size={16} />Salin</button>
-            <a className="flex items-center justify-center gap-1 rounded-xl bg-white/20 py-2" href={`https://wa.me/?text=${encodeURIComponent(`Yuk pesan di ${t.nama}! Lihat menu & order langsung lewat link ini: ${url}`)}`} target="_blank" rel="noreferrer"><Share2 size={16} />Sebar</a>
-            <a className="flex items-center justify-center gap-1 rounded-xl bg-white py-2 font-semibold" style={{ color: t.warna }} href={`/toko/${t.slug}`} target="_blank"><ExternalLink size={16} />Lihat</a>
+            <button className="flex items-center justify-center gap-1 rounded-2xl bg-white/20 py-2" onClick={() => navigator.clipboard.writeText(url).then(() => setPesan("Link disalin ✓"))}><Copy size={16} />Salin</button>
+            <a className="flex items-center justify-center gap-1 rounded-2xl bg-white/20 py-2" href={`https://wa.me/?text=${encodeURIComponent(`Yuk pesan di ${t.nama}! Lihat menu & order langsung lewat link ini: ${url}`)}`} target="_blank" rel="noreferrer"><Share2 size={16} />Sebar</a>
+            <a className="flex items-center justify-center gap-1 rounded-2xl bg-white py-2 font-semibold" style={{ color: t.warna }} href={`/toko/${t.slug}`} target="_blank"><ExternalLink size={16} />Lihat</a>
           </div>
           <p className="mt-2 text-xs text-white/80">Taruh link ini di bio Instagram, TikTok, dan status WhatsApp.</p>
         </section>
@@ -76,7 +76,7 @@ export default function TokoSaya() {
         <div><label className="label">Nama toko</label><input className="input" value={t.nama} required onChange={(e) => setT({ ...t, nama: e.target.value, slug: ada ? t.slug : keSlug(e.target.value) })} /></div>
         <div>
           <label className="label">Alamat link</label>
-          <div className="flex items-center rounded-xl border border-black/10 bg-white pl-3 text-sm text-tinta/65">
+          <div className="flex items-center rounded-2xl border border-black/10 bg-white pl-3 text-sm text-tinta/65">
             /toko/<input className="w-full rounded-r-xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
           </div>
         </div>

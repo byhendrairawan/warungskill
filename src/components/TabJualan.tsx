@@ -12,7 +12,7 @@ const TAB = [
 export function TabJualan() {
   const path = usePathname();
   return (
-    <nav aria-label="Pembukuan" className="-mt-1 mb-4 grid grid-cols-3 gap-1 rounded-xl bg-kertas p-1">
+    <nav aria-label="Pembukuan" className="-mt-1 mb-4 grid grid-cols-3 gap-1 rounded-2xl bg-kertas p-1">
       {TAB.map(({ href, t }) => {
         const aktif = path === href;
         return (

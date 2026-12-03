@@ -2,11 +2,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth, useChecklist } from "@/components/AuthProvider";
-import type { ResepKartu } from "@/data/kategori";
+import type { Kategori, ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah } from "@/lib/hitung";
 import { fotoResep } from "@/data/foto-resep";
 import { FotoResep } from "@/components/ui";
-import { BookOpen, Calculator, Store, Wallet, Sparkles, Palette, Tags, UserCircle2, Check, ChevronRight, ChevronDown, Search } from "lucide-react";
+import { BookOpen, Calculator, Store, Wallet, Sparkles, Palette, Tags, UserCircle2, Check, ChevronRight, ChevronDown, Search, TrendingUp } from "lucide-react";
 
 const LANGKAH = [
   { k: "pilih-menu", t: "Pilih menu andalan", href: "/resep" },
@@ -28,6 +28,14 @@ const ALAT = [
   { href: "/alat", t: "Asisten AI", icon: Sparkles },
 ];
 
+const KAT_BERANDA: { k: Kategori; t: string }[] = [
+  { k: "camilan-gurih", t: "Gurih" },
+  { k: "camilan-manis", t: "Manis" },
+  { k: "makanan-berat", t: "Nasi & lauk" },
+  { k: "minuman", t: "Minuman" },
+  { k: "frozen", t: "Frozen" },
+];
+
 export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
   // Resep contoh di hero: angka nyata dari data, bukan janji kosong
   const CONTOH = RESEP.find((r) => r.slug === "risol-mayo-sosis") ?? RESEP[0];
@@ -41,64 +49,83 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
     .sort((a, b) => hitungResep(a, harga).totalBelanja - hitungResep(b, harga).totalBelanja)
     .slice(0, 6);
   const hc = hitungResep(CONTOH, harga);
+  // Wakil tiap kategori: resep pertama yang sudah berfoto
+  const wakil = KAT_BERANDA.map((x) => ({ ...x, r: RESEP.find((r) => r.kategori === x.k && fotoResep(r.slug)) ?? RESEP.find((r) => r.kategori === x.k) })).filter((x) => x.r);
 
   return (
     <main className="pt-3">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <p className="text-xs text-tinta/65">{profil?.nama ? `Halo, ${profil.nama}` : "Dapur rumah jadi usaha"}</p>
-          <p className="judul text-xl font-extrabold leading-tight">
+      <section className="relative -mx-1 h-[300px] overflow-hidden rounded-[28px] bg-brand-900 text-white shadow-angkat">
+        <FotoResep r={CONTOH} besar className="absolute inset-0 size-full" />
+        <div className="foto-redup" />
+        <div className="absolute inset-x-4 top-4 flex items-center justify-between">
+          <p className="rounded-full bg-white/95 px-3.5 py-2 text-sm font-extrabold text-tinta">
             {profil?.nama_usaha || (
               <>Warung<span className="text-brand-600">Skill</span></>
             )}
           </p>
+          <Link href={user ? "/akun" : "/masuk"} className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-sm font-bold text-tinta active:bg-white">
+            <UserCircle2 size={18} /> {user ? "Akun" : "Masuk"}
+          </Link>
         </div>
-        <Link href={user ? "/akun" : "/masuk"} className="flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ring-1 ring-tinta/20 active:bg-kertas">
-          <UserCircle2 size={18} /> {user ? "Akun" : "Masuk"}
-        </Link>
-      </div>
+        <div className="absolute inset-x-5 bottom-11">
+          {user ? (
+            <>
+              <p className="text-sm font-semibold text-white/90">{profil?.nama ? `Halo, ${profil.nama}` : "Halo"}</p>
+              <h1 className="mt-1 text-[28px] leading-[1.12]">Mau jualan apa hari ini?</h1>
+            </>
+          ) : (
+            <>
+              <h1 className="text-[27px] leading-[1.12]">Jualan dari dapur rumah, dengan hitungan yang jelas.</h1>
+              <p className="mt-2 text-[13px] font-semibold text-white/90">
+                Contoh {CONTOH.nama}: modal {rupiah(hc.hppPerPorsi)}, jual {rupiah(CONTOH.hargaJual)}, <span className="text-kunyit-400">untung {rupiah(hc.untungPerPorsi)}</span>
+              </p>
+            </>
+          )}
+        </div>
+      </section>
 
-      {!user && (
-        <section className="-mx-4 mb-5 overflow-hidden bg-brand-900 text-krem">
-          <div className="relative h-44">
-            <FotoResep r={CONTOH} besar className="absolute inset-0 size-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/30 to-transparent" />
-          </div>
-          <div className="-mt-10 relative px-4 pb-5">
-            <h1 className="text-[28px] font-extrabold leading-[1.1]">Jualan dari dapur rumah, dengan hitungan yang jelas.</h1>
-            <div className="mt-4 rounded-xl bg-krem/10 p-3 text-sm ring-1 ring-krem/15">
-              <p className="text-krem/75">Contoh: {CONTOH.nama}, per {CONTOH.satuan}</p>
-              <div className="mt-1 flex items-baseline justify-between gap-2 font-semibold">
-                <span>Modal {rupiah(hc.hppPerPorsi)}</span>
-                <span>Jual {rupiah(CONTOH.hargaJual)}</span>
-                <span className="text-kunyit-400">Untung {rupiah(hc.untungPerPorsi)}</span>
-              </div>
-            </div>
-            <div className="mt-4 flex gap-2">
-              <Link href="/masuk" className="tombol flex-1 bg-kunyit-400 text-brand-900 hover:bg-kunyit-500">Daftar gratis</Link>
-              <Link href="/resep" className="tombol flex-1 bg-transparent ring-1 ring-krem/40 hover:bg-krem/10">Lihat {RESEP.length} resep</Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <Link href="/resep" className="flex min-h-12 items-center gap-2 rounded-xl border border-garis bg-white px-3 text-tinta/65 active:bg-kertas">
-        <Search size={18} />
-        <span className="text-base">Cari resep, mis. cireng, es teh…</span>
+      <Link href="/resep" className="relative mx-4 -mt-7 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-tinta/70 shadow-angkat active:bg-kertas">
+        <Search size={20} />
+        <span className="text-[15px] font-medium">Cari {RESEP.length} resep siap jual…</span>
       </Link>
 
-      <nav aria-label="Pintasan" className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-garis ring-1 ring-garis">
-        {ALAT.map(({ href, t, icon: Icon }) => (
-          <Link key={href} href={href} className="flex flex-col items-center gap-1.5 bg-white px-2 py-3.5 text-center text-[13px] font-semibold active:bg-kertas">
-            <Icon size={22} strokeWidth={1.75} className="text-brand-700" />
+      {!user && (
+        <div className="mt-4 flex gap-2">
+          <Link href="/masuk" className="tombol flex-1">Daftar gratis</Link>
+          <Link href="/resep" className="tombol-2 flex-1">Lihat resep</Link>
+        </div>
+      )}
+
+      <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-5 flex gap-4 overflow-x-auto px-4 pb-1">
+        {wakil.map(({ k, t, r }) => (
+          <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[68px] shrink-0 flex-col items-center gap-1.5 text-center text-xs font-bold">
+            <FotoResep r={r!} className="size-16 rounded-full border-[3px] border-white shadow-lembut" />
             {t}
           </Link>
         ))}
       </nav>
 
-      <section className="mt-6">
+      <Link href={user ? "/jualan" : "/hpp"} className="mt-5 flex items-center gap-3.5 rounded-[20px] bg-brand-100 p-4 active:bg-brand-200">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><TrendingUp size={22} /></span>
+        <span className="flex-1">
+          <span className="block text-[15px] font-extrabold">{user ? "Catat jualan hari ini" : "Hitung modal resepmu sendiri"}</span>
+          <span className="block text-xs text-tinta/75">{user ? "Lihat untung harianmu langsung terhitung" : "Tahu harga jual yang pas sebelum mulai jualan"}</span>
+        </span>
+        <ChevronRight size={20} className="text-brand-700" />
+      </Link>
+
+      <nav aria-label="Pintasan" className="mt-4 grid grid-cols-3 gap-2.5">
+        {ALAT.map(({ href, t, icon: Icon }) => (
+          <Link key={href} href={href} className="kartu kartu-tekan flex flex-col items-center gap-2 px-2 py-3.5 text-center text-[13px] font-bold">
+            <span className="grid size-11 place-items-center rounded-2xl bg-brand-50 text-brand-700"><Icon size={22} strokeWidth={2} /></span>
+            {t}
+          </Link>
+        ))}
+      </nav>
+
+      <section className="kartu mt-6 px-4 pt-4 pb-2">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-bold">Langkah mulai usaha</h2>
+          <h2 className="text-lg font-extrabold">Langkah mulai usaha</h2>
           <p className="text-sm font-semibold text-tinta/70">{selesai} dari {LANGKAH.length}</p>
         </div>
         <div role="progressbar" aria-label="Kemajuan langkah mulai usaha" aria-valuemin={0} aria-valuemax={LANGKAH.length} aria-valuenow={selesai} className="mt-2 flex gap-1">
@@ -107,7 +134,7 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
           ))}
         </div>
         {selesai === LANGKAH.length && !semua ? (
-          <p className="mt-3 text-sm font-semibold text-brand-700">Semua langkah selesai. Usahamu sudah jalan, tinggal dijaga konsistensinya.</p>
+          <p className="mt-3 text-sm font-semibold text-untung">Semua langkah selesai. Usahamu sudah jalan, tinggal dijaga konsistensinya.</p>
         ) : (
           <ol className="mt-2 divide-y divide-garis">
             {tampil.map((l) => {
@@ -142,7 +169,7 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
       <section className="mt-6">
         <div className="flex items-end justify-between">
           <div>
-            <h2 className="text-lg font-bold">Modal paling kecil</h2>
+            <h2 className="text-lg font-extrabold">Modal paling kecil</h2>
             <p className="text-xs text-tinta/70">Cocok untuk coba jualan pertama</p>
           </div>
           <Link href="/resep" className="py-2 text-sm font-semibold text-brand-700">Semua resep</Link>
@@ -151,19 +178,21 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
           {modalKecil.map((r) => {
             const h = hitungResep(r, harga);
             return (
-              <Link key={r.slug} href={`/resep/${r.slug}`} className="w-40 shrink-0 snap-start">
-                <FotoResep r={r} className="aspect-square w-full rounded-xl" />
-                <p className="mt-2 line-clamp-2 text-sm font-bold leading-tight">{r.nama}</p>
+              <Link key={r.slug} href={`/resep/${r.slug}`} className="w-52 shrink-0 snap-start">
+                <span className="relative block h-36 overflow-hidden rounded-[20px] shadow-lembut">
+                  <FotoResep r={r} className="size-full" />
+                  <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-[13px] font-extrabold text-untung">+{rupiah(h.untungPerPorsi)}/{r.satuan}</span>
+                </span>
+                <p className="mt-2 line-clamp-2 text-[15px] font-bold leading-tight">{r.nama}</p>
                 <p className="mt-0.5 text-xs text-tinta/70">Modal awal {rupiah(h.totalBelanja)}</p>
-                <p className="text-xs font-bold text-brand-700">+{rupiah(h.untungPerPorsi)}/{r.satuan}</p>
               </Link>
             );
           })}
         </div>
       </section>
 
-      <Link href="/harga-bahan" className="mt-5 flex items-center gap-3 border-y border-garis py-4 active:bg-kertas">
-        <Tags size={20} strokeWidth={1.75} className="text-brand-700" />
+      <Link href="/harga-bahan" className="kartu kartu-tekan mt-5 flex items-center gap-3 p-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700"><Tags size={22} strokeWidth={2} /></span>
         <div className="flex-1">
           <p className="font-bold">Harga bahan di kotamu</p>
           <p className="text-xs text-tinta/70">Ubah sesuai pasar terdekat, semua hitungan resep ikut menyesuaikan.</p>

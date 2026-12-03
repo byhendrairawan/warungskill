@@ -35,11 +35,11 @@ export default function HargaBahan() {
           const ov = harga[b.key];
           const nilai = ov?.hargaBeli ?? b.hargaBeli;
           return (
-            <li key={b.key} className={`kartu flex items-center gap-3 p-3 ${ov ? "ring-kunyit-500" : ""}`}>
+            <li key={b.key} className={`kartu flex items-center gap-3 p-3 ${ov ? "ring-2 ring-kunyit-500" : ""}`}>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{b.nama}</p>
                 <p className="text-xs text-tinta/70">per {b.kemasanBeli}{ov ? ` · bawaan ${rupiah(b.hargaBeli)}` : ""}</p>
-                {baru === b.key && <p role="status" className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-brand-700"><Check size={12} strokeWidth={3} /> Tersimpan, resep ikut dihitung ulang</p>}
+                {baru === b.key && <p role="status" className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-untung"><Check size={12} strokeWidth={3} /> Tersimpan, resep ikut dihitung ulang</p>}
               </div>
               <label className="relative">
                 <span className="sr-only">Harga {b.nama} per {b.kemasanBeli}</span>

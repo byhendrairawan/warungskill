@@ -99,7 +99,7 @@ export default function CatatJualan() {
           </div>
           <div className="flex gap-3 text-[11px] text-tinta/70">
             <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-brand-200" />Uang masuk</span>
-            <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-brand-600" />Untung</span>
+            <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-untung" />Untung</span>
           </div>
         </div>
         <div className="mt-3 flex h-32 items-end gap-2">
@@ -107,7 +107,7 @@ export default function CatatJualan() {
             <button key={h.k} onClick={() => setTgl(h.k)} className="group flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${h.k}: ${rupiah(h.o)}`}>
               <div className="relative w-full flex-1">
                 <div className="absolute inset-x-0 bottom-0 rounded-t-md bg-brand-200" style={{ height: `${(h.o / maks) * 100}%` }} />
-                <div className="absolute inset-x-1 bottom-0 rounded-t-md bg-brand-600" style={{ height: `${(Math.max(0, h.u) / maks) * 100}%` }} />
+                <div className="absolute inset-x-1 bottom-0 rounded-t-md bg-untung" style={{ height: `${(Math.max(0, h.u) / maks) * 100}%` }} />
               </div>
               <span className={`text-[11px] ${h.k === tgl ? "font-bold text-brand-600" : "text-tinta/65"}`}>{h.label}</span>
             </button>
@@ -146,13 +146,13 @@ export default function CatatJualan() {
       )}
 
       {menu.length > 0 && (
-        <section className="sticky bottom-20 mt-4 rounded-xl bg-brand-900 p-4 text-white shadow-lg">
+        <section className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-lg">
           <div className="grid grid-cols-3 gap-2 text-center">
             <div><p className="text-[11px] text-white/60">Uang masuk</p><p className="font-extrabold">{rupiah(omzet)}</p></div>
             <div><p className="text-[11px] text-white/60">Modal</p><p className="font-extrabold">{rupiah(modal)}</p></div>
             <div><p className="text-[11px] text-white/60">Untung</p><p className="font-extrabold text-kunyit-400">{rupiah(omzet - modal)}</p></div>
           </div>
-          <button className="tombol mt-3 w-full bg-kunyit-400 text-brand-900 hover:bg-kunyit-500" onClick={simpan}><Save size={18} />{status || "Simpan catatan"}</button>
+          <button className="tombol mt-3 w-full" onClick={simpan}><Save size={18} />{status || "Simpan catatan"}</button>
         </section>
       )}
     </main>
