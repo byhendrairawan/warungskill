@@ -10,7 +10,8 @@ import { BAHAN } from "@/data/bahan";
 import { supabase } from "@/lib/supabase";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
 import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
-import { Plus, Trash2, Save, Store, Share2 } from "lucide-react";
+import Link from "next/link";
+import { Plus, Trash2, Save, Store, Share2, Bike } from "lucide-react";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs"];
 
@@ -206,6 +207,11 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
           <Stat label="Balik modal" nilai={Number.isFinite(bep) ? `${angka(bep)} ${d.satuan}` : "Rugi"} kecil={`modal ${rupiah(modalAwal)}`} />
         </div>
         {untung <= 0 && <p className="mt-2 text-sm font-semibold text-cabai-500">Harga jual di bawah modal. Naikkan harga atau kurangi biaya bahan.</p>}
+        {h.hpp > 0 && jual > 0 && (
+          <Link href={`/alat/harga-jual?nama=${encodeURIComponent(d.nama)}&hpp=${Math.round(h.hpp)}&jual=${Math.round(jual)}`} className="mt-3 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700">
+            <Bike size={18} /> Hitung harga GoFood/GrabFood, reseller & paket
+          </Link>
+        )}
       </section>
 
       <div className="mt-4 grid grid-cols-2 gap-3">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Header } from "@/components/Nav";
-import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, ChevronRight } from "lucide-react";
+import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, Bike, ChevronRight } from "lucide-react";
 
 const ALAT = [
   { href: "/alat/nama-usaha", t: "Cari Nama Usaha", d: "Nama + tagline yang gampang diingat", icon: Store, c: "#8B5CF6", ai: true },
@@ -9,6 +9,7 @@ const ALAT = [
   { href: "/alat/tanya-resep", t: "Tanya Resep", d: "Ganti bahan, tekan modal, ubah porsi", icon: ChefHat, c: "#16A34A", ai: true },
   { href: "/alat/mentor", t: "Mentor Bisnis Kuliner", d: "Tanya strategi jualan kapan saja", icon: MessagesSquare, c: "#0EA5E9", ai: true },
   { href: "/hpp", t: "Kalkulator HPP", d: "Modal, harga jual & balik modal", icon: Calculator, c: "#1F7A4D" },
+  { href: "/alat/harga-jual", t: "Harga Ojol, Reseller & Paket", d: "Harga GoFood/GrabFood, titip jual, paket hemat", icon: Bike, c: "#1F7A4D" },
   { href: "/harga-bahan", t: "Harga Bahan", d: "Sesuaikan dengan pasar di kotamu", icon: Tags, c: "#F5B400" },
 ];
 

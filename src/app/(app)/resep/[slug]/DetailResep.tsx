@@ -7,7 +7,7 @@ import { FotoResep } from "@/components/ui";
 import { KATEGORI, type Resep } from "@/data/kategori";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
 import { supabase } from "@/lib/supabase";
-import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles } from "lucide-react";
+import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike } from "lucide-react";
 
 export default function DetailResep({ r }: { r: Resep }) {
   const { harga, user } = useAuth();
@@ -68,6 +68,9 @@ export default function DetailResep({ r }: { r: Resep }) {
         <p className="mt-1 border-t border-dashed border-tinta/25 pt-2 text-xs text-tinta/70">
           Harga pasaran {rupiah(r.hargaPasar[0])}–{rupiah(r.hargaPasar[1])}. Sekali masak {r.hasil} {r.satuan}, untung ±{rupiah(h.untungPerPorsi * r.hasil)}.
         </p>
+        <Link href={`/alat/harga-jual?nama=${encodeURIComponent(r.nama)}&hpp=${Math.round(h.hppPerPorsi)}&jual=${r.hargaJual}`} className="mt-1 flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-700">
+          <Bike size={16} />Harga di GoFood/GrabFood, reseller & paket
+        </Link>
       </section>
 
       <Link href={`/resep/${r.slug}/masak`} className="tombol mt-4 w-full"><ChefHat size={20} />Mulai mode masak</Link>
