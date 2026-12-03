@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { Header } from "@/components/Nav";
 import { tujuanAman } from "@/lib/aman";
 import { Eye, EyeOff, BookOpen, Calculator, Store } from "lucide-react";
@@ -22,14 +22,14 @@ export default function Masuk() {
     const tujuan = tujuanAman(q.get("lanjut"));
     setLanjut(tujuan);
     if (q.get("mode") === "masuk") setMode("masuk");
-    supabase().auth.getSession().then(({ data }) => { if (data.session) router.replace(tujuan); });
+    db().then((sb) => sb.auth.getSession()).then(({ data }) => { if (data.session) router.replace(tujuan); });
   }, [router]);
 
   const kirim = async (e: React.FormEvent) => {
     e.preventDefault();
     setProses(true);
     setPesan("");
-    const sb = supabase();
+    const sb = await db();
     if (mode === "daftar") {
       const { data, error } = await sb.auth.signUp({ email: email.trim(), password: sandi, options: { data: { nama: nama.trim().slice(0, 80) } } });
       if (error) {

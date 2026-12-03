@@ -4,7 +4,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { Memuat, PerluMasuk } from "@/components/ui";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
 import { tglLokal } from "@/lib/menu";
@@ -22,7 +22,7 @@ export default function HalamanPengeluaran() {
 
   const muat = useCallback(async () => {
     const { awal, akhir } = rentangBulan(bulan);
-    const { data, error } = await supabase().from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal", { ascending: false }).order("created_at", { ascending: false });
+    const { data, error } = await (await db()).from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal", { ascending: false }).order("created_at", { ascending: false });
     if (tabelBelumAda(error)) return setBelumAda(true);
     setDaftar((data as Pengeluaran[]) ?? []);
   }, [bulan]);
@@ -43,7 +43,7 @@ export default function HalamanPengeluaran() {
     if (f.jumlah <= 0) return setStatus("Isi jumlah uang yang keluar dulu");
     setProses(true);
     setStatus("");
-    const { error } = await supabase().from("pengeluaran").insert({ tanggal: f.tanggal, kategori: f.kategori, jumlah: Math.round(f.jumlah), keterangan: f.keterangan.trim().slice(0, 120) || null });
+    const { error } = await (await db()).from("pengeluaran").insert({ tanggal: f.tanggal, kategori: f.kategori, jumlah: Math.round(f.jumlah), keterangan: f.keterangan.trim().slice(0, 120) || null });
     setProses(false);
     if (error) return setStatus(pesanGalat(error));
     setStatus("Tersimpan");
@@ -54,7 +54,7 @@ export default function HalamanPengeluaran() {
 
   const hapus = async (id: string) => {
     if (!confirm("Hapus catatan pengeluaran ini?")) return;
-    const { error } = await supabase().from("pengeluaran").delete().eq("id", id);
+    const { error } = await (await db()).from("pengeluaran").delete().eq("id", id);
     if (error) return setStatus(pesanGalat(error, "Gagal menghapus"));
     muat();
   };

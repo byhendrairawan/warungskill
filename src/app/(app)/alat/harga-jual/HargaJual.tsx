@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { rupiah } from "@/lib/hitung";
 import { hargaOjol, hargaPaket, hargaReseller, untungDiOjol } from "@/lib/harga";
 import type { Menu } from "@/lib/menu";
@@ -67,7 +67,7 @@ export default function HargaJual() {
 
   useEffect(() => {
     if (!user) return;
-    supabase().from("menu").select("*").order("urutan").order("created_at").then(({ data }) => setMenu((data as Menu[]) ?? []));
+    db().then((sb) => sb.from("menu").select("*").order("urutan").order("created_at")).then(({ data }) => setMenu((data as Menu[]) ?? []));
   }, [user]);
 
   const untung = jual - hpp;
@@ -108,7 +108,7 @@ export default function HargaJual() {
       <section className="kartu space-y-3 p-4">
         <div>
           <label className="label">Nama menu</label>
-          <input className="input" value={nama} placeholder="mis. Risol mayo" onChange={(e) => setNama(e.target.value)} />
+          <input aria-label="Nama menu" className="input" value={nama} placeholder="mis. Risol mayo" onChange={(e) => setNama(e.target.value)} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Angka label="Modal (HPP) per porsi" nilai={hpp} ubah={setHpp} />

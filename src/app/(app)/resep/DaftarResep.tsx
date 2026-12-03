@@ -83,7 +83,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
   return (
     <main>
       <Header judul="Resep siap jual" />
-      <div className="sticky top-14 z-20 -mx-4 bg-krem/95 px-4 pb-2 backdrop-blur">
+      <div className="sticky top-[max(56px,calc(env(safe-area-inset-top)+52px))] z-20 -mx-4 bg-krem/90 px-4 pb-2 backdrop-blur-md">
         <label className="relative block">
           <span className="sr-only">Cari resep</span>
           <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tinta/55" />
@@ -105,7 +105,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
         <div className="gulir-x -mx-4 mt-1.5 flex items-center gap-2 overflow-x-auto px-4 pb-1">
           <Globe size={16} className="shrink-0 text-tinta/55" aria-hidden />
           {["semua", ...NEGARA].map((n) => (
-            <button key={n} aria-pressed={asal === n} className={`chip min-h-9 text-xs ${asal === n ? "chip-aktif" : ""}`} onClick={() => setAsal(n)}>
+            <button key={n} aria-pressed={asal === n} className={`chip text-xs ${asal === n ? "chip-aktif" : ""}`} onClick={() => setAsal(n)}>
               {n === "semua" ? "Semua negara" : n}
             </button>
           ))}
@@ -113,7 +113,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
         <div className="gulir-x -mx-4 mt-1.5 flex items-center gap-2 overflow-x-auto px-4 pb-1">
           <SlidersHorizontal size={16} className="shrink-0 text-tinta/55" aria-hidden />
           {FILTER.map(({ k, t }) => (
-            <button key={k} aria-pressed={f.has(k)} className={`chip min-h-9 text-xs ${f.has(k) ? "bg-brand-100 text-brand-700" : ""}`} onClick={() => toggle(k)}>
+            <button key={k} aria-pressed={f.has(k)} className={`chip text-xs ${f.has(k) ? "bg-brand-100 text-brand-700" : ""}`} onClick={() => toggle(k)}>
               {f.has(k) && <Check size={14} strokeWidth={3} />}{t}
             </button>
           ))}
@@ -121,7 +121,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
       </div>
       <div className="mt-2 flex items-center justify-between text-sm">
         <p className="text-tinta/70" aria-live="polite"><b className="text-tinta">{hasil.length}</b> resep</p>
-        {adaFilter && <button onClick={reset} className="min-h-9 font-semibold text-brand-700">Hapus filter</button>}
+        {adaFilter && <button onClick={reset} className="min-h-11 rounded-full px-2 font-bold text-brand-700 active:bg-brand-50">Hapus filter</button>}
       </div>
       <h2 className="sr-only">Daftar resep</h2>
       <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5">

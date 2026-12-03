@@ -23,7 +23,7 @@ export function FotoResep({ r, className = "", besar, prioritas }: { r: ResepKar
     // Daftar & kartu memakai foto mini 320px (dibuat otomatis saat build), detail memakai foto asli.
     const src = besar ? asli : asli.replace("/resep/", "/resep/kecil/");
     const cepat = besar || prioritas;
-    return <img src={src} alt={besar ? r.nama : ""} loading={cepat ? "eager" : "lazy"} fetchPriority={cepat ? "high" : "auto"} decoding="async" width={besar ? 1024 : 160} height={besar ? 768 : 160} className={`object-cover ${className}`} />;
+    return <img src={src} alt={besar ? r.nama : ""} loading={cepat ? "eager" : "lazy"} fetchPriority={cepat ? "high" : "auto"} decoding="async" width={besar ? 1024 : 160} height={besar ? 768 : 160} className={`bg-kertas object-cover ${className}`} />;
   }
   const Ikon = IKON_KATEGORI[r.kategori];
   return (
@@ -86,7 +86,7 @@ export function PerluMasuk({
       <Link href={`/masuk?lanjut=${lanjut}`} className="tombol mt-5 w-full">Daftar gratis</Link>
       <p className="mt-3 text-center text-sm text-tinta/70">
         Sudah punya akun?{" "}
-        <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="font-semibold text-brand-700 underline-offset-2 hover:underline">Masuk</Link>
+        <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="inline-flex min-h-11 items-center px-1 font-bold text-brand-700 underline-offset-2 hover:underline">Masuk</Link>
       </p>
     </div>
   );
@@ -94,11 +94,23 @@ export function PerluMasuk({
 
 export function Memuat() {
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" role="status" aria-label="Memuat">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="h-20 animate-pulse rounded-2xl bg-kertas" />
+        <div key={i} className="kilau h-20 rounded-2xl" style={{ animationDelay: `${i * 120}ms` }} />
       ))}
     </div>
+  );
+}
+
+/** Foto menu jualan; bila belum ada foto, tampilkan emoji pilihan pemilik atau huruf depan nama menu */
+export function FotoMenu({ m, besar }: { m: { nama: string; foto_url: string | null; emoji: string | null }; besar?: boolean }) {
+  const uk = besar ? "size-16 rounded-[18px] text-2xl" : "size-12 rounded-2xl text-lg";
+  if (m.foto_url) return <img src={m.foto_url} alt="" loading="lazy" decoding="async" className={`${uk} shrink-0 bg-kertas object-cover`} />;
+  const emoji = m.emoji && m.emoji !== "🍽️" ? m.emoji : null;
+  return (
+    <span aria-hidden className={`${uk} grid shrink-0 place-items-center bg-gradient-to-br from-brand-100 to-brand-200 font-extrabold text-brand-700`}>
+      {emoji ?? (m.nama.trim()[0] || "?").toUpperCase()}
+    </span>
   );
 }
 

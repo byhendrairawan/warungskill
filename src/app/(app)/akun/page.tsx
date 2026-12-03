@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { PerluMasuk } from "@/components/ui";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { Tags, Store, Heart, LogOut, UserCircle2 } from "lucide-react";
 
 export default function Akun() {
@@ -46,7 +46,7 @@ export default function Akun() {
         <Link href="/harga-bahan" className="flex items-center gap-3 p-4"><Tags size={20} />Harga bahan di kotaku</Link>
         <Link href="/favorit" className="flex items-center gap-3 p-4"><Heart size={20} />Resep favorit</Link>
         <Link href="/toko-saya" className="flex items-center gap-3 p-4"><Store size={20} />Toko online</Link>
-        <button onClick={async () => { await supabase().auth.signOut(); router.push("/"); }} className="flex w-full items-center gap-3 p-4 text-cabai-500"><LogOut size={20} />Keluar</button>
+        <button onClick={async () => { await (await db()).auth.signOut(); router.push("/"); }} className="flex w-full items-center gap-3 p-4 text-cabai-500"><LogOut size={20} />Keluar</button>
       </div>
     </main>
   );

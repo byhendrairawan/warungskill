@@ -6,7 +6,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import type { Resep } from "@/data/kategori";
 import { balikModal, hitungResep, rupiah, angka } from "@/lib/hitung";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { Share2, Store } from "lucide-react";
 
 export default function RencanaJualan({ r }: { r: Resep }) {
@@ -42,7 +42,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
   const jadikanMenu = async () => {
     if (!user) return router.push("/masuk");
     setSimpan("proses");
-    const { error } = await supabase().from("menu").insert({ nama: r.nama, harga: hargaJual, modal: Math.round(h.hppPerPorsi), emoji: r.emoji, deskripsi: r.deskripsi });
+    const { error } = await (await db()).from("menu").insert({ nama: r.nama, harga: hargaJual, modal: Math.round(h.hppPerPorsi), emoji: r.emoji, deskripsi: r.deskripsi });
     if (error) {
       setSimpan("");
       return alert(pesanGalat(error, "Gagal menambah menu"));
@@ -69,7 +69,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
         </div>
         <div className="border-t border-dashed border-tinta/25 pt-3 pb-1">
           <label className="label">Harga jual per {r.satuan}</label>
-          <input type="number" inputMode="numeric" className="input" value={hargaJual || ""} onChange={(e) => setHargaJual(Number(e.target.value))} />
+          <input aria-label={`Harga jual per ${r.satuan}`} type="number" inputMode="numeric" className="input" value={hargaJual || ""} onChange={(e) => setHargaJual(Number(e.target.value))} />
           <p className="mt-1 text-xs text-tinta/70">Harga pasaran {rupiah(r.hargaPasar[0])} sampai {rupiah(r.hargaPasar[1])}. HPP {rupiah(h.hppPerPorsi)}.</p>
         </div>
       </section>

@@ -1,7 +1,8 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { adaSesi, db, saatSiap } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import type { HargaOverride } from "@/lib/hitung";
 
@@ -51,13 +52,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [siap, setSiap] = useState(false);
 
   const muat = useCallback(async (u: User | null) => {
-    const sb = supabase();
     if (!u) {
       setProfil(null);
       setHargaState(bacaLS(LS_HARGA, {}));
       setSiap(true);
       return;
     }
+    const sb = await db();
     const [{ data: p }, { data: h }] = await Promise.all([
       sb.from("profiles").select("*").eq("id", u.id).maybeSingle(),
       sb.from("harga_bahan").select("bahan_key,isi_beli,harga_beli"),
@@ -74,19 +75,44 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const sb = supabase();
-    sb.auth.getUser().then(({ data }) => {
-      setUser(data.user);
-      muat(data.user);
-    });
-    const { data: sub } = sb.auth.onAuthStateChange((evt, session) => {
-      if (evt === "SIGNED_IN" || evt === "SIGNED_OUT" || evt === "USER_UPDATED") {
-        const u = session?.user ?? null;
-        setUser(u);
-        muat(u);
-      }
-    });
-    return () => sub.subscription.unsubscribe();
+    let batal = false;
+    let lepas: (() => void) | undefined;
+    const pasang = (sb: SupabaseClient) => {
+      const { data: sub } = sb.auth.onAuthStateChange((evt, session) => {
+        if (evt === "SIGNED_IN" || evt === "SIGNED_OUT" || evt === "USER_UPDATED") {
+          const u = session?.user ?? null;
+          setUser(u);
+          muat(u);
+        }
+      });
+      lepas = () => sub.subscription.unsubscribe();
+    };
+    if (adaSesi()) {
+      db()
+        .then((sb) => {
+          if (batal) return null;
+          pasang(sb);
+          return sb.auth.getUser();
+        })
+        .then((r) => {
+          if (batal || !r) return;
+          setUser(r.data.user);
+          muat(r.data.user);
+        })
+        .catch(() => {
+          if (!batal) muat(null);
+        });
+    } else {
+      // Tamu: tidak perlu memuat Supabase. Bila nanti dimuat (mis. di halaman Masuk), langsung pantau sesinya.
+      muat(null);
+      lepas = saatSiap((sb) => {
+        if (!batal) pasang(sb);
+      });
+    }
+    return () => {
+      batal = true;
+      lepas?.();
+    };
   }, [muat]);
 
   const simpanProfil = async (p: Partial<Profil>) => {
@@ -98,7 +124,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const lama = profil;
     const baru = { ...(profil ?? {}), ...p, id: user.id } as Profil;
     setProfil(baru);
-    const { error } = await supabase().from("profiles").upsert(baru);
+    const { error } = await (await db()).from("profiles").upsert(baru);
     if (error) {
       setProfil(lama);
       return pesanGalat(error);
@@ -110,7 +136,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const ov = { ...harga, [key]: { isiBeli, hargaBeli } };
     setHargaState(ov);
     if (user) {
-      await supabase().from("harga_bahan").upsert({ user_id: user.id, bahan_key: key, isi_beli: isiBeli, harga_beli: hargaBeli });
+      await (await db()).from("harga_bahan").upsert({ user_id: user.id, bahan_key: key, isi_beli: isiBeli, harga_beli: hargaBeli });
     } else tulisLS(LS_HARGA, ov);
   };
 
@@ -118,7 +144,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const ov = { ...harga };
     delete ov[key];
     setHargaState(ov);
-    if (user) await supabase().from("harga_bahan").delete().eq("bahan_key", key);
+    if (user) await (await db()).from("harga_bahan").delete().eq("bahan_key", key);
     else tulisLS(LS_HARGA, ov);
   };
 
