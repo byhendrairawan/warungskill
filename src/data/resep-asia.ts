@@ -4,7 +4,7 @@ import { buat } from "./resep-util";
 export const RESEP_ASIA = buat([
   // ===== Thailand =====
   {
-    slug: "ketan-mangga", nama: "Ketan Mangga (Mango Sticky Rice)", kategori: "jajanan-dunia", emoji: "🥭", asal: "Thailand",
+    slug: "ketan-mangga", nama: "Ketan Mangga (Mango Sticky Rice)", kategori: "dessert", emoji: "🥭", asal: "Thailand",
     deskripsi: "Ketan pulen bersantan manis dengan potongan mangga harum manis dan saus santan gurih. Dessert Thailand paling terkenal.",
     kesulitan: "Mudah", durasiMenit: 90, hasil: 10, satuan: "box", hargaJual: 20000, hargaPasar: [18000, 30000], gasPerMasak: 3000,
     bahan: [["beras-ketan", 500], ["santan", 455], ["gula-pasir", 150], ["garam", 8], ["maizena", 15], ["mangga", 1500], ["wijen", 15], ["pasta-pandan", 2]],
@@ -19,7 +19,7 @@ export const RESEP_ASIA = buat([
     tips: ["Pakai mangga harum manis atau arumanis yang benar-benar matang.", "Ketan bisa diberi warna pandan atau bunga telang untuk varian."],
   },
   {
-    slug: "roll-ketan-mangga", nama: "Roll Ketan Mangga", kategori: "jajanan-dunia", emoji: "🍣", asal: "Thailand",
+    slug: "roll-ketan-mangga", nama: "Roll Ketan Mangga", kategori: "dessert", emoji: "🍣", asal: "Thailand",
     deskripsi: "Ketan santan digulung seperti sushi dengan isian mangga, dipotong-potong dan disiram saus santan.",
     kesulitan: "Sedang", durasiMenit: 100, hasil: 10, satuan: "box", hargaJual: 22000, hargaPasar: [18000, 30000], gasPerMasak: 3000,
     bahan: [["beras-ketan", 500], ["santan", 455], ["gula-pasir", 150], ["garam", 8], ["maizena", 15], ["mangga", 1200], ["pasta-pandan", 3], ["wijen", 15]],
@@ -34,7 +34,7 @@ export const RESEP_ASIA = buat([
     tips: ["Basahi pisau tiap memotong supaya rapi.", "Tampilan sushi membuatnya bisa dijual lebih mahal."],
   },
   {
-    slug: "cheesecake-ketan-mangga", nama: "Cheesecake Ketan Mangga", kategori: "jajanan-dunia", emoji: "🍰", asal: "Thailand",
+    slug: "cheesecake-ketan-mangga", nama: "Cheesecake Ketan Mangga", kategori: "dessert", emoji: "🍰", asal: "Thailand",
     deskripsi: "Cup dessert berlapis ketan santan, cheesecake lembut dan mangga segar. Perpaduan Thailand dan kafe.",
     kesulitan: "Sedang", durasiMenit: 90, hasil: 12, satuan: "cup", hargaJual: 22000, hargaPasar: [18000, 30000], gasPerMasak: 2500,
     bahan: [["beras-ketan", 250], ["santan", 260], ["gula-pasir", 120], ["garam", 5], ["cream-cheese", 250], ["whip-bubuk", 75], ["susu-cair", 200], ["mangga", 800]],
@@ -49,7 +49,7 @@ export const RESEP_ASIA = buat([
     tips: ["Jual dingin, tahan 2 hari di kulkas.", "Cup bening memperlihatkan lapisannya."],
   },
   {
-    slug: "mochi-ketan-mangga", nama: "Mochi Mangga Santan", kategori: "jajanan-dunia", emoji: "🍡", asal: "Thailand",
+    slug: "mochi-ketan-mangga", nama: "Mochi Mangga Santan", kategori: "kue-manis", emoji: "🍡", asal: "Thailand",
     deskripsi: "Mochi kenyal isi potongan mangga dan krim santan. Rasa ketan mangga dalam satu gigitan.",
     kesulitan: "Sedang", durasiMenit: 70, hasil: 20, satuan: "pcs", hargaJual: 6000, hargaPasar: [5000, 9000], gasPerMasak: 2500,
     bahan: [["tepung-ketan", 250], ["gula-pasir", 80], ["santan", 195], ["maizena", 80], ["mangga", 600], ["whip-bubuk", 40], ["susu-cair", 80]],
@@ -64,7 +64,7 @@ export const RESEP_ASIA = buat([
     tips: ["Simpan di kulkas, habiskan dalam 2 hari.", "Jual box isi 5."],
   },
   {
-    slug: "thai-tea-boba", nama: "Es Teh Thailand Boba", kategori: "minuman-dunia", emoji: "🧋", asal: "Thailand",
+    slug: "thai-tea-boba", nama: "Es Teh Thailand Boba", kategori: "minuman", emoji: "🧋", asal: "Thailand",
     deskripsi: "Thai tea susu oranye dengan boba gula aren kenyal. Dua favorit dalam satu cup.",
     kesulitan: "Mudah", durasiMenit: 50, hasil: 12, satuan: "cup", hargaJual: 13000, hargaPasar: [10000, 20000], gasPerMasak: 2000,
     bahan: [["teh-thai", 120], ["gula-pasir", 200], ["skm", 200], ["susu-cair", 600], ["boba", 300], ["gula-merah", 100], ["es-batu", 2400]],
@@ -78,7 +78,7 @@ export const RESEP_ASIA = buat([
     tips: ["Boba paling kenyal dalam 4 jam setelah dimasak.", "Tawarkan size jumbo dengan selisih Rp3.000."],
   },
   {
-    slug: "es-krim-thai-tea", nama: "Es Krim Teh Thailand", kategori: "jajanan-dunia", emoji: "🍨", asal: "Thailand",
+    slug: "es-krim-thai-tea", nama: "Es Krim Teh Thailand", kategori: "dessert", emoji: "🍨", asal: "Thailand",
     deskripsi: "Es krim rumahan rasa Thai tea yang creamy, oranye cerah. Dijual per cup.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 15, satuan: "cup", hargaJual: 8000, hargaPasar: [6000, 12000], gasPerMasak: 1000,
     bahan: [["teh-thai", 50], ["susu-cair", 600], ["skm", 150], ["whip-bubuk", 75], ["gula-pasir", 50], ["sp", 10]],
@@ -93,7 +93,7 @@ export const RESEP_ASIA = buat([
     tips: ["Topping boba atau crumble biskuit menaikkan harga.", "Bawa dengan cooler box."],
   },
   {
-    slug: "roti-bakar-pandan-kastard", nama: "Roti Bakar Pandan Kastard", kategori: "jajanan-dunia", emoji: "🍞", asal: "Thailand",
+    slug: "roti-bakar-pandan-kastard", nama: "Roti Bakar Pandan Kastard", kategori: "roti", emoji: "🍞", asal: "Thailand",
     deskripsi: "Roti bakar dengan saus kastard pandan hijau (sangkaya) untuk dicocol. Lembut, harum, manis legit.",
     kesulitan: "Mudah", durasiMenit: 35, hasil: 8, satuan: "porsi", hargaJual: 15000, hargaPasar: [12000, 20000], gasPerMasak: 2000,
     bahan: [["roti-tawar", 12], ["margarin", 80], ["santan", 195], ["susu-cair", 150], ["telur", 3], ["gula-pasir", 100], ["maizena", 20], ["pasta-pandan", 4], ["garam", 2]],
@@ -108,7 +108,7 @@ export const RESEP_ASIA = buat([
     tips: ["Saring kastard supaya halus.", "Kastard tahan 3 hari di kulkas."],
   },
   {
-    slug: "roti-bakar-pandan-keju", nama: "Roti Bakar Pandan Keju", kategori: "jajanan-dunia", emoji: "🧀", asal: "Thailand",
+    slug: "roti-bakar-pandan-keju", nama: "Roti Bakar Pandan Keju", kategori: "roti", emoji: "🧀", asal: "Thailand",
     deskripsi: "Roti bakar diolesi kastard pandan dan parutan keju melimpah. Manis-gurih khas jajanan malam Bangkok.",
     kesulitan: "Mudah", durasiMenit: 35, hasil: 8, satuan: "porsi", hargaJual: 17000, hargaPasar: [14000, 22000], gasPerMasak: 2000,
     bahan: [["roti-tawar", 12], ["margarin", 80], ["santan", 130], ["susu-cair", 150], ["telur", 3], ["gula-pasir", 90], ["maizena", 20], ["pasta-pandan", 4], ["keju", 165], ["skm", 60]],
@@ -123,7 +123,7 @@ export const RESEP_ASIA = buat([
     tips: ["Bisa juga pakai roti tebal bandung.", "Varian: pandan + cokelat."],
   },
   {
-    slug: "roti-bakar-selai-kelapa", nama: "Roti Bakar Selai Kelapa (Kaya)", kategori: "jajanan-dunia", emoji: "🥪", asal: "Malaysia, Singapura & Thailand",
+    slug: "roti-bakar-selai-kelapa", nama: "Roti Bakar Selai Kelapa (Kaya)", kategori: "roti", emoji: "🥪", asal: "Malaysia, Singapura & Thailand",
     deskripsi: "Roti panggang renyah dengan selai kaya (telur, santan, gula aren, pandan) dan irisan mentega. Sarapan khas kopitiam.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 8, satuan: "porsi", hargaJual: 15000, hargaPasar: [12000, 22000], gasPerMasak: 3000,
     bahan: [["roti-tawar", 12], ["telur", 4], ["santan", 260], ["gula-merah", 100], ["gula-pasir", 80], ["pasta-pandan", 2], ["butter", 80], ["garam", 2]],
@@ -138,7 +138,7 @@ export const RESEP_ASIA = buat([
     tips: ["Jual paket dengan telur setengah matang dan kopi susu ala kopitiam.", "Selai kaya tahan 1 minggu di kulkas, bisa dijual per toples."],
   },
   {
-    slug: "sate-babi-bakar-thailand", nama: "Sate Babi Bakar Thailand (Moo Ping)", kategori: "jajanan-dunia", emoji: "🍢", asal: "Thailand", nonHalal: true,
+    slug: "sate-babi-bakar-thailand", nama: "Sate Babi Bakar Thailand (Moo Ping)", kategori: "jajanan-gurih", emoji: "🍢", asal: "Thailand", nonHalal: true,
     deskripsi: "NON-HALAL. Sate daging babi bumbu bawang putih, ketumbar dan santan, dibakar hingga karamel. Jajanan sarapan Bangkok.",
     kesulitan: "Sedang", durasiMenit: 120, hasil: 30, satuan: "tusuk", hargaJual: 7000, hargaPasar: [6000, 10000], gasPerMasak: 5000,
     bahan: [["daging-babi", 1000], ["bawang-putih", 50], ["ketumbar", 10], ["merica", 5], ["gula-merah", 80], ["kecap-ikan", 40], ["kecap-asin", 30], ["saus-tiram", 30], ["santan", 130]],
@@ -153,7 +153,7 @@ export const RESEP_ASIA = buat([
     tips: ["Tandai jelas 'NON-HALAL' di lapak dan menu online.", "Gunakan alat masak terpisah dari menu halal."],
   },
   {
-    slug: "sate-babi-keju", nama: "Sate Babi Keju", kategori: "jajanan-dunia", emoji: "🧀", asal: "Thailand", nonHalal: true,
+    slug: "sate-babi-keju", nama: "Sate Babi Keju", kategori: "jajanan-gurih", emoji: "🧀", asal: "Thailand", nonHalal: true,
     deskripsi: "NON-HALAL. Sate babi bakar bumbu Thailand dengan lelehan saus keju di atasnya. Varian street food kekinian.",
     kesulitan: "Sedang", durasiMenit: 120, hasil: 30, satuan: "tusuk", hargaJual: 9000, hargaPasar: [8000, 12000], gasPerMasak: 5000,
     bahan: [["daging-babi", 1000], ["bawang-putih", 50], ["ketumbar", 10], ["merica", 5], ["gula-merah", 80], ["kecap-ikan", 40], ["kecap-asin", 30], ["santan", 130], ["keju", 165], ["mozzarella", 150], ["susu-cair", 150]],
@@ -184,7 +184,7 @@ export const RESEP_ASIA = buat([
     tips: ["Rebus sebentar ayam dengan bumbu dulu supaya bakar lebih cepat.", "Varian: nasi ketan untuk gaya Isan asli."],
   },
   {
-    slug: "sosis-ketan-pedas-thailand", nama: "Sosis Ketan Pedas Thailand", kategori: "jajanan-dunia", emoji: "🌭", asal: "Thailand",
+    slug: "sosis-ketan-pedas-thailand", nama: "Sosis Ketan Pedas Thailand", kategori: "jajanan-gurih", emoji: "🌭", asal: "Thailand",
     deskripsi: "Sosis bulat ala Isan dari ayam dan nasi yang sedikit asam, digoreng/bakar, disantap dengan cabai, jahe dan kol. Versi halal pakai ayam.",
     kesulitan: "Sedang", durasiMenit: 120, hasil: 30, satuan: "tusuk", hargaJual: 5000, hargaPasar: [4000, 7000], gasPerMasak: 4000,
     bahan: [["ayam-fillet", 700], ["beras", 200], ["bawang-putih", 60], ["garam", 15], ["merica", 5], ["kecap-ikan", 30], ["tapioka", 50], ["jahe", 50], ["cabai-rawit", 40], ["kol", 300], ["minyak", 200]],
@@ -200,7 +200,7 @@ export const RESEP_ASIA = buat([
     tips: ["Aslinya pakai babi, resep ini versi halal dengan ayam.", "Fermentasi semalam memberi rasa asam khas."],
   },
   {
-    slug: "sosis-rempah-thailand", nama: "Sosis Rempah Thailand", kategori: "jajanan-dunia", emoji: "🌭", asal: "Thailand",
+    slug: "sosis-rempah-thailand", nama: "Sosis Rempah Thailand", kategori: "jajanan-gurih", emoji: "🌭", asal: "Thailand",
     deskripsi: "Sosis bakar khas Chiang Mai yang wangi serai, daun jeruk dan kunyit. Versi halal pakai ayam.",
     kesulitan: "Sedang", durasiMenit: 100, hasil: 25, satuan: "tusuk", hargaJual: 6000, hargaPasar: [5000, 8000], gasPerMasak: 4000,
     bahan: [["ayam-fillet", 700], ["serai", 3], ["daun-jeruk", 5], ["kunyit", 20], ["bawang-merah", 50], ["bawang-putih", 40], ["cabai-merah", 40], ["kecap-ikan", 30], ["garam", 10], ["tapioka", 60], ["minyak", 100]],
@@ -215,7 +215,7 @@ export const RESEP_ASIA = buat([
     tips: ["Aslinya pakai babi, resep ini versi halal dengan ayam.", "Jual dengan nasi ketan untuk paket makan."],
   },
   {
-    slug: "salad-pepaya-pedas", nama: "Salad Pepaya Pedas (Som Tam)", kategori: "jajanan-dunia", emoji: "🥗", asal: "Thailand",
+    slug: "salad-pepaya-pedas", nama: "Salad Pepaya Pedas (Som Tam)", kategori: "rujak-salad", emoji: "🥗", asal: "Thailand",
     deskripsi: "Pepaya muda serut diulek dengan cabai, jeruk nipis, kecap ikan, tomat dan kacang. Segar, pedas, asam.",
     kesulitan: "Mudah", durasiMenit: 30, hasil: 8, satuan: "cup", hargaJual: 13000, hargaPasar: [10000, 18000], gasPerMasak: 0,
     bahan: [["pepaya-muda", 1000], ["wortel", 150], ["kacang-panjang", 150], ["tomat", 200], ["cabai-rawit", 30], ["bawang-putih", 20], ["kecap-ikan", 60], ["jeruk-nipis", 6], ["gula-merah", 80], ["ebi", 30], ["kacang-tanah", 80]],
@@ -230,7 +230,7 @@ export const RESEP_ASIA = buat([
     tips: ["Ulek per pesanan supaya tetap renyah.", "Sediakan level pedas 1–5."],
   },
   {
-    slug: "salad-mangga-muda", nama: "Salad Mangga Muda", kategori: "jajanan-dunia", emoji: "🥭", asal: "Thailand",
+    slug: "salad-mangga-muda", nama: "Salad Mangga Muda", kategori: "rujak-salad", emoji: "🥭", asal: "Thailand",
     deskripsi: "Mangga muda serut dengan bawang merah, cabai, kecap ikan dan kacang sangrai. Asam pedas menyegarkan.",
     kesulitan: "Mudah", durasiMenit: 25, hasil: 8, satuan: "cup", hargaJual: 13000, hargaPasar: [10000, 18000], gasPerMasak: 0,
     bahan: [["mangga-muda", 1000], ["bawang-merah", 60], ["cabai-rawit", 25], ["kecap-ikan", 50], ["gula-pasir", 60], ["jeruk-nipis", 3], ["kacang-tanah", 80], ["ebi", 20], ["seledri", 20]],
@@ -244,7 +244,7 @@ export const RESEP_ASIA = buat([
     tips: ["Mangga muda yang keras dan asam paling cocok.", "Bisa ditambah udang rebus untuk versi premium."],
   },
   {
-    slug: "salad-jagung-keju-pedas", nama: "Salad Jagung Keju Pedas", kategori: "jajanan-dunia", emoji: "🌽", asal: "Thailand",
+    slug: "salad-jagung-keju-pedas", nama: "Salad Jagung Keju Pedas", kategori: "rujak-salad", emoji: "🌽", asal: "Thailand",
     deskripsi: "Jagung manis diulek dengan cabai, jeruk nipis dan kecap ikan, diberi lelehan keju (tam khao pod). Manis pedas gurih.",
     kesulitan: "Mudah", durasiMenit: 30, hasil: 8, satuan: "cup", hargaJual: 12000, hargaPasar: [10000, 15000], gasPerMasak: 1500,
     bahan: [["jagung-manis", 1000], ["tomat", 150], ["kacang-panjang", 100], ["cabai-rawit", 20], ["bawang-putih", 15], ["kecap-ikan", 40], ["jeruk-nipis", 4], ["gula-merah", 50], ["mayones", 60], ["keju", 120]],
@@ -275,7 +275,7 @@ export const RESEP_ASIA = buat([
     tips: ["Masak per 2 porsi supaya mi tidak lembek.", "Varian ayam untuk harga lebih terjangkau."],
   },
   {
-    slug: "mi-goreng-thailand-cup", nama: "Mi Goreng Thailand Cup", kategori: "jajanan-dunia", emoji: "🥡", asal: "Thailand",
+    slug: "mi-goreng-thailand-cup", nama: "Mi Goreng Thailand Cup", kategori: "makanan-berat", emoji: "🥡", asal: "Thailand",
     deskripsi: "Pad thai porsi kecil dalam cup kertas untuk camilan atau bazar. Harga lebih terjangkau, tetap autentik.",
     kesulitan: "Sedang", durasiMenit: 40, hasil: 10, satuan: "cup", hargaJual: 13000, hargaPasar: [10000, 18000], gasPerMasak: 3000,
     bahan: [["mi-beras", 400], ["tahu-putih", 3], ["telur", 5], ["tauge", 150], ["daun-bawang", 40], ["bawang-merah", 30], ["bawang-putih", 20], ["asam-jawa", 40], ["kecap-ikan", 60], ["gula-merah", 80], ["kacang-tanah", 80], ["jeruk-nipis", 3], ["minyak", 80]],
@@ -336,7 +336,7 @@ export const RESEP_ASIA = buat([
     tips: ["Sediakan pilihan kuah bening atau creamy.", "Ganti udang dengan ayam untuk harga lebih murah."],
   },
   {
-    slug: "sup-tomyum-udang-cup", nama: "Sup Pedas Asam Udang Cup (Tom Yum Goong)", kategori: "jajanan-dunia", emoji: "🍲", asal: "Thailand",
+    slug: "sup-tomyum-udang-cup", nama: "Sup Pedas Asam Udang Cup (Tom Yum Goong)", kategori: "makanan-berat", emoji: "🍲", asal: "Thailand",
     deskripsi: "Tom yum udang porsi cup, asam pedas segar dengan aroma serai dan daun jeruk. Cocok dijual hangat malam hari.",
     kesulitan: "Mudah", durasiMenit: 35, hasil: 8, satuan: "cup", hargaJual: 15000, hargaPasar: [12000, 20000], gasPerMasak: 2500,
     bahan: [["pasta-tomyum", 120], ["udang", 300], ["bakso-ikan", 200], ["serai", 2], ["daun-jeruk", 5], ["tomat", 150], ["cabai-rawit", 15], ["jeruk-nipis", 4], ["kecap-ikan", 30], ["susu-cair", 150]],
@@ -351,7 +351,7 @@ export const RESEP_ASIA = buat([
     tips: ["Jangan memasak udang terlalu lama supaya tidak alot.", "Jual paket dengan nasi putih."],
   },
   {
-    slug: "es-krim-sandwich-ketan-mangga", nama: "Es Krim Sandwich Ketan Mangga", kategori: "jajanan-dunia", emoji: "🥪", asal: "Thailand",
+    slug: "es-krim-sandwich-ketan-mangga", nama: "Es Krim Sandwich Ketan Mangga", kategori: "dessert", emoji: "🥪", asal: "Thailand",
     deskripsi: "Roti lembut diisi es krim santan, ketan manis dan mangga. Es krim roti ala Bangkok yang unik.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 12, satuan: "pcs", hargaJual: 12000, hargaPasar: [10000, 15000], gasPerMasak: 2000,
     bahan: [["roti-tawar", 12], ["beras-ketan", 200], ["santan", 260], ["susu-cair", 300], ["skm", 120], ["whip-bubuk", 75], ["gula-pasir", 80], ["mangga", 600], ["kacang-tanah", 60]],
@@ -368,7 +368,7 @@ export const RESEP_ASIA = buat([
 
   // ===== Vietnam =====
   {
-    slug: "roti-isi-vietnam-mini", nama: "Roti Isi Vietnam Mini (Banh Mi)", kategori: "jajanan-dunia", emoji: "🥖", asal: "Vietnam",
+    slug: "roti-isi-vietnam-mini", nama: "Roti Isi Vietnam Mini (Banh Mi)", kategori: "roti", emoji: "🥖", asal: "Vietnam",
     deskripsi: "Roti baguette renyah isi ayam panggang, acar wortel-timun, daun ketumbar/seledri dan mayo pedas.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 12, satuan: "pcs", hargaJual: 17000, hargaPasar: [15000, 25000], gasPerMasak: 2500,
     bahan: [["roti-baguette", 12], ["ayam-fillet", 600], ["bawang-putih", 20], ["kecap-ikan", 30], ["kecap-asin", 20], ["gula-pasir", 60], ["wortel", 200], ["timun", 200], ["cuka", 60], ["seledri", 30], ["cabai-rawit", 15], ["mayones", 120], ["saus-sambal", 60], ["minyak", 40]],
@@ -383,7 +383,7 @@ export const RESEP_ASIA = buat([
     tips: ["Roti harus renyah di luar, itulah ciri khas banh mi.", "Varian: telur dadar atau tuna."],
   },
   {
-    slug: "roti-isi-vietnam-keju", nama: "Roti Isi Vietnam Keju", kategori: "jajanan-dunia", emoji: "🧀", asal: "Vietnam",
+    slug: "roti-isi-vietnam-keju", nama: "Roti Isi Vietnam Keju", kategori: "roti", emoji: "🧀", asal: "Vietnam",
     deskripsi: "Banh mi isi ayam, acar, dan keju leleh yang dipanggang. Lebih creamy dan disukai anak muda.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 12, satuan: "pcs", hargaJual: 20000, hargaPasar: [18000, 28000], gasPerMasak: 3000,
     bahan: [["roti-baguette", 12], ["ayam-fillet", 500], ["bawang-putih", 20], ["kecap-ikan", 30], ["gula-pasir", 60], ["wortel", 200], ["timun", 200], ["cuka", 60], ["mayones", 120], ["mozzarella", 200], ["keju", 80], ["minyak", 40]],
@@ -428,7 +428,7 @@ export const RESEP_ASIA = buat([
     tips: ["Level pedas diatur dari jumlah minyak cabai.", "Kuah pisah untuk pesanan antar."],
   },
   {
-    slug: "salad-gulung-vietnam", nama: "Salad Gulung Vietnam (Goi Cuon)", kategori: "jajanan-dunia", emoji: "🥬", asal: "Vietnam",
+    slug: "salad-gulung-vietnam", nama: "Salad Gulung Vietnam (Goi Cuon)", kategori: "rujak-salad", emoji: "🥬", asal: "Vietnam",
     deskripsi: "Rice paper bening isi udang, bihun, selada, wortel dan kemangi dengan saus kacang. Segar, sehat, tanpa digoreng.",
     kesulitan: "Mudah", durasiMenit: 45, hasil: 20, satuan: "pcs", hargaJual: 7000, hargaPasar: [6000, 10000], gasPerMasak: 1500,
     bahan: [["rice-paper", 20], ["udang", 250], ["bihun", 150], ["selada", 150], ["wortel", 150], ["timun", 150], ["kemangi", 40], ["kacang-tanah", 150], ["kecap-manis", 30], ["saus-tiram", 20], ["gula-merah", 30], ["bawang-putih", 10]],
@@ -443,7 +443,7 @@ export const RESEP_ASIA = buat([
     tips: ["Tutup dengan kain lembap supaya tidak kering.", "Jual 4 pcs per mika dengan saus kacang."],
   },
   {
-    slug: "lumpia-goreng-vietnam-mini", nama: "Lumpia Goreng Vietnam Mini (Cha Gio)", kategori: "jajanan-dunia", emoji: "🥢", asal: "Vietnam",
+    slug: "lumpia-goreng-vietnam-mini", nama: "Lumpia Goreng Vietnam Mini (Cha Gio)", kategori: "jajanan-gurih", emoji: "🥢", asal: "Vietnam",
     deskripsi: "Lumpia mini renyah isi ayam cincang, bihun dan wortel, dicocol saus kecap ikan manis asam.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 40, satuan: "pcs", hargaJual: 2500, hargaPasar: [2000, 3500], gasPerMasak: 3000,
     bahan: [["kulit-lumpia", 40], ["ayam-fillet", 400], ["bihun", 80], ["wortel", 150], ["bawang-merah", 30], ["bawang-putih", 20], ["telur", 1], ["kecap-ikan", 50], ["merica", 3], ["gula-pasir", 40], ["jeruk-nipis", 3], ["cabai-rawit", 10], ["minyak", 400]],
@@ -458,7 +458,7 @@ export const RESEP_ASIA = buat([
     tips: ["Bekukan mentah untuk dijual frozen.", "Jual 5 pcs per mika + saus."],
   },
   {
-    slug: "pancake-renyah-vietnam-mini", nama: "Pancake Renyah Vietnam Mini (Banh Khot)", kategori: "jajanan-dunia", emoji: "🥞", asal: "Vietnam",
+    slug: "pancake-renyah-vietnam-mini", nama: "Pancake Renyah Vietnam Mini (Banh Khot)", kategori: "jajanan-gurih", emoji: "🥞", asal: "Vietnam",
     deskripsi: "Pancake tepung beras santan kunyit yang renyah di luar lembut di dalam, dengan udang di atasnya. Dimakan dengan selada.",
     kesulitan: "Sedang", durasiMenit: 50, hasil: 8, satuan: "porsi", hargaJual: 15000, hargaPasar: [12000, 20000], gasPerMasak: 3000,
     bahan: [["tepung-beras", 250], ["tapioka", 30], ["santan", 195], ["kunyit", 10], ["garam", 5], ["daun-bawang", 50], ["udang", 250], ["selada", 150], ["kecap-ikan", 40], ["gula-pasir", 40], ["jeruk-nipis", 3], ["minyak", 120]],
@@ -473,7 +473,7 @@ export const RESEP_ASIA = buat([
     tips: ["Minyak cukup banyak di cetakan supaya pinggirnya renyah.", "Bisa juga pakai cetakan takoyaki."],
   },
   {
-    slug: "bakpao-vietnam", nama: "Bakpao Vietnam (Banh Bao)", kategori: "jajanan-dunia", emoji: "🥟", asal: "Vietnam",
+    slug: "bakpao-vietnam", nama: "Bakpao Vietnam (Banh Bao)", kategori: "roti", emoji: "🥟", asal: "Vietnam",
     deskripsi: "Bakpao lembut isi ayam cincang, telur puyuh dan sosis. Lebih padat isinya dibanding bakpao biasa.",
     kesulitan: "Sedang", durasiMenit: 150, hasil: 16, satuan: "pcs", hargaJual: 7000, hargaPasar: [6000, 10000], gasPerMasak: 4000,
     bahan: [["terigu", 500], ["gula-pasir", 80], ["ragi", 8], ["baking-powder", 5], ["susu-cair", 250], ["margarin", 50], ["ayam-fillet", 400], ["bawang-bombay", 100], ["bawang-putih", 15], ["saus-tiram", 30], ["merica", 3], ["telur-puyuh", 16], ["sosis", 150]],
@@ -488,7 +488,7 @@ export const RESEP_ASIA = buat([
     tips: ["Jual frozen 5 pcs per pak.", "Jangan buka tutup kukusan saat proses supaya tidak kempis."],
   },
   {
-    slug: "es-kopi-susu-vietnam", nama: "Es Kopi Susu Vietnam (Ca Phe Sua Da)", kategori: "minuman-dunia", emoji: "☕", asal: "Vietnam",
+    slug: "es-kopi-susu-vietnam", nama: "Es Kopi Susu Vietnam (Ca Phe Sua Da)", kategori: "minuman", emoji: "☕", asal: "Vietnam",
     deskripsi: "Kopi robusta pekat ditetes lewat filter phin di atas susu kental manis, lalu dituang ke es. Kuat dan manis.",
     kesulitan: "Mudah", durasiMenit: 20, hasil: 12, satuan: "cup", hargaJual: 13000, hargaPasar: [10000, 20000], gasPerMasak: 1000,
     bahan: [["kopi-bubuk", 240], ["skm", 370], ["es-batu", 2400]],
@@ -503,7 +503,7 @@ export const RESEP_ASIA = buat([
     tips: ["Gunakan robusta giling kasar untuk rasa khas Vietnam.", "Jual filter phin sebagai merchandise."],
   },
   {
-    slug: "kopi-telur-vietnam", nama: "Kopi Telur Vietnam (Ca Phe Trung)", kategori: "minuman-dunia", emoji: "🥚", asal: "Vietnam",
+    slug: "kopi-telur-vietnam", nama: "Kopi Telur Vietnam (Ca Phe Trung)", kategori: "minuman", emoji: "🥚", asal: "Vietnam",
     deskripsi: "Kopi pekat dengan krim kuning telur kocok yang lembut seperti tiramisu. Ikon kafe Hanoi.",
     kesulitan: "Sedang", durasiMenit: 30, hasil: 10, satuan: "cup", hargaJual: 18000, hargaPasar: [15000, 28000], gasPerMasak: 1000,
     bahan: [["kopi-bubuk", 150], ["telur", 6], ["skm", 200], ["gula-pasir", 60], ["vanili", 2], ["susu-cair", 300], ["es-batu", 1500]],
@@ -518,7 +518,7 @@ export const RESEP_ASIA = buat([
     tips: ["Pemanasan au bain-marie membuat telur aman dan tidak amis.", "Versi panas juga laris saat musim hujan."],
   },
   {
-    slug: "puding-tiga-warna-vietnam", nama: "Puding Tiga Warna Vietnam (Che Ba Mau)", kategori: "jajanan-dunia", emoji: "🍧", asal: "Vietnam",
+    slug: "puding-tiga-warna-vietnam", nama: "Puding Tiga Warna Vietnam (Che Ba Mau)", kategori: "dessert", emoji: "🍧", asal: "Vietnam",
     deskripsi: "Dessert berlapis kacang merah manis, kacang hijau, dan jelly pandan, disiram santan dan es serut.",
     kesulitan: "Sedang", durasiMenit: 100, hasil: 12, satuan: "cup", hargaJual: 13000, hargaPasar: [10000, 18000], gasPerMasak: 4000,
     bahan: [["kacang-merah", 200], ["kacang-hijau", 200], ["gula-pasir", 250], ["agar-agar", 7], ["pasta-pandan", 4], ["santan", 390], ["garam", 3], ["es-batu", 2000]],
@@ -534,7 +534,7 @@ export const RESEP_ASIA = buat([
     tips: ["Lapisan terlihat dari cup bening, itu daya tariknya.", "Pisahkan santan untuk delivery."],
   },
   {
-    slug: "puding-buah-thailand-vietnam", nama: "Puding Buah Thailand Vietnam (Che Thai)", kategori: "jajanan-dunia", emoji: "🍹", asal: "Vietnam & Thailand",
+    slug: "puding-buah-thailand-vietnam", nama: "Puding Buah Thailand Vietnam (Che Thai)", kategori: "dessert", emoji: "🍹", asal: "Vietnam & Thailand",
     deskripsi: "Campuran buah leci, nangka, alpukat dan jelly warna-warni dalam santan susu dingin. Segar dan mengenyangkan.",
     kesulitan: "Mudah", durasiMenit: 50, hasil: 12, satuan: "cup", hargaJual: 15000, hargaPasar: [12000, 20000], gasPerMasak: 2000,
     bahan: [["buah-kaleng", 565], ["nangka", 300], ["alpukat", 300], ["agar-agar", 7], ["sirup-merah", 60], ["pasta-pandan", 3], ["santan", 260], ["susu-cair", 500], ["skm", 120], ["gula-pasir", 100], ["es-batu", 2000]],
@@ -549,7 +549,7 @@ export const RESEP_ASIA = buat([
     tips: ["Sirup buah kaleng dipakai di kuah supaya tidak terbuang.", "Jual dalam cooler box."],
   },
   {
-    slug: "buah-kering-asin-vietnam", nama: "Buah Kering Asin Vietnam (O Mai)", kategori: "jajanan-dunia", emoji: "🍬", asal: "Vietnam",
+    slug: "buah-kering-asin-vietnam", nama: "Buah Kering Asin Vietnam (O Mai)", kategori: "rujak-salad", emoji: "🍬", asal: "Vietnam",
     deskripsi: "Manisan mangga muda asin-manis-pedas yang dijemur/dioven hingga kenyal. Camilan oleh-oleh khas Hanoi.",
     kesulitan: "Mudah", durasiMenit: 200, hasil: 10, satuan: "pak", hargaJual: 15000, hargaPasar: [12000, 25000], gasPerMasak: 5000,
     bahan: [["mangga-muda", 1500], ["gula-pasir", 400], ["garam", 30], ["cabai-bubuk", 10], ["jahe", 30], ["asam-jawa", 20]],
@@ -565,7 +565,7 @@ export const RESEP_ASIA = buat([
     tips: ["Varian: kedondong, jambu biji, atau belimbing.", "Tahan 1 bulan dalam wadah kedap udara."],
   },
   {
-    slug: "puding-karamel-vietnam", nama: "Puding Karamel Vietnam (Banh Flan)", kategori: "jajanan-dunia", emoji: "🍮", asal: "Vietnam",
+    slug: "puding-karamel-vietnam", nama: "Puding Karamel Vietnam (Banh Flan)", kategori: "dessert", emoji: "🍮", asal: "Vietnam",
     deskripsi: "Flan karamel kukus super lembut dengan siraman kopi dan es serut. Gaya flan kafe Saigon.",
     kesulitan: "Sedang", durasiMenit: 70, hasil: 12, satuan: "cup", hargaJual: 10000, hargaPasar: [8000, 15000], gasPerMasak: 3000,
     bahan: [["gula-pasir", 150], ["telur", 8], ["susu-cair", 500], ["skm", 200], ["vanili", 2], ["kopi-bubuk", 30], ["es-batu", 600]],
@@ -580,7 +580,7 @@ export const RESEP_ASIA = buat([
     tips: ["Api kecil supaya flan tidak berpori.", "Versi tanpa kopi untuk anak-anak."],
   },
   {
-    slug: "kerupuk-panggang-isi-vietnam", nama: "Kerupuk Panggang Isi Vietnam (Banh Trang Nuong)", kategori: "jajanan-dunia", emoji: "🍕", asal: "Vietnam",
+    slug: "kerupuk-panggang-isi-vietnam", nama: "Kerupuk Panggang Isi Vietnam (Banh Trang Nuong)", kategori: "jajanan-gurih", emoji: "🍕", asal: "Vietnam",
     deskripsi: "'Pizza Vietnam': rice paper dipanggang dengan telur puyuh, sosis, daun bawang, mayo dan saus sambal hingga renyah.",
     kesulitan: "Mudah", durasiMenit: 30, hasil: 15, satuan: "pcs", hargaJual: 10000, hargaPasar: [8000, 15000], gasPerMasak: 3000,
     bahan: [["rice-paper", 15], ["telur-puyuh", 30], ["sosis", 200], ["daun-bawang", 60], ["mayones", 100], ["saus-sambal", 60], ["keju", 80], ["ebi", 15], ["margarin", 30]],
@@ -597,7 +597,7 @@ export const RESEP_ASIA = buat([
 
   // ===== Filipina, Malaysia, Singapura =====
   {
-    slug: "pisang-goreng-gulung-filipina", nama: "Pisang Goreng Gulung Filipina (Turon)", kategori: "jajanan-dunia", emoji: "🍌", asal: "Filipina",
+    slug: "pisang-goreng-gulung-filipina", nama: "Pisang Goreng Gulung Filipina (Turon)", kategori: "kue-manis", emoji: "🍌", asal: "Filipina",
     deskripsi: "Pisang dan nangka digulung kulit lumpia, digoreng dengan gula hingga berlapis karamel renyah.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 20, satuan: "pcs", hargaJual: 5000, hargaPasar: [4000, 7000], gasPerMasak: 2000,
     bahan: [["pisang-raja", 10], ["nangka", 200], ["kulit-lumpia", 20], ["gula-merah", 200], ["gula-pasir", 50], ["minyak", 250]],
@@ -612,7 +612,7 @@ export const RESEP_ASIA = buat([
     tips: ["Pakai pisang raja/tanduk yang matang.", "Jual 3 pcs per wrap."],
   },
   {
-    slug: "pisang-goreng-gulung-keju", nama: "Pisang Goreng Gulung Keju", kategori: "jajanan-dunia", emoji: "🧀", asal: "Filipina",
+    slug: "pisang-goreng-gulung-keju", nama: "Pisang Goreng Gulung Keju", kategori: "kue-manis", emoji: "🧀", asal: "Filipina",
     deskripsi: "Turon isi pisang dan keju cheddar dengan lapisan karamel. Varian manis-gurih yang laris.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 20, satuan: "pcs", hargaJual: 6000, hargaPasar: [5000, 8000], gasPerMasak: 2000,
     bahan: [["pisang-raja", 10], ["keju", 165], ["kulit-lumpia", 20], ["gula-merah", 150], ["gula-pasir", 50], ["skm", 80], ["minyak", 250]],
@@ -627,7 +627,7 @@ export const RESEP_ASIA = buat([
     tips: ["Varian cokelat: ganti keju dengan cokelat batang.", "Jual hangat."],
   },
   {
-    slug: "telur-puyuh-goreng-filipina", nama: "Telur Puyuh Goreng Filipina (Kwek-Kwek)", kategori: "jajanan-dunia", emoji: "🟠", asal: "Filipina",
+    slug: "telur-puyuh-goreng-filipina", nama: "Telur Puyuh Goreng Filipina (Kwek-Kwek)", kategori: "jajanan-gurih", emoji: "🟠", asal: "Filipina",
     deskripsi: "Telur puyuh berbalut adonan oranye renyah, dicocol saus cuka pedas. Jajanan kaki lima khas Manila.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 10, satuan: "tusuk", hargaJual: 7500, hargaPasar: [6000, 10000], gasPerMasak: 2000,
     bahan: [["telur-puyuh", 50], ["terigu", 150], ["maizena", 30], ["kunyit", 15], ["cabai-bubuk", 5], ["garam", 5], ["kaldu-bubuk", 5], ["cuka", 80], ["bawang-merah", 30], ["bawang-putih", 15], ["cabai-rawit", 20], ["gula-pasir", 30], ["minyak", 250]],
@@ -643,7 +643,7 @@ export const RESEP_ASIA = buat([
     tips: ["Warna oranye dari kunyit + cabai bubuk, tanpa pewarna buatan.", "Bisa juga pakai telur ayam (tokneneng)."],
   },
   {
-    slug: "bola-ikan-saus-pedas-manis", nama: "Bola-Bola Ikan Saus Pedas Manis", kategori: "jajanan-dunia", emoji: "🍡", asal: "Filipina",
+    slug: "bola-ikan-saus-pedas-manis", nama: "Bola-Bola Ikan Saus Pedas Manis", kategori: "jajanan-gurih", emoji: "🍡", asal: "Filipina",
     deskripsi: "Bakso ikan goreng tusuk dengan saus pedas manis kental, jajanan 'fishball' di gerobak Filipina.",
     kesulitan: "Mudah", durasiMenit: 30, hasil: 12, satuan: "tusuk", hargaJual: 6000, hargaPasar: [5000, 8000], gasPerMasak: 2000,
     bahan: [["bakso-ikan", 500], ["saus-sambal", 120], ["saus-tomat", 80], ["gula-merah", 50], ["kecap-manis", 30], ["bawang-putih", 15], ["maizena", 15], ["cuka", 20], ["minyak", 250]],
@@ -657,7 +657,7 @@ export const RESEP_ASIA = buat([
     tips: ["Sediakan 3 saus: manis, pedas, cuka.", "Bisa ditambah sosis dan bakso ayam."],
   },
   {
-    slug: "sate-usus-ayam-filipina", nama: "Sate Usus Ayam Filipina (Isaw)", kategori: "jajanan-dunia", emoji: "🍢", asal: "Filipina",
+    slug: "sate-usus-ayam-filipina", nama: "Sate Usus Ayam Filipina (Isaw)", kategori: "jajanan-gurih", emoji: "🍢", asal: "Filipina",
     deskripsi: "Usus ayam bumbu kecap jahe yang direbus lalu dibakar, dicocol saus cuka bawang. Murah dan gurih.",
     kesulitan: "Sedang", durasiMenit: 90, hasil: 25, satuan: "tusuk", hargaJual: 3500, hargaPasar: [2500, 5000], gasPerMasak: 4000,
     bahan: [["usus-ayam", 1000], ["jeruk-nipis", 3], ["garam", 15], ["jahe", 40], ["bawang-putih", 40], ["kecap-manis", 100], ["kecap-asin", 40], ["saus-tomat", 50], ["gula-merah", 40], ["cuka", 80], ["bawang-merah", 30], ["cabai-rawit", 20]],
@@ -673,7 +673,7 @@ export const RESEP_ASIA = buat([
     tips: ["Kebersihan usus kunci rasa, cuci sampai airnya bening.", "Jual paket 3 tusuk."],
   },
   {
-    slug: "tahu-lembut-sirup-sagu", nama: "Tahu Lembut Sirup Sagu (Taho)", kategori: "jajanan-dunia", emoji: "🍮", asal: "Filipina",
+    slug: "tahu-lembut-sirup-sagu", nama: "Tahu Lembut Sirup Sagu (Taho)", kategori: "dessert", emoji: "🍮", asal: "Filipina",
     deskripsi: "Tahu sutra hangat dengan sirup gula aren dan mutiara sagu. Sarapan manis khas Filipina, mirip kembang tahu.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 10, satuan: "cup", hargaJual: 8000, hargaPasar: [6000, 12000], gasPerMasak: 2000,
     bahan: [["tahu-sutra", 1200], ["gula-merah", 250], ["gula-pasir", 50], ["vanili", 1], ["sagu-mutiara", 150], ["pasta-pandan", 2]],
@@ -704,7 +704,7 @@ export const RESEP_ASIA = buat([
     tips: ["Istirahat adonan semalam di kulkas = roti lebih mudah ditipiskan.", "Jual roti beku untuk pembeli rumahan."],
   },
   {
-    slug: "rujak-malaysia", nama: "Rujak Malaysia (Rojak Buah)", kategori: "jajanan-dunia", emoji: "🥗", asal: "Malaysia & Singapura",
+    slug: "rujak-malaysia", nama: "Rujak Malaysia (Rojak Buah)", kategori: "rujak-salad", emoji: "🥗", asal: "Malaysia & Singapura",
     deskripsi: "Buah dan sayur potong, cakwe dan tahu goreng dengan saus petis kental manis dan taburan kacang.",
     kesulitan: "Mudah", durasiMenit: 35, hasil: 8, satuan: "porsi", hargaJual: 15000, hargaPasar: [12000, 20000], gasPerMasak: 1500,
     bahan: [["buah-campur", 1000], ["timun", 200], ["tauge", 150], ["tahu-pong", 8], ["petis", 120], ["gula-merah", 150], ["asam-jawa", 20], ["cabai-merah", 30], ["jeruk-nipis", 3], ["kacang-tanah", 120], ["wijen", 10], ["minyak", 150]],
@@ -719,7 +719,7 @@ export const RESEP_ASIA = buat([
     tips: ["Saus petis jadi pembeda dari rujak Indonesia.", "Sajikan saus terpisah untuk delivery."],
   },
   {
-    slug: "crepe-mochi-cokelat", nama: "Crepe Mochi Cokelat", kategori: "jajanan-dunia", emoji: "🍫", asal: "Singapura & Malaysia",
+    slug: "crepe-mochi-cokelat", nama: "Crepe Mochi Cokelat", kategori: "kue-manis", emoji: "🍫", asal: "Singapura & Malaysia",
     deskripsi: "Crepe tipis lembut dibungkus mengelilingi mochi kenyal, krim dan saus cokelat. Dessert kafe yang sedang tren.",
     kesulitan: "Sedang", durasiMenit: 70, hasil: 12, satuan: "pcs", hargaJual: 12000, hargaPasar: [10000, 18000], gasPerMasak: 2500,
     bahan: [["terigu", 120], ["telur", 3], ["susu-cair", 450], ["gula-pasir", 60], ["margarin", 30], ["tepung-ketan", 150], ["maizena", 40], ["whip-bubuk", 75], ["cokelat-batang", 120], ["cokelat-bubuk", 15]],

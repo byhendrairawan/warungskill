@@ -11,7 +11,7 @@ export const RESEP: Resep[] = [
   {
     slug: "cireng-isi-ayam-pedas",
     nama: "Cireng Isi Ayam Pedas",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🥟",
     deskripsi: "Cireng kenyal renyah dengan isian ayam suwir pedas. Bisa dijual matang atau frozen.",
     kesulitan: "Mudah",
@@ -43,7 +43,7 @@ export const RESEP: Resep[] = [
   {
     slug: "tahu-walik-crispy",
     nama: "Tahu Walik Crispy",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🧈",
     deskripsi: "Tahu pong dibalik, diisi adonan aci berbumbu lalu digoreng renyah. Cocok dengan sambal kecap.",
     kesulitan: "Mudah",
@@ -71,7 +71,7 @@ export const RESEP: Resep[] = [
   {
     slug: "risol-mayo-sosis",
     nama: "Risol Mayo Sosis Telur",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🌯",
     deskripsi: "Risol isi sosis, telur rebus, dan mayones creamy, berbalut panir renyah. Laris untuk PO dan acara.",
     kesulitan: "Sedang",
@@ -100,7 +100,7 @@ export const RESEP: Resep[] = [
   {
     slug: "makaroni-pedas-daun-jeruk",
     nama: "Makaroni Pedas Daun Jeruk",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🌶️",
     deskripsi: "Makaroni goreng renyah dengan bumbu cabai dan aroma daun jeruk. Awet dan gampang dikirim.",
     kesulitan: "Mudah",
@@ -126,7 +126,7 @@ export const RESEP: Resep[] = [
   {
     slug: "martabak-telur-mini",
     nama: "Martabak Telur Mini",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🥚",
     deskripsi: "Martabak telur ukuran sekali gigit dari kulit lumpia, isi telur, daun bawang, dan ayam cincang.",
     kesulitan: "Mudah",
@@ -150,7 +150,7 @@ export const RESEP: Resep[] = [
   {
     slug: "sempol-ayam",
     nama: "Sempol Ayam",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🍢",
     deskripsi: "Jajanan tusuk dari adonan ayam dan aci, dibalut telur lalu digoreng. Favorit anak sekolah.",
     kesulitan: "Mudah",
@@ -176,7 +176,7 @@ export const RESEP: Resep[] = [
   {
     slug: "cilok-bumbu-kacang",
     nama: "Cilok Bumbu Kacang",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🍡",
     deskripsi: "Cilok kenyal dengan saus kacang pedas manis. Modal kecil, cocok dijual cup.",
     kesulitan: "Mudah",
@@ -201,7 +201,7 @@ export const RESEP: Resep[] = [
   {
     slug: "tahu-crispy-cabe-garam",
     nama: "Tahu Crispy Cabe Garam",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🔥",
     deskripsi: "Tahu potong berbalut tepung renyah, ditumis cabai, bawang putih, dan daun bawang.",
     kesulitan: "Mudah",
@@ -227,7 +227,7 @@ export const RESEP: Resep[] = [
   {
     slug: "pisang-goreng-lumer",
     nama: "Pisang Goreng Lumer Cokelat Keju",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🍌",
     deskripsi: "Pisang goreng kriuk dengan topping saus cokelat dan parutan keju. Modal kecil, untung tebal.",
     kesulitan: "Mudah",
@@ -252,7 +252,7 @@ export const RESEP: Resep[] = [
   {
     slug: "bolu-kukus-mekar",
     nama: "Bolu Kukus Mekar Pelangi",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🧁",
     deskripsi: "Bolu kukus lembut yang merekah cantik, cocok untuk hantaran dan snack box.",
     kesulitan: "Sedang",
@@ -278,7 +278,7 @@ export const RESEP: Resep[] = [
   {
     slug: "kue-cubit-lumer",
     nama: "Kue Cubit Setengah Matang",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🥞",
     deskripsi: "Kue cubit lembut dengan bagian tengah lumer dan topping meses. Selalu dicari di bazar.",
     kesulitan: "Mudah",
@@ -303,7 +303,7 @@ export const RESEP: Resep[] = [
   {
     slug: "dadar-gulung-unti",
     nama: "Dadar Gulung Unti Kelapa",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🟢",
     deskripsi: "Kue tradisional kulit pandan isi kelapa gula merah. Jajanan pasar yang selalu laku.",
     kesulitan: "Sedang",
@@ -327,7 +327,7 @@ export const RESEP: Resep[] = [
   {
     slug: "puding-cokelat-vla",
     nama: "Puding Cokelat Vla Susu",
-    kategori: "camilan-manis",
+    kategori: "dessert",
     emoji: "🍮",
     deskripsi: "Puding cokelat lembut dengan vla susu vanila dalam cup. Cocok untuk PO harian.",
     kesulitan: "Mudah",
@@ -351,7 +351,7 @@ export const RESEP: Resep[] = [
   {
     slug: "banana-roll-cokelat",
     nama: "Banana Roll Cokelat",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🍫",
     deskripsi: "Pisang dan cokelat dibungkus kulit lumpia lalu digoreng renyah. Praktis untuk frozen.",
     kesulitan: "Mudah",
@@ -375,7 +375,7 @@ export const RESEP: Resep[] = [
   {
     slug: "donat-kentang-mini",
     nama: "Donat Kentang Mini",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🍩",
     deskripsi: "Donat empuk dengan campuran kentang, topping gula halus atau cokelat.",
     kesulitan: "Sedang",
@@ -401,7 +401,7 @@ export const RESEP: Resep[] = [
   {
     slug: "klepon-gula-merah",
     nama: "Klepon Gula Merah",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🫛",
     deskripsi: "Bola ketan pandan isi gula merah yang lumer, dibalur kelapa parut.",
     kesulitan: "Mudah",
@@ -426,7 +426,7 @@ export const RESEP: Resep[] = [
   {
     slug: "cookies-choco-chip",
     nama: "Cookies Choco Chip",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🍪",
     deskripsi: "Kue kering renyah di luar, chewy di dalam. Bisa dijual toples atau pouch.",
     kesulitan: "Sedang",
@@ -756,7 +756,7 @@ export const RESEP: Resep[] = [
   {
     slug: "pisang-goreng-kopong",
     nama: "Pisang Goreng Kopong",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🍌",
     deskripsi: "Pisang goreng berkulit tipis kriuk berongga (kopong) seperti pasir. Tetap garing berjam-jam, laris di gerobak maupun pesanan.",
     kesulitan: "Mudah",
@@ -805,7 +805,7 @@ export const RESEP: Resep[] = [
   {
     slug: "donat-kampung",
     nama: "Donat Kampung Gula Halus",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🍩",
     deskripsi: "Donat empuk klasik bertabur gula halus, rasa yang dikenal semua orang. Modal kecil, cocok untuk titip warung.",
     kesulitan: "Sedang",
@@ -830,7 +830,7 @@ export const RESEP: Resep[] = [
   {
     slug: "donat-bomboloni",
     nama: "Donat Bomboloni Isi",
-    kategori: "camilan-manis",
+    kategori: "kue-manis",
     emoji: "🍩",
     deskripsi: "Donat bulat tanpa lubang yang super empuk, diisi krim cokelat lumer. Tampil premium di box isi 6.",
     kesulitan: "Sedang",
@@ -880,7 +880,7 @@ export const RESEP: Resep[] = [
   {
     slug: "roti-bakar-bandung",
     nama: "Roti Bakar Bandung",
-    kategori: "camilan-manis",
+    kategori: "roti",
     emoji: "🍞",
     deskripsi: "Roti tebal dibakar dengan margarin, isi cokelat, keju, dan susu. Menu malam yang selalu ramai.",
     kesulitan: "Mudah",
@@ -904,7 +904,7 @@ export const RESEP: Resep[] = [
   {
     slug: "telur-gulung",
     nama: "Telur Gulung",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🥚",
     deskripsi: "Telur kocok digoreng lalu digulung di tusuk sate. Jajanan SD paling ikonik, modal sangat kecil.",
     kesulitan: "Mudah",
@@ -928,7 +928,7 @@ export const RESEP: Resep[] = [
   {
     slug: "batagor",
     nama: "Batagor Bumbu Kacang",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🐟",
     deskripsi: "Bakso tahu goreng berisi adonan ikan, disiram bumbu kacang, kecap, dan jeruk nipis. Khas Bandung yang laku di mana saja.",
     kesulitan: "Sedang",
@@ -978,7 +978,7 @@ export const RESEP: Resep[] = [
   {
     slug: "cimol-bumbu-tabur",
     nama: "Cimol Bumbu Tabur",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🟡",
     deskripsi: "Bola aci goreng yang kopong kenyal, dikocok dengan bubuk balado atau keju. Modal super kecil, untung tebal.",
     kesulitan: "Mudah",
@@ -1003,7 +1003,7 @@ export const RESEP: Resep[] = [
   {
     slug: "bakwan-sayur",
     nama: "Bakwan Sayur Renyah",
-    kategori: "camilan-gurih",
+    kategori: "jajanan-gurih",
     emoji: "🥕",
     deskripsi: "Gorengan sayur kol, wortel, dan tauge yang renyah tipis. Teman ngopi yang selalu habis.",
     kesulitan: "Mudah",
@@ -1053,7 +1053,7 @@ export const RESEP: Resep[] = [
   {
     slug: "butter-mochi-panggang",
     nama: "Butter Mochi Panggang",
-    kategori: "jajanan-dunia",
+    kategori: "kue-manis",
     emoji: "🧈",
     asal: "Tiongkok & Korea Selatan",
     deskripsi: "Kue ketan panggang bermentega: kulit luar garing karamel, dalamnya kenyal lembut. Lagi viral di kafe Korea.",
@@ -1079,7 +1079,7 @@ export const RESEP: Resep[] = [
   {
     slug: "salt-bread",
     nama: "Salt Bread Korea",
-    kategori: "jajanan-dunia",
+    kategori: "roti",
     emoji: "🥐",
     asal: "Korea Selatan & Jepang",
     deskripsi: "Roti gulung berisi butter yang meleleh saat dipanggang, bawahnya garing dan atasnya bertabur garam. Antrean di Seoul, sekarang dicari di sini.",
@@ -1105,7 +1105,7 @@ export const RESEP: Resep[] = [
   {
     slug: "cokelat-dubai-cup",
     nama: "Cokelat Dubai Cup",
-    kategori: "jajanan-dunia",
+    kategori: "dessert",
     emoji: "🍫",
     asal: "Uni Emirat Arab",
     deskripsi: "Lapisan cokelat lumer berisi krim pistachio dan serpihan kulit renyah ala kunafa. Versi cup yang lebih terjangkau dari cokelat batangan viral.",
@@ -1131,7 +1131,7 @@ export const RESEP: Resep[] = [
   {
     slug: "tteokbokki-cup",
     nama: "Tteokbokki Cup",
-    kategori: "jajanan-dunia",
+    kategori: "jajanan-gurih",
     emoji: "🌶️",
     asal: "Korea Selatan",
     deskripsi: "Kue beras kenyal dalam saus gochujang manis pedas dengan odeng dan telur. Porsi cup pas untuk jajan sore.",
@@ -1157,7 +1157,7 @@ export const RESEP: Resep[] = [
   {
     slug: "dimsum-mentai",
     nama: "Dimsum Mentai",
-    kategori: "jajanan-dunia",
+    kategori: "jajanan-gurih",
     emoji: "🥟",
     asal: "Jepang",
     deskripsi: "Dimsum ayam disiram saus mentai creamy pedas lalu dipanggang sampai kecokelatan. Saus Jepang yang sedang naik daun.",
@@ -1183,7 +1183,7 @@ export const RESEP: Resep[] = [
   {
     slug: "croffle-gula-aren",
     nama: "Croffle Gula Aren",
-    kategori: "jajanan-dunia",
+    kategori: "roti",
     emoji: "🧇",
     asal: "Korea Selatan",
     deskripsi: "Croissant yang dipanggang di cetakan waffle: garing berlapis, gula karamel di luar, siram gula aren. Varian pedas mozzarella juga sedang viral.",
@@ -1208,7 +1208,7 @@ export const RESEP: Resep[] = [
   {
     slug: "corn-dog-mozarela",
     nama: "Corn Dog Mozarela",
-    kategori: "jajanan-dunia",
+    kategori: "jajanan-gurih",
     emoji: "🌭",
     asal: "Korea Selatan",
     deskripsi: "Sosis dan keju mozzarella dibalut adonan roti dan panir, digoreng renyah. Keju molor panjang saat digigit.",
@@ -1234,7 +1234,7 @@ export const RESEP: Resep[] = [
   {
     slug: "mochi-bread-keju",
     nama: "Mochi Bread Keju",
-    kategori: "jajanan-dunia",
+    kategori: "roti",
     emoji: "🧀",
     asal: "Korea Selatan & Vietnam",
     deskripsi: "Roti bulat kenyal seperti mochi dengan keju di dalam, renyah tipis di luar. Tanpa ulen dan tanpa ragi.",
@@ -1259,7 +1259,7 @@ export const RESEP: Resep[] = [
   {
     slug: "potato-cheese-ball",
     nama: "Potato Cheese Ball Lava",
-    kategori: "jajanan-dunia",
+    kategori: "jajanan-gurih",
     emoji: "🥔",
     asal: "Korea Selatan",
     deskripsi: "Bola kentang renyah dengan keju lumer di tengah. Disukai anak-anak, enak dicocol saus pedas.",
@@ -1286,7 +1286,7 @@ export const RESEP: Resep[] = [
   {
     slug: "strawberry-matcha-latte",
     nama: "Strawberry Matcha Latte",
-    kategori: "minuman-dunia",
+    kategori: "minuman",
     emoji: "🍓",
     asal: "Jepang",
     deskripsi: "Tiga lapis cantik: selai stroberi segar, susu dingin, dan matcha di atasnya. Minuman foto-able yang lagi dicari.",
@@ -1311,7 +1311,7 @@ export const RESEP: Resep[] = [
   {
     slug: "ube-latte",
     nama: "Ube Latte",
-    kategori: "minuman-dunia",
+    kategori: "minuman",
     emoji: "🟣",
     asal: "Filipina",
     deskripsi: "Latte ubi ungu yang creamy dan wangi vanila, warnanya ungu alami. Disebut-sebut sebagai 'matcha berikutnya'.",
@@ -1335,7 +1335,7 @@ export const RESEP: Resep[] = [
   {
     slug: "thai-tea",
     nama: "Thai Tea Susu",
-    kategori: "minuman-dunia",
+    kategori: "minuman",
     emoji: "🧡",
     asal: "Thailand",
     deskripsi: "Teh Thailand oranye yang kuat dan manis dengan susu kental. Klasik yang tidak pernah sepi pembeli.",
@@ -1359,7 +1359,7 @@ export const RESEP: Resep[] = [
   {
     slug: "es-kopi-kelapa",
     nama: "Es Kopi Kelapa",
-    kategori: "minuman-dunia",
+    kategori: "minuman",
     emoji: "🥥",
     asal: "Tiongkok & Korea Selatan",
     deskripsi: "Air kelapa muda dingin dengan kopi dan susu yang mengapung di atasnya. Segar, cocok untuk kota yang panas.",
@@ -1383,7 +1383,7 @@ export const RESEP: Resep[] = [
   {
     slug: "susu-jagung",
     nama: "Susu Jagung Manis",
-    kategori: "minuman-dunia",
+    kategori: "minuman",
     emoji: "🌽",
     asal: "Korea Selatan & Taiwan",
     deskripsi: "Susu jagung manis yang creamy dan gurih tipis. Bisa dijual dingin atau hangat, dan enak dicampur matcha.",
@@ -1408,7 +1408,7 @@ export const RESEP: Resep[] = [
   {
     slug: "dirty-soda",
     nama: "Dirty Soda Kelapa",
-    kategori: "minuman-dunia",
+    kategori: "minuman",
     emoji: "🥤",
     asal: "Amerika Serikat",
     deskripsi: "Soda cola dengan sirup kelapa, santan, dan perasan jeruk nipis. Minuman viral TikTok yang manis, creamy, dan menyegarkan.",
@@ -1433,7 +1433,7 @@ export const RESEP: Resep[] = [
   {
     slug: "doodh-soda",
     nama: "Doodh Soda",
-    kategori: "minuman-dunia",
+    kategori: "minuman",
     emoji: "🥛",
     asal: "India",
     deskripsi: "Susu dingin dicampur soda lemon yang berbuih. Unik, murah, dan sedang viral dari Punjab.",

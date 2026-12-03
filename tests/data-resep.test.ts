@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { RESEP } from "@/data/resep";
-import { KATEGORI } from "@/data/kategori";
+import { KATEGORI, KATEGORI_LAMA } from "@/data/kategori";
 import { BAHAN_MAP, ALAT_MAP } from "@/data/bahan";
 import { FOTO_RESEP } from "@/data/foto-resep";
 import { hitungResep } from "@/lib/hitung";
@@ -13,6 +13,13 @@ describe("data resep", () => {
     const slugs = RESEP.map((r) => r.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+
+  it("kategori menurut jenis: tiap kelompok berisi, tautan lama tetap sah", () => {
+    for (const k of Object.keys(KATEGORI)) expect(RESEP.some((r) => r.kategori === k), k).toBe(true);
+    for (const k of Object.values(KATEGORI_LAMA)) expect(KATEGORI[k]).toBeDefined();
+    // Minuman tidak boleh tercecer di kelompok lain
+    for (const r of RESEP) if (/^(es (teh|kopi|cokelat|susu|jeruk|cincau|boba)|kopi|susu|thai tea)/i.test(r.nama)) expect(r.kategori, r.nama).toBe("minuman");
   });
 
   it.each(RESEP.map((r) => [r.slug, r] as const))("%s: isi lengkap dan masuk akal", (_s, r) => {
