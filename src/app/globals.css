@@ -1,24 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #ECF7F0;
-  --color-brand-100: #D3EEDC;
-  --color-brand-200: #A8DCBB;
-  --color-brand-500: #2E9A63;
-  --color-brand-600: #1F7A4D;
-  --color-brand-700: #18613D;
-  --color-brand-900: #0D3822;
+  /* Desain B "Hangat & Menggugah Selera": oranye hangat sebagai warna utama, hijau khusus untuk angka untung */
+  --color-brand-50: #FFF4EC;
+  --color-brand-100: #FFE9DA;
+  --color-brand-200: #F8CDB0;
+  --color-brand-500: #E2560B;
+  --color-brand-600: #C94A0A;
+  --color-brand-700: #9E3A08;
+  --color-brand-900: #2B1A12;
+  --color-untung: #1F7A3D;
+  --color-untung-50: #E8F5EC;
   --color-kunyit-100: #FFF1C7;
   --color-kunyit-400: #FFC83D;
   --color-kunyit-500: #F5B400;
-  --color-cabai-500: #E5484D;
-  --color-cabai-600: #C2373C;
-  --color-krem: #FFF9EF;
-  --color-tinta: #1D2A23;
+  --color-cabai-500: #D93A3F;
+  --color-cabai-600: #B92F34;
+  --color-krem: #FFFAF5;
+  --color-tinta: #2B1A12;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-jakarta), ui-sans-serif, sans-serif;
-  --color-kertas: #F6EFE2;
-  --color-garis: #E7DDCB;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-kertas: #FFF1E6;
+  --color-garis: #F1E2D6;
+  --shadow-lembut: 0 1px 2px rgb(80 40 10 / .06), 0 4px 16px rgb(80 40 10 / .07);
+  --shadow-angkat: 0 10px 30px rgb(80 40 10 / .14);
 }
 
 html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 4.5rem; }
@@ -35,19 +40,21 @@ body {
   color: var(--color-tinta);
   font-variant-numeric: tabular-nums;
 }
-h1, h2, .judul { font-family: var(--font-display); letter-spacing: -0.015em; }
+h1, h2, .judul { font-family: var(--font-display); letter-spacing: -0.02em; font-weight: 800; }
 
 @layer components {
-  .kartu { @apply rounded-xl bg-white ring-1 ring-garis; }
-  .tombol { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3 font-semibold text-white transition active:scale-[.98] hover:bg-brand-700 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500; }
-  .tombol-2 { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 font-semibold text-tinta ring-1 ring-tinta/20 transition active:scale-[.98] hover:bg-brand-50 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500; }
-  .input { @apply w-full rounded-xl border border-garis bg-white px-3 py-2.5 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
-  .label { @apply mb-1 block text-sm font-medium text-tinta/80; }
-  .chip { @apply inline-flex min-h-10 items-center gap-1 rounded-full px-3.5 py-1.5 transition text-sm font-medium ring-1 ring-garis bg-white whitespace-nowrap; }
-  .kartu-tekan { @apply transition hover:ring-brand-200 active:bg-kertas; }
+  .kartu { @apply rounded-2xl bg-white shadow-lembut; }
+  .tombol { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-bold text-white shadow-[0_6px_16px_rgb(201_74_10/.28)] transition active:scale-[.98] hover:bg-brand-700 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500; }
+  .tombol-2 { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-tinta shadow-lembut transition active:scale-[.98] hover:bg-brand-50 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500; }
+  .input { @apply w-full rounded-2xl border border-garis bg-white px-4 py-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+  .label { @apply mb-1 block text-sm font-semibold text-tinta/80; }
+  .chip { @apply inline-flex min-h-10 items-center gap-1 rounded-full bg-white px-4 py-1.5 text-sm font-bold whitespace-nowrap shadow-[0_1px_4px_rgb(80_40_10/.08)] transition; }
+  .kartu-tekan { @apply transition active:scale-[.99] active:bg-kertas; }
   /* Nota: gaya struk warung untuk angka modal/jual/untung */
-  .nota { @apply rounded-xl bg-white px-4 py-3 ring-1 ring-garis; background-image: radial-gradient(circle at 8px -2px, var(--color-krem) 6px, transparent 6.5px); background-size: 16px 8px; background-repeat: repeat-x; background-position: top; }
+  .nota { @apply rounded-2xl bg-white px-4 py-3 shadow-lembut; background-image: radial-gradient(circle at 8px -2px, var(--color-krem) 6px, transparent 6.5px); background-size: 16px 8px; background-repeat: repeat-x; background-position: top; }
   .nota-baris { @apply flex items-baseline justify-between gap-3 py-1.5 text-sm; }
   .nota-garis { @apply my-1 border-t border-dashed border-tinta/25; }
-  .chip-aktif { @apply bg-tinta text-krem ring-tinta; }
+  .chip-aktif { @apply bg-brand-600 text-white shadow-[0_4px_12px_rgb(201_74_10/.3)]; }
+  /* Foto masakan dengan gradasi gelap di bawah agar tulisan putih terbaca */
+  .foto-redup { @apply pointer-events-none absolute inset-0; background: linear-gradient(180deg, rgb(30 14 6 / .28) 0%, rgb(30 14 6 / 0) 28%, rgb(30 14 6 / .55) 55%, rgb(30 14 6 / .92) 100%); }
 }

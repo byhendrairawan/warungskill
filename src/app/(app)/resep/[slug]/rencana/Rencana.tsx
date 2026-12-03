@@ -58,7 +58,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
         <h2 className="text-xl font-bold leading-tight">{r.nama}</h2>
         <div className="nota-garis mt-3" />
         <div className="nota-baris"><span className="text-tinta/75">Modal mulai (belanja + alat)</span><span className="font-semibold">{rupiah(modalMulai)}</span></div>
-        <div className="nota-baris"><span className="text-tinta/75">Untung per {r.satuan}</span><span className="font-semibold text-brand-700">{rupiah(h.untungPerPorsi)}</span></div>
+        <div className="nota-baris"><span className="text-tinta/75">Untung per {r.satuan}</span><span className="font-semibold text-untung">{rupiah(h.untungPerPorsi)}</span></div>
         <div className="nota-garis" />
         <div className="nota-baris text-base">
           <span className="font-bold">Balik modal</span>
@@ -126,7 +126,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
           <Store size={18} />{simpan === "ok" ? "Masuk menu ✓" : simpan === "proses" ? "Menyimpan..." : "Jadikan menu jualan"}
         </button>
       </div>
-      {simpan === "ok" && <p className="mt-2 text-center text-sm text-brand-600">Menu ditambahkan. Atur di Catat Jualan atau Toko Online.</p>}
+      {simpan === "ok" && <p className="mt-2 text-center text-sm font-semibold text-untung">Menu ditambahkan. Atur di Catat Jualan atau Toko Online.</p>}
     </main>
   );
 }

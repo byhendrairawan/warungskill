@@ -60,9 +60,9 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
   };
 
   return (
-    <form onSubmit={simpan} className="kartu space-y-3 p-4 ring-brand-200">
+    <form onSubmit={simpan} className="kartu space-y-3 p-4 ring-2 ring-brand-200">
       <div className="flex gap-3">
-        <label className="grid size-20 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-xl bg-black/5 text-tinta/65">
+        <label className="grid size-20 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-2xl bg-black/5 text-tinta/65">
           {f.foto_url ? <img src={f.foto_url} alt="" className="size-full object-cover" /> : <ImagePlus />}
           <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
         </label>

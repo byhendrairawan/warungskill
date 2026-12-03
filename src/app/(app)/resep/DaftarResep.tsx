@@ -5,6 +5,7 @@ import { Header } from "@/components/Nav";
 import { KartuResep } from "@/components/ui";
 import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep } from "@/lib/hitung";
+import { fotoResep } from "@/data/foto-resep";
 import { Search, X, SlidersHorizontal, Check, Globe } from "lucide-react";
 
 /** "Malaysia, Singapura & Thailand" -> ["Malaysia", "Singapura", "Thailand"]; tanpa asal = Indonesia */
@@ -28,8 +29,17 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
   const [f, setF] = useState<Set<string>>(new Set());
   const [asal, setAsal] = useState("semua");
 
+  // Dari Beranda: /resep?kategori=camilan-gurih langsung membuka kategorinya
+  useEffect(() => {
+    const k = new URLSearchParams(window.location.search).get("kategori");
+    if (k && k in KATEGORI) setKat(k as Kategori);
+  }, []);
+
+  // Resep yang sudah punya foto tampil lebih dulu supaya daftar terasa menggugah selera
+  const urut = useMemo(() => [...RESEP].sort((a, b) => Number(!fotoResep(a.slug)) - Number(!fotoResep(b.slug))), [RESEP]);
+
   const hasil = useMemo(() => {
-    return RESEP.filter((r) => {
+    return urut.filter((r) => {
       const h = hitungResep(r, harga);
       if (kat !== "semua" && r.kategori !== kat) return false;
       if (asal !== "semua" && !negaraDari(r.asal).includes(asal)) return false;
@@ -43,7 +53,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
       if (f.has("untung") && h.marginPersen < 50) return false;
       return true;
     });
-  }, [RESEP, q, kat, f, harga, asal]);
+  }, [urut, q, kat, f, harga, asal]);
 
   const toggle = (k: string) => {
     const s = new Set(f);
@@ -72,12 +82,12 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
 
   return (
     <main>
-      <Header judul="Resep Siap Jual" />
+      <Header judul="Resep siap jual" />
       <div className="sticky top-14 z-20 -mx-4 bg-krem/95 px-4 pb-2 backdrop-blur">
         <label className="relative block">
           <span className="sr-only">Cari resep</span>
           <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tinta/55" />
-          <input type="search" enterKeyHint="search" className="input pl-10 pr-10" placeholder="Cari resep, mis. cireng" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input type="search" enterKeyHint="search" className="input rounded-full border-0 pl-10 pr-10 shadow-lembut" placeholder="Cari resep, mis. cireng" value={q} onChange={(e) => setQ(e.target.value)} />
           {q && (
             <button type="button" aria-label="Hapus pencarian" onClick={() => setQ("")} className="absolute right-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-lg text-tinta/55 hover:bg-black/5">
               <X size={18} />
@@ -103,7 +113,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
         <div className="gulir-x -mx-4 mt-1.5 flex items-center gap-2 overflow-x-auto px-4 pb-1">
           <SlidersHorizontal size={16} className="shrink-0 text-tinta/55" aria-hidden />
           {FILTER.map(({ k, t }) => (
-            <button key={k} aria-pressed={f.has(k)} className={`chip min-h-9 text-xs ${f.has(k) ? "bg-kunyit-100 font-semibold ring-kunyit-500 text-tinta" : ""}`} onClick={() => toggle(k)}>
+            <button key={k} aria-pressed={f.has(k)} className={`chip min-h-9 text-xs ${f.has(k) ? "bg-brand-100 text-brand-700" : ""}`} onClick={() => toggle(k)}>
               {f.has(k) && <Check size={14} strokeWidth={3} />}{t}
             </button>
           ))}
@@ -114,10 +124,10 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
         {adaFilter && <button onClick={reset} className="min-h-9 font-semibold text-brand-700">Hapus filter</button>}
       </div>
       <h2 className="sr-only">Daftar resep</h2>
-      <div className="mt-1 divide-y divide-garis">
-        {hasil.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 3} />)}
+      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5">
+        {hasil.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 4} />)}
         {hasil.length === 0 && (
-          <div className="py-10 text-center">
+          <div className="col-span-2 py-10 text-center">
             <p className="font-semibold">Belum ada resep yang cocok</p>
             <p className="mt-1 text-sm text-tinta/70">Coba kata lain atau kurangi filternya.</p>
             <button onClick={reset} className="tombol-2 mt-4">Lihat semua resep</button>

@@ -27,7 +27,7 @@ export function FotoResep({ r, className = "", besar, prioritas }: { r: ResepKar
   }
   const Ikon = IKON_KATEGORI[r.kategori];
   return (
-    <div className={`grid place-items-center bg-kertas text-tinta/35 ${className}`} aria-hidden>
+    <div className={`grid place-items-center bg-gradient-to-br from-brand-100 to-kertas text-brand-700/45 ${className}`} aria-hidden>
       <Ikon size={besar ? 56 : 28} strokeWidth={1.5} />
     </div>
   );
@@ -37,24 +37,22 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
   const h = hitungResep(r, harga);
   const k = KATEGORI[r.kategori];
   return (
-    <Link href={`/resep/${r.slug}`} className="kartu-tekan -mx-1 flex gap-3 rounded-xl px-1 py-3 [content-visibility:auto] [contain-intrinsic-size:auto_112px]">
-      <FotoResep r={r} prioritas={prioritas} className="size-[88px] shrink-0 rounded-lg" />
-      <div className="min-w-0 flex-1">
-        <p className="text-xs text-tinta/65">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</p>
-        <h3 className="mt-0.5 truncate font-bold leading-tight">{r.nama}</h3>
-        {r.nonHalal && <span className="mt-1 inline-block rounded bg-red-100 px-1.5 py-0.5 text-[11px] font-bold text-red-800">NON-HALAL</span>}
-        <p className="mt-1.5 text-xs text-tinta/70">
-          Modal {rupiah(h.hppPerPorsi)} <span className="text-tinta/40">→</span> jual {rupiah(r.hargaJual)}
-        </p>
-        <p className="mt-0.5 text-sm font-bold text-brand-700">+{rupiah(h.untungPerPorsi)} <span className="font-medium text-tinta/65">/{r.satuan}</span></p>
-      </div>
+    <Link href={`/resep/${r.slug}`} className="group flex flex-col gap-1.5 [content-visibility:auto] [contain-intrinsic-size:auto_240px]">
+      <span className="relative block aspect-[11/10] overflow-hidden rounded-[22px] shadow-lembut">
+        <FotoResep r={r} prioritas={prioritas} className="size-full transition duration-300 group-active:scale-[1.03]" />
+        {r.nonHalal && <span className="absolute left-2 top-2 rounded-lg bg-red-700 px-1.5 py-0.5 text-[11px] font-bold text-white">NON-HALAL</span>}
+        <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-[13px] font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-tinta/60">/{r.satuan}</span></span>
+      </span>
+      <span className="line-clamp-2 text-[15px] font-bold leading-snug">{r.nama}</span>
+      <span className="text-xs text-tinta/70">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</span>
+      <span className="text-xs text-tinta/70">Modal {rupiah(h.hppPerPorsi)} · jual {rupiah(r.hargaJual)}</span>
     </Link>
   );
 }
 
 export function Stat({ label, nilai, warna = "text-tinta", kecil }: { label: string; nilai: string; warna?: string; kecil?: string }) {
   return (
-    <div className="rounded-xl bg-white p-3 ring-1 ring-garis">
+    <div className="rounded-2xl bg-brand-50 p-3">
       <p className="text-xs text-tinta/70">{label}</p>
       <p className={`text-lg font-extrabold leading-tight ${warna}`}>{nilai}</p>
       {kecil && <p className="text-[11px] text-tinta/65">{kecil}</p>}
@@ -75,12 +73,12 @@ export function PerluMasuk({
   const lanjut = encodeURIComponent(path || "/");
   return (
     <div className="kartu p-5">
-      <Ikon size={28} strokeWidth={1.75} className="text-brand-700" />
+      <span className="grid size-12 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Ikon size={24} strokeWidth={2} /></span>
       <h2 className="mt-3 text-xl font-bold leading-snug">{pesan}</h2>
       <ul className="mt-3 space-y-2">
         {manfaat.map((m) => (
           <li key={m} className="flex items-start gap-2 text-sm text-tinta/80">
-            <CheckCircle2 size={18} className="mt-px shrink-0 text-brand-500" />
+            <CheckCircle2 size={18} className="mt-px shrink-0 text-untung" />
             {m}
           </li>
         ))}
@@ -98,7 +96,7 @@ export function Memuat() {
   return (
     <div className="space-y-3">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="h-20 animate-pulse rounded-xl bg-kertas" />
+        <div key={i} className="h-20 animate-pulse rounded-2xl bg-kertas" />
       ))}
     </div>
   );

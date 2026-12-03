@@ -31,7 +31,7 @@ export default function Keranjang({ menu, wa, nama, warna }: { menu: M[]; wa: st
       <ul className="space-y-3">
         {menu.map((m) => (
           <li key={m.id} className="kartu flex gap-3 p-3">
-            {m.foto_url ? <img src={m.foto_url} alt={m.nama} className="size-24 shrink-0 rounded-xl object-cover" /> : <div className="grid size-24 shrink-0 place-items-center rounded-xl text-5xl" style={{ background: warna + "1A" }}>{m.emoji || "🍽️"}</div>}
+            {m.foto_url ? <img src={m.foto_url} alt={m.nama} className="size-24 shrink-0 rounded-2xl object-cover" /> : <div className="grid size-24 shrink-0 place-items-center rounded-2xl text-5xl" style={{ background: warna + "1A" }}>{m.emoji || "🍽️"}</div>}
             <div className="flex min-w-0 flex-1 flex-col">
               <p className="font-bold leading-tight">{m.nama}</p>
               {m.deskripsi && <p className="mt-0.5 line-clamp-2 text-xs text-tinta/70">{m.deskripsi}</p>}
@@ -68,7 +68,7 @@ export default function Keranjang({ menu, wa, nama, warna }: { menu: M[]; wa: st
               <p className="text-xs text-tinta/70">{item.reduce((s, m) => s + q[m.id], 0)} item</p>
               <p className="text-lg font-extrabold">{rp(total)}</p>
             </div>
-            <button disabled={!pembeli.nama} onClick={pesan} className="rounded-xl bg-[#25D366] px-5 py-3 font-bold text-white disabled:opacity-50">
+            <button disabled={!pembeli.nama} onClick={pesan} className="rounded-2xl bg-[#25D366] px-5 py-3 font-bold text-white disabled:opacity-50">
               Pesan via WhatsApp
             </button>
           </div>

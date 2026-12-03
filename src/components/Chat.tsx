@@ -59,7 +59,7 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
       </div>
       <form
         onSubmit={(e) => { e.preventDefault(); kirim(teks); }}
-        className="sticky bottom-20 mt-4 flex gap-2 rounded-2xl bg-krem py-2"
+        className="sticky bottom-[92px] mt-4 flex gap-2 rounded-2xl bg-krem py-2"
       >
         <input className="input" placeholder="Tulis pertanyaan..." value={teks} maxLength={1500} onChange={(e) => setTeks(e.target.value)} />
         <button className="tombol px-4" disabled={proses || !teks.trim()} aria-label="Kirim"><Send size={18} /></button>

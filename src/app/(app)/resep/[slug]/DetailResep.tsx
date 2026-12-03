@@ -43,7 +43,7 @@ export default function DetailResep({ r }: { r: Resep }) {
           </button>
         }
       />
-      <FotoResep r={r} besar className="-mx-4 aspect-[4/3] w-[calc(100%+2rem)] max-w-none" />
+      <FotoResep r={r} besar className="aspect-[4/3] w-full rounded-[28px] shadow-angkat" />
       <p className="mt-4 text-sm text-tinta/65">{k.nama}{r.asal && <> · Tren dari {r.asal}</>}</p>
       {r.nonHalal && (
         <p role="note" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-800 ring-1 ring-red-200">
@@ -64,7 +64,7 @@ export default function DetailResep({ r }: { r: Resep }) {
         <div className="nota-baris"><span className="text-tinta/75">Modal</span><span className="font-semibold">{rupiah(h.hppPerPorsi)}</span></div>
         <div className="nota-baris"><span className="text-tinta/75">Harga jual</span><span className="font-semibold">{rupiah(r.hargaJual)}</span></div>
         <div className="nota-garis" />
-        <div className="nota-baris text-base"><span className="font-bold">Untung</span><span className="font-extrabold text-brand-700">{rupiah(h.untungPerPorsi)} <span className="text-xs font-semibold text-tinta/65">({angka(h.marginPersen)}%)</span></span></div>
+        <div className="nota-baris text-base"><span className="font-bold">Untung</span><span className="font-extrabold text-untung">{rupiah(h.untungPerPorsi)} <span className="text-xs font-semibold text-tinta/65">({angka(h.marginPersen)}%)</span></span></div>
         <p className="mt-1 border-t border-dashed border-tinta/25 pt-2 text-xs text-tinta/70">
           Harga pasaran {rupiah(r.hargaPasar[0])}–{rupiah(r.hargaPasar[1])}. Sekali masak {r.hasil} {r.satuan}, untung ±{rupiah(h.untungPerPorsi * r.hasil)}.
         </p>
@@ -119,7 +119,7 @@ export default function DetailResep({ r }: { r: Resep }) {
         <ol className="mt-3 space-y-4">
           {r.langkah.map((l, i) => (
             <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
-              <span className="judul w-6 shrink-0 text-lg font-bold leading-snug text-brand-700">{i + 1}</span>
+              <span className="judul grid size-7 shrink-0 place-items-center rounded-full bg-brand-100 text-sm leading-none text-brand-700">{i + 1}</span>
               <span>{l.t}{l.menit ? <span className="ml-1.5 inline-flex items-center gap-0.5 text-xs font-semibold text-tinta/65"><Clock size={12} />{l.menit} mnt</span> : null}</span>
             </li>
           ))}

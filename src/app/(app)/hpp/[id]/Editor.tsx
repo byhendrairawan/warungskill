@@ -23,7 +23,7 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
   };
   if (it.jenis === "lain") {
     return (
-      <div className="flex items-end gap-2 rounded-xl bg-kertas/60 p-2">
+      <div className="flex items-end gap-2 rounded-2xl bg-kertas/60 p-2">
         <div className="flex-1">
           <label className="block text-xs text-tinta/70">Biaya lain per masak</label>
           <input className="input py-2" value={it.nama} placeholder="Gas, listrik, tenaga..." onChange={(e) => ubah({ nama: e.target.value })} />
@@ -37,7 +37,7 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
     );
   }
   return (
-    <div className="rounded-xl bg-kertas/60 p-2">
+    <div className="rounded-2xl bg-kertas/60 p-2">
       <div className="flex gap-2">
         <input list="katalog-bahan" className="input flex-1 py-2" value={it.nama} placeholder={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} onChange={(e) => pilihKatalog(e.target.value)} />
         <button onClick={hapus} aria-label="Hapus baris" className="grid size-10 shrink-0 place-items-center rounded-lg text-tinta/55 hover:bg-black/5 hover:text-cabai-500"><Trash2 size={18} /></button>
@@ -145,6 +145,16 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       <Header judul={d.id ? "Ubah Hitungan HPP" : "Hitung HPP"} kembali="/hpp" />
       <datalist id="katalog-bahan">{BAHAN.map((b) => <option key={b.key} value={b.nama} />)}</datalist>
 
+      <section aria-live="polite" aria-label="Ringkasan hitungan" className="mb-4 rounded-[24px] bg-white p-4 text-center shadow-angkat">
+        <p className="text-[13px] font-semibold text-tinta/70">Setiap 1 {d.satuan || "porsi"}{d.nama ? ` ${d.nama}` : ""}, kamu {untung >= 0 ? "untung" : "rugi"}</p>
+        <p className={`mt-0.5 text-[40px] font-extrabold leading-tight tracking-tight ${untung > 0 ? "text-untung" : untung < 0 ? "text-cabai-600" : "text-tinta/40"}`}>{rupiah(Math.abs(untung))}</p>
+        <div className="mt-3 grid grid-cols-3 rounded-2xl bg-brand-50 py-2.5">
+          <span><span className="block text-xs text-tinta/70">Modal</span><span className="font-extrabold">{rupiah(h.hpp)}</span></span>
+          <span className="border-x border-brand-200"><span className="block text-xs text-tinta/70">Jual</span><span className="font-extrabold">{rupiah(jual)}</span></span>
+          <span><span className="block text-xs text-tinta/70">Hasil</span><span className="font-extrabold">{angka(d.porsi)} {d.satuan}</span></span>
+        </div>
+      </section>
+
       <section className="kartu space-y-3 p-4">
         <div>
           <label className="label">Nama menu</label>
@@ -165,7 +175,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       {(["bahan", "kemasan", "lain"] as const).map((j) => (
         <section key={j} className="kartu mt-4 p-4">
           <div className="mb-2 flex items-center justify-between">
-            <h3 className="judul text-lg font-bold">{j === "bahan" ? "Bahan" : j === "kemasan" ? "Kemasan" : "Biaya lain"}</h3>
+            <h3 className="judul text-lg">{j === "bahan" ? "Bahan" : j === "kemasan" ? "Kemasan" : "Biaya lain"}</h3>
             <span className="text-sm font-bold text-tinta/70">{rupiah(j === "bahan" ? h.bahan : j === "kemasan" ? h.kemasan : h.lain)}</span>
           </div>
           <div className="space-y-2">
@@ -181,7 +191,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       ))}
 
       <section className="nota mt-6 pb-4">
-        <h3 className="judul pt-2 text-lg font-bold">Hasil hitungan</h3>
+        <h3 className="judul pt-2 text-lg">Hasil hitungan</h3>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Stat label="Modal sekali masak" nilai={rupiah(h.total)} />
           <Stat label={`HPP per ${d.satuan}`} nilai={rupiah(h.hpp)} />
@@ -202,8 +212,8 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
           </div>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2">
-          <Stat label={`Untung/${d.satuan}`} nilai={rupiah(untung)} warna={untung > 0 ? "text-brand-600" : "text-cabai-500"} kecil={jual > 0 ? `${angka((untung / jual) * 100)}%` : ""} />
-          <Stat label="Untung sekali masak" nilai={rupiah(untung * d.porsi)} warna={untung > 0 ? "text-brand-600" : "text-cabai-500"} />
+          <Stat label={`Untung/${d.satuan}`} nilai={rupiah(untung)} warna={untung > 0 ? "text-untung" : "text-cabai-600"} kecil={jual > 0 ? `${angka((untung / jual) * 100)}%` : ""} />
+          <Stat label="Untung sekali masak" nilai={rupiah(untung * d.porsi)} warna={untung > 0 ? "text-untung" : "text-cabai-600"} />
           <Stat label="Balik modal" nilai={Number.isFinite(bep) ? `${angka(bep)} ${d.satuan}` : "Rugi"} kecil={`modal ${rupiah(modalAwal)}`} />
         </div>
         {untung <= 0 && <p className="mt-2 text-sm font-semibold text-cabai-500">Harga jual di bawah modal. Naikkan harga atau kurangi biaya bahan.</p>}
@@ -220,7 +230,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan</a>
         {d.id && <button className="tombol-2 text-cabai-500" onClick={hapus}><Trash2 size={18} />Hapus</button>}
       </div>
-      {status && <p role="status" className={`mt-2 text-center text-sm font-semibold ${status.startsWith("Gagal") ? "text-cabai-600" : "text-brand-700"}`}>{status}</p>}
+      {status && <p role="status" className={`mt-2 text-center text-sm font-semibold ${status.startsWith("Gagal") ? "text-cabai-600" : "text-untung"}`}>{status}</p>}
       {!user && <p className="mt-2 text-center text-xs text-tinta/70">Masuk dulu supaya hitungan bisa disimpan.</p>}
     </main>
   );
