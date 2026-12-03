@@ -141,7 +141,9 @@ export function useAuth() {
 export function useChecklist() {
   const { user, profil, simpanProfil } = useAuth();
   const [lokal, setLokal] = useState<Record<string, boolean>>({});
-  useEffect(() => setLokal(bacaLS(LS_CHECK, {})), []);
+  useEffect(() => {
+    setLokal(bacaLS(LS_CHECK, {}));
+  }, []);
   const data = user ? (profil?.checklist ?? {}) : lokal;
   const toggle = (k: string) => {
     const baru = { ...data, [k]: !data[k] };
