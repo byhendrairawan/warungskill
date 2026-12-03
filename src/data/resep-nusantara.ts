@@ -4,7 +4,7 @@ import { buat } from "./resep-util";
 export const RESEP_NUSANTARA = buat([
   // ===== Camilan gurih =====
   {
-    slug: "cireng-bumbu-korea", nama: "Cireng Bumbu Korea", kategori: "camilan-gurih", emoji: "🌶️",
+    slug: "cireng-bumbu-korea", nama: "Cireng Bumbu Korea", kategori: "jajanan-gurih", emoji: "🌶️",
     deskripsi: "Cireng renyah dibalur saus gochujang manis pedas dan taburan wijen. Rasa Korea, harga kaki lima.",
     kesulitan: "Mudah", durasiMenit: 50, hasil: 8, satuan: "porsi", hargaJual: 10000, hargaPasar: [8000, 15000], gasPerMasak: 2000,
     bahan: [["tapioka", 500], ["terigu", 50], ["bawang-putih", 30], ["daun-bawang", 30], ["garam", 10], ["kaldu-bubuk", 10], ["gochujang", 60], ["saus-tomat", 60], ["gula-pasir", 40], ["wijen", 10], ["minyak", 250]],
@@ -20,7 +20,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Balur saus sesaat sebelum diserahkan supaya cireng tetap renyah.", "Sediakan level pedas dengan tambahan cabai bubuk."],
   },
   {
-    slug: "cireng-isi-mozarella", nama: "Cireng Isi Mozarella", kategori: "camilan-gurih", emoji: "🧀",
+    slug: "cireng-isi-mozarella", nama: "Cireng Isi Mozarella", kategori: "jajanan-gurih", emoji: "🧀",
     deskripsi: "Cireng isi keju mozzarella yang melar saat digigit. Favorit anak sekolah dan konten video.",
     kesulitan: "Mudah", durasiMenit: 60, hasil: 30, satuan: "pcs", hargaJual: 3000, hargaPasar: [2500, 5000], gasPerMasak: 2000,
     bahan: [["tapioka", 500], ["terigu", 50], ["bawang-putih", 20], ["daun-bawang", 30], ["garam", 10], ["kaldu-bubuk", 10], ["mozzarella", 200], ["minyak", 300]],
@@ -35,7 +35,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Bisa dijual frozen 10 pcs per pak.", "Bekukan keju sebentar supaya mudah dibungkus."],
   },
   {
-    slug: "cireng-sambal-matah", nama: "Cireng Sambal Matah", kategori: "camilan-gurih", emoji: "🔥",
+    slug: "cireng-sambal-matah", nama: "Cireng Sambal Matah", kategori: "jajanan-gurih", emoji: "🔥",
     deskripsi: "Cireng renyah disiram sambal matah Bali segar: bawang merah, serai, cabai dan daun jeruk.",
     kesulitan: "Mudah", durasiMenit: 50, hasil: 8, satuan: "porsi", hargaJual: 10000, hargaPasar: [8000, 13000], gasPerMasak: 2000,
     bahan: [["tapioka", 500], ["terigu", 50], ["bawang-putih", 20], ["garam", 15], ["kaldu-bubuk", 10], ["bawang-merah", 120], ["cabai-rawit", 50], ["serai", 3], ["daun-jeruk", 5], ["jeruk-nipis", 2], ["minyak", 350]],
@@ -51,7 +51,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Sambal matah paling segar dibuat maksimal 4 jam sebelum jualan.", "Pisahkan sambal di cup kecil untuk pesanan online."],
   },
   {
-    slug: "siomay-cup", nama: "Siomay Cup", kategori: "camilan-gurih", emoji: "🥟",
+    slug: "siomay-cup", nama: "Siomay Cup", kategori: "jajanan-gurih", emoji: "🥟",
     deskripsi: "Siomay ikan, tahu, kentang dan kol kukus dalam cup praktis dengan bumbu kacang. Mudah dimakan sambil jalan.",
     kesulitan: "Sedang", durasiMenit: 90, hasil: 15, satuan: "cup", hargaJual: 12000, hargaPasar: [10000, 15000], gasPerMasak: 4000,
     bahan: [["ikan-tenggiri", 300], ["tapioka", 200], ["telur", 1], ["bawang-putih", 25], ["daun-bawang", 30], ["garam", 10], ["kaldu-bubuk", 10], ["tahu-putih", 8], ["kentang", 400], ["kol", 300], ["telur", 5], ["kacang-tanah", 250], ["cabai-merah", 30], ["gula-merah", 60], ["kecap-manis", 60], ["jeruk-nipis", 3], ["minyak", 50]],
@@ -67,7 +67,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Jual paket isi bebas pilih supaya pembeli merasa personal.", "Bumbu kacang tahan 3 hari di kulkas."],
   },
   {
-    slug: "roti-bakar-sambal-kornet", nama: "Roti Bakar Sambal Kornet", kategori: "camilan-gurih", emoji: "🍞",
+    slug: "roti-bakar-sambal-kornet", nama: "Roti Bakar Sambal Kornet", kategori: "roti", emoji: "🍞",
     deskripsi: "Roti bakar gurih isi kornet sapi, keju dan sambal. Varian asin yang jarang ada di gerobak roti bakar.",
     kesulitan: "Mudah", durasiMenit: 30, hasil: 6, satuan: "porsi", hargaJual: 18000, hargaPasar: [15000, 22000], gasPerMasak: 1500,
     bahan: [["roti-tawar", 12], ["margarin", 80], ["kornet", 198], ["bawang-bombay", 60], ["saus-sambal", 60], ["mayones", 60], ["keju", 80], ["telur", 2]],
@@ -82,7 +82,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Tawarkan level pedas 1–3.", "Bisa ditambah telur ceplok untuk menu sarapan."],
   },
   {
-    slug: "roll-ayam-crispy", nama: "Roll Ayam Crispy", kategori: "camilan-gurih", emoji: "🌯",
+    slug: "roll-ayam-crispy", nama: "Roll Ayam Crispy", kategori: "jajanan-gurih", emoji: "🌯",
     deskripsi: "Tortilla gulung isi ayam goreng tepung renyah, selada dan saus mayo pedas. Bisa dimakan sambil jalan.",
     kesulitan: "Mudah", durasiMenit: 45, hasil: 10, satuan: "pcs", hargaJual: 17000, hargaPasar: [15000, 25000], gasPerMasak: 2000,
     bahan: [["tortilla", 10], ["ayam-fillet", 500], ["tepung-bumbu", 200], ["bawang-putih", 15], ["merica", 3], ["garam", 5], ["selada", 100], ["timun", 150], ["mayones", 120], ["saus-sambal", 80], ["minyak", 400]],
@@ -97,7 +97,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Potong miring di tengah supaya isian terlihat menarik di foto.", "Paket hemat: roll + es teh."],
   },
   {
-    slug: "dimsum-goreng-sambal", nama: "Dimsum Goreng Sambal", kategori: "camilan-gurih", emoji: "🥟",
+    slug: "dimsum-goreng-sambal", nama: "Dimsum Goreng Sambal", kategori: "jajanan-gurih", emoji: "🥟",
     deskripsi: "Dimsum ayam digoreng renyah lalu disiram sambal bawang pedas. Laris untuk camilan sore.",
     kesulitan: "Sedang", durasiMenit: 70, hasil: 8, satuan: "porsi", hargaJual: 15000, hargaPasar: [12000, 18000], gasPerMasak: 3000,
     bahan: [["ayam-fillet", 400], ["tapioka", 100], ["wortel", 80], ["bawang-putih", 30], ["saus-tiram", 30], ["kecap-asin", 15], ["merica", 3], ["garam", 5], ["telur", 1], ["kulit-dimsum", 40], ["cabai-rawit", 60], ["bawang-merah", 50], ["minyak", 400]],
@@ -113,7 +113,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Dimsum kukus bisa dibekukan dan digoreng saat ada pesanan.", "Tambahkan varian saus mentai atau saus Korea."],
   },
   {
-    slug: "tahu-crispy-sambal-bawang", nama: "Tahu Crispy Sambal Bawang", kategori: "camilan-gurih", emoji: "🧆",
+    slug: "tahu-crispy-sambal-bawang", nama: "Tahu Crispy Sambal Bawang", kategori: "jajanan-gurih", emoji: "🧆",
     deskripsi: "Tahu berbalut tepung renyah dengan sambal bawang pedas gurih. Murah, cepat, dan banyak penggemarnya.",
     kesulitan: "Mudah", durasiMenit: 35, hasil: 10, satuan: "porsi", hargaJual: 10000, hargaPasar: [8000, 12000], gasPerMasak: 1500,
     bahan: [["tahu-putih", 20], ["tepung-bumbu", 250], ["cabai-rawit", 60], ["bawang-putih", 50], ["bawang-merah", 40], ["garam", 8], ["kaldu-bubuk", 5], ["minyak", 300]],
@@ -128,7 +128,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Gunakan tahu yang agak kering supaya tepungnya menempel.", "Sediakan level pedas 0–5."],
   },
   {
-    slug: "tahu-walik-isi-keju", nama: "Tahu Walik Isi Keju", kategori: "camilan-gurih", emoji: "🧀",
+    slug: "tahu-walik-isi-keju", nama: "Tahu Walik Isi Keju", kategori: "jajanan-gurih", emoji: "🧀",
     deskripsi: "Tahu pong dibalik, diisi adonan aci ayam plus keju lumer. Versi naik kelas dari tahu walik biasa.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 20, satuan: "pcs", hargaJual: 3500, hargaPasar: [2500, 4000], gasPerMasak: 2000,
     bahan: [["tahu-pong", 20], ["tapioka", 150], ["terigu", 30], ["ayam-fillet", 100], ["bawang-putih", 15], ["daun-bawang", 20], ["garam", 5], ["kaldu-bubuk", 5], ["mozzarella", 100], ["minyak", 250]],
@@ -143,7 +143,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Sajikan dengan sambal kecap rawit.", "Jual 4 pcs per pak frozen."],
   },
   {
-    slug: "bakwan-jagung-keju", nama: "Bakwan Jagung Keju", kategori: "camilan-gurih", emoji: "🌽",
+    slug: "bakwan-jagung-keju", nama: "Bakwan Jagung Keju", kategori: "jajanan-gurih", emoji: "🌽",
     deskripsi: "Bakwan jagung manis yang renyah dengan lelehan keju di tengah. Gorengan naik kelas.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 30, satuan: "pcs", hargaJual: 2500, hargaPasar: [2000, 3000], gasPerMasak: 2000,
     bahan: [["jagung-manis", 500], ["terigu", 200], ["tepung-beras", 50], ["telur", 2], ["bawang-putih", 15], ["bawang-merah", 20], ["daun-bawang", 30], ["daun-jeruk", 3], ["garam", 8], ["kaldu-bubuk", 5], ["keju", 100], ["minyak", 400]],
@@ -158,7 +158,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Tepung beras membuat bakwan tetap renyah lebih lama.", "Jual paket 5 pcs + cabai rawit."],
   },
   {
-    slug: "combro-mini", nama: "Combro Mini", kategori: "camilan-gurih", emoji: "🟤",
+    slug: "combro-mini", nama: "Combro Mini", kategori: "jajanan-gurih", emoji: "🟤",
     deskripsi: "Combro singkong parut isi oncom pedas, ukuran mini sekali hap. Jajanan Sunda yang kembali dicari.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 30, satuan: "pcs", hargaJual: 2000, hargaPasar: [1500, 2500], gasPerMasak: 2000,
     bahan: [["singkong", 1000], ["kelapa-parut", 100], ["garam", 10], ["oncom", 250], ["cabai-rawit", 30], ["cabai-merah", 30], ["bawang-merah", 30], ["bawang-putih", 15], ["kencur", 10], ["gula-merah", 20], ["daun-bawang", 20], ["minyak", 300]],
@@ -173,7 +173,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Bisa diganti isian sambal tempe untuk yang tidak suka oncom.", "Jual frozen 10 pcs per pak."],
   },
   {
-    slug: "risoles-ragout-keju", nama: "Risoles Ragout Keju", kategori: "camilan-gurih", emoji: "🥐",
+    slug: "risoles-ragout-keju", nama: "Risoles Ragout Keju", kategori: "jajanan-gurih", emoji: "🥐",
     deskripsi: "Risoles kulit lembut isi ragout ayam sayur yang creamy dengan keju. Laris untuk snack box dan arisan.",
     kesulitan: "Sedang", durasiMenit: 100, hasil: 25, satuan: "pcs", hargaJual: 5000, hargaPasar: [4000, 6000], gasPerMasak: 3000,
     bahan: [["terigu", 300], ["telur", 4], ["susu-cair", 600], ["garam", 6], ["margarin", 60], ["ayam-fillet", 200], ["kentang", 200], ["wortel", 150], ["bawang-bombay", 60], ["bawang-putih", 15], ["merica", 3], ["kaldu-bubuk", 5], ["keju", 100], ["tepung-panir", 250], ["minyak", 300]],
@@ -189,7 +189,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Dinginkan ragout sebelum diisi supaya kulit tidak sobek.", "Jual frozen 10 pcs, harga lebih tinggi untuk mayo-ragout."],
   },
   {
-    slug: "pastel-tutup-mini", nama: "Pastel Tutup Mini", kategori: "camilan-gurih", emoji: "🥧",
+    slug: "pastel-tutup-mini", nama: "Pastel Tutup Mini", kategori: "jajanan-gurih", emoji: "🥧",
     deskripsi: "Isian ragout ayam sayur ditutup kentang tumbuk lalu dipanggang. Hidangan arisan khas Manado versi cup mini.",
     kesulitan: "Sedang", durasiMenit: 90, hasil: 15, satuan: "cup", hargaJual: 10000, hargaPasar: [8000, 15000], gasPerMasak: 4000,
     bahan: [["kentang", 800], ["margarin", 80], ["susu-cair", 300], ["garam", 8], ["merica", 3], ["ayam-fillet", 250], ["wortel", 150], ["bawang-bombay", 80], ["bawang-putih", 15], ["telur", 4], ["keju", 80], ["kaldu-bubuk", 5], ["terigu", 20]],
@@ -205,7 +205,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Pakai cup aluminium kecil untuk dipanggang, lalu masukkan ke cup berpenutup.", "Cocok untuk pesanan hampers."],
   },
   {
-    slug: "donat-kentang-saus-korea", nama: "Donat Kentang Saus Korea", kategori: "camilan-gurih", emoji: "🍩",
+    slug: "donat-kentang-saus-korea", nama: "Donat Kentang Saus Korea", kategori: "jajanan-gurih", emoji: "🍩",
     deskripsi: "Donat kentang mini goreng dengan saus gochujang manis pedas dan taburan wijen. Donat versi gurih.",
     kesulitan: "Sedang", durasiMenit: 100, hasil: 10, satuan: "porsi", hargaJual: 12000, hargaPasar: [10000, 15000], gasPerMasak: 2500,
     bahan: [["terigu-protein-tinggi", 500], ["kentang", 200], ["gula-pasir", 50], ["ragi", 11], ["telur", 2], ["susu-bubuk", 20], ["margarin", 60], ["garam", 5], ["gochujang", 80], ["saus-tomat", 60], ["bawang-putih", 15], ["wijen", 10], ["minyak", 400]],
@@ -220,7 +220,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Jual 5 donat mini per box.", "Sediakan varian gula halus untuk anak-anak."],
   },
   {
-    slug: "kentang-goreng-kimpul", nama: "Kentang Goreng Kimpul", kategori: "camilan-gurih", emoji: "🍟",
+    slug: "kentang-goreng-kimpul", nama: "Kentang Goreng Kimpul", kategori: "jajanan-gurih", emoji: "🍟",
     deskripsi: "Kentang goreng dari kimpul (talas belitung) yang lebih gurih dan murah dari kentang impor. Tabur bumbu sesuai selera.",
     kesulitan: "Mudah", durasiMenit: 45, hasil: 10, satuan: "porsi", hargaJual: 8000, hargaPasar: [7000, 12000], gasPerMasak: 2000,
     bahan: [["kimpul", 1500], ["garam", 15], ["tapioka", 50], ["bumbu-tabur", 60], ["minyak", 400]],
@@ -235,7 +235,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Rebus dan bekukan dulu untuk hasil lebih renyah.", "Tulis 'fries talas lokal' di menu: unik dan jadi bahan obrolan."],
   },
   {
-    slug: "asinan-buah-premium", nama: "Asinan Buah Premium", kategori: "camilan-gurih", emoji: "🍍",
+    slug: "asinan-buah-premium", nama: "Asinan Buah Premium", kategori: "rujak-salad", emoji: "🍍",
     deskripsi: "Buah segar potong dalam kuah cuka pedas manis asam, dikemas cup dingin dengan taburan kacang.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 10, satuan: "cup", hargaJual: 13000, hargaPasar: [10000, 18000], gasPerMasak: 1000,
     bahan: [["buah-campur", 1500], ["gula-pasir", 250], ["cuka", 60], ["cabai-merah", 40], ["cabai-rawit", 20], ["garam", 10], ["ebi", 20], ["kacang-tanah", 100]],
@@ -250,7 +250,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Kuah harus benar-benar dingin sebelum dituang supaya buah tetap renyah.", "Jual dalam cooler box."],
   },
   {
-    slug: "rujak-buah-kekinian", nama: "Rujak Buah Kekinian", kategori: "camilan-gurih", emoji: "🥭",
+    slug: "rujak-buah-kekinian", nama: "Rujak Buah Kekinian", kategori: "rujak-salad", emoji: "🥭",
     deskripsi: "Buah potong segar dengan sambal rujak gula merah dalam cup dua sekat. Praktis untuk dibawa ke kantor.",
     kesulitan: "Mudah", durasiMenit: 30, hasil: 10, satuan: "cup", hargaJual: 12000, hargaPasar: [10000, 15000], gasPerMasak: 0,
     bahan: [["buah-campur", 1500], ["timun", 200], ["gula-merah", 250], ["asam-jawa", 30], ["cabai-rawit", 25], ["kacang-tanah", 100], ["garam", 5]],
@@ -266,7 +266,7 @@ export const RESEP_NUSANTARA = buat([
 
   // ===== Camilan manis =====
   {
-    slug: "pisang-goreng-matcha", nama: "Pisang Goreng Matcha", kategori: "camilan-manis", emoji: "🍌",
+    slug: "pisang-goreng-matcha", nama: "Pisang Goreng Matcha", kategori: "kue-manis", emoji: "🍌",
     deskripsi: "Pisang goreng renyah disiram saus matcha dan taburan keju. Warna hijau yang menarik di foto.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 10, satuan: "porsi", hargaJual: 12000, hargaPasar: [10000, 15000], gasPerMasak: 2000,
     bahan: [["pisang-kepok", 10], ["terigu", 200], ["tepung-beras", 50], ["gula-pasir", 30], ["garam", 3], ["matcha", 15], ["susu-cair", 200], ["skm", 120], ["keju", 80], ["minyak", 300]],
@@ -281,7 +281,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Saring matcha supaya tidak menggumpal.", "Varian saus: cokelat, tiramisu, taro."],
   },
   {
-    slug: "onde-onde-isi-keju", nama: "Onde-Onde Isi Keju", kategori: "camilan-manis", emoji: "🟡",
+    slug: "onde-onde-isi-keju", nama: "Onde-Onde Isi Keju", kategori: "kue-manis", emoji: "🟡",
     deskripsi: "Onde-onde wijen renyah di luar, kenyal di dalam, dengan isian keju manis yang lumer.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 30, satuan: "pcs", hargaJual: 3000, hargaPasar: [2000, 3500], gasPerMasak: 2500,
     bahan: [["tepung-ketan", 400], ["tepung-beras", 50], ["gula-pasir", 60], ["kentang", 100], ["garam", 3], ["baking-powder", 3], ["keju", 120], ["skm", 80], ["wijen", 100], ["minyak", 300]],
@@ -296,7 +296,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Mulai dari minyak dingin supaya onde-onde mengembang dan tidak meletus.", "Jual 5 pcs per mika."],
   },
   {
-    slug: "klepon-cheesecake", nama: "Klepon Cheesecake", kategori: "camilan-manis", emoji: "🟢",
+    slug: "klepon-cheesecake", nama: "Klepon Cheesecake", kategori: "dessert", emoji: "🟢",
     deskripsi: "Cheesecake lembut rasa pandan dengan saus gula aren dan kelapa parut: rasa klepon dalam cup dessert.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 12, satuan: "cup", hargaJual: 18000, hargaPasar: [15000, 25000], gasPerMasak: 1000,
     bahan: [["biskuit-marie", 150], ["margarin", 60], ["cream-cheese", 250], ["whip-bubuk", 75], ["susu-cair", 250], ["gula-pasir", 60], ["pasta-pandan", 5], ["gula-merah", 150], ["kelapa-parut", 150], ["garam", 2]],
@@ -312,7 +312,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Tulis 'no bake' di menu, pembeli suka.", "Simpan di kulkas, tahan 3 hari."],
   },
   {
-    slug: "lemper-ayam-kekinian", nama: "Lemper Ayam Kekinian", kategori: "camilan-gurih", emoji: "🍙",
+    slug: "lemper-ayam-kekinian", nama: "Lemper Ayam Kekinian", kategori: "jajanan-gurih", emoji: "🍙",
     deskripsi: "Lemper ketan gurih isi ayam suwir pedas, dibakar sebentar supaya harum. Isi bisa abon, mayo, atau sambal.",
     kesulitan: "Sedang", durasiMenit: 120, hasil: 25, satuan: "pcs", hargaJual: 4000, hargaPasar: [3000, 5000], gasPerMasak: 4000,
     bahan: [["beras-ketan", 600], ["santan", 260], ["garam", 10], ["daun-pisang", 10], ["ayam-fillet", 300], ["bawang-merah", 40], ["bawang-putih", 20], ["cabai-merah", 30], ["serai", 1], ["daun-jeruk", 2], ["gula-merah", 20], ["kaldu-bubuk", 5], ["minyak", 40]],
@@ -327,7 +327,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Varian kekinian: isi ayam mayo pedas atau sapi lada hitam.", "Laris untuk snack box rapat dan hajatan."],
   },
   {
-    slug: "kue-talam-gula-aren", nama: "Kue Talam Gula Aren", kategori: "camilan-manis", emoji: "🟫",
+    slug: "kue-talam-gula-aren", nama: "Kue Talam Gula Aren", kategori: "kue-manis", emoji: "🟫",
     deskripsi: "Kue dua lapis: bawah gula aren kenyal, atas santan gurih lembut. Kue basah klasik yang selalu laku.",
     kesulitan: "Sedang", durasiMenit: 70, hasil: 24, satuan: "pcs", hargaJual: 3000, hargaPasar: [2000, 3500], gasPerMasak: 3000,
     bahan: [["tepung-beras", 200], ["tapioka", 100], ["gula-merah", 250], ["santan", 390], ["garam", 5], ["pasta-pandan", 2]],
@@ -342,7 +342,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Olesi cetakan tipis minyak supaya mudah dilepas.", "Masuk ke paket kotak kue basah."],
   },
   {
-    slug: "terang-bulan-mini", nama: "Terang Bulan Mini", kategori: "camilan-manis", emoji: "🥞",
+    slug: "terang-bulan-mini", nama: "Terang Bulan Mini", kategori: "kue-manis", emoji: "🥞",
     deskripsi: "Martabak manis mini bersarang dengan topping cokelat, keju, kacang. Bisa banyak varian topping kekinian.",
     kesulitan: "Sedang", durasiMenit: 90, hasil: 20, satuan: "pcs", hargaJual: 6000, hargaPasar: [4000, 8000], gasPerMasak: 3500,
     bahan: [["terigu", 400], ["telur", 2], ["gula-pasir", 80], ["susu-cair", 400], ["soda-kue", 3], ["baking-powder", 4], ["ragi", 3], ["garam", 2], ["margarin", 100], ["meses", 120], ["keju", 120], ["skm", 120], ["kacang-tanah", 60]],
@@ -357,7 +357,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Cetakan harus benar-benar panas supaya muncul sarang.", "Topping kekinian: Nutella, Ovomaltine, Biscoff (harga beda)."],
   },
   {
-    slug: "kue-pukis-kekinian", nama: "Kue Pukis Kekinian", kategori: "camilan-manis", emoji: "🌙",
+    slug: "kue-pukis-kekinian", nama: "Kue Pukis Kekinian", kategori: "kue-manis", emoji: "🌙",
     deskripsi: "Pukis lembut setengah matang dengan topping lumer: cokelat, keju, matcha. Wangi santan dan empuk.",
     kesulitan: "Sedang", durasiMenit: 80, hasil: 30, satuan: "pcs", hargaJual: 3000, hargaPasar: [2000, 3500], gasPerMasak: 3000,
     bahan: [["terigu", 250], ["telur", 4], ["gula-pasir", 150], ["santan", 260], ["ragi", 6], ["margarin", 60], ["vanili", 2], ["garam", 2], ["meses", 80], ["keju", 80]],
@@ -372,7 +372,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Angkat lebih cepat untuk versi lumer setengah matang.", "Jual paket 5 pcs per mika."],
   },
   {
-    slug: "kue-cubit-mochi", nama: "Kue Cubit Mochi", kategori: "camilan-manis", emoji: "🍡",
+    slug: "kue-cubit-mochi", nama: "Kue Cubit Mochi", kategori: "kue-manis", emoji: "🍡",
     deskripsi: "Kue cubit dengan campuran tepung ketan, kenyal seperti mochi. Topping meses, keju atau matcha.",
     kesulitan: "Mudah", durasiMenit: 50, hasil: 40, satuan: "pcs", hargaJual: 1500, hargaPasar: [1000, 2000], gasPerMasak: 2500,
     bahan: [["terigu", 150], ["tepung-ketan", 100], ["telur", 3], ["gula-pasir", 120], ["susu-cair", 250], ["baking-powder", 4], ["margarin", 50], ["vanili", 2], ["meses", 80]],
@@ -387,7 +387,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Jual paket 10 pcs.", "Varian Kue Cubit Premium: tambah topping Ovomaltine atau red velvet."],
   },
   {
-    slug: "donat-mochi", nama: "Donat Mochi", kategori: "camilan-manis", emoji: "🍩",
+    slug: "donat-mochi", nama: "Donat Mochi", kategori: "kue-manis", emoji: "🍩",
     deskripsi: "Donat bentuk bola-bola yang disusun melingkar (pon de ring), kenyal dari tepung ketan dan bisa diberi glaze warna-warni.",
     kesulitan: "Sedang", durasiMenit: 70, hasil: 12, satuan: "pcs", hargaJual: 7000, hargaPasar: [6000, 12000], gasPerMasak: 2500,
     bahan: [["tepung-ketan", 200], ["terigu", 100], ["tahu-sutra", 150], ["gula-pasir", 40], ["baking-powder", 4], ["susu-cair", 60], ["gula-halus", 150], ["cokelat-batang", 80], ["matcha", 5], ["minyak", 400]],
@@ -402,7 +402,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Tahu sutra membuat tekstur lebih lembut dan kenyal.", "Warna glaze pastel bagus untuk konten."],
   },
   {
-    slug: "cookies-kimpul", nama: "Cookies Kimpul", kategori: "camilan-manis", emoji: "🍪",
+    slug: "cookies-kimpul", nama: "Cookies Kimpul", kategori: "kue-manis", emoji: "🍪",
     deskripsi: "Cookies renyah dari tepung talas kimpul lokal dengan choco chip. Bisa jadi oleh-oleh khas daerah.",
     kesulitan: "Mudah", durasiMenit: 70, hasil: 8, satuan: "toples", hargaJual: 25000, hargaPasar: [20000, 40000], gasPerMasak: 4000,
     bahan: [["kimpul", 400], ["terigu", 200], ["margarin", 150], ["butter", 50], ["gula-halus", 120], ["telur", 1], ["susu-bubuk", 30], ["cokelat-batang", 120], ["baking-powder", 3]],
@@ -418,7 +418,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Tulis 'dari talas lokal' di label untuk nilai jual.", "Cocok jadi hampers lebaran."],
   },
   {
-    slug: "cheesecake-kimpul-cup", nama: "Cheesecake Kimpul Cup", kategori: "camilan-manis", emoji: "🍰",
+    slug: "cheesecake-kimpul-cup", nama: "Cheesecake Kimpul Cup", kategori: "dessert", emoji: "🍰",
     deskripsi: "Cheesecake dingin dengan puree kimpul (talas) yang lembut, rasa taro alami tanpa perisa.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 12, satuan: "cup", hargaJual: 18000, hargaPasar: [15000, 25000], gasPerMasak: 1500,
     bahan: [["biskuit-marie", 150], ["margarin", 60], ["kimpul", 300], ["cream-cheese", 250], ["whip-bubuk", 75], ["susu-cair", 300], ["gula-pasir", 80], ["ubi-ungu", 50], ["keju", 40]],
@@ -433,7 +433,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Talas lokal menekan HPP dibanding bubuk taro.", "Simpan di kulkas maksimal 3 hari."],
   },
   {
-    slug: "cheesecake-ube-cup", nama: "Cheesecake Ube Cup", kategori: "camilan-manis", emoji: "💜",
+    slug: "cheesecake-ube-cup", nama: "Cheesecake Ube Cup", kategori: "dessert", emoji: "💜",
     deskripsi: "Cheesecake ungu dari ubi ungu lokal (ube) yang lembut dan manis alami. Warna mencolok, sangat fotogenik.",
     kesulitan: "Sedang", durasiMenit: 60, hasil: 12, satuan: "cup", hargaJual: 18000, hargaPasar: [15000, 25000], gasPerMasak: 1500,
     bahan: [["biskuit-marie", 150], ["margarin", 60], ["ubi-ungu", 350], ["cream-cheese", 250], ["whip-bubuk", 75], ["susu-cair", 300], ["gula-pasir", 80], ["skm", 60]],
@@ -448,7 +448,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Ubi ungu Indonesia jauh lebih murah dari ube impor, rasanya mirip.", "Tambahkan kelapa muda untuk varian ube-kelapa."],
   },
   {
-    slug: "mochi-ube-pandan", nama: "Mochi Ube Pandan", kategori: "camilan-manis", emoji: "🍡",
+    slug: "mochi-ube-pandan", nama: "Mochi Ube Pandan", kategori: "kue-manis", emoji: "🍡",
     deskripsi: "Mochi kenyal dua warna: kulit pandan hijau isi selai ube ungu. Jual per pcs atau box isi 6.",
     kesulitan: "Sedang", durasiMenit: 70, hasil: 24, satuan: "pcs", hargaJual: 4000, hargaPasar: [3000, 6000], gasPerMasak: 2500,
     bahan: [["tepung-ketan", 300], ["gula-pasir", 100], ["santan", 130], ["pasta-pandan", 4], ["maizena", 80], ["ubi-ungu", 300], ["skm", 80], ["margarin", 30]],
@@ -463,7 +463,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Mochi paling enak dijual di hari yang sama.", "Box isi 6 cocok untuk oleh-oleh."],
   },
   {
-    slug: "bola-bola-beras-manis", nama: "Bola-Bola Beras Manis", kategori: "camilan-manis", emoji: "⚪",
+    slug: "bola-bola-beras-manis", nama: "Bola-Bola Beras Manis", kategori: "kue-manis", emoji: "⚪",
     deskripsi: "Bola-bola kenyal dari tepung beras dan ketan dalam kuah santan gula merah hangat. Mirip candil, disajikan di cup.",
     kesulitan: "Mudah", durasiMenit: 50, hasil: 12, satuan: "cup", hargaJual: 8000, hargaPasar: [6000, 10000], gasPerMasak: 2500,
     bahan: [["tepung-ketan", 200], ["tepung-beras", 100], ["garam", 3], ["pasta-pandan", 2], ["gula-merah", 250], ["santan", 390], ["maizena", 20]],
@@ -479,7 +479,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Bisa disajikan dingin dengan es untuk siang hari.", "Pisahkan kuah santan untuk pesanan online."],
   },
   {
-    slug: "kotak-kue-basah-premium", nama: "Kotak Kue Basah Premium", kategori: "camilan-manis", emoji: "🎁",
+    slug: "kotak-kue-basah-premium", nama: "Kotak Kue Basah Premium", kategori: "kue-manis", emoji: "🎁",
     deskripsi: "Snack box isi 4 kue basah: lemper, talam gula aren, klepon dan dadar gulung. Laris untuk rapat, pengajian dan hajatan.",
     kesulitan: "Sedang", durasiMenit: 180, hasil: 20, satuan: "box", hargaJual: 15000, hargaPasar: [12000, 20000], gasPerMasak: 8000,
     bahan: [["beras-ketan", 400], ["santan", 520], ["ayam-fillet", 200], ["bawang-merah", 30], ["bawang-putih", 15], ["tepung-beras", 200], ["tapioka", 100], ["gula-merah", 450], ["tepung-ketan", 250], ["pasta-pandan", 6], ["kelapa-parut", 400], ["terigu", 150], ["telur", 2], ["susu-cair", 200], ["garam", 15], ["daun-pisang", 10], ["minyak", 40]],
@@ -497,7 +497,7 @@ export const RESEP_NUSANTARA = buat([
 
   // ===== Es krim & minuman =====
   {
-    slug: "es-krim-kimpul", nama: "Es Krim Kimpul", kategori: "camilan-manis", emoji: "🍨",
+    slug: "es-krim-kimpul", nama: "Es Krim Kimpul", kategori: "dessert", emoji: "🍨",
     deskripsi: "Es krim rumahan rasa talas dari kimpul lokal, lembut tanpa mesin es krim. Jual per cup.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 15, satuan: "cup", hargaJual: 8000, hargaPasar: [6000, 12000], gasPerMasak: 1000,
     bahan: [["kimpul", 300], ["susu-cair", 600], ["skm", 150], ["whip-bubuk", 75], ["gula-pasir", 60], ["sp", 10], ["ubi-ungu", 50]],
@@ -512,7 +512,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Simpan di freezer -18°C, bawa dengan cooler box saat jualan.", "Topping: keju parut atau meses."],
   },
   {
-    slug: "es-krim-durian-cup", nama: "Es Krim Durian Cup", kategori: "camilan-manis", emoji: "🍨",
+    slug: "es-krim-durian-cup", nama: "Es Krim Durian Cup", kategori: "dessert", emoji: "🍨",
     deskripsi: "Es krim durian asli yang legit dan wangi, dalam cup praktis. Pasti dicari pencinta durian.",
     kesulitan: "Mudah", durasiMenit: 30, hasil: 15, satuan: "cup", hargaJual: 13000, hargaPasar: [10000, 18000], gasPerMasak: 0,
     bahan: [["durian", 300], ["susu-cair", 500], ["skm", 150], ["whip-bubuk", 75], ["gula-pasir", 40], ["sp", 10]],
@@ -527,7 +527,7 @@ export const RESEP_NUSANTARA = buat([
     tips: ["Beli durian kupas beku saat musim untuk HPP stabil.", "Tutup rapat supaya aroma tidak menyebar di freezer."],
   },
   {
-    slug: "es-krim-es-teler", nama: "Es Krim Es Teler", kategori: "camilan-manis", emoji: "🥥",
+    slug: "es-krim-es-teler", nama: "Es Krim Es Teler", kategori: "dessert", emoji: "🥥",
     deskripsi: "Es krim rasa es teler: alpukat, kelapa muda dan nangka dalam satu cup beku. Nostalgia rasa baru.",
     kesulitan: "Mudah", durasiMenit: 40, hasil: 15, satuan: "cup", hargaJual: 10000, hargaPasar: [8000, 15000], gasPerMasak: 0,
     bahan: [["alpukat", 300], ["kelapa-muda", 200], ["nangka", 150], ["susu-cair", 500], ["skm", 150], ["whip-bubuk", 75], ["sp", 10], ["gula-pasir", 30]],

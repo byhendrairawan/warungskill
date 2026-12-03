@@ -3,17 +3,18 @@ import Link from "next/link";
 import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
-import { LockKeyhole, CheckCircle2, Drumstick, Cookie, Soup, CupSoda, Snowflake, Globe, GlassWater, type LucideIcon } from "lucide-react";
+import { LockKeyhole, CheckCircle2, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
 
 const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
-  "camilan-gurih": Drumstick,
-  "camilan-manis": Cookie,
   "makanan-berat": Soup,
+  "jajanan-gurih": Drumstick,
+  "kue-manis": Cookie,
+  roti: Croissant,
+  dessert: IceCreamBowl,
+  "rujak-salad": Salad,
   minuman: CupSoda,
   frozen: Snowflake,
-  "jajanan-dunia": Globe,
-  "minuman-dunia": GlassWater,
 };
 
 /** Foto resep, atau bidang polos berikon kategori bila fotonya belum ada */

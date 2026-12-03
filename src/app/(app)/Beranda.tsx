@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth, useChecklist } from "@/components/AuthProvider";
-import type { Kategori, ResepKartu } from "@/data/kategori";
+import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah } from "@/lib/hitung";
 import { fotoResep } from "@/data/foto-resep";
 import { FotoResep } from "@/components/ui";
@@ -28,13 +28,7 @@ const ALAT = [
   { href: "/alat", t: "Asisten AI", icon: Sparkles },
 ];
 
-const KAT_BERANDA: { k: Kategori; t: string }[] = [
-  { k: "camilan-gurih", t: "Gurih" },
-  { k: "camilan-manis", t: "Manis" },
-  { k: "makanan-berat", t: "Nasi & lauk" },
-  { k: "minuman", t: "Minuman" },
-  { k: "frozen", t: "Frozen" },
-];
+const KAT_BERANDA = (Object.keys(KATEGORI) as Kategori[]).map((k) => ({ k, t: KATEGORI[k].pendek }));
 
 export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
   // Resep contoh di hero: angka nyata dari data, bukan janji kosong

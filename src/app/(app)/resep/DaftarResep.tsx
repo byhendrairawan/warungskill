@@ -3,10 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { KartuResep } from "@/components/ui";
-import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
+import { KATEGORI, KATEGORI_LAMA, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep } from "@/lib/hitung";
 import { fotoResep } from "@/data/foto-resep";
-import { Search, X, SlidersHorizontal, Check, Globe } from "lucide-react";
+import { Search, X, SlidersHorizontal, Check, Globe, ChevronRight } from "lucide-react";
 
 /** "Malaysia, Singapura & Thailand" -> ["Malaysia", "Singapura", "Thailand"]; tanpa asal = Indonesia */
 const negaraDari = (a?: string) => (a ?? "Indonesia").split(/, | & /);
@@ -29,11 +29,24 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
   const [f, setF] = useState<Set<string>>(new Set());
   const [asal, setAsal] = useState("semua");
 
-  // Dari Beranda: /resep?kategori=camilan-gurih langsung membuka kategorinya
+  // Dari Beranda: /resep?kategori=minuman langsung membuka kategorinya (nama lama tetap dikenali)
   useEffect(() => {
     const k = new URLSearchParams(window.location.search).get("kategori");
-    if (k && k in KATEGORI) setKat(k as Kategori);
+    if (!k) return;
+    if (k in KATEGORI) setKat(k as Kategori);
+    else if (KATEGORI_LAMA[k]) setKat(KATEGORI_LAMA[k]);
   }, []);
+  // Chip kategori yang aktif selalu terlihat (digeser ke tengah baris chip)
+  const barisKat = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = barisKat.current;
+    const aktif = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (el && aktif) el.scrollTo({ left: aktif.offsetLeft - (el.clientWidth - aktif.offsetWidth) / 2, behavior: "smooth" });
+  }, [kat]);
+  const pilihKat = (k: Kategori | "semua") => {
+    setKat(k);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // Resep yang sudah punya foto tampil lebih dulu supaya daftar terasa menggugah selera
   const urut = useMemo(() => [...RESEP].sort((a, b) => Number(!fotoResep(a.slug)) - Number(!fotoResep(b.slug))), [RESEP]);
@@ -75,7 +88,15 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
     const ob = new IntersectionObserver(([e]) => e.isIntersecting && setBatas((b) => b + PER_HALAMAN), { rootMargin: "600px" });
     ob.observe(el);
     return () => ob.disconnect();
-  }, [batas, hasil.length]);
+  }, [batas, hasil.length, kat, q]);
+
+  // "Semua" tanpa pencarian: tampil per jenis (minuman dengan minuman, jajanan dengan jajanan, dst.)
+  const perJenis = kat === "semua" && q === "";
+  const kelompok = useMemo(
+    () => (Object.keys(KATEGORI) as Kategori[]).map((k) => ({ k, isi: hasil.filter((r) => r.kategori === k) })).filter((g) => g.isi.length > 0),
+    [hasil],
+  );
+  const PER_KELOMPOK = 4;
 
   const adaFilter = q !== "" || kat !== "semua" || f.size > 0 || asal !== "semua";
   const reset = () => { setQ(""); setKat("semua"); setF(new Set()); setAsal("semua"); };
@@ -94,11 +115,11 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
             </button>
           )}
         </label>
-        <div className="gulir-x -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
-          <button aria-pressed={kat === "semua"} className={`chip ${kat === "semua" ? "chip-aktif" : ""}`} onClick={() => setKat("semua")}>Semua ({RESEP.length})</button>
+        <div ref={barisKat} className="gulir-x relative -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
+          <button aria-pressed={kat === "semua"} className={`chip ${kat === "semua" ? "chip-aktif" : ""}`} onClick={() => pilihKat("semua")}>Semua ({RESEP.length})</button>
           {(Object.keys(KATEGORI) as Kategori[]).map((k) => (
-            <button key={k} aria-pressed={kat === k} className={`chip ${kat === k ? "chip-aktif" : ""}`} onClick={() => setKat(k)}>
-              {KATEGORI[k].nama} ({RESEP.filter((r) => r.kategori === k).length})
+            <button key={k} aria-pressed={kat === k} className={`chip ${kat === k ? "chip-aktif" : ""}`} onClick={() => pilihKat(k)}>
+              {KATEGORI[k].pendek} ({RESEP.filter((r) => r.kategori === k).length})
             </button>
           ))}
         </div>
@@ -123,23 +144,44 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
         <p className="text-tinta/70" aria-live="polite"><b className="text-tinta">{hasil.length}</b> resep</p>
         {adaFilter && <button onClick={reset} className="min-h-11 rounded-full px-2 font-bold text-brand-700 active:bg-brand-50">Hapus filter</button>}
       </div>
-      <h2 className="sr-only">Daftar resep</h2>
-      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5">
-        {hasil.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 4} />)}
-        {hasil.length === 0 && (
-          <div className="col-span-2 py-10 text-center">
-            <p className="font-semibold">Belum ada resep yang cocok</p>
-            <p className="mt-1 text-sm text-tinta/70">Coba kata lain atau kurangi filternya.</p>
-            <button onClick={reset} className="tombol-2 mt-4">Lihat semua resep</button>
+      {kat !== "semua" && <h2 className="mt-1 text-xl">{KATEGORI[kat].nama}</h2>}
+      {perJenis && hasil.length > 0 ? (
+        kelompok.map(({ k, isi }, gi) => (
+          <section key={k} aria-labelledby={`jenis-${k}`} className="mt-5 first:mt-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 id={`jenis-${k}`} className="text-lg leading-tight">{KATEGORI[k].nama} <span className="text-sm font-semibold text-tinta/70">({isi.length})</span></h2>
+              {isi.length > PER_KELOMPOK && (
+                <button onClick={() => pilihKat(k)} className="flex min-h-11 shrink-0 items-center gap-0.5 rounded-full pl-2 text-sm font-bold text-brand-700 active:bg-brand-50">
+                  Lihat semua<ChevronRight size={16} />
+                </button>
+              )}
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-5">
+              {isi.slice(0, PER_KELOMPOK).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={gi === 0 && i < 4} />)}
+            </div>
+          </section>
+        ))
+      ) : (
+        <>
+          <h2 className="sr-only">Daftar resep</h2>
+          <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5">
+            {hasil.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 4} />)}
+            {hasil.length === 0 && (
+              <div className="col-span-2 py-10 text-center">
+                <p className="font-semibold">Belum ada resep yang cocok</p>
+                <p className="mt-1 text-sm text-tinta/70">Coba kata lain atau kurangi filternya.</p>
+                <button onClick={reset} className="tombol-2 mt-4">Lihat semua resep</button>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      {batas < hasil.length && (
-        <div ref={ujung} className="py-4 text-center">
-          <button onClick={() => setBatas((b) => b + PER_HALAMAN)} className="tombol-2 w-full">
-            Tampilkan lebih banyak ({hasil.length - batas} lagi)
-          </button>
-        </div>
+          {batas < hasil.length && (
+            <div ref={ujung} className="py-4 text-center">
+              <button onClick={() => setBatas((b) => b + PER_HALAMAN)} className="tombol-2 w-full">
+                Tampilkan lebih banyak ({hasil.length - batas} lagi)
+              </button>
+            </div>
+          )}
+        </>
       )}
     </main>
   );
