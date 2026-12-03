@@ -40,7 +40,18 @@ body {
   color: var(--color-tinta);
   font-variant-numeric: tabular-nums;
 }
-h1, h2, .judul { font-family: var(--font-display); letter-spacing: -0.02em; font-weight: 800; }
+h1, h2, .judul { font-family: var(--font-display); letter-spacing: -0.02em; font-weight: 800; text-wrap-style: balance; }
+p { text-wrap-style: pretty; }
+::selection { background: var(--color-brand-200); color: var(--color-tinta); }
+html { overflow-x: clip; touch-action: manipulation; }
+button, a, [role="tab"] { -webkit-user-select: none; user-select: none; }
+
+/* Gerak halus: halaman muncul lembut, kerangka memuat berkilau. Dimatikan otomatis bila pengguna memilih "kurangi gerak". */
+@keyframes muncul { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes kilau { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.halaman-muncul { animation: muncul .32s cubic-bezier(.2, .8, .2, 1) both; }
+.kilau { background: linear-gradient(100deg, var(--color-kertas) 30%, #fff 50%, var(--color-kertas) 70%) 0 0 / 200% 100%; animation: kilau 1.3s ease-in-out infinite; }
+.gerak-pegas { transition-timing-function: cubic-bezier(.34, 1.4, .5, 1); }
 
 @layer components {
   .kartu { @apply rounded-2xl bg-white shadow-lembut; }
@@ -48,7 +59,7 @@ h1, h2, .judul { font-family: var(--font-display); letter-spacing: -0.02em; font
   .tombol-2 { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-tinta shadow-lembut transition active:scale-[.98] hover:bg-brand-50 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500; }
   .input { @apply w-full rounded-2xl border border-garis bg-white px-4 py-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
   .label { @apply mb-1 block text-sm font-semibold text-tinta/80; }
-  .chip { @apply inline-flex min-h-10 items-center gap-1 rounded-full bg-white px-4 py-1.5 text-sm font-bold whitespace-nowrap shadow-[0_1px_4px_rgb(80_40_10/.08)] transition; }
+  .chip { @apply inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 py-1.5 text-sm font-bold whitespace-nowrap shadow-[0_1px_4px_rgb(80_40_10/.08)] transition duration-200 active:scale-95; }
   .kartu-tekan { @apply transition active:scale-[.99] active:bg-kertas; }
   /* Nota: gaya struk warung untuk angka modal/jual/untung */
   .nota { @apply rounded-2xl bg-white px-4 py-3 shadow-lembut; background-image: radial-gradient(circle at 8px -2px, var(--color-krem) 6px, transparent 6.5px); background-size: 16px 8px; background-repeat: repeat-x; background-position: top; }

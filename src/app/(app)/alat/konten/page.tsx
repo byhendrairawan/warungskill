@@ -39,8 +39,8 @@ export default function Konten() {
     <main>
       <Header judul="Caption & Ide Video" kembali="/alat" />
       <form onSubmit={buat} className="kartu space-y-3 p-4">
-        <div><label className="label">Menu yang dipromosikan</label><input className="input" required placeholder="mis. Risol mayo isi 10" value={f.menu} onChange={(e) => setF({ ...f, menu: e.target.value })} /></div>
-        <div><label className="label">Harga (opsional)</label><input className="input" placeholder="mis. Rp35.000/box" value={f.harga} onChange={(e) => setF({ ...f, harga: e.target.value })} /></div>
+        <div><label className="label">Menu yang dipromosikan</label><input aria-label="Menu yang dipromosikan" className="input" required placeholder="mis. Risol mayo isi 10" value={f.menu} onChange={(e) => setF({ ...f, menu: e.target.value })} /></div>
+        <div><label className="label">Harga (opsional)</label><input aria-label="Harga (opsional)" className="input" placeholder="mis. Rp35.000/box" value={f.harga} onChange={(e) => setF({ ...f, harga: e.target.value })} /></div>
         <div><label className="label">Platform</label><div className="flex flex-wrap gap-2">{PLATFORM.map((p) => <button type="button" key={p} className={`chip text-xs ${f.platform === p ? "chip-aktif" : ""}`} onClick={() => setF({ ...f, platform: p })}>{p}</button>)}</div></div>
         <div><label className="label">Tujuan</label><div className="flex flex-wrap gap-2">{TUJUAN.map((p) => <button type="button" key={p} className={`chip text-xs ${f.tujuan === p ? "chip-aktif" : ""}`} onClick={() => setF({ ...f, tujuan: p })}>{p}</button>)}</div></div>
         <button className="tombol w-full" disabled={proses}><Sparkles size={18} />{proses ? "Sedang menulis..." : "Buat konten"}</button>

@@ -172,7 +172,7 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
             <h2 className="text-lg font-extrabold">Modal paling kecil</h2>
             <p className="text-xs text-tinta/70">Cocok untuk coba jualan pertama</p>
           </div>
-          <Link href="/resep" className="py-2 text-sm font-semibold text-brand-700">Semua resep</Link>
+          <Link href="/resep" className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">Semua resep</Link>
         </div>
         <div className="gulir-x -mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
           {modalKecil.map((r) => {

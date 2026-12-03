@@ -5,8 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan } from "@/components/TabJualan";
-import { Memuat, PerluMasuk } from "@/components/ui";
-import { supabase } from "@/lib/supabase";
+import { FotoMenu, Memuat, PerluMasuk } from "@/components/ui";
+import { db } from "@/lib/db";
 import { rupiah } from "@/lib/hitung";
 import { tglLokal, type Menu, type Penjualan } from "@/lib/menu";
 import { Minus, Plus, Settings2, Save, Wallet } from "lucide-react";
@@ -22,7 +22,7 @@ export default function CatatJualan() {
   const setQty = (q: Record<string, number>) => { setQtyRaw(q); setStatusRaw(""); };
 
   const muat = useCallback(async () => {
-    const sb = supabase();
+    const sb = await db();
     const awal = new Date();
     awal.setDate(awal.getDate() - 6);
     const [{ data: m }, { data: p }] = await Promise.all([
@@ -40,7 +40,7 @@ export default function CatatJualan() {
   useEffect(() => {
     if (!user) return;
     setStatusRaw("");
-    supabase().from("penjualan").select("menu_id,jumlah").eq("tanggal", tgl).then(({ data }) => {
+    db().then((sb) => sb.from("penjualan").select("menu_id,jumlah").eq("tanggal", tgl)).then(({ data }) => {
       const q: Record<string, number> = {};
       (data ?? []).forEach((r) => { if (r.menu_id) q[r.menu_id] = (q[r.menu_id] ?? 0) + r.jumlah; });
       setQtyRaw(q);
@@ -55,7 +55,7 @@ export default function CatatJualan() {
 
   const simpan = async () => {
     setStatus("Menyimpan...");
-    const sb = supabase();
+    const sb = await db();
     // Simpan dulu catatan baru, baru hapus yang lama: kalau gagal di tengah, data hari ini tidak hilang.
     const { data: lama, error: eLama } = await sb.from("penjualan").select("id").eq("tanggal", tgl);
     if (eLama) return setStatus(pesanGalat(eLama));
@@ -88,7 +88,7 @@ export default function CatatJualan() {
 
   return (
     <main>
-      <Header judul="Catat Jualan" kanan={<Link href="/jualan/menu" className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-sm font-semibold ring-1 ring-black/10"><Settings2 size={16} />Menu</Link>} />
+      <Header judul="Catat Jualan" kanan={<Link href="/jualan/menu" className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-bold shadow-lembut active:bg-kertas"><Settings2 size={16} />Menu</Link>} />
       <TabJualan />
 
       <section className="kartu p-4">
@@ -117,7 +117,7 @@ export default function CatatJualan() {
 
       <section className="mt-4">
         <label className="label">Tanggal</label>
-        <input type="date" className="input" value={tgl} max={tglLokal()} onChange={(e) => setTgl(e.target.value)} />
+        <input aria-label="Tanggal" type="date" className="input" value={tgl} max={tglLokal()} onChange={(e) => setTgl(e.target.value)} />
       </section>
 
       {menu.length === 0 ? (
@@ -130,15 +130,15 @@ export default function CatatJualan() {
         <ul className="mt-4 space-y-2">
           {menu.map((m) => (
             <li key={m.id} className="kartu flex items-center gap-3 p-3">
-              <span className="text-2xl">{m.emoji || "🍽️"}</span>
+              <FotoMenu m={m} />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{m.nama}</p>
                 <p className="text-xs text-tinta/70">{rupiah(m.harga)} · untung {rupiah(m.harga - m.modal)}</p>
               </div>
               <div className="flex items-center gap-1">
-                <button aria-label="Kurangi" className="grid size-9 place-items-center rounded-full bg-black/5" onClick={() => setQty({ ...qty, [m.id]: Math.max(0, (qty[m.id] ?? 0) - 1) })}><Minus size={16} /></button>
-                <input type="number" inputMode="numeric" className="w-14 rounded-lg border border-black/10 py-1.5 text-center font-bold" value={qty[m.id] ?? 0} onChange={(e) => setQty({ ...qty, [m.id]: Math.max(0, Number(e.target.value)) })} />
-                <button aria-label="Tambah" className="grid size-9 place-items-center rounded-full bg-brand-600 text-white" onClick={() => setQty({ ...qty, [m.id]: (qty[m.id] ?? 0) + 1 })}><Plus size={16} /></button>
+                <button aria-label={`Kurangi ${m.nama}`} className="grid size-11 place-items-center rounded-full bg-kertas text-tinta transition active:scale-90" onClick={() => setQty({ ...qty, [m.id]: Math.max(0, (qty[m.id] ?? 0) - 1) })}><Minus size={16} /></button>
+                <input aria-label={`Jumlah ${m.nama} terjual`} type="number" inputMode="numeric" onFocus={(e) => e.currentTarget.select()} className="h-11 w-14 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" value={qty[m.id] ?? 0} onChange={(e) => setQty({ ...qty, [m.id]: Math.max(0, Number(e.target.value)) })} />
+                <button aria-label={`Tambah ${m.nama}`} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white shadow-[0_4px_12px_rgb(201_74_10/.3)] transition active:scale-90" onClick={() => setQty({ ...qty, [m.id]: (qty[m.id] ?? 0) + 1 })}><Plus size={16} /></button>
               </div>
             </li>
           ))}

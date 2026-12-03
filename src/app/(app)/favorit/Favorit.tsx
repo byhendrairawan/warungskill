@@ -5,7 +5,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { KartuResep, PerluMasuk, Memuat } from "@/components/ui";
 import type { ResepKartu } from "@/data/kategori";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 
 export default function Favorit({ resep }: { resep: ResepKartu[] }) {
   const RESEP_MAP = Object.fromEntries(resep.map((r) => [r.slug, r]));
@@ -13,7 +13,7 @@ export default function Favorit({ resep }: { resep: ResepKartu[] }) {
   const [slugs, setSlugs] = useState<string[] | null>(null);
   useEffect(() => {
     if (!user) return;
-    supabase().from("favorit").select("resep_slug").order("created_at", { ascending: false }).then(({ data }) => setSlugs((data ?? []).map((d) => d.resep_slug)));
+    db().then((sb) => sb.from("favorit").select("resep_slug").order("created_at", { ascending: false })).then(({ data }) => setSlugs((data ?? []).map((d) => d.resep_slug)));
   }, [user]);
   if (siap && !user) return <main><Header judul="Favoritku" kembali="/akun" /><PerluMasuk pesan="Daftar gratis untuk menyimpan resep favorit" ikon={Heart} manfaat={["Kumpulkan menu andalan di satu tempat", "Buka lagi dengan cepat saat mau masak", "Tersimpan di akun, aman ganti HP"]} /></main>;
   return (

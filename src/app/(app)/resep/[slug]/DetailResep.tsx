@@ -6,7 +6,7 @@ import { Header } from "@/components/Nav";
 import { FotoResep } from "@/components/ui";
 import { KATEGORI, type Resep } from "@/data/kategori";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike } from "lucide-react";
 
 export default function DetailResep({ r }: { r: Resep }) {
@@ -15,7 +15,7 @@ export default function DetailResep({ r }: { r: Resep }) {
 
   useEffect(() => {
     if (!user || !r) return;
-    supabase().from("favorit").select("resep_slug").eq("resep_slug", r.slug).maybeSingle().then(({ data }) => setFav(!!data));
+    db().then((sb) => sb.from("favorit").select("resep_slug").eq("resep_slug", r.slug).maybeSingle()).then(({ data }) => setFav(!!data));
   }, [user, r]);
 
   if (!r) return <main><Header judul="Resep tidak ditemukan" kembali="/resep" /></main>;
@@ -27,8 +27,8 @@ export default function DetailResep({ r }: { r: Resep }) {
     const sebelum = fav;
     setFav(!sebelum);
     const { error } = sebelum
-      ? await supabase().from("favorit").delete().eq("resep_slug", r.slug)
-      : await supabase().from("favorit").insert({ resep_slug: r.slug });
+      ? await (await db()).from("favorit").delete().eq("resep_slug", r.slug)
+      : await (await db()).from("favorit").insert({ resep_slug: r.slug });
     if (error) setFav(sebelum); // kembalikan bila gagal tersimpan
   };
 

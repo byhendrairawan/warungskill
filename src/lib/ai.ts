@@ -1,7 +1,7 @@
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 
 async function header() {
-  const { data } = await supabase().auth.getSession();
+  const { data } = await (await db()).auth.getSession();
   const t = data.session?.access_token;
   if (!t) throw new Error("Masuk dulu untuk memakai fitur AI.");
   return { "Content-Type": "application/json", Authorization: `Bearer ${t}` };

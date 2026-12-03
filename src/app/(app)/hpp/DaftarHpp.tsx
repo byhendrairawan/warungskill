@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { Memuat, FotoResep } from "@/components/ui";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { hitungHpp, type DataHpp } from "@/lib/hpp";
 import { rupiah } from "@/lib/hitung";
 import type { ResepKartu } from "@/data/kategori";
@@ -19,16 +19,16 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
   useEffect(() => {
     if (!siap) return;
     if (!user) return setList([]);
-    supabase().from("hpp").select("*").order("updated_at", { ascending: false }).then(({ data }) => setList((data as never) ?? []));
+    db().then((sb) => sb.from("hpp").select("*").order("updated_at", { ascending: false })).then(({ data }) => setList((data as never) ?? []));
   }, [user, siap]);
 
   return (
     <main>
       <Header judul="Kalkulator HPP" />
       <section className="relative overflow-hidden rounded-[28px] bg-brand-600 p-5 text-white shadow-angkat">
-        <Calculator size={120} strokeWidth={1.25} className="absolute -right-6 -top-4 text-white/10" aria-hidden />
+        <Calculator size={140} strokeWidth={1.25} className="absolute -bottom-6 -right-6 rotate-[-12deg] text-white/10" aria-hidden />
         <p className="judul relative text-[22px] leading-tight">Hitung modal, harga jual & balik modal untuk resepmu sendiri</p>
-        <p className="relative mt-2 text-sm text-white/90">Masukkan bahan, harga beli, dan takaran. Semua dihitung otomatis.</p>
+        <p className="relative mt-2 text-sm text-white">Masukkan bahan, harga beli, dan takaran. Semua dihitung otomatis.</p>
         <Link href="/hpp/baru" className="relative mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 py-3 font-extrabold text-brand-700 shadow-lembut transition active:scale-[.98] hover:bg-brand-50">
           <Plus size={18} /> Hitung resep baru
         </Link>

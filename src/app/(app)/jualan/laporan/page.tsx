@@ -5,7 +5,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { Memuat, PerluMasuk, Stat } from "@/components/ui";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { rupiah, angka } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
 import { csvLaporan, geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
@@ -19,7 +19,7 @@ export default function HalamanLaporan() {
   const muat = useCallback(async () => {
     setData(null);
     const { awal, akhir } = rentangBulan(bulan);
-    const sb = supabase();
+    const sb = await db();
     const [j, k] = await Promise.all([
       sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal"),
       sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal"),

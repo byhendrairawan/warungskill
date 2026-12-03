@@ -7,7 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { Stat, Memuat } from "@/components/ui";
 import { BAHAN } from "@/data/bahan";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
 import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
 import Link from "next/link";
@@ -26,11 +26,11 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
       <div className="flex items-end gap-2 rounded-2xl bg-kertas/60 p-2">
         <div className="flex-1">
           <label className="block text-xs text-tinta/70">Biaya lain per masak</label>
-          <input className="input py-2" value={it.nama} placeholder="Gas, listrik, tenaga..." onChange={(e) => ubah({ nama: e.target.value })} />
+          <input aria-label="Biaya lain per masak" className="input py-2" value={it.nama} placeholder="Gas, listrik, tenaga..." onChange={(e) => ubah({ nama: e.target.value })} />
         </div>
         <div className="w-28">
           <label className="block text-xs text-tinta/70">Rp</label>
-          <input type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
+          <input aria-label="Rp" type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
         </div>
         <button onClick={hapus} aria-label="Hapus baris" className="grid size-10 shrink-0 place-items-center rounded-lg text-tinta/55 hover:bg-black/5 hover:text-cabai-500"><Trash2 size={18} /></button>
       </div>
@@ -39,23 +39,23 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
   return (
     <div className="rounded-2xl bg-kertas/60 p-2">
       <div className="flex gap-2">
-        <input list="katalog-bahan" className="input flex-1 py-2" value={it.nama} placeholder={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} onChange={(e) => pilihKatalog(e.target.value)} />
+        <input list="katalog-bahan" aria-label={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} className="input flex-1 py-2" value={it.nama} placeholder={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} onChange={(e) => pilihKatalog(e.target.value)} />
         <button onClick={hapus} aria-label="Hapus baris" className="grid size-10 shrink-0 place-items-center rounded-lg text-tinta/55 hover:bg-black/5 hover:text-cabai-500"><Trash2 size={18} /></button>
       </div>
       <div className="mt-2 grid grid-cols-[1fr_0.9fr_1.5fr] gap-2">
         <div>
           <label className="block truncate text-xs text-tinta/70">Harga beli</label>
-          <input type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
+          <input aria-label="Harga beli" type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
         </div>
         <div>
           <label className="block truncate text-xs text-tinta/70">Isi kemasan</label>
-          <input type="number" inputMode="decimal" className="input py-2" value={it.isiBeli || ""} onChange={(e) => ubah({ isiBeli: Number(e.target.value) })} />
+          <input aria-label="Isi kemasan" type="number" inputMode="decimal" className="input py-2" value={it.isiBeli || ""} onChange={(e) => ubah({ isiBeli: Number(e.target.value) })} />
         </div>
         <div>
           <label className="block truncate text-xs text-tinta/70">Dipakai</label>
           <div className="flex">
-            <input type="number" inputMode="decimal" className="input min-w-0 rounded-r-none px-2 py-2" value={it.pakai || ""} onChange={(e) => ubah({ pakai: Number(e.target.value) })} />
-            <select className="w-14 shrink-0 rounded-r-xl border border-l-0 border-garis bg-white px-0.5 text-xs" value={it.satuan} onChange={(e) => ubah({ satuan: e.target.value })}>
+            <input aria-label="Jumlah dipakai" type="number" inputMode="decimal" className="input min-w-0 rounded-r-none px-2 py-2" value={it.pakai || ""} onChange={(e) => ubah({ pakai: Number(e.target.value) })} />
+            <select aria-label="Satuan" className="w-14 shrink-0 rounded-r-2xl border border-l-0 border-garis bg-white px-0.5 text-xs" value={it.satuan} onChange={(e) => ubah({ satuan: e.target.value })}>
               {SATUAN.map((s) => <option key={s}>{s}</option>)}
             </select>
           </div>
@@ -78,7 +78,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     if (id === "baru") {
       setD(dariResep(templat, harga) || structuredClone(HPP_KOSONG));
     } else {
-      supabase().from("hpp").select("*").eq("id", id).maybeSingle().then(({ data }) => setD(data ? (data as DataHpp) : structuredClone(HPP_KOSONG)));
+      db().then((sb) => sb.from("hpp").select("*").eq("id", id).maybeSingle()).then(({ data }) => setD(data ? (data as DataHpp) : structuredClone(HPP_KOSONG)));
     }
   }, [id, siap]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -106,11 +106,11 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     setStatus("Menyimpan...");
     const row = { nama: d.nama || "Tanpa nama", porsi: d.porsi, satuan: d.satuan, items: d.items, target_margin: d.target_margin, harga_jual: jual, modal_alat: d.modal_alat, dari_resep: d.dari_resep, updated_at: new Date().toISOString() };
     if (d.id) {
-      const { error } = await supabase().from("hpp").update(row).eq("id", d.id);
+      const { error } = await (await db()).from("hpp").update(row).eq("id", d.id);
       if (error) return setStatus(pesanGalat(error));
       setStatus("Tersimpan");
     } else {
-      const { data, error } = await supabase().from("hpp").insert(row).select("id").single();
+      const { data, error } = await (await db()).from("hpp").insert(row).select("id").single();
       if (error) return setStatus(pesanGalat(error));
       setStatus("Tersimpan");
       router.replace(`/hpp/${data.id}`);
@@ -119,14 +119,14 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
 
   const hapus = async () => {
     if (!d.id || !confirm("Hapus hitungan ini?")) return;
-    const { error } = await supabase().from("hpp").delete().eq("id", d.id);
+    const { error } = await (await db()).from("hpp").delete().eq("id", d.id);
     if (error) return setStatus(pesanGalat(error, "Gagal menghapus"));
     router.push("/hpp");
   };
 
   const jadikanMenu = async () => {
     if (!user) return router.push("/masuk");
-    const { error } = await supabase().from("menu").insert({ nama: d.nama || "Menu baru", harga: jual, modal: Math.round(h.hpp) });
+    const { error } = await (await db()).from("menu").insert({ nama: d.nama || "Menu baru", harga: jual, modal: Math.round(h.hpp) });
     setStatus(error ? pesanGalat(error, "Gagal menambah menu") : "Ditambahkan ke menu jualan");
   };
 
@@ -158,16 +158,16 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       <section className="kartu space-y-3 p-4">
         <div>
           <label className="label">Nama menu</label>
-          <input className="input" value={d.nama} placeholder="mis. Risol mayo" onChange={(e) => set({ nama: e.target.value })} />
+          <input aria-label="Nama menu" className="input" value={d.nama} placeholder="mis. Risol mayo" onChange={(e) => set({ nama: e.target.value })} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="label">Hasil sekali masak</label>
-            <input type="number" inputMode="numeric" className="input" value={d.porsi || ""} onChange={(e) => set({ porsi: Math.max(0, Number(e.target.value)) })} />
+            <input aria-label="Hasil sekali masak" type="number" inputMode="numeric" className="input" value={d.porsi || ""} onChange={(e) => set({ porsi: Math.max(0, Number(e.target.value)) })} />
           </div>
           <div>
             <label className="label">Satuan jual</label>
-            <input className="input" value={d.satuan} onChange={(e) => set({ satuan: e.target.value })} placeholder="pcs, porsi, cup" />
+            <input aria-label="Satuan jual" className="input" value={d.satuan} onChange={(e) => set({ satuan: e.target.value })} placeholder="pcs, porsi, cup" />
           </div>
         </div>
       </section>
@@ -183,7 +183,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
               <Baris key={it.id} it={it} ubah={(p) => ubahItem(it.id, p)} hapus={() => set({ items: d.items.filter((x) => x.id !== it.id) })} />
             ))}
           </div>
-          <button onClick={() => tambah(j)} className="mt-2 flex items-center gap-1 text-sm font-semibold text-brand-600">
+          <button onClick={() => tambah(j)} className="mt-2 -ml-2 flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">
             <Plus size={16} /> Tambah {j === "lain" ? "biaya" : j}
           </button>
           {j === "bahan" && <p className="mt-1 text-xs text-tinta/65">Tips: ketik nama bahan, pilih dari daftar agar harga terisi otomatis.</p>}
@@ -198,17 +198,17 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         </div>
         <div className="mt-3">
           <label className="label">Target untung: {d.target_margin}% dari harga jual</label>
-          <input type="range" min={10} max={80} step={5} value={d.target_margin} onChange={(e) => set({ target_margin: Number(e.target.value), harga_jual: null })} className="w-full accent-brand-600" />
+          <input type="range" min={10} max={80} step={5} value={d.target_margin} onChange={(e) => set({ target_margin: Number(e.target.value), harga_jual: null })} aria-label="Target untung" className="w-full accent-brand-600" />
           <p className="text-sm">Harga jual saran: <b>{rupiah(saran)}</b></p>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-3">
           <div>
             <label className="label">Harga jual kamu</label>
-            <input type="number" inputMode="numeric" className="input" value={d.harga_jual ?? ""} placeholder={String(saran)} onChange={(e) => set({ harga_jual: e.target.value === "" ? null : Number(e.target.value) })} />
+            <input aria-label="Harga jual kamu" type="number" inputMode="numeric" className="input" value={d.harga_jual ?? ""} placeholder={String(saran)} onChange={(e) => set({ harga_jual: e.target.value === "" ? null : Number(e.target.value) })} />
           </div>
           <div>
             <label className="label">Modal alat (opsional)</label>
-            <input type="number" inputMode="numeric" className="input" value={d.modal_alat || ""} placeholder="0" onChange={(e) => set({ modal_alat: Number(e.target.value) })} />
+            <input aria-label="Modal alat (opsional)" type="number" inputMode="numeric" className="input" value={d.modal_alat || ""} placeholder="0" onChange={(e) => set({ modal_alat: Number(e.target.value) })} />
           </div>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2">

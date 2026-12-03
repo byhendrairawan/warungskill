@@ -36,14 +36,14 @@ export default function NamaUsaha() {
     <main>
       <Header judul="Cari Nama Usaha" kembali="/alat" />
       <form onSubmit={buat} className="kartu space-y-3 p-4">
-        <div><label className="label">Kamu mau jualan apa?</label><input className="input" required placeholder="mis. cireng isi & camilan pedas" value={f.jualan} onChange={(e) => setF({ ...f, jualan: e.target.value })} /></div>
+        <div><label className="label">Kamu mau jualan apa?</label><input aria-label="Kamu mau jualan apa?" className="input" required placeholder="mis. cireng isi & camilan pedas" value={f.jualan} onChange={(e) => setF({ ...f, jualan: e.target.value })} /></div>
         <div>
           <label className="label">Kesan yang diinginkan</label>
           <div className="flex flex-wrap gap-2">{KESAN.map((k) => <button type="button" key={k} className={`chip text-xs ${f.kesan === k ? "chip-aktif" : ""}`} onClick={() => setF({ ...f, kesan: k })}>{k}</button>)}</div>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div><label className="label">Kata wajib (opsional)</label><input className="input" placeholder="mis. Mak, Dapur" value={f.kata} onChange={(e) => setF({ ...f, kata: e.target.value })} /></div>
-          <div><label className="label">Kota (opsional)</label><input className="input" value={f.kota} onChange={(e) => setF({ ...f, kota: e.target.value })} /></div>
+          <div><label className="label">Kata wajib (opsional)</label><input aria-label="Kata wajib (opsional)" className="input" placeholder="mis. Mak, Dapur" value={f.kata} onChange={(e) => setF({ ...f, kata: e.target.value })} /></div>
+          <div><label className="label">Kota (opsional)</label><input aria-label="Kota (opsional)" className="input" value={f.kota} onChange={(e) => setF({ ...f, kota: e.target.value })} /></div>
         </div>
         <button className="tombol w-full" disabled={proses}><Sparkles size={18} />{proses ? "Sedang mencari ide..." : "Cari nama"}</button>
         {err && <p className="text-center text-sm text-cabai-500">{err}</p>}
