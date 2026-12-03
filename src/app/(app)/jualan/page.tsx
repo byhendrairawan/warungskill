@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
+import { TabJualan } from "@/components/TabJualan";
 import { Memuat, PerluMasuk } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
 import { rupiah } from "@/lib/hitung";
@@ -88,6 +89,7 @@ export default function CatatJualan() {
   return (
     <main>
       <Header judul="Catat Jualan" kanan={<Link href="/jualan/menu" className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-sm font-semibold ring-1 ring-black/10"><Settings2 size={16} />Menu</Link>} />
+      <TabJualan />
 
       <section className="kartu p-4">
         <div className="flex items-end justify-between">

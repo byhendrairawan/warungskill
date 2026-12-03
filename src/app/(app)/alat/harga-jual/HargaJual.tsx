@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { supabase } from "@/lib/supabase";
@@ -44,7 +45,14 @@ function Baris({ k, v, tebal, warna }: { k: string; v: string; tebal?: boolean; 
 
 const warnaUntung = (n: number) => (n > 0 ? "text-brand-700" : "text-cabai-500");
 
-export default function HargaJual({ awal }: { awal: { nama: string; hpp: number; jual: number } }) {
+const angkaAman = (v: string | null) => {
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 && n < 100_000_000 ? Math.round(n) : 0;
+};
+
+export default function HargaJual() {
+  const q = useSearchParams();
+  const awal = { nama: (q.get("nama") ?? "").slice(0, 80), hpp: angkaAman(q.get("hpp")), jual: angkaAman(q.get("jual")) };
   const { user } = useAuth();
   const [menu, setMenu] = useState<Menu[]>([]);
   const [nama, setNama] = useState(awal.nama);

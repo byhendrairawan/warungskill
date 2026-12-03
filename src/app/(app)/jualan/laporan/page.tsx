@@ -1,0 +1,148 @@
+"use client";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "@/components/AuthProvider";
+import { Header } from "@/components/Nav";
+import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
+import { Memuat, PerluMasuk, Stat } from "@/components/ui";
+import { supabase } from "@/lib/supabase";
+import { rupiah, angka } from "@/lib/hitung";
+import { tglLokal, type Penjualan } from "@/lib/menu";
+import { csvLaporan, geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
+import { BarChart3, ChevronLeft, ChevronRight, Download, Share2 } from "lucide-react";
+
+export default function HalamanLaporan() {
+  const { user, siap, profil } = useAuth();
+  const [bulan, setBulan] = useState(tglLokal().slice(0, 7));
+  const [data, setData] = useState<{ jual: Penjualan[]; keluar: Pengeluaran[]; keluarSiap: boolean } | null>(null);
+
+  const muat = useCallback(async () => {
+    setData(null);
+    const { awal, akhir } = rentangBulan(bulan);
+    const sb = supabase();
+    const [j, k] = await Promise.all([
+      sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal"),
+      sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal"),
+    ]);
+    setData({ jual: (j.data as Penjualan[]) ?? [], keluar: (k.data as Pengeluaran[]) ?? [], keluarSiap: !tabelBelumAda(k.error) });
+  }, [bulan]);
+
+  useEffect(() => {
+    if (user) muat();
+  }, [user, muat]);
+
+  if (siap && !user) return <main><Header judul="Laporan" /><TabJualan /><PerluMasuk pesan="Daftar gratis untuk melihat laporan untung rugi" ikon={BarChart3} manfaat={["Untung bersih tiap bulan", "Menu paling laku dan paling untung", "Unduh untuk Excel atau Google Sheets"]} /></main>;
+
+  const bulanIni = tglLokal().slice(0, 7);
+  const pemilih = (
+    <div className="flex items-center justify-between">
+      <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-10 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
+      <h2 className="text-lg font-bold capitalize">{labelBulan(bulan)}</h2>
+      <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-10 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
+    </div>
+  );
+  if (!data) return <main><Header judul="Laporan" /><TabJualan />{pemilih}<div className="mt-3"><Memuat /></div></main>;
+
+  const r = laporan(data.jual, data.keluar);
+  const adaKeluar = data.keluar.length > 0;
+  const maksKat = Math.max(1, ...r.perKategori.map((x) => x.jumlah));
+
+  const unduh = () => {
+    const blob = new Blob([csvLaporan(data.jual, data.keluar)], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `laporan-warungskill-${bulan}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  const teks = [
+    `*Laporan ${profil?.nama_usaha || "usaha"} ${labelBulan(bulan)}*`,
+    `Uang masuk: ${rupiah(r.omzet)} (${angka(r.terjual)} porsi, ${r.hariJualan} hari jualan)`,
+    adaKeluar ? `Uang keluar: ${rupiah(r.totalKeluar)}` : "",
+    adaKeluar ? `Untung bersih: ${rupiah(r.untungBersih)}` : `Perkiraan untung: ${rupiah(r.untungHpp)}`,
+    r.perMenu[0] ? `Menu terlaris: ${r.perMenu[0].nama} (${angka(r.perMenu[0].qty)} porsi)` : "",
+    "Dicatat dengan WarungSkill",
+  ].filter(Boolean).join("\n");
+
+  return (
+    <main>
+      <Header judul="Laporan" />
+      <TabJualan />
+      {pemilih}
+
+      {data.jual.length === 0 && !adaKeluar ? (
+        <div className="mt-4 rounded-xl bg-kertas p-5 text-center text-sm text-tinta/70">
+          <p>Belum ada catatan di bulan ini.</p>
+          <Link href="/jualan" className="tombol mt-3">Catat jualan hari ini</Link>
+        </div>
+      ) : (
+        <>
+          <section className="nota mt-3" aria-label="Ringkasan untung rugi">
+            <div className="nota-baris pt-2"><span className="text-tinta/75">Uang masuk</span><span className="font-semibold tabular-nums">{rupiah(r.omzet)}</span></div>
+            {adaKeluar ? (
+              <>
+                <div className="nota-baris"><span className="text-tinta/75">Uang keluar</span><span className="font-semibold tabular-nums">−{rupiah(r.totalKeluar)}</span></div>
+                <div className="nota-garis" />
+                <div className="nota-baris text-base"><span className="font-bold">Untung bersih</span><span className={`font-extrabold tabular-nums ${r.untungBersih >= 0 ? "text-brand-700" : "text-cabai-500"}`}>{rupiah(r.untungBersih)}</span></div>
+                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-xs text-tinta/70">Perkiraan dari HPP menu: {rupiah(r.untungHpp)}. Kalau untung bersih jauh lebih kecil, ada biaya yang belum masuk hitungan HPP atau bahan terbuang.</p>
+              </>
+            ) : (
+              <>
+                <div className="nota-baris"><span className="text-tinta/75">Modal bahan (dari HPP)</span><span className="font-semibold tabular-nums">−{rupiah(r.modalHpp)}</span></div>
+                <div className="nota-garis" />
+                <div className="nota-baris text-base"><span className="font-bold">Perkiraan untung</span><span className="font-extrabold tabular-nums text-brand-700">{rupiah(r.untungHpp)}</span></div>
+                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-xs text-tinta/70">
+                  {data.keluarSiap ? <>Catat <Link href="/jualan/pengeluaran" className="font-semibold text-brand-700 underline">pengeluaran</Link> (bahan, gas, sewa) untuk melihat untung bersih yang sebenarnya.</> : "Hitungan dari HPP tiap menu, belum termasuk biaya lain."}
+                </p>
+              </>
+            )}
+          </section>
+
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            <Stat label="Porsi terjual" nilai={angka(r.terjual)} />
+            <Stat label="Hari jualan" nilai={String(r.hariJualan)} />
+            <Stat label="Rata-rata/hari" nilai={rupiah(r.rataHarian)} />
+          </div>
+
+          {r.perMenu.length > 0 && (
+            <section className="mt-6">
+              <h3 className="text-lg font-bold">Menu terlaris</h3>
+              <ol className="mt-1 divide-y divide-garis border-y border-garis">
+                {r.perMenu.slice(0, 5).map((m, i) => (
+                  <li key={m.nama} className="flex items-center gap-3 py-2.5">
+                    <span className="w-5 text-center text-sm font-bold text-tinta/55">{i + 1}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-semibold">{m.nama}</p>
+                      <p className="text-xs text-tinta/70">{angka(m.qty)} porsi · untung ±{rupiah(m.untung)}</p>
+                    </div>
+                    <p className="font-bold tabular-nums">{rupiah(m.omzet)}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {r.perKategori.length > 0 && (
+            <section className="mt-6">
+              <h3 className="text-lg font-bold">Uang keluar untuk</h3>
+              <ul className="mt-2 space-y-2.5">
+                {r.perKategori.map((x) => (
+                  <li key={x.k}>
+                    <div className="flex justify-between text-sm"><span>{x.t}</span><span className="font-semibold tabular-nums">{rupiah(x.jumlah)}</span></div>
+                    <div className="mt-1 h-2 rounded-full bg-kertas"><div className="h-2 rounded-full bg-brand-600" style={{ width: `${(x.jumlah / maksKat) * 100}%` }} /></div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <button className="tombol-2" onClick={unduh}><Download size={18} />Unduh CSV</button>
+            <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan</a>
+          </div>
+        </>
+      )}
+    </main>
+  );
+}
