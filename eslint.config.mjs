@@ -14,6 +14,15 @@ const eslintConfig = [
   {
     rules: {
       "@next/next/no-img-element": "off",
+      // Effect harus memakai { }: nilai kembalian dianggap fungsi pembersih oleh React
+      // (mis. scrollIntoView di Chrome baru mengembalikan Promise lalu aplikasi crash).
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "CallExpression[callee.name=/^use(Layout)?Effect$/] > ArrowFunctionExpression[expression=true]",
+          message: "Bungkus isi useEffect dengan { } agar tidak mengembalikan nilai.",
+        },
+      ],
     },
   },
   {

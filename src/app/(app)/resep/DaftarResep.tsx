@@ -55,7 +55,9 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
   // Tampil bertahap: 20 resep dulu, sisanya dimuat saat digulir ke bawah
   const PER_HALAMAN = 20;
   const [batas, setBatas] = useState(PER_HALAMAN);
-  useEffect(() => setBatas(PER_HALAMAN), [q, kat, f, asal]);
+  useEffect(() => {
+    setBatas(PER_HALAMAN);
+  }, [q, kat, f, asal]);
   const ujung = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ujung.current;

@@ -15,7 +15,11 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
   const [proses, setProses] = useState(false);
   const [err, setErr] = useState("");
   const bawah = useRef<HTMLDivElement>(null);
-  useEffect(() => bawah.current?.scrollIntoView({ behavior: "smooth" }), [pesan]);
+  // Kurung kurawal wajib: Chrome baru mengembalikan Promise dari scrollIntoView, dan React akan
+  // menganggap nilai kembalian effect sebagai fungsi pembersih (penyebab layar "Ups, ada yang error").
+  useEffect(() => {
+    bawah.current?.scrollIntoView({ behavior: "smooth" });
+  }, [pesan]);
 
   if (siap && !user) return <PerluMasuk pesan="Daftar gratis untuk ngobrol dengan asisten AI" ikon={Sparkles} manfaat={["Jawaban khusus usaha kuliner rumahan", "Tanya kapan saja, dalam Bahasa Indonesia", "Riwayat obrolan tersimpan di akunmu"]} />;
 
