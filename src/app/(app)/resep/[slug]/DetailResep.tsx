@@ -7,9 +7,9 @@ import { FotoResep } from "@/components/ui";
 import { KATEGORI, type Resep } from "@/data/kategori";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
 import { db } from "@/lib/db";
-import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike } from "lucide-react";
+import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, BookOpen } from "lucide-react";
 
-export default function DetailResep({ r }: { r: Resep }) {
+export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: string; judul: string } }) {
   const { harga, user } = useAuth();
   const [fav, setFav] = useState(false);
 
@@ -57,6 +57,11 @@ export default function DetailResep({ r }: { r: Resep }) {
         <span className="flex items-center gap-1"><Gauge size={16} />{r.kesulitan}</span>
         <span className="flex items-center gap-1"><Users size={16} />{r.hasil} {r.satuan}</span>
       </div>
+      {sumber && (
+        <Link href={`/kelas/${sumber.slug}`} className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-700">
+          <BookOpen size={16} />Dari materi: {sumber.judul}
+        </Link>
+      )}
 
       <section className="nota mt-5" aria-label={`Hitungan per ${r.satuan}`}>
         <p className="pt-1 text-center text-xs font-semibold tracking-wide text-tinta/65">HITUNGAN PER {r.satuan.toUpperCase()}</p>
@@ -112,6 +117,15 @@ export default function DetailResep({ r }: { r: Resep }) {
         <div className="mt-2 flex justify-between border-t border-dashed border-tinta/25 pt-2 font-bold">
           <span>Total modal sekali masak</span><span>{rupiah(h.totalBatch)}</span>
         </div>
+        {r.bahanAsli && r.bahanAsli.length > 0 && (
+          <details className="mt-3 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-garis">
+            <summary className="min-h-10 cursor-pointer py-2 text-sm font-semibold">Takaran asli dari materi</summary>
+            <p className="text-xs text-tinta/65">Daftar di atas sudah diubah ke satuan belanja untuk hitung modal. Ini takaran seperti tertulis di materinya.</p>
+            <ul className="mt-2 list-disc space-y-0.5 pb-2 pl-5 text-sm">
+              {r.bahanAsli.map((b, i) => <li key={i}>{b}</li>)}
+            </ul>
+          </details>
+        )}
       </section>
 
       <section className="mt-7">
@@ -126,12 +140,12 @@ export default function DetailResep({ r }: { r: Resep }) {
         </ol>
       </section>
 
-      <section className="mt-7 border-l-[3px] border-kunyit-400 pl-4">
+      {r.tips.length > 0 && <section className="mt-7 border-l-[3px] border-kunyit-400 pl-4">
         <h3 className="judul flex items-center gap-2 text-lg font-bold"><Lightbulb size={18} />Tips jualan</h3>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
           {r.tips.map((t) => <li key={t}>{t}</li>)}
         </ul>
-      </section>
+      </section>}
 
       <Link href={`/alat/tanya-resep?resep=${r.slug}`} className="tombol-2 mt-7 w-full">
         <Sparkles size={18} /> Tanya AI: ganti bahan, tekan modal, atau ubah porsi

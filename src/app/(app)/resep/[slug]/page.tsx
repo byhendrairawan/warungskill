@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cariResep, SEMUA_SLUG } from "@/data/katalog";
+import { KELAS } from "@/data/materi";
 import DetailResep from "./DetailResep";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,5 +18,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Halaman({ params }: Props) {
   const r = cariResep((await params).slug);
   if (!r) notFound();
-  return <DetailResep r={r} />;
+  const kelas = r.sumber ? KELAS.find((k) => k.slug === r.sumber) : undefined;
+  return <DetailResep r={r} sumber={kelas && { slug: kelas.slug, judul: kelas.judul }} />;
 }

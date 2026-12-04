@@ -1,0 +1,6 @@
+// Resep dari ebook di materi WarungSkill (Google Drive). Satu file per ebook, dibuat oleh scripts/resep-dari-ebook.py
+// dari scripts/resep-ebook/<slug>.txt. Takaran bahan mengikuti ebook; langkah ditulis ulang dengan bahasa WarungSkill.
+import { RESEP_PUDING } from "./resep-ebook-puding";
+import { RESEP_AYAM_POPULER } from "./resep-ebook-ayam-populer";
+
+export const RESEP_EBOOK = [...RESEP_PUDING, ...RESEP_AYAM_POPULER];

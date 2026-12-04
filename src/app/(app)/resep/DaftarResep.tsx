@@ -6,7 +6,7 @@ import { KartuResep } from "@/components/ui";
 import { KATEGORI, KATEGORI_LAMA, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep } from "@/lib/hitung";
 import { fotoResep } from "@/data/foto-resep";
-import { Search, X, SlidersHorizontal, Check, Globe, ChevronRight } from "lucide-react";
+import { Search, X, SlidersHorizontal, Check, Globe, ChevronRight, BookOpen } from "lucide-react";
 
 /** "Malaysia, Singapura & Thailand" -> ["Malaysia", "Singapura", "Thailand"]; tanpa asal = Indonesia */
 const negaraDari = (a?: string) => (a ?? "Indonesia").split(/, | & /);
@@ -18,7 +18,7 @@ const FILTER = [
   { k: "untung", t: "Margin ≥ 50%" },
 ] as const;
 
-export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
+export default function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?: Record<string, string> }) {
   const NEGARA = useMemo(
     () => ["Indonesia", ...Array.from(new Set(RESEP.flatMap((r) => (r.asal ? negaraDari(r.asal) : [])))).filter((n) => n !== "Indonesia").sort()],
     [RESEP],
@@ -28,14 +28,18 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
   const [kat, setKat] = useState<Kategori | "semua">("semua");
   const [f, setF] = useState<Set<string>>(new Set());
   const [asal, setAsal] = useState("semua");
+  const [buku, setBuku] = useState<string | null>(null);
 
   // Dari Beranda: /resep?kategori=minuman langsung membuka kategorinya (nama lama tetap dikenali)
   useEffect(() => {
-    const k = new URLSearchParams(window.location.search).get("kategori");
+    const sp = new URLSearchParams(window.location.search);
+    const e = sp.get("ebook");
+    if (e && Object.hasOwn(ebook, e)) setBuku(e);
+    const k = sp.get("kategori");
     if (!k) return;
     if (k in KATEGORI) setKat(k as Kategori);
     else if (KATEGORI_LAMA[k]) setKat(KATEGORI_LAMA[k]);
-  }, []);
+  }, [ebook]);
   // Chip kategori yang aktif selalu terlihat (digeser ke tengah baris chip)
   const barisKat = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -54,6 +58,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
   const hasil = useMemo(() => {
     return urut.filter((r) => {
       const h = hitungResep(r, harga);
+      if (buku && r.sumber !== buku) return false;
       if (kat !== "semua" && r.kategori !== kat) return false;
       if (asal !== "semua" && !negaraDari(r.asal).includes(asal)) return false;
       if (q) {
@@ -66,7 +71,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
       if (f.has("untung") && h.marginPersen < 50) return false;
       return true;
     });
-  }, [urut, q, kat, f, harga, asal]);
+  }, [urut, q, kat, f, harga, asal, buku]);
 
   const toggle = (k: string) => {
     const s = new Set(f);
@@ -80,7 +85,7 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
   const [batas, setBatas] = useState(PER_HALAMAN);
   useEffect(() => {
     setBatas(PER_HALAMAN);
-  }, [q, kat, f, asal]);
+  }, [q, kat, f, asal, buku]);
   const ujung = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ujung.current;
@@ -91,15 +96,19 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
   }, [batas, hasil.length, kat, q]);
 
   // "Semua" tanpa pencarian: tampil per jenis (minuman dengan minuman, jajanan dengan jajanan, dst.)
-  const perJenis = kat === "semua" && q === "";
+  const perJenis = kat === "semua" && q === "" && !buku;
   const kelompok = useMemo(
     () => (Object.keys(KATEGORI) as Kategori[]).map((k) => ({ k, isi: hasil.filter((r) => r.kategori === k) })).filter((g) => g.isi.length > 0),
     [hasil],
   );
   const PER_KELOMPOK = 4;
 
-  const adaFilter = q !== "" || kat !== "semua" || f.size > 0 || asal !== "semua";
-  const reset = () => { setQ(""); setKat("semua"); setF(new Set()); setAsal("semua"); };
+  const adaFilter = q !== "" || kat !== "semua" || f.size > 0 || asal !== "semua" || !!buku;
+  const lepasBuku = () => {
+    setBuku(null);
+    window.history.replaceState(null, "", "/resep");
+  };
+  const reset = () => { setQ(""); setKat("semua"); setF(new Set()); setAsal("semua"); lepasBuku(); };
 
   return (
     <main>
@@ -140,6 +149,13 @@ export default function DaftarResep({ resep: RESEP }: { resep: ResepKartu[] }) {
           ))}
         </div>
       </div>
+      {buku && (
+        <div className="mt-2 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm ring-1 ring-brand-100">
+          <BookOpen size={16} className="shrink-0 text-brand-700" aria-hidden />
+          <p className="flex-1">Resep dari <b>{ebook[buku]}</b></p>
+          <button onClick={lepasBuku} aria-label="Tampilkan semua resep" className="grid size-9 place-items-center rounded-lg text-tinta/60 hover:bg-black/5"><X size={16} /></button>
+        </div>
+      )}
       <div className="mt-2 flex items-center justify-between text-sm">
         <p className="text-tinta/70" aria-live="polite"><b className="text-tinta">{hasil.length}</b> resep</p>
         {adaFilter && <button onClick={reset} className="min-h-11 rounded-full px-2 font-bold text-brand-700 active:bg-brand-50">Hapus filter</button>}

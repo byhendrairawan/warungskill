@@ -1,6 +1,8 @@
 // Katalog harga bahan & kemasan (perkiraan harga pasar Indonesia, Des 2026).
 // hargaBeli = harga untuk membeli `isiBeli` satuan. Pengguna bisa mengubah harga ini sesuai pasar di kotanya.
 
+import { BAHAN_TAMBAHAN } from "./bahan-tambahan";
+
 export type Satuan = "gram" | "ml" | "butir" | "buah" | "lembar" | "pcs";
 
 export type Bahan = {
@@ -198,6 +200,7 @@ export const BAHAN: Bahan[] = [
   b("kemasan-tusuk", "Tusuk sate/sempol", "pcs", 100, 5000, "1 ikat (100 pcs)", "kemasan"),
   b("kemasan-sendok", "Sendok plastik", "pcs", 100, 10000, "1 pak (100 pcs)", "kemasan"),
   b("kemasan-stiker", "Stiker label merek", "pcs", 100, 15000, "100 pcs (cetak)", "kemasan"),
+  ...BAHAN_TAMBAHAN,
 ];
 
 export const BAHAN_MAP: Record<string, Bahan> = Object.fromEntries(BAHAN.map((x) => [x.key, x]));

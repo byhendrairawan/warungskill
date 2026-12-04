@@ -1,5 +1,6 @@
 import { RESEP_NUSANTARA } from "./resep-nusantara";
 import { RESEP_ASIA } from "./resep-asia";
+import { RESEP_EBOOK } from "./resep-ebook";
 // Resep orisinal WarungSkill. Takaran untuk satu kali masak (1 batch).
 
 import type { Resep } from "./kategori";
@@ -1456,6 +1457,7 @@ export const RESEP: Resep[] = [
   },
   ...RESEP_NUSANTARA,
   ...RESEP_ASIA,
+  ...RESEP_EBOOK,
 ];
 
 export const RESEP_MAP: Record<string, Resep> = Object.fromEntries(RESEP.map((r) => [r.slug, r]));
