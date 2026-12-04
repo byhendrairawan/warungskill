@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { Header } from "@/components/Nav";
-import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, Bike, ChevronRight } from "lucide-react";
+import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, Bike, ChevronRight, ShoppingBasket, CalendarDays, Sticker, ShieldCheck } from "lucide-react";
 
 const ALAT = [
   { href: "/alat/nama-usaha", t: "Cari Nama Usaha", d: "Nama + tagline yang gampang diingat", icon: Store, c: "#8B5CF6", ai: true },
   { href: "/alat/konten", t: "Bikin Caption & Ide Video", d: "Caption IG/WA, hook video pendek, hashtag", icon: Megaphone, c: "#EC4899", ai: true },
   { href: "/alat/desain", t: "Desain Promosi", d: "Postingan, status WA, brosur, label stiker", icon: Palette, c: "#F97316", ai: true },
+  { href: "/alat/kalender", t: "Kalender Konten 30 Hari", d: "Rencana posting harian + paket musiman (Lebaran, Natal, dll.)", icon: CalendarDays, c: "#DB2777", ai: true },
   { href: "/alat/tanya-resep", t: "Tanya Resep", d: "Ganti bahan, tekan modal, ubah porsi", icon: ChefHat, c: "#16A34A", ai: true },
   { href: "/alat/mentor", t: "Mentor Bisnis Kuliner", d: "Tanya strategi jualan kapan saja", icon: MessagesSquare, c: "#0EA5E9", ai: true },
   { href: "/hpp", t: "Kalkulator HPP", d: "Modal, harga jual & balik modal", icon: Calculator, c: "#1F7A4D" },
   { href: "/alat/harga-jual", t: "Harga Ojol, Reseller & Paket", d: "Harga GoFood/GrabFood, titip jual, paket hemat", icon: Bike, c: "#1F7A4D" },
+  { href: "/alat/belanja", t: "Belanja Gabungan", d: "Satu daftar belanja untuk beberapa menu", icon: ShoppingBasket, c: "#1F7A4D" },
+  { href: "/alat/label", t: "Label Kemasan", d: "Komposisi, kedaluwarsa, P-IRT, siap cetak stiker", icon: Sticker, c: "#F97316" },
+  { href: "/alat/halal", t: "Asisten Halal Self-Declare", d: "Cek bahan berisiko & syarat sertifikat halal gratis", icon: ShieldCheck, c: "#16A34A" },
   { href: "/harga-bahan", t: "Harga Bahan", d: "Sesuaikan dengan pasar di kotamu", icon: Tags, c: "#F5B400" },
 ];
 
