@@ -44,23 +44,22 @@ L: Masukkan buah naga halus dan susu kental manis, aduk rata.
 L: Tuang ke cetakan dan dinginkan.
 T: Pakai buah naga merah yang matang supaya warnanya cerah dan rasanya manis alami.
 
-# Puding Rhum Raisin | dessert | 🍮 | 10 cup | 35
+# Puding Kismis Vanila | dessert | 🍮 | 10 cup | 35
 A: 1 bungkus bubuk puding plain
 A: 700 ml susu UHT full cream
 A: 200 ml air
 A: 90 gram gula pasir
 A: 70 gram kismis
 A: 50 ml air hangat
-A: 1 sdm rhum essence (perisa non-alkohol)
 A: 50 ml susu kental manis
 A: 1/2 sdt pasta vanila
 A: sejumput garam
 L: Rendam kismis dalam air hangat 10-15 menit, tiriskan. @15
 L: Campur bubuk puding, gula, garam, susu, dan air. Masak sambil diaduk sampai mendidih. @10
 L: Tambahkan susu kental manis, lalu matikan api.
-L: Masukkan rhum essence, pasta vanila, dan kismis. Aduk rata.
+L: Masukkan pasta vanila dan kismis. Aduk rata.
 L: Tuang ke cetakan dan dinginkan.
-T: Untuk dijual luas, pakai perisa rhum non-alkohol, bukan rhum beralkohol.
+T: Versi aslinya memakai perisa rhum. Di sini diganti vanila karena nama dan perisa rhum tidak boleh untuk produk halal (Fatwa MUI No. 44/2020).
 
 # Puding Milk Tea | dessert | 🧋 | 10 cup | 35
 A: 1 bungkus bubuk agar-agar plain

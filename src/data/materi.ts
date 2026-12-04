@@ -1056,7 +1056,7 @@ export const KELAS: Kelas[] = [
      },
      {
       "id": "14fEfAdidfzR8bJpnEE2pLYTCq2kWXbHk",
-      "judul": "Puding Rhum Raisin",
+      "judul": "Puding Kismis",
       "jenis": "gambar",
       "mb": 0.2
      },

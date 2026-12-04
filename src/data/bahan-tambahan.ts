@@ -134,6 +134,6 @@ export const BAHAN_TAMBAHAN: Bahan[] = [
   b("cendol", "Cendol jadi", "gram", 500, 10000, "500 g"),
   b("nori", "Nori lembaran", "lembar", 10, 25000, "1 pak 10 lembar"),
   b("crab-stick", "Crab stick", "gram", 250, 25000, "1 pak 250 g (±10 batang)"),
-  b("saus-charsiew", "Saus charsiew (char siu) botolan", "gram", 250, 25000, "1 botol 250 g"),
+  b("saus-charsiew", "Saus charsiew halal botolan", "gram", 250, 25000, "1 botol 250 g"),
   b("butter-blend", "Butter blend (campuran mentega & margarin)", "gram", 250, 30000, "1 blok 250 g"),
 ];
