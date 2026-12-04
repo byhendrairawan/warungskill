@@ -103,6 +103,7 @@ def proses(r, satuan, harga, gagal):
         if key is None: continue
         if key not in satuan: gagal.append((r["nama"], a, "key baru: " + key)); continue
         jml = ke_jumlah(key, q, sat, satuan[key])
+        if key == "telur" and jml and re.search(r"(putih|kuning) telur", a.lower()): jml *= 0.5  # separuh telur; sisanya dipakai resep lain
         if key in ("teh-thai", "kopi-bubuk", "teh-celup", "matcha", "teh-premium", "milo") and sat in ("ml", "l", "gelas", "cup") and q:
             ml = q * {"ml": 1, "l": 1000, "gelas": 200, "cup": 220}[sat]
             jml = ml / 200 if satuan[key] == "pcs" else ml / 20

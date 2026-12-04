@@ -1146,19 +1146,8 @@ export const KELAS: Kelas[] = [
   "slug": "kue-cake",
   "judul": "100 Resep Kue & Cake Populer",
   "kelompok": "resep",
-  "ringkas": "Kue dan cake yang laris untuk pesanan dan hampers.",
-  "bagian": [
-   {
-    "isi": [
-     {
-      "id": "1dCaSglElN3lKqu1x0Lkdbo_Hgzc3nR2Q",
-      "judul": "100 Resep Kue & Cake Populer",
-      "jenis": "pdf",
-      "mb": 9.0
-     }
-    ]
-   }
-  ]
+  "ringkas": "100 resep kue dan cake (brownies kukus, lapis legit, jajanan pasar, cake modern) yang laris untuk pesanan dan hampers. Takaran dari buku, langkahnya ditulis ulang dan dilengkapi hitungan HPP.",
+  "bagian": []
  },
  {
   "slug": "dessert",

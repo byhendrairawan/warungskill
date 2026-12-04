@@ -132,4 +132,5 @@ export const BAHAN_TAMBAHAN: Bahan[] = [
   b("pasta-kering", "Pasta kering (spaghetti, fettuccine)", "gram", 500, 20000, "500 g"),
   b("kerupuk", "Kerupuk / emping", "gram", 250, 15000, "250 g"),
   b("cendol", "Cendol jadi", "gram", 500, 10000, "500 g"),
+  b("butter-blend", "Butter blend (campuran mentega & margarin)", "gram", 250, 30000, "1 blok 250 g"),
 ];
