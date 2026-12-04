@@ -46,7 +46,7 @@ export default async function Toko({ params }: { params: Promise<{ slug: string 
       </header>
       <main className="-mt-4 rounded-t-3xl bg-krem px-4 pt-5">
         {toko.cara_pesan && <p className="kartu mb-4 p-3 text-sm"><b>Cara pesan:</b> {toko.cara_pesan}</p>}
-        <Keranjang menu={menu} wa={toko.whatsapp} nama={toko.nama} warna={toko.warna} />
+        <Keranjang menu={menu} wa={toko.whatsapp} nama={toko.nama} warna={toko.warna} slug={toko.slug} qris={"qris" in toko ? (toko.qris as string | null) : null} />
         <p className="mt-10 text-center text-xs text-tinta/65">Toko dibuat dengan <Link href="/" className="font-semibold">WarungSkill</Link></p>
       </main>
     </div>
