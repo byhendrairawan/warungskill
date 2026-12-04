@@ -16,7 +16,7 @@ export function BottomNav() {
   const path = usePathname();
   const iAktif = ITEMS.findIndex(({ href }) => (href === "/" ? path === "/" : path.startsWith(href)));
   return (
-    <nav aria-label="Menu utama" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+    <nav aria-label="Menu utama" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 print:hidden pb-[max(12px,env(safe-area-inset-bottom))]">
       <ul className="pointer-events-auto relative mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[28px] bg-brand-900 p-1.5 shadow-[0_10px_30px_rgb(43_26_18/.35)]">
         {/* Penanda menu aktif yang bergeser halus antar-menu */}
         <span

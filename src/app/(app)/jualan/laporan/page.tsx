@@ -9,7 +9,7 @@ import { db } from "@/lib/db";
 import { rupiah, angka } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
 import { csvLaporan, geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
-import { BarChart3, ChevronLeft, ChevronRight, Download, Share2 } from "lucide-react";
+import { BarChart3, ChevronLeft, ChevronRight, Download, Landmark, Share2 } from "lucide-react";
 
 export default function HalamanLaporan() {
   const { user, siap, profil } = useAuth();
@@ -137,7 +137,12 @@ export default function HalamanLaporan() {
             </section>
           )}
 
-          <div className="mt-6 grid grid-cols-2 gap-3">
+          <Link href="/jualan/laporan/kur" className="kartu kartu-tekan mt-6 flex items-center gap-3 px-4 py-3">
+            <Landmark size={22} className="shrink-0 text-brand-700" aria-hidden />
+            <span className="flex-1 text-sm"><b className="block">Laporan PDF untuk ajukan KUR</b><span className="text-tinta/70">Laba rugi beberapa bulan + perkiraan plafon pinjaman</span></span>
+          </Link>
+
+          <div className="mt-3 grid grid-cols-2 gap-3">
             <button className="tombol-2" onClick={unduh}><Download size={18} />Unduh CSV</button>
             <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan</a>
           </div>
