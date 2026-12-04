@@ -15,8 +15,12 @@ async function ambil(slug: string) {
   if (!error) {
     const toko = Array.isArray(t) ? t[0] : null;
     if (!toko) return null;
-    const { data: menu } = await sb.rpc("menu_toko", { p_slug: slug });
-    return { toko, menu: (menu ?? []) as MenuPublik[] };
+    const [{ data: menu }, { data: qris }] = await Promise.all([
+      sb.rpc("menu_toko", { p_slug: slug }),
+      // Fungsi terpisah supaya toko tetap jalan walau migrasi QRIS belum dipasang
+      sb.rpc("toko_qris", { p_slug: slug }),
+    ]);
+    return { toko: { ...toko, qris: typeof qris === "string" ? qris : null }, menu: (menu ?? []) as MenuPublik[] };
   }
   // Cadangan sementara bila fungsi database belum terpasang: hanya kolom aman.
   const { data: toko } = await sb.from("toko").select("user_id,slug,nama,tagline,whatsapp,area,cara_pesan,warna").eq("slug", slug).eq("aktif", true).maybeSingle();
