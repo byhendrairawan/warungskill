@@ -7,7 +7,7 @@ import { FotoResep } from "@/components/ui";
 import { KATEGORI, type Resep } from "@/data/kategori";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
 import { db } from "@/lib/db";
-import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker } from "lucide-react";
+import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker, ShieldCheck } from "lucide-react";
 
 export default function DetailResep({ r }: { r: Resep }) {
   const { harga, user } = useAuth();
@@ -126,6 +126,13 @@ export default function DetailResep({ r }: { r: Resep }) {
           ))}
         </ol>
       </section>
+
+      {!r.nonHalal && (
+        <Link href={`/alat/halal?resep=${r.slug}`} className="kartu kartu-tekan mt-7 flex items-center gap-3 px-4 py-3">
+          <ShieldCheck size={22} className="shrink-0 text-brand-700" aria-hidden />
+          <span className="flex-1 text-sm"><b className="block">Mau urus sertifikat halal?</b><span className="text-tinta/70">Cek bahan yang perlu logo halal & syarat self-declare</span></span>
+        </Link>
+      )}
 
       <section className="mt-7 border-l-[3px] border-kunyit-400 pl-4">
         <h3 className="judul flex items-center gap-2 text-lg font-bold"><Lightbulb size={18} />Tips jualan</h3>
