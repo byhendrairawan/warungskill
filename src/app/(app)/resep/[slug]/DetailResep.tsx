@@ -7,7 +7,7 @@ import { FotoResep } from "@/components/ui";
 import { KATEGORI, type Resep } from "@/data/kategori";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
 import { db } from "@/lib/db";
-import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, ShieldCheck } from "lucide-react";
+import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker, ShieldCheck } from "lucide-react";
 
 export default function DetailResep({ r }: { r: Resep }) {
   const { harga, user } = useAuth();
@@ -77,6 +77,7 @@ export default function DetailResep({ r }: { r: Resep }) {
       <div className="mt-2 grid grid-cols-2 gap-2">
         <Link href={`/resep/${r.slug}/rencana`} className="tombol-2 text-sm"><ClipboardList size={18} />Rencana jualan</Link>
         <Link href={`/hpp/baru?dari=${r.slug}`} className="tombol-2 text-sm"><Calculator size={18} />Ubah HPP</Link>
+        <Link href={`/alat/label?resep=${r.slug}`} className="tombol-2 col-span-2 text-sm"><Sticker size={18} />Buat label kemasan</Link>
       </div>
 
       <section className="mt-7">
