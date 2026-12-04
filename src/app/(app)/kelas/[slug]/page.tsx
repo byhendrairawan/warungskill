@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return k ? { title: k.judul, description: k.ringkas } : {};
 }
 
-export const IKON_JENIS: Record<JenisMateri, typeof File> = { video: PlayCircle, pdf: FileText, audio: Headphones, gambar: Gambar, zip: FileArchive, dokumen: File };
+const IKON_JENIS: Record<JenisMateri, typeof File> = { video: PlayCircle, pdf: FileText, audio: Headphones, gambar: Gambar, zip: FileArchive, dokumen: File };
 
 export default async function HalamanSatuKelas({ params }: Props) {
   const k = cari((await params).slug);
