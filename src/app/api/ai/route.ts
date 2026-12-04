@@ -37,7 +37,9 @@ export async function POST(req: Request) {
   if (!bolehLanjut(u.user.id)) return Response.json({ error: "Batas pemakaian AI per jam tercapai. Coba lagi nanti ya." }, { status: 429 });
   // Kuota harian per akun (disimpan di database, berlaku di semua server)
   const { data: boleh, error: errKuota } = await sb.rpc("pakai_ai", { batas: 40 });
-  if (!errKuota && boleh === false) return Response.json({ error: "Kuota AI harian kamu sudah habis (40x). Coba lagi besok ya." }, { status: 429 });
+  // Gagal-tertutup: bila kuota tidak bisa dicek, AI tidak dijalankan (cegah pemakaian tanpa batas)
+  if (errKuota) return Response.json({ error: "AI sedang sibuk. Coba lagi sebentar lagi." }, { status: 503 });
+  if (boleh !== true) return Response.json({ error: "Kuota AI harian kamu sudah habis (40x). Coba lagi besok ya." }, { status: 429 });
 
   let body: Record<string, unknown>;
   try {
