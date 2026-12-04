@@ -8,11 +8,12 @@ import { db } from "@/lib/db";
 import { hitungHpp, type DataHpp } from "@/lib/hpp";
 import { rupiah } from "@/lib/hitung";
 import type { ResepKartu } from "@/data/kategori";
-import { Plus, ChevronRight, ChevronDown, Calculator } from "lucide-react";
+import { Plus, ChevronRight, ChevronDown, Calculator, TrendingUp } from "lucide-react";
+import { cekHargaBerubah, perluPerhatian } from "@/lib/peringatan-hpp";
 
 
 export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
-  const { user, siap } = useAuth();
+  const { user, siap, harga } = useAuth();
   const [semua, setSemua] = useState(false);
   const [list, setList] = useState<(DataHpp & { id: string; updated_at: string })[] | null>(null);
 
@@ -35,6 +36,11 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
       </section>
 
       <h2 className="mt-7 text-lg font-extrabold">Hitungan tersimpan</h2>
+      {list && list.some((d) => perluPerhatian(cekHargaBerubah(d, harga))) && (
+        <p role="alert" className="mt-1 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-amber-200">
+          Harga bahan naik di {list.filter((d) => perluPerhatian(cekHargaBerubah(d, harga))).length} hitungan. Buka hitungannya untuk melihat modal baru & saran harga jual.
+        </p>
+      )}
       <div className="mt-2 space-y-2">
         {list === null ? (
           <Memuat />
@@ -45,6 +51,7 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
         ) : (
           list.map((d) => {
             const h = hitungHpp(d);
+            const c = cekHargaBerubah(d, harga);
             const jual = d.harga_jual ?? 0;
             return (
               <Link key={d.id} href={`/hpp/${d.id}`} className="kartu kartu-tekan flex items-center gap-3 p-4">
@@ -52,6 +59,11 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
                   <p className="font-bold">{d.nama || "Tanpa nama"}</p>
                   <p className="text-xs text-tinta/70">HPP {rupiah(h.hpp)}/{d.satuan} · Jual {rupiah(jual)}</p>
                   <p className={`mt-0.5 text-sm font-extrabold ${jual - h.hpp > 0 ? "text-untung" : "text-cabai-600"}`}>{jual - h.hpp > 0 ? "+" : ""}{rupiah(jual - h.hpp)}/{d.satuan}</p>
+                  {perluPerhatian(c) && (
+                    <p className="mt-1 inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
+                      <TrendingUp size={12} aria-hidden />Harga bahan naik: modal +{rupiah(c.selisih)} ({c.berubah.length} bahan)
+                    </p>
+                  )}
                 </div>
                 <ChevronRight size={18} className="text-tinta/55" />
               </Link>
