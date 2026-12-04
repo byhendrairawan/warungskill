@@ -5,5 +5,7 @@ import { RESEP_AYAM_POPULER } from "./resep-ebook-ayam-populer";
 import { RESEP_FROZEN_FOOD } from "./resep-ebook-frozen-food";
 import { RESEP_PEMPEK } from "./resep-ebook-pempek";
 import { RESEP_KUE_CAKE } from "./resep-ebook-kue-cake";
+import { RESEP_DIMSUM } from "./resep-ebook-dimsum";
+import { RESEP_AYAM_GEPREK } from "./resep-ebook-ayam-geprek";
 
-export const RESEP_EBOOK = [...RESEP_PUDING, ...RESEP_AYAM_POPULER, ...RESEP_FROZEN_FOOD, ...RESEP_PEMPEK, ...RESEP_KUE_CAKE];
+export const RESEP_EBOOK = [...RESEP_PUDING, ...RESEP_AYAM_POPULER, ...RESEP_FROZEN_FOOD, ...RESEP_PEMPEK, ...RESEP_KUE_CAKE, ...RESEP_DIMSUM, ...RESEP_AYAM_GEPREK];

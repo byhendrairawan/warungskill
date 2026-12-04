@@ -192,7 +192,7 @@ POLA = [
     (r"cream cheese|krim keju", "cream-cheese"), (r"mozzarella|mozarella|mozarela", "mozzarella"), (r"parmesan|parmigiano", "parmesan"),
     (r"keju|cheddar|cheese", "keju"), (r"yogh?urt|yoghurt", "yogurt"),
     (r"susu|milk", "susu-cair"), (r"santan|coconut milk|kara\b", "santan"),
-    (r"blueberry (kaleng|kalengan|filling)", "buah-kaleng"), (r"tepung bakpao|tepung pao", "terigu"), (r"bubuk tiramisu", "cokelat-bubuk"), (r"vla instan", "tepung-custard"), (r"butter blend", "butter-blend"), (r"fruit powder", "susu-bubuk"), (r"butter|mentega tawar|unsalted|mentega asli|roombutter|wijsman", "butter"), (r"margarin|mentega|blueband|palmia|forvita", "margarin"),
+    (r"blueberry (kaleng|kalengan|filling)", "buah-kaleng"), (r"tepung bakpao|tepung pao", "terigu"), (r"bubuk tiramisu", "cokelat-bubuk"), (r"vla instan", "tepung-custard"), (r"saus charsiew|saus char siu|charsiu sauce", "saus-charsiew"), (r"crab ?stick|kani", "crab-stick"), (r"aonori|\bnori\b", "nori"), (r"saus mentai", "mayones"), (r"amoniak", "baking-powder"), (r"haiwong", "terigu"), (r"butter blend", "butter-blend"), (r"fruit powder", "susu-bubuk"), (r"butter|mentega tawar|unsalted|mentega asli|roombutter|wijsman", "butter"), (r"margarin|mentega|blueband|palmia|forvita", "margarin"),
     (r"minyak wijen|sesame oil", "minyak-wijen"), (r"minyak zaitun|olive oil", "minyak-zaitun"), (r"shortening|mentega putih|white butter", "shortening"),
     (r"minyak|oil", "minyak"),
     # bumbu basah & kering
