@@ -90,7 +90,7 @@ KHUSUS = {
     "pisang-ambon": {"buah": 120},
     "kaldu-blok": {"buah": 1, "blok": 1, "butir": 1, "bungkus": 1},
     "mozzarella": {},
-    "keju": {},
+    "keju": {"lembar": 15},
     "sosis": {"buah": 25, "batang": 25},
     "apel": {"buah": 180},
     "jeruk-manis": {"buah": 150},
@@ -152,7 +152,7 @@ KHUSUS = {
 
 # Pola nama -> key. Urutan penting: yang lebih spesifik dulu.
 POLA = [
-    (r"daun ketumbar|akar (daun )?ketumbar|cilantro|peterseli|parsley", "seledri"), (r"lokio|kucai", "daun-bawang"), (r"thousand island|salad dressing", "mayones"), (r"corn ?flakes|sereal", "oat"), (r"temu kunci", "kencur"), (r"\bmiso\b", "gochujang"), (r"\bcola\b|minuman soda|soft ?drink", "soda-lemon"), (r"\btofu\b", "tahu-sutra"), (r"ayam asap|smoked chicken", "ayam-fillet"), (r"saus spageti|italian sauce|saus italia|saus bolognese", "saus-tomat"), (r"minyak jintan", "jintan"),
+    (r"daun ketumbar|akar (daun )?ketumbar|cilantro|peterseli|parsley", "seledri"), (r"lokio|kucai", "daun-bawang"), (r"thousand island|salad dressing", "mayones"), (r"corn ?flakes|sereal", "oat"), (r"temu kunci", "kencur"), (r"\bmiso\b", "gochujang"), (r"\bcola\b|minuman soda|soft ?drink", "soda-lemon"), (r"\btofu\b", "tahu-sutra"), (r"ayam asap|smoked chicken", "ayam-fillet"), (r"saus spageti|italian sauce|saus italia|saus bolognese", "saus-tomat"), (r"minyak jintan", "jintan"), (r"smoked beef|beef slice|daging asap", "daging-sapi"), (r"lemak sapi", "shortening"), (r"\bsttp\b|tripoly|pengenyal", "baking-powder"), (r"bandeng|ikan gabus|\bgabus\b", "ikan-segar"), (r"kepala udang|kaldu udang|air kaldu", "air"), (r"sagu tani", "tapioka"), (r"gula batok", "gula-merah"), (r"jeruk kunci", "jeruk-nipis"), (r"tetelan", "daging-sapi"), (r"bengkuang", "buah-campur"), (r"kulit ikan|kulit tenggiri", "ikan-tenggiri"), (r"\bsuun\b", "bihun"), (r"lengkeng", "buah-kaleng"), (r"keju lembar|keju slice", "keju"),
     (r"air pandan|jus pandan|sari pandan", "daun-pandan"), (r"cendol|dawet", "cendol"), (r"(biscoff|lotus) spread|\bspread\b", "selai-cokelat"),
     # ayam & protein
     (r"sayap ayam|chicken wing", "sayap-ayam"), (r"ceker|kaki ayam", "ceker-ayam"), (r"hati ayam|ati ampela|hati dan ampela|ampela", "hati-ayam"),

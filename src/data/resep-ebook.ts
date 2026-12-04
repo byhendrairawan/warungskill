@@ -2,5 +2,7 @@
 // dari scripts/resep-ebook/<slug>.txt. Takaran bahan mengikuti ebook; langkah ditulis ulang dengan bahasa WarungSkill.
 import { RESEP_PUDING } from "./resep-ebook-puding";
 import { RESEP_AYAM_POPULER } from "./resep-ebook-ayam-populer";
+import { RESEP_FROZEN_FOOD } from "./resep-ebook-frozen-food";
+import { RESEP_PEMPEK } from "./resep-ebook-pempek";
 
-export const RESEP_EBOOK = [...RESEP_PUDING, ...RESEP_AYAM_POPULER];
+export const RESEP_EBOOK = [...RESEP_PUDING, ...RESEP_AYAM_POPULER, ...RESEP_FROZEN_FOOD, ...RESEP_PEMPEK];

@@ -5,7 +5,7 @@ import re, sys, json, math, os
 sys.path.insert(0, os.path.dirname(__file__))
 from peta_bahan import urai, cari_key, ke_jumlah
 
-REPO = "/home/user/warungskill/src/data"
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "data")
 
 def baca_bahan():
     satuan = {}; harga = {}
@@ -37,6 +37,7 @@ SECUKUPNYA = {"garam": 5, "merica": 2, "gula-pasir": 10, "kaldu-bubuk": 5, "miny
 def kemasan_default(kat, hasil, sat, nama=""):
     s = sat.lower()
     if re.search(r"soto|\bsup\b|\bsop\b|rawon|bakso|mi ayam|mie ayam|pindang|asem-asem|bubur", nama.lower()) and kat == "makanan-berat": return [["kemasan-mangkuk", hasil]]
+    if s in ("botol", "toples"): return [["kemasan-cup-kecil", hasil], ["kemasan-stiker", hasil]]
     if kat == "minuman": return [["kemasan-cup", hasil], ["kemasan-sedotan", hasil]]
     if kat == "dessert" and s in ("cup", "porsi", "gelas", "mangkuk"): return [["kemasan-cup-kecil", hasil], ["kemasan-sendok", hasil]]
     if kat == "makanan-berat": return [["kemasan-box-nasi", hasil]] if s in ("porsi", "box") else [["kemasan-mika", max(1, math.ceil(hasil / 4))]]
@@ -121,7 +122,8 @@ def main():
     for r in baca(src):
         bahan, nh = proses(r, satuan, harga, gagal)
         kem = kemasan_default(r["kategori"], r["hasil"], r["satuan"], r["nama"])
-        teks = " ".join(r["L"]).lower()
+        masak = [l for l in r["L"] if not l.lower().startswith("penyajian")]
+        teks = " ".join(masak).lower()
         panas = bool(re.search(PANAS, teks))
         menit = sum(int(m) for m in re.findall(r"@(\d+)", " ".join(r["L"])))
         menit_masak = max(menit, 10 if panas else 0)
@@ -141,7 +143,7 @@ def main():
             "sumber": sumber, "deskripsi": desk, "kesulitan": kes, "durasiMenit": r["durasi"], "hasil": r["hasil"], "satuan": r["satuan"],
             "hargaJual": hj, "hargaPasar": [max(500, bulat(hj * .8)), bulat(hj * 1.4)], "gasPerMasak": gas,
             "bahan": [[k, bersih_q(q, satuan[k])] for k, q in bahan.items()], "kemasan": kem,
-            "alat": alat(r["L"], r["kategori"], panas), "bahanAsli": r["A"], "langkah": r["L"], "tips": r["T"],
+            "alat": alat(masak, r["kategori"], panas), "bahanAsli": r["A"], "langkah": r["L"], "tips": r["T"],
             "_hpp": round(hpp),
         })
     if "--laporan" in sys.argv or gagal:
