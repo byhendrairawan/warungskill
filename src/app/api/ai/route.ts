@@ -112,6 +112,38 @@ judul: maks 4 kata, menggoda. subjudul: maks 10 kata. ajakan: maks 5 kata (mis. 
       return Response.json(r.output);
     }
 
+    if (mode === "musiman") {
+      const momen = t(body.momen, 80), produk = t(body.produk, 120), usaha = t(body.usaha, 80);
+      const menu = (Array.isArray(body.menu) ? body.menu : [])
+        .slice(0, 30)
+        .map((m) => ({ nama: t((m as { nama?: unknown })?.nama, 80), harga: Math.max(0, Math.round(Number((m as { harga?: unknown })?.harga) || 0)) }))
+        .filter((m) => m.nama.trim());
+      if (!momen.trim() || !menu.length) return Response.json({ error: "Pilih momen dan pastikan ada menu jualan." }, { status: 400 });
+      const r = await generateText({
+        model: MODEL,
+        system: DASAR,
+        maxOutputTokens: 2500,
+        output: Output.object({
+          schema: z.object({
+            paket: z.array(z.object({ nama: z.string(), isi: z.array(z.object({ menu: z.string(), jumlah: z.number() })).min(1).max(6), harga: z.number(), alasan: z.string() })).min(2).max(4),
+            ide: z.array(z.object({ judul: z.string(), caption: z.string() })).min(3).max(3),
+            tips: z.array(z.string()).max(4),
+          }),
+        }),
+        prompt: `Buat paket jualan musiman untuk momen "${momen}" (${produk || "paket spesial"}) bagi usaha kuliner rumahan ${usaha ? `"${usaha}"` : ""}.
+Menu yang tersedia (nama persis & harga satuan):
+${menu.map((m) => `- ${m.nama}: Rp${m.harga}`).join("\n")}
+Aturan:
+- Paket HANYA boleh berisi menu dari daftar di atas, tulis nama menu persis sama.
+- Harga paket sedikit lebih murah dari total harga satuan (hemat 5-15%), dibulatkan ke kelipatan Rp1.000.
+- Beri nama paket yang menarik dan sesuai momen (maks 4 kata) dan alasan singkat 1 kalimat.
+- ide: 3 ide konten (judul pendek + caption siap posting dengan ajakan pesan via WhatsApp/PO, emoji secukupnya).
+- tips: maksimal 4 tips praktis (batas PO, kemasan, jadwal produksi) untuk momen ini.
+Jangan menjanjikan penghasilan.`,
+      });
+      return Response.json(r.output);
+    }
+
     if (mode === "tanya-resep" || mode === "mentor") {
       const mentah = Array.isArray(body.pesan) ? (body.pesan as Pesan[]) : [];
       const pesan: Pesan[] = mentah

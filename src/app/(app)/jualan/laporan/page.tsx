@@ -9,7 +9,7 @@ import { db } from "@/lib/db";
 import { rupiah, angka } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
 import { csvLaporan, geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
-import { BarChart3, ChevronLeft, ChevronRight, Download, Landmark, Share2 } from "lucide-react";
+import { BarChart3, ChevronLeft, ChevronRight, Download, Landmark, Share2, ChartScatter } from "lucide-react";
 
 export default function HalamanLaporan() {
   const { user, siap, profil } = useAuth();
@@ -120,6 +120,10 @@ export default function HalamanLaporan() {
                   </li>
                 ))}
               </ol>
+              <Link href="/jualan/analisis" className="kartu kartu-tekan mt-3 flex items-center gap-3 px-4 py-3">
+                <ChartScatter size={22} className="shrink-0 text-brand-700" aria-hidden />
+                <span className="flex-1 text-sm"><b className="block">Analisis menu: laris vs untung</b><span className="text-tinta/70">Lihat menu andalan, yang perlu naik harga, dan saran tiap menu</span></span>
+              </Link>
             </section>
           )}
 
