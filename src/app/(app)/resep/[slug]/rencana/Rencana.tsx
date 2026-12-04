@@ -7,7 +7,8 @@ import { Header } from "@/components/Nav";
 import type { Resep } from "@/data/kategori";
 import { balikModal, hitungResep, rupiah, angka } from "@/lib/hitung";
 import { db } from "@/lib/db";
-import { Share2, Store } from "lucide-react";
+import Link from "next/link";
+import { Share2, ShoppingBasket, Store } from "lucide-react";
 
 export default function RencanaJualan({ r }: { r: Resep }) {
   const { harga, user } = useAuth();
@@ -91,6 +92,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
         <div className="mt-2 flex justify-between border-t border-dashed border-black/20 pt-2 font-bold">
           <span>Total belanja</span><span>{rupiah(h.totalBelanja)}</span>
         </div>
+        <Link href={`/alat/belanja?resep=${r.slug}`} className="mt-3 flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2.5 text-sm font-semibold text-brand-700"><ShoppingBasket size={18} aria-hidden />Masak beberapa menu sekaligus? Gabungkan daftar belanjanya</Link>
         <p className="mt-1 text-xs text-tinta/65">Sisa bahan (mis. sisa tepung) bisa dipakai untuk masak berikutnya, jadi modal masak kedua lebih kecil: ±{rupiah(h.totalBatch)}.</p>
       </section>
 

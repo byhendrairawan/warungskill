@@ -1,9 +1,12 @@
 "use client";
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { BAHAN } from "@/data/bahan";
 import { rupiah } from "@/lib/hitung";
+import { db } from "@/lib/db";
+import type { ItemHpp } from "@/lib/hpp";
 import { Search, RotateCcw, Check } from "lucide-react";
 
 export default function HargaBahan() {
@@ -11,6 +14,16 @@ export default function HargaBahan() {
   const [q, setQ] = useState("");
   const [baru, setBaru] = useState<string | null>(null);
   const [jenis, setJenis] = useState<"bahan" | "kemasan">("bahan");
+  const [hpp, setHpp] = useState<{ nama: string; items: ItemHpp[] }[]>([]);
+  const [diubah, setDiubah] = useState<string | null>(null); // bahan terakhir yang harganya diubah
+
+  useEffect(() => {
+    if (!user) return;
+    db().then((sb) => sb.from("hpp").select("nama,items")).then(({ data }) => setHpp((data as typeof hpp) ?? []));
+  }, [user]);
+  const namaDiubah = BAHAN.find((b) => b.key === diubah)?.nama;
+  const terdampak = namaDiubah ? hpp.filter((h) => h.items.some((i) => i.nama.trim().toLowerCase() === namaDiubah.toLowerCase())) : [];
+
   const list = BAHAN.filter((b) => b.jenis === jenis && b.nama.toLowerCase().includes(q.toLowerCase()));
 
   return (
@@ -20,6 +33,12 @@ export default function HargaBahan() {
         Ubah harga sesuai pasar atau toko langgananmu. Semua hitungan modal di resep dan rencana jualan ikut berubah.
         {!user && " (Tersimpan di perangkat ini. Masuk agar tersimpan di akun.)"}
       </p>
+      {terdampak.length > 0 && (
+        <p role="alert" className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-amber-200">
+          {namaDiubah} dipakai di {terdampak.length} hitungan HPP-mu ({terdampak.slice(0, 3).map((h) => h.nama).join(", ")}{terdampak.length > 3 ? ", …" : ""}).{" "}
+          <Link href="/hpp" className="font-bold underline">Cek modal & harga jual barunya</Link>
+        </p>
+      )}
       <div className="mt-3 flex gap-2">
         <button aria-pressed={jenis === "bahan"} className={`chip ${jenis === "bahan" ? "chip-aktif" : ""}`} onClick={() => setJenis("bahan")}>Bahan</button>
         <button aria-pressed={jenis === "kemasan"} className={`chip ${jenis === "kemasan" ? "chip-aktif" : ""}`} onClick={() => setJenis("kemasan")}>Kemasan</button>
@@ -57,13 +76,14 @@ export default function HargaBahan() {
                     if (v > 0 && v !== nilai) {
                       setHarga(b.key, b.isiBeli, v);
                       setBaru(b.key);
+                      setDiubah(b.key);
                       setTimeout(() => setBaru((k) => (k === b.key ? null : k)), 2000);
                     }
                   }}
                 />
               </label>
               {ov && (
-                <button aria-label={`Kembalikan harga bawaan ${b.nama}`} onClick={() => resetHarga(b.key)} className="-mr-1 grid size-10 shrink-0 place-items-center rounded-full text-tinta/55 hover:bg-black/5"><RotateCcw size={16} /></button>
+                <button aria-label={`Kembalikan harga bawaan ${b.nama}`} onClick={() => { resetHarga(b.key); setDiubah(b.key); }} className="-mr-1 grid size-10 shrink-0 place-items-center rounded-full text-tinta/55 hover:bg-black/5"><RotateCcw size={16} /></button>
               )}
             </li>
           );
