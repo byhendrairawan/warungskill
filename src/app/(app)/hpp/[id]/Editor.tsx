@@ -11,6 +11,8 @@ import { db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
 import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
 import Link from "next/link";
+import { PeringatanHpp } from "@/components/PeringatanHpp";
+import { cekHargaBerubah, perbaruiHarga } from "@/lib/peringatan-hpp";
 import { Plus, Trash2, Save, Store, Share2, Bike, ShieldCheck } from "lucide-react";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs"];
@@ -72,6 +74,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const { user, harga, siap } = useAuth();
   const [d, setD] = useState<DataHpp | null>(null);
   const [status, setStatus] = useState("");
+  const [samakanMenu, setSamakanMenu] = useState(false); // modal di menu jualan ikut diperbarui saat disimpan
 
   useEffect(() => {
     if (!siap) return;
@@ -90,6 +93,13 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const modalAwal = h.total + d.modal_alat;
   const bep = balikModal(modalAwal, untung);
   const set = (p: Partial<DataHpp>) => setD({ ...d, ...p });
+  // Peringatan hanya untuk hitungan tersimpan; hitungan baru sudah memakai harga terbaru
+  const cek = d.id ? cekHargaBerubah(d, harga) : null;
+  const pakaiHargaBaru = (jualBaru?: number) => {
+    setD({ ...perbaruiHarga(d, harga), ...(jualBaru ? { harga_jual: jualBaru } : {}) });
+    setSamakanMenu(true);
+    setStatus("Harga bahan diperbarui. Tekan Simpan supaya tersimpan.");
+  };
   const ubahItem = (iid: string, p: Partial<ItemHpp>) => set({ items: d.items.map((i) => (i.id === iid ? { ...i, ...p } : i)) });
   const tambah = (jenis: ItemHpp["jenis"]) =>
     set({
@@ -108,6 +118,12 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     if (d.id) {
       const { error } = await (await db()).from("hpp").update(row).eq("id", d.id);
       if (error) return setStatus(pesanGalat(error));
+      if (samakanMenu && d.nama) {
+        // Menu jualan dengan nama sama ikut memakai modal terbaru supaya laporan untungnya benar
+        const { data: m } = await (await db()).from("menu").update({ modal: Math.round(h.hpp), harga: jual }).eq("nama", d.nama).select("id");
+        setSamakanMenu(false);
+        return setStatus(m?.length ? "Tersimpan. Modal & harga di menu jualan ikut diperbarui." : "Tersimpan");
+      }
       setStatus("Tersimpan");
     } else {
       const { data, error } = await (await db()).from("hpp").insert(row).select("id").single();
@@ -144,6 +160,8 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     <main>
       <Header judul={d.id ? "Ubah Hitungan HPP" : "Hitung HPP"} kembali="/hpp" />
       <datalist id="katalog-bahan">{BAHAN.map((b) => <option key={b.key} value={b.nama} />)}</datalist>
+
+      {cek && <PeringatanHpp c={cek} satuan={d.satuan || "porsi"} pakai={() => pakaiHargaBaru()} pakaiDanHarga={() => pakaiHargaBaru(cek.jualTetapUntung)} />}
 
       <section aria-live="polite" aria-label="Ringkasan hitungan" className="mb-4 rounded-[24px] bg-white p-4 text-center shadow-angkat">
         <p className="text-[13px] font-semibold text-tinta/70">Setiap 1 {d.satuan || "porsi"}{d.nama ? ` ${d.nama}` : ""}, kamu {untung >= 0 ? "untung" : "rugi"}</p>
