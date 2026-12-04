@@ -11,7 +11,7 @@ import { db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
 import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
 import Link from "next/link";
-import { Plus, Trash2, Save, Store, Share2, Bike } from "lucide-react";
+import { Plus, Trash2, Save, Store, Share2, Bike, ShieldCheck } from "lucide-react";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs"];
 
@@ -220,6 +220,14 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         {h.hpp > 0 && jual > 0 && (
           <Link href={`/alat/harga-jual?nama=${encodeURIComponent(d.nama)}&hpp=${Math.round(h.hpp)}&jual=${Math.round(jual)}`} className="mt-3 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700">
             <Bike size={18} /> Hitung harga GoFood/GrabFood, reseller & paket
+          </Link>
+        )}
+        {d.items.some((i) => i.jenis === "bahan" && i.nama.trim()) && (
+          <Link
+            href={`/alat/halal?nama=${encodeURIComponent(d.nama)}&bahan=${encodeURIComponent(d.items.filter((i) => i.jenis === "bahan" && i.nama.trim()).map((i) => i.nama.trim()).join("\n").slice(0, 1500))}`}
+            className="flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700"
+          >
+            <ShieldCheck size={18} /> Cek bahan untuk sertifikat halal
           </Link>
         )}
       </section>
