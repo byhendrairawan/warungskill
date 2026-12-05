@@ -1,4 +1,5 @@
 "use client";
+import { denganKatalog } from "@/components/DenganKatalog";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -13,7 +14,7 @@ import { Lightbulb, Sparkles, Wallet } from "lucide-react";
 const MODAL = [300000, 500000, 1000000, 2000000];
 const ALAT_UMUM = ["kompor", "tabung-gas", "wajan", "panci", "baskom", "spatula", "saringan", "teflon"];
 
-export default function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
+function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
   const { harga } = useAuth();
   const [modal, setModal] = useState(500000);
   const [punya, setPunya] = useState<Set<string>>(new Set(ALAT_UMUM));
@@ -93,3 +94,5 @@ export default function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
     </main>
   );
 }
+
+export default denganKatalog(IdeUsaha, "Ide Usaha dari Modal", "/alat");

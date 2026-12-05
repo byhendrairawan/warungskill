@@ -187,7 +187,7 @@ export default function Kalender() {
               {w.map((h) => (
                 <li key={h.tanggal} className={`kartu p-3 ${selesai[h.tanggal] ? "opacity-60" : ""}`} style={{ borderLeft: `4px solid ${PILAR[h.pilar].warna}` }}>
                   <div className="flex items-start gap-2">
-                    <input type="checkbox" aria-label={`Sudah diposting ${h.tanggal}`} className="mt-1 size-5 shrink-0 accent-brand-600" checked={!!selesai[h.tanggal]} onChange={() => centang(h.tanggal)} />
+                    <label className="-mt-2 -ml-2 grid size-11 shrink-0 cursor-pointer place-items-center"><input type="checkbox" aria-label={`Sudah diposting ${h.tanggal}`} className="size-5 accent-brand-600" checked={!!selesai[h.tanggal]} onChange={() => centang(h.tanggal)} /></label>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs text-tinta/65">{h.hari}, {tglPendek(h.tanggal)} · {h.format}</p>
                       <p className="font-bold leading-snug">{h.judul}</p>

@@ -1,4 +1,5 @@
 "use client";
+import { denganKatalog } from "@/components/DenganKatalog";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -12,7 +13,7 @@ import { Check, Plus, Refrigerator, X } from "lucide-react";
 
 const LS = "ws_bahan_rumah";
 
-export default function DariBahan({ resep }: { resep: ResepKartu[] }) {
+function DariBahan({ resep }: { resep: ResepKartu[] }) {
   const { harga } = useAuth();
   const [punya, setPunya] = useState<Set<string>>(new Set());
   const [cari, setCari] = useState("");
@@ -123,3 +124,5 @@ export default function DariBahan({ resep }: { resep: ResepKartu[] }) {
     </main>
   );
 }
+
+export default denganKatalog(DariBahan, "Masak dari bahan di rumah", "/resep");

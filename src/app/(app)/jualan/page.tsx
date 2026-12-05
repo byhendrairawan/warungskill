@@ -11,7 +11,7 @@ import { laporGalat } from "@/lib/lapor";
 import { rupiah } from "@/lib/hitung";
 import { tglLokal, type Menu, type Penjualan } from "@/lib/menu";
 import { Minus, Plus, Settings2, Save, Wallet, CalendarDays, Store, ListOrdered, CloudOff, Check, X } from "lucide-react";
-import { bacaMenuCache, galatJaringan, kirimHari, muatHari, simpanMenuCache, tambahTertunda, tertundaUntuk, type CatatanTertunda } from "@/lib/antrean";
+import { bacaMenuCache, galatJaringan, kirimHari, muatHari, simpanMenuCache, tambahHari, tambahTertunda, tertundaUntuk, type CatatanTertunda } from "@/lib/antrean";
 import { bacaTarget } from "@/lib/target";
 
 export default function CatatJualan() {
@@ -88,7 +88,7 @@ export default function CatatJualan() {
     let batal = false; // abaikan jawaban lama bila tanggal sudah diganti lagi
     setStatusRaw("");
     setTglSiap(null);
-    setTertunda(tertundaUntuk(tgl));
+    setTertunda(tertundaUntuk(tgl, user.id));
     db()
       .then((sb) => muatHari(sb, tgl))
       .then((q) => {
@@ -103,6 +103,20 @@ export default function CatatJualan() {
       });
     return () => { batal = true; };
   }, [tgl, user, ulang]);
+
+  // App dibiarkan terbuka melewati tengah malam: mode Kasir pindah ke tanggal baru saat dibuka lagi
+  useEffect(() => {
+    if (mode !== "kasir") return;
+    const cek = () => {
+      if (document.visibilityState === "visible") setTgl((t) => (t === tglLokal() ? t : tglLokal()));
+    };
+    document.addEventListener("visibilitychange", cek);
+    const jam = setInterval(cek, 60_000);
+    return () => {
+      document.removeEventListener("visibilitychange", cek);
+      clearInterval(jam);
+    };
+  }, [mode]);
 
   if (siap && !user) return <main><Header judul="Catat Jualan" /><PerluMasuk pesan="Daftar gratis untuk mencatat jualan harian" ikon={Wallet} manfaat={["Untung harian dihitung otomatis", "Lihat menu paling laku", "Catat dalam beberapa ketukan, cocok di dapur"]} /></main>;
   if (galat) return <main><Header judul="Catat Jualan" /><GagalMuat pesan={galat} onUlang={muat} /></main>;
@@ -135,23 +149,28 @@ export default function CatatJualan() {
     const tambah = Object.fromEntries(isiKeranjang);
     const ringkas = menu.filter((m) => tambah[m.id]);
     const simpanOffline = (pesan: string) => {
-      tambahTertunda(hariIni, tambah, ringkas);
-      setTertunda(tertundaUntuk(hariIni));
+      tambahTertunda(hariIni, tambah, ringkas, user?.id);
+      setTertunda(tertundaUntuk(hariIni, user?.id));
       setStatus(pesan);
+      if (navigator.onLine) window.dispatchEvent(new Event("ws:sinkron-jualan")); // coba kirim sekarang juga
     };
     setKeranjang({});
     setDiterima(0);
-    if (tglSiap !== hariIni || dariCache) return simpanOffline("Tersimpan di HP. Dikirim otomatis begitu internet tersambung.");
-    const baru = { ...qty };
-    for (const [id, n] of isiKeranjang) baru[id] = (baru[id] ?? 0) + n;
-    setQtyRaw(baru);
+    if (dariCache) return simpanOffline("Tersimpan di HP. Dikirim otomatis begitu internet tersambung.");
+    // Tampilkan langsung, lalu simpan. Penambahan dihitung dari data server terbaru & diantrekan,
+    // jadi transaksi yang diketuk beruntun (atau dari HP lain) tidak saling menimpa.
+    if (tglSiap === hariIni) setQtyRaw((q) => { const b = { ...q }; for (const [id, n] of isiKeranjang) b[id] = (b[id] ?? 0) + n; return b; });
     setStatus("Menyimpan...");
     try {
-      await kirimHari(await db(), hariIni, baru, menu);
+      const total = await tambahHari(await db(), hariIni, tambah, ringkas);
+      if (tgl === hariIni) {
+        setQtyRaw((q) => ({ ...q, ...total }));
+        setTglSiap(hariIni);
+      }
       setStatus(`Transaksi ${rupiah(totalKeranjang)} tercatat`);
       muat();
     } catch (e) {
-      setQtyRaw(qty);
+      if (tglSiap === hariIni) setQtyRaw((q) => { const b = { ...q }; for (const [id, n] of isiKeranjang) b[id] = Math.max(0, (b[id] ?? 0) - n); return b; });
       if (galatJaringan(e)) simpanOffline("Sinyal putus. Transaksi disimpan di HP & dikirim otomatis nanti.");
       else setStatus(pesanGalat(e));
     }
@@ -224,7 +243,7 @@ export default function CatatJualan() {
                 <p className="mt-1 text-xs font-bold">{untungHari >= targetUntung ? "Tercapai!" : `Kurang ${rupiah(targetUntung - untungHari)}`}</p>
               </Link>
             ) : (
-              <Link href="/jualan/target" className="text-right text-sm font-bold text-brand-700">Pasang target harian</Link>
+              <Link href="/jualan/target" className="-mr-2 flex min-h-11 items-center rounded-full px-2 text-right text-sm font-bold text-brand-700 active:bg-brand-50">Pasang target harian</Link>
             )}
           </section>
 

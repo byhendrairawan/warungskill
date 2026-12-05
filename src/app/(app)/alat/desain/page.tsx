@@ -346,8 +346,8 @@ export default function Desain() {
 
   const input = (k: keyof Data, label: string, ph?: string) => (
     <div>
-      <label className="label">{label}</label>
-      <input className="input" value={d[k] as string} placeholder={ph} onChange={(e) => setD({ ...d, [k]: e.target.value })} />
+      <label htmlFor={`ds-${String(k)}`} className="label">{label}</label>
+      <input id={`ds-${String(k)}`} className="input" value={d[k] as string} placeholder={ph} onChange={(e) => setD({ ...d, [k]: e.target.value })} />
     </div>
   );
 
@@ -431,7 +431,7 @@ export default function Desain() {
           {input("emoji", "Emoji")}
         </div>
         <label className="tombol-2 w-full cursor-pointer"><ImagePlus size={18} />{d.foto ? "Ganti foto makanan" : "Pakai foto makanan"}<input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && pilihFoto(e.target.files[0])} /></label>
-        {d.foto && <button className="w-full text-sm text-cabai-500" onClick={() => setD({ ...d, foto: null })}>Hapus foto</button>}
+        {d.foto && <button className="min-h-11 w-full text-sm font-semibold text-cabai-600" onClick={() => setD({ ...d, foto: null })}>Hapus foto</button>}
         {(fmt === "brosur" || fmt === "papan") && (
           <p className="text-xs text-tinta/70">
             Daftar menu diambil dari menu jualanmu ({menuList.length} menu). {menuList.length === 0 && "Tambahkan menu di Catat Jualan > Menu."}

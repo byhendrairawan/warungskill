@@ -113,6 +113,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const { user, harga, siap } = useAuth();
   const [d, setD] = useState<DataHpp | null>(null);
   const [status, setStatus] = useState("");
+  const [sibuk, setSibuk] = useState(false); // cegah ketuk dobel membuat hitungan / menu kembar
   const [samakanMenu, setSamakanMenu] = useState(false); // modal di menu jualan ikut diperbarui saat disimpan
   const [galatMuat, setGalatMuat] = useState("");
   const [ulang, setUlang] = useState(0);
@@ -166,11 +167,15 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
 
   const simpan = async () => {
     if (!user) return router.push("/masuk");
+    if (sibuk) return;
+    setSibuk(true);
     setStatus("Menyimpan...");
     try {
       await simpanKe();
     } catch (e) {
       setStatus(pesanGalat(e));
+    } finally {
+      setSibuk(false);
     }
   };
   const simpanKe = async () => {
@@ -203,7 +208,12 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
 
   const jadikanMenu = async () => {
     if (!user) return router.push("/masuk");
-    const { error } = await (await db()).from("menu").insert({ nama: d.nama || "Menu baru", harga: jual, modal: Math.round(h.hpp) });
+    if (sibuk) return;
+    setSibuk(true);
+    const { error } = await db()
+      .then((sb) => sb.from("menu").insert({ nama: d.nama || "Menu baru", harga: jual, modal: Math.round(h.hpp) }))
+      .catch((e: unknown) => ({ error: e }));
+    setSibuk(false);
     setStatus(error ? pesanGalat(error, "Gagal menambah menu") : "Ditambahkan ke menu jualan");
   };
 
@@ -331,12 +341,12 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       </section>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <button className="tombol" onClick={simpan}><Save size={18} />Simpan</button>
-        <button className="tombol-2" onClick={jadikanMenu}><Store size={18} />Jadikan menu</button>
+        <button className="tombol" onClick={simpan} disabled={sibuk}><Save size={18} />{sibuk && status === "Menyimpan..." ? "Menyimpan..." : "Simpan"}</button>
+        <button className="tombol-2" onClick={jadikanMenu} disabled={sibuk}><Store size={18} />Jadikan menu</button>
         <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan</a>
         {d.id && <button className="tombol-2 text-cabai-500" onClick={hapus}><Trash2 size={18} />Hapus</button>}
       </div>
-      {status && <p role="status" className={`mt-2 text-center text-sm font-semibold ${status.startsWith("Gagal") ? "text-cabai-600" : "text-untung"}`}>{status}</p>}
+      {status && <p role="status" className={`mt-2 text-center text-sm font-semibold ${/^Gagal|Coba lagi|offline|habis/.test(status) ? "text-cabai-600" : status === "Menyimpan..." ? "text-tinta/70" : "text-untung"}`}>{status}</p>}
       {!user && <p className="mt-2 text-center text-xs text-tinta/70">Masuk dulu supaya hitungan bisa disimpan.</p>}
     </main>
   );

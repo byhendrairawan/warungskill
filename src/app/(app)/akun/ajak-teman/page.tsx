@@ -74,7 +74,7 @@ export default function AjakTeman() {
           </button>
         </div>
         <div className="relative mt-3 grid grid-cols-2 gap-2">
-          <a href={linkWa("", teks)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-[#25D366] font-bold text-white"><MessageCircle size={18} />Kirim WA</a>
+          <a href={linkWa("", teks)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-[#15803D] font-bold text-white"><MessageCircle size={18} />Kirim WA</a>
           <button type="button" onClick={bagikan} className="flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-white font-bold text-tinta"><Share2 size={18} />Bagikan</button>
         </div>
         <p className="relative mt-3 text-center text-xs text-white/60">Kode kamu: <b className="tracking-wider">{kode}</b></p>
@@ -102,7 +102,7 @@ export default function AjakTeman() {
             {daftar.map((x, i) => (
               <li key={i} className="flex justify-between py-2">
                 <span>Teman #{daftar.length - i} · {new Date(x.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}</span>
-                <span className={`font-bold ${x.status === "daftar" ? "text-tinta/60" : "text-untung"}`}>{x.status === "daftar" ? "Daftar" : x.status === "beli" ? "Membeli" : "Komisi cair"}</span>
+                <span className={`font-bold ${x.status === "daftar" ? "text-tinta/65" : "text-untung"}`}>{x.status === "daftar" ? "Daftar" : x.status === "beli" ? "Membeli" : "Komisi cair"}</span>
               </li>
             ))}
           </ul>

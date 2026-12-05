@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
@@ -13,6 +13,7 @@ import { rupiah } from "@/lib/hitung";
 import { tglLokal, type Menu } from "@/lib/menu";
 import { linkWa } from "@/lib/wa";
 import { aturJadwal } from "@/lib/pengingat";
+import { antriJualan } from "@/lib/antrean";
 import {
   JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, rekapMasak, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksPengingat, teksRekap, tglPanjang, totalItem,
   type ItemPesanan, type Kelompok, type Pesanan,
@@ -36,6 +37,7 @@ export default function HalamanPesanan() {
   const [form, setForm] = useState<(Omit<Pesanan, "id"> & { id?: string }) | null>(null);
   const hariIni = tglLokal();
   const [tglRekap, setTglRekap] = useState(hariIni);
+  const sibuk = useRef(new Set<string>()); // pesanan yang sedang diproses (cegah ketuk dobel)
 
   const muat = useCallback(async () => {
     setGalat("");
@@ -98,22 +100,35 @@ export default function HalamanPesanan() {
 
   /** Selesai: tandai selesai & masukkan ke catatan jualan hari ini (sekali saja) */
   const selesai = async (p: Pesanan) => {
+    if (sibuk.current.has(p.id)) return; // ketuk dobel tidak boleh mencatat jualan dua kali
+    sibuk.current.add(p.id);
     setStatus("Menyimpan...");
     try {
       const sb = await db();
-      if (!p.dicatat) {
+      // Tandai "dicatat" dulu, dengan syarat belum pernah dicatat: kalau HP lain / ketukan lain sudah
+      // mencatatnya, baris tidak berubah dan jualan tidak ditambahkan lagi.
+      const { data: kunci, error: eKunci } = await sb.from("pesanan").update({ status: "selesai", dicatat: true, updated_at: new Date().toISOString() }).eq("id", p.id).eq("dicatat", false).select("id");
+      if (eKunci) throw eKunci;
+      if (kunci?.length) {
         const rows = p.items.filter((i) => i.jumlah > 0).map((i) => ({ menu_id: i.menu_id && menu.some((m) => m.id === i.menu_id) ? i.menu_id : null, nama_menu: i.nama.slice(0, 80), tanggal: tglLokal(), jumlah: i.jumlah, harga: i.harga, modal: i.modal }));
         if (rows.length) {
-          const { error } = await sb.from("penjualan").insert(rows);
-          if (error) throw error;
+          const { error } = await antriJualan(async () => await sb.from("penjualan").insert(rows));
+          if (error) {
+            // Gagal mencatat jualan: kembalikan tanda supaya bisa dicoba lagi
+            await sb.from("pesanan").update({ status: p.status, dicatat: false }).eq("id", p.id);
+            throw error;
+          }
         }
+      } else {
+        const { error } = await sb.from("pesanan").update({ status: "selesai", updated_at: new Date().toISOString() }).eq("id", p.id);
+        if (error) throw error;
       }
-      const { error } = await sb.from("pesanan").update({ status: "selesai", dicatat: true, updated_at: new Date().toISOString() }).eq("id", p.id);
-      if (error) throw error;
       setDaftar((d) => d!.map((x) => (x.id === p.id ? { ...x, status: "selesai", dicatat: true } : x)));
       setStatus(`Pesanan ${p.nama} selesai & masuk catatan jualan hari ini.`);
     } catch (e) {
       setStatus(pesanGalat(e));
+    } finally {
+      sibuk.current.delete(p.id);
     }
   };
 
@@ -177,7 +192,7 @@ export default function HalamanPesanan() {
       ) : (
         (Object.keys(kelompok) as Kelompok[]).filter((k) => kelompok[k].length).map((k) => (
           <section key={k} aria-label={JUDUL_KELOMPOK[k]} className="mt-5">
-            <h2 className={`text-base font-extrabold ${k === "terlambat" ? "text-cabai-600" : ""}`}>{JUDUL_KELOMPOK[k]} <span className="text-sm font-semibold text-tinta/60">({kelompok[k].length})</span></h2>
+            <h2 className={`text-base font-extrabold ${k === "terlambat" ? "text-cabai-600" : ""}`}>{JUDUL_KELOMPOK[k]} <span className="text-sm font-semibold text-tinta/65">({kelompok[k].length})</span></h2>
             <ul className="mt-2 space-y-2">
               {kelompok[k].map((p) => <KartuPesanan key={p.id} p={p} usaha={profil?.nama_usaha ?? ""} buka={() => setForm(p)} lunas={() => ubah(p, { dibayar: p.total }, `Pesanan ${p.nama} lunas.`)} selesai={() => selesai(p)} />)}
             </ul>
@@ -220,7 +235,7 @@ function KartuPesanan({ p, usaha, buka, lunas, selesai }: { p: Pesanan; usaha: s
           <p className="flex items-center gap-1 text-xs text-tinta/70"><Clock size={12} aria-hidden />{tglPanjang(p.ambil_tgl)}{p.ambil_jam ? `, ${p.ambil_jam}` : ""}{p.status === "batal" ? " · batal" : ""}</p>
         </div>
         <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${WARNA_BAYAR[sb]}`}>{LABEL_BAYAR[sb]}</span>
-        <button type="button" onClick={buka} aria-label={`Ubah pesanan ${p.nama}`} className="-mt-1 -mr-1 grid size-10 place-items-center rounded-full text-tinta/60 active:bg-kertas"><Pencil size={16} /></button>
+        <button type="button" onClick={buka} aria-label={`Ubah pesanan ${p.nama}`} className="-mt-1 -mr-1 grid size-10 place-items-center rounded-full text-tinta/65 active:bg-kertas"><Pencil size={16} /></button>
       </div>
       <p className="mt-1.5 text-sm">{p.items.filter((i) => i.jumlah > 0).map((i) => `${i.nama} ×${i.jumlah}`).join(", ") || "-"}</p>
       {p.catatan && <p className="mt-1 text-xs text-tinta/70">Catatan: {p.catatan}</p>}
@@ -264,6 +279,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
 
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (proses) return;
     setErr("");
     if (!f.nama.trim()) return setErr("Isi nama pemesan.");
     if (!f.items.length) return setErr("Pilih minimal satu menu.");
@@ -277,6 +293,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
         const { data, error } = await sb.from("pelanggan").insert({ nama: f.nama.trim().slice(0, 80), wa: f.wa.trim() || null }).select("id,nama,wa").single();
         if (!error && data) {
           pelanggan_id = data.id;
+          setF((x) => ({ ...x, pelanggan_id: data.id })); // bila simpan pesanan gagal, coba lagi tidak membuat pelanggan dobel
           pelangganBaru(data as Pelanggan);
         }
       }
@@ -330,7 +347,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
           {f.items.filter((i) => !i.menu_id).map((i, k) => (
             <li key={`lain-${k}`} className="flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2 text-sm">
               <span className="flex-1 font-semibold">{i.nama} ×{i.jumlah}</span><span>{rupiah(i.harga * i.jumlah)}</span>
-              <button type="button" aria-label={`Hapus ${i.nama}`} onClick={() => setF({ ...f, items: f.items.filter((x) => x !== i) })} className="grid size-9 place-items-center rounded-full text-tinta/60"><Trash2 size={15} /></button>
+              <button type="button" aria-label={`Hapus ${i.nama}`} onClick={() => setF({ ...f, items: f.items.filter((x) => x !== i) })} className="grid size-9 place-items-center rounded-full text-tinta/65"><Trash2 size={15} /></button>
             </li>
           ))}
         </ul>
@@ -357,7 +374,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
       <button className="tombol w-full" disabled={proses}>{proses ? "Menyimpan..." : f.id ? "Simpan perubahan" : "Simpan pesanan"}</button>
       {hapus && (
         <div className="flex justify-between">
-          {f.status === "baru" && <button type="button" onClick={async () => { const sb = await db(); const { error } = await sb.from("pesanan").update({ status: "batal" }).eq("id", f.id!); if (error) return setErr(pesanGalat(error)); selesai({ ...(f as Pesanan), status: "batal" }, false); }} className="min-h-11 text-sm font-bold text-tinta/70">Batalkan pesanan</button>}
+          {f.status === "baru" && <button type="button" onClick={async () => { const sb = await db(); const { error } = await sb.from("pesanan").update({ status: "batal", updated_at: new Date().toISOString() }).eq("id", f.id!); if (error) return setErr(pesanGalat(error)); selesai({ ...(f as Pesanan), status: "batal" }, false); }} className="min-h-11 text-sm font-bold text-tinta/70">Batalkan pesanan</button>}
           <button type="button" onClick={hapus} className="ml-auto flex min-h-11 items-center gap-1 text-sm font-bold text-cabai-600"><Trash2 size={15} />Hapus</button>
         </div>
       )}

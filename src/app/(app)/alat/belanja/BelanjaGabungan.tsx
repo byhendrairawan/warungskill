@@ -1,4 +1,5 @@
 "use client";
+import { denganKatalog } from "@/components/DenganKatalog";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check, Minus, Plus, Search, Share2, Trash2, X } from "lucide-react";
@@ -23,7 +24,7 @@ const tulis = (k: string, v: unknown) => {
   try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
 };
 
-export default function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
+function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
   const { harga } = useAuth();
   const sp = useSearchParams();
   const [pilihan, setPilihan] = useState<Pilihan[]>([]);
@@ -64,9 +65,9 @@ export default function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
       <section className="kartu p-4">
         <p className="label">Menu yang mau dimasak</p>
         <div className="relative">
-          <Search size={18} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-tinta/50" aria-hidden />
+          <Search size={18} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-tinta/65" aria-hidden />
           <input className="input pl-10" placeholder="Cari resep, mis. risol, brownies" value={cari} onChange={(e) => setCari(e.target.value)} aria-label="Cari resep" />
-          {cari && <button className="absolute top-1/2 right-3 -translate-y-1/2 text-tinta/50" onClick={() => setCari("")} aria-label="Hapus pencarian"><X size={18} /></button>}
+          {cari && <button className="absolute top-1/2 right-3 -translate-y-1/2 text-tinta/65" onClick={() => setCari("")} aria-label="Hapus pencarian"><X size={18} /></button>}
         </div>
         {hasil.length > 0 && (
           <ul className="mt-2 divide-y divide-garis rounded-2xl border border-garis">
@@ -95,7 +96,7 @@ export default function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
                 <button className="grid size-8 place-items-center rounded-full bg-white" onClick={() => ubah(r.slug, -1)} aria-label={`Kurangi ${r.nama}`}><Minus size={16} /></button>
                 <span className="w-5 text-center font-bold">{r.batch}</span>
                 <button className="grid size-8 place-items-center rounded-full bg-brand-600 text-white" onClick={() => ubah(r.slug, 1)} aria-label={`Tambah ${r.nama}`}><Plus size={16} /></button>
-                <button className="grid size-8 place-items-center text-tinta/50" onClick={() => hapus(r.slug)} aria-label={`Hapus ${r.nama}`}><Trash2 size={16} /></button>
+                <button className="grid size-10 place-items-center text-tinta/65" onClick={() => hapus(r.slug)} aria-label={`Hapus ${r.nama}`}><Trash2 size={16} /></button>
               </li>
             ))}
           </ul>
@@ -129,12 +130,12 @@ export default function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
                         <label className="flex cursor-pointer items-start gap-3 py-2.5 text-sm">
                           <input type="checkbox" className="peer sr-only" checked={ok} onChange={() => toggle(x.key)} />
                           <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 ${ok ? "border-untung bg-untung text-white" : "border-tinta/30"}`} aria-hidden>{ok && <Check size={14} strokeWidth={3} />}</span>
-                          <span className={`flex-1 ${ok ? "text-tinta/50 line-through" : ""}`}>
+                          <span className={`flex-1 ${ok ? "text-tinta/65 line-through" : ""}`}>
                             <b className="font-semibold">{x.nama}</b>
                             <span className="block text-xs text-tinta/65">Beli {x.beli} x {x.kemasanBeli} · pakai {formatJumlah(x.pakai, x.satuan)}{x.sisa > 0 ? ` · sisa ${formatJumlah(x.sisa, x.satuan)}` : ""}</span>
                             {x.untuk.length > 1 && <span className="block text-xs text-brand-700">Untuk {x.untuk.join(", ")}</span>}
                           </span>
-                          <b className={`whitespace-nowrap ${ok ? "text-tinta/50" : ""}`}>{rupiah(x.harga)}</b>
+                          <b className={`whitespace-nowrap ${ok ? "text-tinta/65" : ""}`}>{rupiah(x.harga)}</b>
                         </label>
                       </li>
                     );
@@ -154,3 +155,5 @@ export default function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
     </main>
   );
 }
+
+export default denganKatalog(BelanjaGabungan, "Belanja Gabungan", "/alat");

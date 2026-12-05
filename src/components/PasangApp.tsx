@@ -54,7 +54,7 @@ export function PasangApp() {
           </>
         )}
       </div>
-      <button type="button" onClick={tutup} aria-label="Tutup" className="absolute top-2 right-2 grid size-10 place-items-center rounded-full text-tinta/60 active:bg-brand-200"><X size={18} /></button>
+      <button type="button" onClick={tutup} aria-label="Tutup" className="absolute top-2 right-2 grid size-10 place-items-center rounded-full text-tinta/65 active:bg-brand-200"><X size={18} /></button>
     </section>
   );
 }

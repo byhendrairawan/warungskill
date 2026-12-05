@@ -126,7 +126,7 @@ export default function HalamanLaporan() {
               <ol className="mt-1 divide-y divide-garis border-y border-garis">
                 {r.perMenu.slice(0, 5).map((m, i) => (
                   <li key={m.nama} className="flex items-center gap-3 py-2.5">
-                    <span className="w-5 text-center text-sm font-bold text-tinta/55">{i + 1}</span>
+                    <span className="w-5 text-center text-sm font-bold text-tinta/65">{i + 1}</span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{m.nama}</p>
                       <p className="text-xs text-tinta/70">{angka(m.qty)} porsi · untung ±{rupiah(m.untung)}</p>

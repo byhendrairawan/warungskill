@@ -174,7 +174,7 @@ export default function Keranjang({ menu, wa, nama, warna, slug, qris }: { menu:
               <p className="text-xs text-tinta/70">{jumlah} item</p>
               <p className="text-lg font-extrabold">{rp(total)}</p>
             </div>
-            <button disabled={!siapPesan} onClick={pesan} className="min-h-12 rounded-2xl px-5 py-3 font-bold text-white disabled:opacity-50" style={{ background: bayar === "qris" && qrisOk ? warna : "#25D366" }}>
+            <button disabled={!siapPesan} onClick={pesan} className="min-h-12 rounded-2xl px-5 py-3 font-bold text-white disabled:opacity-50" style={{ background: bayar === "qris" && qrisOk ? warna : "#15803D" }}>
               {bayar === "qris" && qrisOk ? "Bayar QRIS & pesan" : "Pesan via WhatsApp"}
             </button>
           </div>
@@ -197,10 +197,10 @@ export default function Keranjang({ menu, wa, nama, warna, slug, qris }: { menu:
               <li>Bayar, lalu simpan tangkapan layar bukti bayar.</li>
               <li>Kirim pesanan ke WhatsApp dan lampirkan buktinya.</li>
             </ol>
-            <p className="mt-2 text-xs text-tinta/60">Kalau scan dari HP yang sama: unduh QR, lalu pilih “dari galeri” di aplikasi pembayaranmu.</p>
+            <p className="mt-2 text-xs text-tinta/65">Kalau scan dari HP yang sama: unduh QR, lalu pilih “dari galeri” di aplikasi pembayaranmu.</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
               <button className="min-h-12 rounded-2xl border border-black/10 font-bold" onClick={unduhQr} disabled={!svgQr}>Unduh QR</button>
-              <button className="min-h-12 rounded-2xl bg-[#25D366] font-bold text-white" onClick={() => { kirimWa(nomor); selesai(); }}>Kirim ke WA</button>
+              <button className="min-h-12 rounded-2xl bg-[#15803D] font-bold text-white" onClick={() => { kirimWa(nomor); selesai(); }}>Kirim ke WA</button>
             </div>
             <button className="mt-2 min-h-11 w-full text-sm font-semibold text-tinta/70" onClick={() => setTampilQr(false)}>Kembali</button>
           </div>

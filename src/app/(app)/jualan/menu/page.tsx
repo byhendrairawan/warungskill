@@ -142,7 +142,7 @@ export default function KelolaMenu() {
                 <p className="text-xs text-tinta/70">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}{m.tampil_toko ? "" : " · disembunyikan dari toko"}</p>
               </div>
               <button aria-label={`Ubah ${m.nama}`} className="grid size-11 place-items-center rounded-full text-tinta/70 active:bg-kertas" onClick={() => setEdit(m.id)}><Pencil size={18} /></button>
-              <button aria-label={`Hapus ${m.nama}`} className="grid size-11 place-items-center rounded-full text-tinta/60 hover:text-cabai-600 active:bg-kertas" onClick={() => hapus(m)}><Trash2 size={18} /></button>
+              <button aria-label={`Hapus ${m.nama}`} className="grid size-11 place-items-center rounded-full text-tinta/65 hover:text-cabai-600 active:bg-kertas" onClick={() => hapus(m)}><Trash2 size={18} /></button>
             </li>
           ),
         )}
