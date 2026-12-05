@@ -7,4 +7,7 @@ export const BATAS = {
   menu: { nama: 80, deskripsi: 300, emoji: 16 },
   hpp: { nama: 100, satuan: 30 },
   pengeluaran: { keterangan: 120 },
+  pelanggan: { nama: 80, wa: 20, catatan: 200, tag: 40 },
+  pesanan: { nama: 80, wa: 20, catatan: 300 },
+  stok: { nama: 80, satuan: 20 },
 } as const;
