@@ -5,7 +5,8 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { BAHAN } from "@/data/bahan";
 import { rupiah } from "@/lib/hitung";
-import { db } from "@/lib/db";
+import { ambil } from "@/lib/db";
+import { laporGalat } from "@/lib/lapor";
 import type { ItemHpp } from "@/lib/hpp";
 import { Search, RotateCcw, Check } from "lucide-react";
 
@@ -16,10 +17,14 @@ export default function HargaBahan() {
   const [jenis, setJenis] = useState<"bahan" | "kemasan">("bahan");
   const [hpp, setHpp] = useState<{ nama: string; items: ItemHpp[] }[]>([]);
   const [diubah, setDiubah] = useState<string | null>(null); // bahan terakhir yang harganya diubah
+  const [galat, setGalat] = useState("");
 
   useEffect(() => {
     if (!user) return;
-    db().then((sb) => sb.from("hpp").select("nama,items")).then(({ data }) => setHpp((data as typeof hpp) ?? []));
+    // Hanya untuk peringatan "hitungan terdampak"; bila gagal, halaman tetap bisa dipakai
+    ambil((sb) => sb.from("hpp").select("nama,items"))
+      .then((data) => setHpp((data as typeof hpp) ?? []))
+      .catch((e) => laporGalat(e, "harga-bahan:muat-hpp"));
   }, [user]);
   const namaDiubah = BAHAN.find((b) => b.key === diubah)?.nama;
   const terdampak = namaDiubah ? hpp.filter((h) => h.items.some((i) => i.nama.trim().toLowerCase() === namaDiubah.toLowerCase())) : [];
@@ -33,6 +38,7 @@ export default function HargaBahan() {
         Ubah harga sesuai pasar atau toko langgananmu. Semua hitungan modal di resep dan rencana jualan ikut berubah.
         {!user && " (Tersimpan di perangkat ini. Masuk agar tersimpan di akun.)"}
       </p>
+      {galat && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-900 ring-1 ring-red-200">{galat}</p>}
       {terdampak.length > 0 && (
         <p role="alert" className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-amber-200">
           {namaDiubah} dipakai di {terdampak.length} hitungan HPP-mu ({terdampak.slice(0, 3).map((h) => h.nama).join(", ")}{terdampak.length > 3 ? ", …" : ""}).{" "}
@@ -71,10 +77,12 @@ export default function HargaBahan() {
                   defaultValue={nilai}
                   key={nilai}
                   onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
-                  onBlur={(e) => {
+                  onBlur={async (e) => {
                     const v = Number(e.target.value);
                     if (v > 0 && v !== nilai) {
-                      setHarga(b.key, b.isiBeli, v);
+                      const g = await setHarga(b.key, b.isiBeli, v);
+                      setGalat(g ?? "");
+                      if (g) return;
                       setBaru(b.key);
                       setDiubah(b.key);
                       setTimeout(() => setBaru((k) => (k === b.key ? null : k)), 2000);
@@ -83,7 +91,7 @@ export default function HargaBahan() {
                 />
               </label>
               {ov && (
-                <button aria-label={`Kembalikan harga bawaan ${b.nama}`} onClick={() => { resetHarga(b.key); setDiubah(b.key); }} className="-mr-1 grid size-10 shrink-0 place-items-center rounded-full text-tinta/55 hover:bg-black/5"><RotateCcw size={16} /></button>
+                <button aria-label={`Kembalikan harga bawaan ${b.nama}`} onClick={async () => { const g = await resetHarga(b.key); setGalat(g ?? ""); if (!g) setDiubah(b.key); }} className="-mr-1 grid size-10 shrink-0 place-items-center rounded-full text-tinta/55 hover:bg-black/5"><RotateCcw size={16} /></button>
               )}
             </li>
           );

@@ -1,4 +1,5 @@
 "use client";
+import { laporGalat } from "@/lib/lapor";
 import { useEffect, useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { Header } from "@/components/Nav";
@@ -178,7 +179,8 @@ export default function Desain() {
   }, [profil]);
   useEffect(() => {
     if (!user) return;
-    supabase().from("menu").select("*").order("urutan").order("created_at").then(({ data }) => {
+    supabase().from("menu").select("*").order("urutan").order("created_at").then(({ data, error }) => {
+      if (error) return void laporGalat(error, "desain:muat-menu");
       const m = (data as Menu[]) ?? [];
       setMenuList(m);
       if (m.length) setD((x) => ({ ...x, daftar: m.map((i) => ({ nama: i.nama, harga: "Rp" + Number(i.harga).toLocaleString("id-ID") })) }));

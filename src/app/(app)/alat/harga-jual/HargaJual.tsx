@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { db } from "@/lib/db";
+import { ambil } from "@/lib/db";
+import { laporGalat } from "@/lib/lapor";
 import { rupiah } from "@/lib/hitung";
 import { hargaOjol, hargaPaket, hargaReseller, untungDiOjol } from "@/lib/harga";
 import type { Menu } from "@/lib/menu";
@@ -67,7 +68,9 @@ export default function HargaJual() {
 
   useEffect(() => {
     if (!user) return;
-    db().then((sb) => sb.from("menu").select("*").order("urutan").order("created_at")).then(({ data }) => setMenu((data as Menu[]) ?? []));
+    ambil((sb) => sb.from("menu").select("*").order("urutan").order("created_at"))
+      .then((data) => setMenu((data as Menu[]) ?? []))
+      .catch((e) => laporGalat(e, "harga-jual:muat-menu"));
   }, [user]);
 
   const untung = jual - hpp;

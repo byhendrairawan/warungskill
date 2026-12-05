@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { db } from "@/lib/db";
+import { ambil } from "@/lib/db";
+import { laporGalat } from "@/lib/lapor";
 import type { DataHpp } from "@/lib/hpp";
 import { cekResep, normal, pecahDaftar, teksDaftarBahan, LABEL_TINGKAT, LANGKAH_SIHALAL, SYARAT_SELF_DECLARE, type HasilBahan } from "@/lib/halal";
 import { BadgeCheck, ShieldAlert, ShieldCheck, ClipboardCopy, Check, ExternalLink, Info, ChevronDown } from "lucide-react";
@@ -55,13 +56,13 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
 
   useEffect(() => {
     if (!user) return;
-    db()
-      .then((sb) => sb.from("hpp").select("id,nama,items").order("updated_at", { ascending: false }))
-      .then(({ data }) => {
+    ambil((sb) => sb.from("hpp").select("id,nama,items").order("updated_at", { ascending: false }))
+      .then((data) => {
         const list = (data as HppRingkas[]) ?? [];
         setHppList(list);
         setHppId((id) => id || list[0]?.id || "");
-      });
+      })
+      .catch((e) => laporGalat(e, "halal:muat-hpp"));
   }, [user]);
 
   const pilihan = useMemo((): { nama: string; bahan: string[] } => {

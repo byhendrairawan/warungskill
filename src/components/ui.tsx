@@ -3,7 +3,7 @@ import Link from "next/link";
 import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
-import { LockKeyhole, CheckCircle2, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
+import { LockKeyhole, CheckCircle2, CloudOff, RotateCw, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
 
 const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
@@ -89,6 +89,21 @@ export function PerluMasuk({
         Sudah punya akun?{" "}
         <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="inline-flex min-h-11 items-center px-1 font-bold text-brand-700 underline-offset-2 hover:underline">Masuk</Link>
       </p>
+    </div>
+  );
+}
+
+/** Pengganti isi halaman saat data gagal dimuat: pesan jelas + tombol coba lagi (bukan daftar kosong yang menyesatkan). */
+export function GagalMuat({ pesan, onUlang }: { pesan: string; onUlang?: () => void }) {
+  return (
+    <div role="alert" className="kartu flex flex-col items-center gap-2 p-5 text-center">
+      <CloudOff size={32} strokeWidth={1.75} className="text-brand-700" aria-hidden />
+      <p className="text-sm text-tinta/80">{pesan}</p>
+      {onUlang && (
+        <button type="button" onClick={onUlang} className="tombol-2 mt-1">
+          <RotateCw size={16} /> Coba lagi
+        </button>
+      )}
     </div>
   );
 }

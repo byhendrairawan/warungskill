@@ -4,8 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
-import { Memuat, PerluMasuk, Stat } from "@/components/ui";
-import { db } from "@/lib/db";
+import { GagalMuat, Memuat, PerluMasuk, Stat } from "@/components/ui";
+import { ambilSemua } from "@/lib/db";
+import { pesanGalat } from "@/lib/galat";
 import { rupiah, angka } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
 import { csvLaporan, geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
@@ -16,15 +17,28 @@ export default function HalamanLaporan() {
   const [bulan, setBulan] = useState(tglLokal().slice(0, 7));
   const [data, setData] = useState<{ jual: Penjualan[]; keluar: Pengeluaran[]; keluarSiap: boolean } | null>(null);
 
+  const [galat, setGalat] = useState("");
+
   const muat = useCallback(async () => {
     setData(null);
+    setGalat("");
     const { awal, akhir } = rentangBulan(bulan);
-    const sb = await db();
-    const [j, k] = await Promise.all([
-      sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal"),
-      sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal"),
-    ]);
-    setData({ jual: (j.data as Penjualan[]) ?? [], keluar: (k.data as Pengeluaran[]) ?? [], keluarSiap: !tabelBelumAda(k.error) });
+    try {
+      const [jual, k] = await Promise.all([
+        ambilSemua<Penjualan>((sb) => sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id")),
+        // Tabel pengeluaran bisa belum dibuat: laporan tetap jalan tanpa pengeluaran
+        ambilSemua<Pengeluaran>((sb) => sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id"))
+          .then((keluar) => ({ keluar, siap: true }))
+          .catch((e) => {
+            if (tabelBelumAda(e)) return { keluar: [] as Pengeluaran[], siap: false };
+            throw e;
+          }),
+      ]);
+      setData({ jual, keluar: k.keluar, keluarSiap: k.siap });
+    } catch (e) {
+      // Jangan tampilkan laporan Rp0 seolah-olah benar
+      setGalat(pesanGalat(e, "Gagal memuat laporan"));
+    }
   }, [bulan]);
 
   useEffect(() => {
@@ -41,6 +55,7 @@ export default function HalamanLaporan() {
       <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-10 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
     </div>
   );
+  if (galat) return <main><Header judul="Laporan" /><TabJualan />{pemilih}<div className="mt-3"><GagalMuat pesan={galat} onUlang={muat} /></div></main>;
   if (!data) return <main><Header judul="Laporan" /><TabJualan />{pemilih}<div className="mt-3"><Memuat /></div></main>;
 
   const r = laporan(data.jual, data.keluar);

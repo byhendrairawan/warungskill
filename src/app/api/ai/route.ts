@@ -2,6 +2,7 @@ import { generateText, streamText, Output } from "ai";
 import { z } from "zod";
 import { createClient } from "@supabase/supabase-js";
 import { RESEP_MAP } from "@/data/resep";
+import { buatPembatas } from "@/lib/batas-laju";
 
 export const maxDuration = 60;
 
@@ -14,40 +15,46 @@ Gunakan Rupiah untuk harga. Jawab ringkas, pakai poin bila perlu.`;
 
 type Pesan = { role: "user" | "assistant"; content: string };
 
-// Batas sederhana per pengguna per instance (anti-spam)
-const jejak = new Map<string, number[]>();
-function bolehLanjut(id: string) {
-  const now = Date.now();
-  const arr = (jejak.get(id) ?? []).filter((t) => now - t < 60 * 60 * 1000);
-  if (arr.length >= 60) return false;
-  arr.push(now);
-  jejak.set(id, arr);
-  return true;
-}
+const MODE = new Set(["nama", "konten", "desain", "musiman", "tanya-resep", "mentor"]);
+const MAKS_BYTE = 20_000;
+const bolehLanjut = buatPembatas(60, 60 * 60 * 1000); // per pengguna per jam (anti-spam, per instance)
+
+const galat = (pesan: string, status: number) => Response.json({ error: pesan }, { status });
 
 export async function POST(req: Request) {
-  const token = req.headers.get("authorization")?.replace("Bearer ", "");
-  if (!token) return Response.json({ error: "Masuk dulu untuk memakai fitur AI." }, { status: 401 });
+  // 1. Periksa isi permintaan dulu, supaya permintaan rusak tidak memotong kuota AI pengguna
+  if (Number(req.headers.get("content-length") ?? 0) > MAKS_BYTE) return galat("Teks terlalu panjang.", 413);
+  let body: Record<string, unknown>;
+  try {
+    const teks = await req.text();
+    if (teks.length > MAKS_BYTE) return galat("Teks terlalu panjang.", 413);
+    body = JSON.parse(teks);
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("bukan objek");
+  } catch {
+    return galat("Permintaan tidak valid.", 400);
+  }
+  if (!MODE.has(String(body.mode))) return galat("Mode tidak dikenal", 400);
+
+  // 2. Pastikan pengguna sudah masuk
+  const token = req.headers.get("authorization")?.match(/^Bearer (.+)$/)?.[1];
+  if (!token) return galat("Masuk dulu untuk memakai fitur AI.", 401);
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     auth: { persistSession: false },
     global: { headers: { Authorization: `Bearer ${token}` } },
   });
   const { data: u } = await sb.auth.getUser(token);
-  if (!u.user) return Response.json({ error: "Sesi habis, silakan masuk lagi." }, { status: 401 });
-  if (!bolehLanjut(u.user.id)) return Response.json({ error: "Batas pemakaian AI per jam tercapai. Coba lagi nanti ya." }, { status: 429 });
-  // Kuota harian per akun (disimpan di database, berlaku di semua server)
+  if (!u.user) return galat("Sesi habis, silakan masuk lagi.", 401);
+
+  // 3. Batas pemakaian: per jam (memori) + kuota harian per akun (database, berlaku di semua server)
+  if (!bolehLanjut(u.user.id)) return galat("Batas pemakaian AI per jam tercapai. Coba lagi nanti ya.", 429);
   const { data: boleh, error: errKuota } = await sb.rpc("pakai_ai", { batas: 40 });
   // Gagal-tertutup: bila kuota tidak bisa dicek, AI tidak dijalankan (cegah pemakaian tanpa batas)
-  if (errKuota) return Response.json({ error: "AI sedang sibuk. Coba lagi sebentar lagi." }, { status: 503 });
-  if (boleh !== true) return Response.json({ error: "Kuota AI harian kamu sudah habis (40x). Coba lagi besok ya." }, { status: 429 });
-
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return Response.json({ error: "Permintaan tidak valid." }, { status: 400 });
+  if (errKuota) {
+    console.error(JSON.stringify({ tipe: "galat-ai", tahap: "kuota", pesan: errKuota.message, kode: errKuota.code }));
+    return galat("AI sedang sibuk. Coba lagi sebentar lagi.", 503);
   }
-  if (JSON.stringify(body).length > 20000) return Response.json({ error: "Teks terlalu panjang." }, { status: 413 });
+  if (boleh !== true) return galat("Kuota AI harian kamu sudah habis (40x). Coba lagi besok ya.", 429);
+
   const mode = String(body.mode ?? "");
   const t = (v: unknown, max = 300) => String(v ?? "").slice(0, max);
 
@@ -195,9 +202,11 @@ Langkah: ${r.langkah.map((l, i) => `${i + 1}. ${l.t}`).join(" ")}`;
     return Response.json({ error: "Mode tidak dikenal" }, { status: 400 });
   } catch (e) {
     const pesan = String((e as Error)?.message ?? e);
-    console.error("AI error", pesan.slice(0, 300));
+    // Kode pendek ikut dikirim ke pengguna, jadi laporan "kode XXXX" bisa langsung dicari di log Vercel
+    const kode = Math.random().toString(36).slice(2, 8).toUpperCase();
+    console.error(JSON.stringify({ tipe: "galat-ai", kode, mode, pesan: pesan.slice(0, 500), rilis: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) }));
     if (/credit card|customer_verification|insufficient|quota|credit/i.test(pesan))
-      return Response.json({ error: "Fitur AI belum aktif atau kuotanya habis. Pemilik aplikasi perlu mengaktifkannya di Vercel." }, { status: 503 });
-    return Response.json({ error: "AI sedang sibuk. Coba lagi sebentar lagi." }, { status: 502 });
+      return galat(`Fitur AI belum aktif atau kuotanya habis. Pemilik aplikasi perlu mengaktifkannya di Vercel. (kode: ${kode})`, 503);
+    return galat(`AI sedang sibuk. Coba lagi sebentar lagi. (kode: ${kode})`, 502);
   }
 }

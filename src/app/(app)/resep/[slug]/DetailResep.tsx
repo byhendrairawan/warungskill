@@ -6,7 +6,9 @@ import { Header } from "@/components/Nav";
 import { FotoResep } from "@/components/ui";
 import { KATEGORI, type Resep } from "@/data/kategori";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
-import { db } from "@/lib/db";
+import { ambil, db } from "@/lib/db";
+import { laporGalat } from "@/lib/lapor";
+import { pesanGalat } from "@/lib/galat";
 import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker, ShieldCheck, BookOpen } from "lucide-react";
 
 export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: string; judul: string } }) {
@@ -15,7 +17,9 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
 
   useEffect(() => {
     if (!user || !r) return;
-    db().then((sb) => sb.from("favorit").select("resep_slug").eq("resep_slug", r.slug).maybeSingle()).then(({ data }) => setFav(!!data));
+    ambil((sb) => sb.from("favorit").select("resep_slug").eq("resep_slug", r.slug).maybeSingle())
+      .then((data) => setFav(!!data))
+      .catch((e) => laporGalat(e, "resep:cek-favorit"));
   }, [user, r]);
 
   if (!r) return <main><Header judul="Resep tidak ditemukan" kembali="/resep" /></main>;
@@ -26,10 +30,13 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
     if (!user) return (window.location.href = "/masuk");
     const sebelum = fav;
     setFav(!sebelum);
-    const { error } = sebelum
-      ? await (await db()).from("favorit").delete().eq("resep_slug", r.slug)
-      : await (await db()).from("favorit").insert({ resep_slug: r.slug });
-    if (error) setFav(sebelum); // kembalikan bila gagal tersimpan
+    const { error } = await db()
+      .then((sb) => (sebelum ? sb.from("favorit").delete().eq("resep_slug", r.slug) : sb.from("favorit").insert({ resep_slug: r.slug })))
+      .catch((e: unknown) => ({ error: e }));
+    if (error) {
+      setFav(sebelum); // kembalikan bila gagal tersimpan
+      pesanGalat(error, "Gagal menyimpan favorit"); // laporkan bila bukan masalah sinyal
+    }
   };
 
   return (

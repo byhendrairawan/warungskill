@@ -5,9 +5,9 @@ import { useParams, useRouter } from "next/navigation";
 import type { ResepKartu } from "@/data/kategori";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { Stat, Memuat } from "@/components/ui";
+import { Stat, Memuat, GagalMuat } from "@/components/ui";
 import { BAHAN } from "@/data/bahan";
-import { db } from "@/lib/db";
+import { ambil, db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
 import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
 import Link from "next/link";
@@ -75,16 +75,30 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const [d, setD] = useState<DataHpp | null>(null);
   const [status, setStatus] = useState("");
   const [samakanMenu, setSamakanMenu] = useState(false); // modal di menu jualan ikut diperbarui saat disimpan
+  const [galatMuat, setGalatMuat] = useState("");
+  const [ulang, setUlang] = useState(0);
 
   useEffect(() => {
     if (!siap) return;
     if (id === "baru") {
       setD(dariResep(templat, harga) || structuredClone(HPP_KOSONG));
-    } else {
-      db().then((sb) => sb.from("hpp").select("*").eq("id", id).maybeSingle()).then(({ data }) => setD(data ? (data as DataHpp) : structuredClone(HPP_KOSONG)));
+      return;
     }
-  }, [id, siap]); // eslint-disable-line react-hooks/exhaustive-deps
+    setGalatMuat("");
+    // Bila gagal memuat, JANGAN tampilkan form kosong: pengguna mengira datanya hilang
+    // dan menyimpan ulang jadi hitungan ganda.
+    ambil((sb) => sb.from("hpp").select("*").eq("id", id).maybeSingle())
+      .then((data) => (data ? setD(data as DataHpp) : setGalatMuat("Hitungan ini tidak ditemukan. Mungkin sudah dihapus.")))
+      .catch((e) => setGalatMuat(pesanGalat(e, "Gagal memuat hitungan")));
+  }, [id, siap, ulang]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (galatMuat)
+    return (
+      <main>
+        <Header judul="Kalkulator HPP" kembali="/hpp" />
+        <GagalMuat pesan={galatMuat} onUlang={galatMuat.startsWith("Gagal") ? () => setUlang((n) => n + 1) : undefined} />
+      </main>
+    );
   if (!d) return <Memuat />;
   const h = hitungHpp(d);
   const saran = hargaSaran(h.hpp, d.target_margin);
@@ -114,14 +128,22 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const simpan = async () => {
     if (!user) return router.push("/masuk");
     setStatus("Menyimpan...");
+    try {
+      await simpanKe();
+    } catch (e) {
+      setStatus(pesanGalat(e));
+    }
+  };
+  const simpanKe = async () => {
     const row = { nama: d.nama || "Tanpa nama", porsi: d.porsi, satuan: d.satuan, items: d.items, target_margin: d.target_margin, harga_jual: jual, modal_alat: d.modal_alat, dari_resep: d.dari_resep, updated_at: new Date().toISOString() };
     if (d.id) {
       const { error } = await (await db()).from("hpp").update(row).eq("id", d.id);
       if (error) return setStatus(pesanGalat(error));
       if (samakanMenu && d.nama) {
         // Menu jualan dengan nama sama ikut memakai modal terbaru supaya laporan untungnya benar
-        const { data: m } = await (await db()).from("menu").update({ modal: Math.round(h.hpp), harga: jual }).eq("nama", d.nama).select("id");
+        const { data: m, error: em } = await (await db()).from("menu").update({ modal: Math.round(h.hpp), harga: jual }).eq("nama", d.nama).select("id");
         setSamakanMenu(false);
+        if (em) return setStatus(pesanGalat(em, "Gagal memperbarui menu jualan (hitungan sudah tersimpan)"));
         return setStatus(m?.length ? "Tersimpan. Modal & harga di menu jualan ikut diperbarui." : "Tersimpan");
       }
       setStatus("Tersimpan");

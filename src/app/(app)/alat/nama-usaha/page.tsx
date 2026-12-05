@@ -62,7 +62,7 @@ export default function NamaUsaha() {
                 {disalin === i.nama ? <Check size={18} className="text-brand-600" /> : <Copy size={18} />}
               </button>
             </div>
-            <button className="mt-2 text-xs font-semibold text-brand-600" onClick={() => simpanProfil({ nama_usaha: i.nama }).then(() => setDisalin(i.nama))}>Pakai sebagai nama usahaku</button>
+            <button className="mt-2 text-xs font-semibold text-brand-600" onClick={() => simpanProfil({ nama_usaha: i.nama.slice(0, 80) }).then((g) => (g ? setErr(g) : setDisalin(i.nama)))}>Pakai sebagai nama usahaku</button>
           </li>
         ))}
       </ul>

@@ -4,6 +4,7 @@ import type { User } from "@supabase/supabase-js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { adaSesi, db, saatSiap } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
+import { laporGalat } from "@/lib/lapor";
 import type { HargaOverride } from "@/lib/hitung";
 
 export type Profil = {
@@ -23,8 +24,11 @@ type Ctx = {
   muatUlang: () => Promise<void>;
   /** Mengembalikan pesan galat bila gagal, atau null bila berhasil */
   simpanProfil: (p: Partial<Profil>) => Promise<string | null>;
-  setHarga: (key: string, isiBeli: number, hargaBeli: number) => Promise<void>;
-  resetHarga: (key: string) => Promise<void>;
+  /** Mengembalikan pesan galat bila gagal, atau null bila berhasil */
+  setHarga: (key: string, isiBeli: number, hargaBeli: number) => Promise<string | null>;
+  resetHarga: (key: string) => Promise<string | null>;
+  /** true bila data akun gagal dimuat (perlu muat ulang) */
+  galatProfil: boolean;
 };
 
 const AuthCtx = createContext<Ctx | null>(null);
@@ -50,28 +54,38 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profil, setProfil] = useState<Profil | null>(null);
   const [harga, setHargaState] = useState<HargaOverride>({});
   const [siap, setSiap] = useState(false);
+  const [galatProfil, setGalatProfil] = useState(false); // profil gagal dimuat (mis. sinyal putus)
 
   const muat = useCallback(async (u: User | null) => {
     if (!u) {
       setProfil(null);
       setHargaState(bacaLS(LS_HARGA, {}));
+      setGalatProfil(false);
       setSiap(true);
       return;
     }
-    const sb = await db();
-    const [{ data: p }, { data: h }] = await Promise.all([
-      sb.from("profiles").select("*").eq("id", u.id).maybeSingle(),
-      sb.from("harga_bahan").select("bahan_key,isi_beli,harga_beli"),
-    ]);
-    setProfil(
-      (p as Profil) ?? { id: u.id, nama: null, nama_usaha: null, whatsapp: null, kota: null, checklist: {} },
-    );
-    const ov: HargaOverride = {};
-    (h ?? []).forEach((r: { bahan_key: string; isi_beli: number; harga_beli: number }) => {
-      ov[r.bahan_key] = { isiBeli: Number(r.isi_beli), hargaBeli: Number(r.harga_beli) };
-    });
-    setHargaState(ov);
-    setSiap(true);
+    try {
+      const sb = await db();
+      const [rp, rh] = await Promise.all([
+        sb.from("profiles").select("*").eq("id", u.id).maybeSingle(),
+        sb.from("harga_bahan").select("bahan_key,isi_beli,harga_beli"),
+      ]);
+      if (rp.error) throw rp.error;
+      setProfil((rp.data as Profil) ?? { id: u.id, nama: null, nama_usaha: null, whatsapp: null, kota: null, checklist: {} });
+      setGalatProfil(false);
+      if (rh.error) laporGalat(rh.error, "muat-harga-bahan");
+      const ov: HargaOverride = {};
+      (rh.data ?? []).forEach((r: { bahan_key: string; isi_beli: number; harga_beli: number }) => {
+        ov[r.bahan_key] = { isiBeli: Number(r.isi_beli), hargaBeli: Number(r.harga_beli) };
+      });
+      setHargaState(ov);
+    } catch (e) {
+      // Jangan tampilkan profil kosong seolah-olah benar: nanti tersimpan menimpa data asli.
+      laporGalat(e, "muat-profil");
+      setGalatProfil(true);
+    } finally {
+      setSiap(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -121,10 +135,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setProfil((old) => (old ? { ...old, ...p } : old));
       return null;
     }
+    if (galatProfil) return "Data akun belum termuat. Periksa internet lalu muat ulang halaman.";
     const lama = profil;
-    const baru = { ...(profil ?? {}), ...p, id: user.id } as Profil;
-    setProfil(baru);
-    const { error } = await (await db()).from("profiles").upsert(baru);
+    setProfil({ ...(profil ?? {}), ...p, id: user.id } as Profil);
+    // Kirim hanya kolom yang berubah, supaya kolom lain di database tidak ikut tertimpa
+    const { error } = await (await db()).from("profiles").upsert({ ...p, id: user.id });
     if (error) {
       setProfil(lama);
       return pesanGalat(error);
@@ -132,25 +147,47 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return null;
   };
 
+  /** Mengembalikan pesan galat bila gagal tersimpan (harga di layar dikembalikan), atau null. */
   const setHarga = async (key: string, isiBeli: number, hargaBeli: number) => {
+    const lama = harga;
     const ov = { ...harga, [key]: { isiBeli, hargaBeli } };
     setHargaState(ov);
-    if (user) {
-      await (await db()).from("harga_bahan").upsert({ user_id: user.id, bahan_key: key, isi_beli: isiBeli, harga_beli: hargaBeli });
-    } else tulisLS(LS_HARGA, ov);
+    if (!user) {
+      tulisLS(LS_HARGA, ov);
+      return null;
+    }
+    try {
+      const { error } = await (await db()).from("harga_bahan").upsert({ user_id: user.id, bahan_key: key, isi_beli: isiBeli, harga_beli: hargaBeli });
+      if (error) throw error;
+      return null;
+    } catch (e) {
+      setHargaState(lama);
+      return pesanGalat(e);
+    }
   };
 
   const resetHarga = async (key: string) => {
+    const lama = harga;
     const ov = { ...harga };
     delete ov[key];
     setHargaState(ov);
-    if (user) await (await db()).from("harga_bahan").delete().eq("bahan_key", key);
-    else tulisLS(LS_HARGA, ov);
+    if (!user) {
+      tulisLS(LS_HARGA, ov);
+      return null;
+    }
+    try {
+      const { error } = await (await db()).from("harga_bahan").delete().eq("bahan_key", key);
+      if (error) throw error;
+      return null;
+    } catch (e) {
+      setHargaState(lama);
+      return pesanGalat(e);
+    }
   };
 
   return (
     <AuthCtx.Provider
-      value={{ user, profil, siap, harga, muatUlang: () => muat(user), simpanProfil, setHarga, resetHarga }}
+      value={{ user, profil, siap, harga, galatProfil, muatUlang: () => muat(user), simpanProfil, setHarga, resetHarga }}
     >
       {children}
     </AuthCtx.Provider>
