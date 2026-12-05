@@ -692,3 +692,91 @@ L: Ayak terigu dan susu bubuk.
 L: Mixer gula halus, margarin, butter, dan kuning telur, lalu masukkan bahan kering bertahap.
 L: Gilas adonan, bungkus potongan wafer, rapikan pinggirnya, oles kuning telur, dan tabur keju.
 L: Panggang di oven 150°C api bawah 15 menit, lalu api atas 15 menit. @30
+
+# Chocolate Cookies Mede | kue-manis | 🍫 | 3 toples | 90
+A: 450 gram tepung terigu protein rendah
+A: 27 gram susu bubuk
+A: 25 gram tepung maizena
+A: 1 sdt baking powder
+A: 30 gram cokelat bubuk
+A: 180 gram gula halus
+A: 150 gram butter
+A: 200 gram margarin
+A: 1 butir telur
+A: 100 gram kacang mede sangrai, haluskan
+A: 250 gram cokelat batang
+L: Ayak terigu, susu bubuk, maizena, baking powder, dan cokelat bubuk, lalu sisihkan.
+L: Kocok gula halus, butter, dan margarin sampai pucat, masukkan telur, lalu aduk rata dengan sebagian besar kacang mede.
+L: Masukkan bahan kering bertahap sampai adonan bisa dipulung, lalu timbang 8 gram per butir dan tata di loyang.
+L: Panggang di 150°C api atas bawah, tukar posisi loyang di tengah waktu. @30
+L: Tim cokelat sampai leleh, celupkan permukaan kue, taburi sisa mede, lalu biarkan cokelat set.
+T: Timbang adonan dengan ukuran sama supaya kue matang merata dan isi toples terlihat rapi.
+
+# Vanilla Chocolate Peanut Cookies | kue-manis | 🥜 | 2 toples | 60
+A: 150 gram butter
+A: 40 gram gula halus
+A: 1 butir kuning telur
+A: 1/2 sdt vanili bubuk
+A: 190 gram tepung terigu
+A: 25 gram susu bubuk
+A: 25 gram tepung maizena
+A: 1/4 sdt garam
+A: 100 gram cokelat putih
+A: 50 gram kacang tanah sangrai, haluskan
+L: Kocok butter dan gula halus sampai lembut, lalu masukkan kuning telur dan vanili selama 1 menit.
+L: Masukkan terigu, susu bubuk, maizena, dan garam, aduk sampai tidak lengket.
+L: Bulatkan, pipihkan, beri motif dengan garpu, lalu tata di loyang.
+L: Panggang di 150°C api atas bawah sampai matang. @28
+L: Celupkan sebagian kue ke cokelat putih leleh, lalu taburi kacang tanah halus.
+T: Gunakan cokelat compound supaya cepat set tanpa perlu tempering.
+
+# Choco Almond Cookies | kue-manis | 🍫 | 2 toples | 70
+A: 75 gram cokelat batang
+A: 200 gram margarin
+A: 90 gram gula halus
+A: 1 butir kuning telur
+A: 20 gram susu bubuk
+A: 20 gram tepung maizena
+A: 15 gram cokelat bubuk
+A: 280 gram tepung terigu protein rendah
+A: 1 butir putih telur
+A: 50 gram almond slice
+L: Tim cokelat batang sampai leleh, lalu sisihkan.
+L: Aduk margarin dan gula halus sampai lembut, masukkan kuning telur, lalu cokelat leleh.
+L: Masukkan cokelat bubuk, susu bubuk, maizena, dan terigu, aduk sampai adonan bisa dibentuk.
+L: Pipihkan adonan, potong-potong, tata di loyang, oles putih telur, dan beri almond slice.
+L: Panggang di 150°C api atas bawah sampai matang. @28
+T: Tambah terigu sedikit demi sedikit sampai adonan tidak lengket di tangan.
+
+# Cornflakes Cookies Kismis | kue-manis | 🥣 | 2 toples | 50
+A: 120 gram margarin
+A: 60 gram gula halus
+A: 1 butir kuning telur
+A: 1/2 sdt vanili bubuk
+A: 100 gram tepung terigu protein rendah
+A: 25 gram tepung maizena
+A: 100 gram cornflakes, tumbuk kasar
+A: 30 gram kismis, potong kecil
+L: Kocok margarin dan gula halus sampai lembut, lalu masukkan kuning telur dan vanili.
+L: Masukkan terigu dan maizena, aduk rata, lalu tambahkan cornflakes dan kismis.
+L: Ambil adonan dengan sendok dan tata di loyang.
+L: Panggang di 150°C api atas bawah sampai matang. @28
+T: Tumbuk cornflakes kasar saja supaya kue tetap renyah dan teksturnya terlihat.
+
+# Chocochips Cookies Kacang | kue-manis | 🍪 | 2 toples | 60
+A: 150 gram margarin
+A: 50 gram gula halus
+A: 1 butir kuning telur
+A: 40 gram tepung maizena
+A: 40 gram susu bubuk
+A: 15 gram cokelat bubuk
+A: 140 gram tepung terigu protein rendah
+A: 100 gram kacang tanah sangrai, cincang
+A: 50 gram chocochips
+A: 50 gram cokelat batang
+L: Kocok margarin dan gula halus sampai lembut, lalu masukkan kuning telur.
+L: Masukkan susu bubuk dan maizena, lalu kacang tanah dan chocochips, aduk rata.
+L: Tambahkan cokelat bubuk dan terigu, aduk sampai bisa dibentuk.
+L: Ambil adonan dengan sendok, rapikan, dan tata di loyang. Panggang di 150°C sampai matang. @28
+L: Hias dengan cokelat leleh dan biarkan sampai mengeras.
+T: Sangrai kacang lebih dulu agar aroma kue lebih harum dan awet renyah.

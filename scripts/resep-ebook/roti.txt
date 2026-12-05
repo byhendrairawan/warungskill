@@ -420,3 +420,556 @@ L: Bagi tiap roti menjadi 5 bagian @12 gram, isi ayam, bentuk oval, dan tata di 
 L: Setelah 30-45 menit, oles egg coating, biarkan agak kering, lalu semprot egg custard bergerigi.
 L: Diamkan sampai mengembang sekitar 3 kali lipat, lalu panggang api atas 170°C dan api bawah 190°C selama 11-13 menit. @13
 T: Roti ini hemat karena adonannya tanpa telur, susu, dan butter, tapi tetap lembut. Pakai air es supaya ragi bekerja sempurna.
+
+# Roti Tuna Tali Silang | roti | 🐟 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram tuna kaleng, tiriskan
+A: 3 sdm saus tomat
+A: 3 sdm mayones
+A: 2 sdm kismis
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Sisihkan sedikit adonan untuk tali. Bagi sisa adonan @60 gram, isi tuna, bulatkan, lalu ikat dengan dua tali menyilang.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+L: Setelah matang, beri garis saus tomat dan mayones, lalu hias kismis di sudut silangan.
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Konde Mixed Fruit | roti | 🥐 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 200 gram manisan buah campur
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Bagi adonan @60 gram, gilas, taburi separuhnya dengan buah campur, lipat, bentuk segitiga, iris 6 bagian, lalu lilitkan membentuk konde.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Bunga Daisy Kacang Merah | roti | 🌼 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 300 gram pasta kacang merah
+A: 50 gram tepung terigu (streusel)
+A: 30 gram margarin (streusel)
+A: 30 gram gula halus (streusel)
+A: 1 sdm wijen hitam
+A: 20 buah ceri merah
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Sisihkan 10 gram adonan untuk bunga kecil. Isi adonan @60 gram dengan pasta kacang merah, pipihkan, iris sekeliling 12 kali, lalu tempel bunga kecil di atasnya.
+L: Taburi streusel dan wijen, lalu beri ceri di tengah bunga.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Bunga Sakura Bakso | roti | 🌸 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram bakso sapi, iris
+A: 50 gram tepung terigu (streusel)
+A: 30 gram margarin (streusel)
+A: 30 gram gula halus (streusel)
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Isi adonan @60 gram dengan bakso, bulatkan, pipihkan, lalu iris sekelilingnya 8 kali.
+L: Taburi bagian tengah dengan streusel.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Sarang Laba-Laba Cokelat | roti | 🕸️ | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram selai cokelat
+A: 50 gram tepung terigu (streusel)
+A: 30 gram margarin (streusel)
+A: 30 gram gula halus (streusel)
+A: 1 sdm wijen hitam
+A: 10 buah ceri merah
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Isi adonan @60 gram dengan selai cokelat dan bulatkan.
+L: Hias dengan garis selai cokelat menyerupai sarang laba-laba, taburi streusel dan wijen, lalu beri setengah ceri di tengah.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Spiral Kismis Susu | roti | 🌀 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 200 gram kismis
+A: 100 gram susu kental manis
+A: 1 sdm wijen putih
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Isi adonan @60 gram dengan campuran kismis dan kental manis, lalu bulatkan.
+L: Hias dengan garis spiral dari kental manis, lalu taburi wijen.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Cupola Nanas Keju | roti | 🍍 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram selai nanas
+A: 100 gram keju cheddar parut
+A: 50 gram tepung terigu (streusel)
+A: 30 gram margarin (streusel)
+A: 30 gram gula halus (streusel)
+A: 50 gram cokelat batang
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Isi adonan @60 gram dengan selai nanas dan keju, lalu bulatkan.
+L: Taburi streusel, lalu kucuri dengan cokelat leleh setelah roti matang.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Bunga Kacang Susu Nougat | roti | 🌺 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram kacang tanah sangrai, haluskan
+A: 100 gram susu kental manis
+A: 50 gram kacang tanah cincang
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Sisihkan 7 gram adonan. Isi adonan @60 gram dengan campuran kacang dan kental manis, pipihkan, iris sekeliling 8 kali, lalu tempel bulatan kecil di tengah.
+L: Taburi kacang cincang di atasnya.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Keong Kacang Susu | roti | 🐌 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram kacang tanah sangrai, haluskan
+A: 100 gram susu kental manis
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @60 gram persegi panjang, isi kacang susu, tutup, lalu pilin menjadi tali 40 cm dan lingkarkan seperti keong.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Bunga Plintir Kacang Merah | roti | 🌷 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 300 gram pasta kacang merah
+A: 50 gram kacang tanah cincang
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Isi adonan @60 gram dengan pasta kacang merah, pipihkan, iris sekeliling 8 kali, lalu plintir tiap irisan dua kali.
+L: Taburi kacang cincang.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Bunga Pandan Kacang Hijau | roti | 🌿 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 300 gram pasta kacang hijau
+A: 1 sdt pasta pandan
+A: 20 buah ceri hijau
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Sisihkan 5 gram adonan untuk cincin. Isi adonan @60 gram dengan pasta kacang hijau pandan, pipihkan, iris 8 kali, plintir tiap helai, lalu pasang cincin di tengah.
+L: Beri ceri hijau di tengah bunga.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Cincin Kacang Merah Wijen | roti | ⭕ | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 300 gram pasta kacang merah
+A: 2 sdm wijen putih
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Isi adonan @60 gram dengan pasta kacang merah, gilas oval, kerat bagian tengah, gulung memanjang, lalu lingkarkan menjadi cincin.
+L: Taburi wijen.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Bunga Sosis | roti | 🌭 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 19 buah sosis sapi
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @60 gram, bungkus sosis, potong 4 tanpa putus, lalu bentuk huruf U dan plintir ujungnya hingga terkunci.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Kulit Nanas Kopi | roti | ☕ | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 200 gram selai kopi
+A: 200 gram tepung terigu
+A: 100 gram gula halus
+A: 100 gram margarin
+A: 1 sdt kopi bubuk
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Isi adonan @60 gram dengan selai kopi dan bulatkan. Campur terigu, gula halus, margarin, dan kopi untuk kulit biskuit, gilas tipis, tutupkan ke roti, lalu gores motif kulit nanas.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Tuna Parmesan | roti | 🧀 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram tuna kaleng, tiriskan
+A: 50 gram keju parmesan
+A: 50 gram mayones
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Isi adonan @60 gram dengan tuna dan bulatkan.
+L: Taburi parmesan dan hias empat garis mayones saling silang.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Abon Mayones | roti | 🥖 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 150 gram mayones
+A: 30 gram gula halus
+A: 10 gram susu kental manis
+A: 150 gram abon sapi
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Bentuk adonan @55 gram menjadi oval.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+L: Setelah matang, belah roti, oles campuran mayones, gula halus, dan kental manis, lalu baluri bagian atasnya dengan abon sapi.
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Ayam Pandan Lilit | roti | 🐔 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram ayam fillet, masak bumbu
+A: 1 sdt pasta pandan
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Sisihkan adonan untuk tali. Gilas adonan @55 gram oval, isi ayam, bentuk runcing di satu sisi, lalu lilit dengan dua tali.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Bantal Guling Selai Nanas | roti | 🍍 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 300 gram selai nanas
+A: 2 sdm wijen putih
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @55 gram berbentuk segitiga, isi selai nanas, lipat sisi kiri dan kanan, lalu gulung seperti bantal guling.
+L: Taburi wijen sebelum dipanggang.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Croissant Keju | roti | 🥐 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 200 gram keju cheddar parut
+A: 30 gram keju parmesan
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @55 gram segitiga sama kaki, isi keju parut, lalu gulung seperti croissant.
+L: Taburi keju parut di atasnya.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Ladam Cokelat Kacang | roti | 🐎 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 200 gram selai cokelat
+A: 100 gram kacang tanah cincang
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @55 gram segitiga, isi cokelat kacang, gulung, lalu tekuk seperti ladam.
+L: Hias dengan garis kuning telur zig-zag.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Honje Bakso Keju | roti | 🌷 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram bakso sapi, cincang
+A: 100 gram keju cheddar parut
+A: 30 gram keju parmesan
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @55 gram segitiga, isi bakso dan keju, lipat, lalu belah bagian atas dengan pisau sampai isinya terlihat.
+L: Taburi parmesan.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Hotdog Sayur | roti | 🌭 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 19 buah sosis sapi, goreng
+A: 5 lembar daun selada
+A: 100 gram saus tomat
+A: 100 gram mayones
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Bentuk adonan @55 gram lonjong dan kerat memanjang.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+L: Setelah matang, belah dan isi dengan selada, sosis goreng, saus tomat, dan mayones.
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Tikar Keju Manis | roti | 🧀 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 200 gram keju cheddar parut
+A: 100 gram susu kental manis
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @55 gram segitiga, isi campuran keju dan kental manis di tengah, lalu anyam bagian atasnya membentuk motif tikar.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Kelapa Pandan | roti | 🥥 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 250 gram kelapa parut
+A: 100 gram gula pasir
+A: 1 sdt pasta pandan
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Masak kelapa, gula, dan pandan sampai kering untuk isian. Gilas adonan @55 gram segitiga, isi, gulung, lalu kerat sampai isinya terlihat.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Butter Keju Panjang | roti | 🥖 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 150 gram margarin
+A: 150 gram keju cheddar parut
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @65 gram persegi panjang, olesi margarin, taburi keju, lalu gulung lonjong panjang.
+L: Kerat permukaan dan taburi sisa keju.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Kismis Custard Panjang | roti | 🍇 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 200 gram kismis
+A: 100 gram susu kental manis
+A: 100 gram custard instan
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @65 gram persegi panjang, isi kismis dan kental manis, lalu gulung lonjong panjang.
+L: Hias dengan garis custard zig-zag sebelum dipanggang.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Cream Cheese Panjang | roti | 🧀 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 200 gram cream cheese
+A: 60 gram gula halus
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Gilas adonan @65 gram persegi panjang, gulung lonjong panjang, lalu kerat permukaannya.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+L: Setelah matang, belah dan isi dengan campuran cream cheese dan gula halus.
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
+
+# Roti Stick Kismis Spekuk | roti | 🥖 | 19 pcs | 180
+A: 500 gram tepung terigu protein tinggi
+A: 25 gram tepung terigu protein sedang
+A: 11 gram ragi instan
+A: 50 gram susu bubuk
+A: 125 gram gula pasir
+A: 3 butir telur
+A: 240 ml susu cair
+A: 90 gram butter
+A: 9 gram garam
+A: 1 butir telur (olesan)
+A: 100 gram manisan buah campur
+A: 1 sdt bubuk kayu manis (spekuk)
+A: 1 sdm cokelat bubuk
+L: Uleni terigu, ragi, susu bubuk, gula, telur, dan susu cair sampai setengah kalis, lalu masukkan butter dan garam. Uleni sampai kalis elastis, tutup, dan istirahatkan 30 menit.
+L: Campur sebagian adonan dengan buah campur, spekuk, dan cokelat bubuk. Bagi @65 gram, pipihkan, lalu bentuk lonjong panjang.
+L: Diamkan 30 sampai 45 menit sampai mengembang, oles telur kocok, lalu panggang api atas 170°C dan api bawah 190°C sampai kecokelatan. @12
+T: Timbang setiap adonan dengan berat yang sama supaya roti matang bersamaan dan tampil rapi di etalase.
