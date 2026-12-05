@@ -7,7 +7,7 @@ import { Header } from "@/components/Nav";
 import { PerluMasuk } from "@/components/ui";
 import { db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
-import { Tags, Store, Heart, LogOut, UserCircle2 } from "lucide-react";
+import { Tags, Store, Heart, LogOut, UserCircle2, BellRing, Gift } from "lucide-react";
 
 export default function Akun() {
   const { user, profil, simpanProfil } = useAuth();
@@ -47,6 +47,8 @@ export default function Akun() {
         <Link href="/harga-bahan" className="flex items-center gap-3 p-4"><Tags size={20} />Harga bahan di kotaku</Link>
         <Link href="/favorit" className="flex items-center gap-3 p-4"><Heart size={20} />Resep favorit</Link>
         <Link href="/toko-saya" className="flex items-center gap-3 p-4"><Store size={20} />Toko online</Link>
+        <Link href="/akun/ajak-teman" className="flex items-center gap-3 p-4"><Gift size={20} />Ajak teman, dapat komisi</Link>
+        <Link href="/akun/pengingat" className="flex items-center gap-3 p-4"><BellRing size={20} />Pengingat & pasang app</Link>
         <button onClick={async () => { await (await db()).auth.signOut(); router.push("/"); }} className="flex w-full items-center gap-3 p-4 text-cabai-500"><LogOut size={20} />Keluar</button>
       </div>
     </main>

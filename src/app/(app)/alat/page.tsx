@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Header } from "@/components/Nav";
-import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, Bike, ChevronRight, ShoppingBasket, CalendarDays, Sticker, ShieldCheck } from "lucide-react";
+import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, Bike, ChevronRight, ShoppingBasket, CalendarDays, Sticker, ShieldCheck, Lightbulb, Target, FileBadge, PlayCircle, Refrigerator } from "lucide-react";
 
 const ALAT = [
   { href: "/alat/nama-usaha", t: "Cari Nama Usaha", d: "Nama + tagline yang gampang diingat", icon: Store, ai: true },
@@ -9,12 +9,17 @@ const ALAT = [
   { href: "/alat/kalender", t: "Kalender Konten 30 Hari", d: "Rencana posting harian + paket musiman (Lebaran, Natal, dll.)", icon: CalendarDays, ai: true },
   { href: "/alat/tanya-resep", t: "Tanya Resep", d: "Ganti bahan, tekan modal, ubah porsi", icon: ChefHat, ai: true },
   { href: "/alat/mentor", t: "Mentor Bisnis Kuliner", d: "Tanya strategi jualan kapan saja", icon: MessagesSquare, ai: true },
+  { href: "/alat/ide-usaha", t: "Ide Usaha dari Modal", d: "Punya modal sekian, cocok jualan apa", icon: Lightbulb },
+  { href: "/jualan/target", t: "Target Harian", d: "Mau untung segini, harus jual berapa porsi", icon: Target },
   { href: "/hpp", t: "Kalkulator HPP", d: "Modal, harga jual & balik modal", icon: Calculator },
   { href: "/alat/harga-jual", t: "Harga Ojol, Reseller & Paket", d: "Harga GoFood/GrabFood, titip jual, paket hemat", icon: Bike },
   { href: "/alat/belanja", t: "Belanja Gabungan", d: "Satu daftar belanja untuk beberapa menu", icon: ShoppingBasket },
   { href: "/alat/label", t: "Label Kemasan", d: "Komposisi, kedaluwarsa, P-IRT, siap cetak stiker", icon: Sticker },
   { href: "/alat/halal", t: "Asisten Halal Self-Declare", d: "Cek bahan berisiko & syarat sertifikat halal gratis", icon: ShieldCheck },
-  { href: "/harga-bahan", t: "Harga Bahan", d: "Sesuaikan dengan pasar di kotamu", icon: Tags },
+  { href: "/alat/izin", t: "Panduan Izin Usaha", d: "NIB, PIRT & halal gratis, langkah demi langkah", icon: FileBadge },
+  { href: "/harga-bahan", t: "Harga Bahan", d: "Per wilayah, atau langsung dari struk belanja", icon: Tags },
+  { href: "/resep/dari-bahan", t: "Masak dari Bahan di Rumah", d: "Centang bahan yang ada, muncul resepnya", icon: Refrigerator },
+  { href: "/kelas/video", t: "Video Singkat", d: "Ojol, rating, promo, sambal, pentol, dimsum", icon: PlayCircle },
 ];
 
 export default function Alat() {
@@ -41,7 +46,7 @@ export default function Alat() {
         </ul>
       </section>
       <section aria-labelledby="judul-hitung" className="mb-6">
-        <h2 id="judul-hitung" className="text-lg font-extrabold">Hitung, harga & izin</h2>
+        <h2 id="judul-hitung" className="text-lg font-extrabold">Hitung, rencana & belajar</h2>
         <p className="mb-3 text-xs text-tinta/70">Pastikan setiap porsi tetap untung dan siap dijual</p>
         <ul className="grid grid-cols-2 gap-2.5">
           {ALAT.filter((x) => !x.ai).map((x, i, a) => <Ubin key={x.href} {...x} lebar={i === a.length - 1 && a.length % 2 === 1} />)}

@@ -9,7 +9,9 @@ import { FotoResep } from "@/components/ui";
 import { ambil } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { tglLokal } from "@/lib/menu";
-import { Store, Palette, Tags, UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, TrendingDown, GraduationCap, Bike, Sticker, ShoppingBasket, ShieldCheck, Plus } from "lucide-react";
+import { Store, Palette, Tags, UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, TrendingDown, GraduationCap, Bike, Sticker, ShoppingBasket, ShieldCheck, Plus, ClipboardList, Package, Lightbulb, FileBadge } from "lucide-react";
+import { bacaTarget } from "@/lib/target";
+import { PasangApp } from "@/components/PasangApp";
 
 const LANGKAH = [
   { k: "pilih-menu", t: "Pilih menu andalan", href: "/resep" },
@@ -24,8 +26,12 @@ const LANGKAH = [
 
 // Pintasan ke alat yang TIDAK ada di menu bawah (Resep, HPP, Jualan, Alat sudah di sana)
 const PINTASAN = [
+  { href: "/jualan/pesanan", t: "Pesanan PO", icon: ClipboardList },
+  { href: "/jualan/stok", t: "Stok bahan", icon: Package },
   { href: "/toko-saya", t: "Toko online", icon: Store },
   { href: "/alat/desain", t: "Desain promosi", icon: Palette },
+  { href: "/alat/ide-usaha", t: "Ide usaha", icon: Lightbulb },
+  { href: "/alat/izin", t: "Izin usaha", icon: FileBadge },
   { href: "/alat/harga-jual", t: "Harga ojol", icon: Bike },
   { href: "/alat/label", t: "Label kemasan", icon: Sticker },
   { href: "/alat/belanja", t: "Belanja", icon: ShoppingBasket },
@@ -40,7 +46,9 @@ type Ringkas = { omzet: number; untung: number; porsi: number; untungKemarin: nu
 function HariIni() {
   const [r, setR] = useState<Ringkas | null>(null);
   const [gagal, setGagal] = useState(false);
+  const [target, setTarget] = useState(0);
   useEffect(() => {
+    setTarget(bacaTarget()?.untung ?? 0);
     const kmrn = new Date();
     kmrn.setDate(kmrn.getDate() - 1);
     const hariIni = tglLokal();
@@ -96,6 +104,12 @@ function HariIni() {
             <div><dt className="text-white/65">Terjual</dt><dd className="text-sm font-bold">{r ? `${r.porsi} porsi` : "…"}</dd></div>
           </dl>
         </div>
+      )}
+      {r && target > 0 && (
+        <Link href="/jualan/target" className="relative mt-3 block">
+          <span className="flex justify-between text-[11px] text-white/70"><span>Target {rupiah(target)}</span><span>{r.untung >= target ? "Tercapai!" : `kurang ${rupiah(target - r.untung)}`}</span></span>
+          <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-white/15"><span className="block h-full rounded-full bg-kunyit-400" style={{ width: `${Math.min(100, Math.max(0, (r.untung / target) * 100))}%` }} /></span>
+        </Link>
       )}
       <Link href="/jualan" className="relative mt-4 flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-white text-sm font-extrabold text-tinta transition active:scale-[.98]">
         <Plus size={18} strokeWidth={2.6} />{r && r.porsi > 0 ? "Tambah catatan jualan" : "Catat jualan hari ini"}
@@ -181,6 +195,8 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
           </Link>
         </>
       )}
+
+      <PasangApp />
 
       <section aria-labelledby="judul-kategori" className="mt-6">
         <h2 id="judul-kategori" className="text-lg font-extrabold">Jelajahi menu</h2>
