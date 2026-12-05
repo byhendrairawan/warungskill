@@ -6,7 +6,8 @@ import { KartuResep, LembarBawah } from "@/components/ui";
 import { KATEGORI, KATEGORI_LAMA, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep } from "@/lib/hitung";
 import { fotoResep } from "@/data/foto-resep";
-import { Search, X, SlidersHorizontal, Check, Globe, ChevronRight, BookOpen } from "lucide-react";
+import { Search, X, SlidersHorizontal, Check, Globe, ChevronRight, BookOpen, Refrigerator, Heart } from "lucide-react";
+import Link from "next/link";
 
 /** "Malaysia, Singapura & Thailand" -> ["Malaysia", "Singapura", "Thailand"]; tanpa asal = Indonesia */
 const negaraDari = (a?: string) => (a ?? "Indonesia").split(/, | & /);
@@ -114,7 +115,15 @@ export default function DaftarResep({ resep: RESEP, ebook = {} }: { resep: Resep
 
   return (
     <main>
-      <Header judul="Resep siap jual" />
+      <Header
+        judul="Resep siap jual"
+        kanan={
+          <span className="flex gap-1.5">
+            <Link href="/resep/dari-bahan" aria-label="Cari resep dari bahan di rumah" className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-bold shadow-lembut active:bg-kertas"><Refrigerator size={18} aria-hidden /><span className="hidden min-[400px]:inline">Bahan di rumah</span></Link>
+            <Link href="/favorit" aria-label="Resep favorit" className="grid size-11 place-items-center rounded-full bg-white shadow-lembut active:bg-kertas"><Heart size={19} aria-hidden /></Link>
+          </span>
+        }
+      />
       <div className="sticky top-[max(56px,calc(env(safe-area-inset-top)+52px))] z-20 -mx-4 bg-krem/90 px-4 pb-2 backdrop-blur-md">
         <div className="flex gap-2">
           <label className="relative block flex-1">

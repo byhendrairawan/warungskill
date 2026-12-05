@@ -9,12 +9,15 @@ import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/
 import { ambil, db } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { pesanGalat } from "@/lib/galat";
-import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
+import { bulatTakaran, faktorSkala } from "@/lib/resep-alat";
+import { videoUntukResep } from "@/data/video-singkat";
+import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
 
 export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: string; judul: string } }) {
   const { harga, user } = useAuth();
   const [fav, setFav] = useState(false);
   const [tab, setTab] = useState<"bahan" | "langkah">("bahan");
+  const [target, setTarget] = useState(r?.hasil ?? 1); // skala resep ke jumlah porsi tertentu
 
   useEffect(() => {
     if (!user || !r) return;
@@ -26,6 +29,9 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
   if (!r) return <main><Header judul="Resep tidak ditemukan" kembali="/resep" /></main>;
   const h = hitungResep(r, harga);
   const k = KATEGORI[r.kategori];
+  const f = faktorSkala(r.hasil, target);
+  const diskala = Math.abs(f - 1) > 1e-9;
+  const video = videoUntukResep(r.nama);
 
   const toggleFav = async () => {
     if (!user) return (window.location.href = "/masuk");
@@ -123,7 +129,25 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       </div>
 
       <section role="tabpanel" id="isi-bahan" aria-labelledby="tab-bahan" hidden={tab !== "bahan"} className="kartu mt-2 px-4 py-3">
-        <h3 className="judul text-lg font-bold">Bahan untuk {r.hasil} {r.satuan}</h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="judul text-lg font-bold">Bahan untuk</h3>
+          <div className="flex items-center gap-1" role="group" aria-label="Ubah jumlah porsi">
+            <button type="button" aria-label="Kurangi porsi" onClick={() => setTarget((t) => Math.max(1, t - Math.max(1, Math.round(r.hasil / 4))))} className="grid size-10 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={16} /></button>
+            <label className="flex items-center gap-1 text-sm font-bold">
+              <span className="sr-only">Jumlah {r.satuan}</span>
+              <input type="number" inputMode="numeric" min={1} value={target || ""} onFocus={(e) => e.currentTarget.select()} onChange={(e) => setTarget(Math.min(100000, Math.max(0, Math.round(Number(e.target.value)) || 0)))} onBlur={() => setTarget((t) => Math.max(1, t))} className="h-10 w-16 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500" />
+              {r.satuan}
+            </label>
+            <button type="button" aria-label="Tambah porsi" onClick={() => setTarget((t) => t + Math.max(1, Math.round(r.hasil / 4)))} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={16} /></button>
+          </div>
+        </div>
+        <div className="mt-2 flex gap-1.5" aria-label="Kelipatan resep">
+          {[0.5, 1, 2, 3].map((x) => {
+            const n = Math.max(1, Math.round(r.hasil * x));
+            return <button key={x} type="button" aria-pressed={target === n} onClick={() => setTarget(n)} className={`chip min-h-9 px-3 text-xs ${target === n ? "chip-aktif" : ""}`}>{x === 0.5 ? "½" : x}× resep</button>;
+          })}
+        </div>
+        {diskala && <p className="mt-2 rounded-xl bg-kunyit-100 px-3 py-2 text-xs">Takaran sudah diubah untuk {target} {r.satuan} (resep asli {r.hasil} {r.satuan}). Bumbu & pengembang sebaiknya ditambah sedikit-sedikit sambil dicicipi.</p>}
         <ul className="mt-1 divide-y divide-garis">
           {r.bahan.map(([key, q]) => {
             const b = bahanDenganHarga(key, harga);
@@ -132,8 +156,8 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
               <li key={key} className="flex justify-between py-2 text-sm">
                 <span>{b.nama}</span>
                 <span className="text-right">
-                  <b>{angka(q)} {b.satuan}</b>
-                  <span className="block text-xs text-tinta/65">{rupiah(biayaPakai(key, q, harga))}</span>
+                  <b>{angka(diskala ? bulatTakaran(q * f) : q, 1)} {b.satuan}</b>
+                  <span className="block text-xs text-tinta/65">{rupiah(biayaPakai(key, q * f, harga))}</span>
                 </span>
               </li>
             );
@@ -146,14 +170,14 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
             return (
               <li key={key} className="flex justify-between py-2 text-sm">
                 <span>{b.nama}</span>
-                <span><b>{q} {b.satuan}</b> <span className="text-xs text-tinta/65">{rupiah(biayaPakai(key, q, harga))}</span></span>
+                <span><b>{angka(Math.ceil(q * f - 1e-9))} {b.satuan}</b> <span className="text-xs text-tinta/65">{rupiah(biayaPakai(key, q * f, harga))}</span></span>
               </li>
             );
           })}
-          <li className="flex justify-between py-2 text-sm"><span>Gas (perkiraan)</span><span className="text-xs text-tinta/65">{rupiah(r.gasPerMasak)}</span></li>
+          <li className="flex justify-between py-2 text-sm"><span>Gas (perkiraan)</span><span className="text-xs text-tinta/65">{rupiah(r.gasPerMasak * Math.max(1, Math.ceil(f - 1e-9)))}</span></li>
         </ul>
         <div className="mt-2 flex justify-between border-t border-dashed border-tinta/25 pt-2 font-bold">
-          <span>Total modal sekali masak</span><span>{rupiah(h.totalBatch)}</span>
+          <span>Total modal {diskala ? `${target} ${r.satuan}` : "sekali masak"}</span><span>{rupiah(diskala ? (h.biayaBahan + h.biayaKemasan) * f + r.gasPerMasak * Math.max(1, Math.ceil(f - 1e-9)) : h.totalBatch)}</span>
         </div>
         {r.bahanAsli && r.bahanAsli.length > 0 && (
           <details className="mt-3 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-garis">
@@ -186,6 +210,26 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
           <ShieldCheck size={22} className="shrink-0 text-brand-700" aria-hidden />
           <span className="flex-1 text-sm"><b className="block">Mau urus sertifikat halal?</b><span className="text-tinta/70">Cek bahan yang perlu logo halal & syarat self-declare</span></span>
         </Link>
+      )}
+
+      {video && (
+        <section aria-labelledby="judul-video" className="mt-7">
+          <div className="flex items-end justify-between">
+            <h3 id="judul-video" className="judul text-lg font-bold">Video praktik terkait</h3>
+            <Link href={`/kelas/video#${video.topik.k}`} className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700">Semua</Link>
+          </div>
+          <ul className="kartu mt-2 divide-y divide-garis overflow-hidden">
+            {video.video.map((v) => (
+              <li key={v.id}>
+                <Link href={`/kelas/${v.kelas}/${v.id}`} className="kartu-tekan flex min-h-14 items-center gap-3 px-4 py-2.5">
+                  <PlayCircle size={22} className="shrink-0 text-brand-700" aria-hidden />
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">{v.judul.replace(/^\d+\.\s*/, "")}</span>
+                  <ChevronRight size={16} className="shrink-0 text-tinta/45" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {r.tips.length > 0 && <section className="mt-7 border-l-[3px] border-kunyit-400 pl-4">

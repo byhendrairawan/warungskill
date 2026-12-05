@@ -1,11 +1,14 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { adaSesi, db, saatSiap } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { laporGalat } from "@/lib/lapor";
 import type { HargaOverride } from "@/lib/hitung";
+import { LS_WILAYAH, faktorWilayah, gabungHarga } from "@/lib/wilayah";
+import { LS_REF, kodeSah } from "@/lib/referral";
+import { galatJaringan } from "@/lib/antrean";
 
 export type Profil = {
   id: string;
@@ -20,7 +23,13 @@ type Ctx = {
   user: User | null;
   profil: Profil | null;
   siap: boolean;
+  /** Harga yang dipakai semua hitungan: harga wilayah + harga yang diisi sendiri */
   harga: HargaOverride;
+  /** Hanya harga yang diisi sendiri oleh pengguna (untuk menandai & mengembalikan ke bawaan) */
+  hargaSendiri: HargaOverride;
+  /** Wilayah harga bahan (lihat lib/wilayah), null = harga bawaan (Jawa) */
+  wilayah: string | null;
+  setWilayah: (k: string | null) => void;
   muatUlang: () => Promise<void>;
   /** Mengembalikan pesan galat bila gagal, atau null bila berhasil */
   simpanProfil: (p: Partial<Profil>) => Promise<string | null>;
@@ -53,6 +62,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profil, setProfil] = useState<Profil | null>(null);
   const [harga, setHargaState] = useState<HargaOverride>({});
+  const [wilayah, setWilayahState] = useState<string | null>(null);
+  useEffect(() => {
+    setWilayahState(bacaLS<string | null>(LS_WILAYAH, null));
+    // Link ajak teman (?ref=kode): simpan dulu, dicatat setelah pengguna mendaftar / masuk
+    const ref = new URLSearchParams(window.location.search).get("ref")?.toLowerCase();
+    if (kodeSah(ref)) tulisLS(LS_REF, ref);
+  }, []);
+  const setWilayah = (k: string | null) => {
+    setWilayahState(k);
+    if (k) tulisLS(LS_WILAYAH, k);
+    else
+      try {
+        localStorage.removeItem(LS_WILAYAH);
+      } catch {}
+  };
+  const hargaGabung = useMemo(() => gabungHarga(faktorWilayah(wilayah), harga), [wilayah, harga]);
+
+  // Catat referral sekali setelah masuk (fungsi database menolak akun lama & kode sendiri)
+  useEffect(() => {
+    if (!user) return;
+    const ref = bacaLS<string | null>(LS_REF, null);
+    if (!kodeSah(ref)) return;
+    db()
+      .then((sb) => sb.rpc("klaim_referral", { p_kode: ref }))
+      .then(({ error }) => {
+        if (error && galatJaringan(error)) return; // coba lagi lain kali
+        localStorage.removeItem(LS_REF);
+      })
+      .catch(() => {});
+  }, [user]);
   const [siap, setSiap] = useState(false);
   const [galatProfil, setGalatProfil] = useState(false); // profil gagal dimuat (mis. sinyal putus)
 
@@ -187,7 +226,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthCtx.Provider
-      value={{ user, profil, siap, harga, galatProfil, muatUlang: () => muat(user), simpanProfil, setHarga, resetHarga }}
+      value={{ user, profil, siap, harga: hargaGabung, hargaSendiri: harga, wilayah, setWilayah, galatProfil, muatUlang: () => muat(user), simpanProfil, setHarga, resetHarga }}
     >
       {children}
     </AuthCtx.Provider>

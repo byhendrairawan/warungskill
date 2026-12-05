@@ -22,7 +22,18 @@ type Data = {
   foto: string | null;
   emoji: string;
   daftar: { nama: string; harga: string }[];
+  hargaCoret: string; // harga normal sebelum promo
+  testimoni: string;
+  pemberi: string; // nama pemberi testimoni
 };
+
+const GAYA = [
+  { k: "klasik", n: "Klasik" },
+  { k: "foto", n: "Foto penuh" },
+  { k: "promo", n: "Promo coret" },
+  { k: "testimoni", n: "Testimoni" },
+] as const;
+type GayaK = (typeof GAYA)[number]["k"];
 
 const TEMA = [
   { n: "Daun", bg: "#1F7A4D", fg: "#FFFFFF", aksen: "#FFC83D", lembut: "#ECF7F0" },
@@ -30,11 +41,15 @@ const TEMA = [
   { n: "Kunyit", bg: "#F5B400", fg: "#2B1B00", aksen: "#D7263D", lembut: "#FFF8E1" },
   { n: "Cokelat", bg: "#5B3A29", fg: "#FFF8EE", aksen: "#F4A261", lembut: "#F8EFE7" },
   { n: "Ungu", bg: "#5B3CC4", fg: "#FFFFFF", aksen: "#FFD23F", lembut: "#F1EDFF" },
+  { n: "Arang", bg: "#1E1B18", fg: "#FFF8EE", aksen: "#F4B63F", lembut: "#F5EFE6" },
+  { n: "Oranye", bg: "#C94A0A", fg: "#FFFFFF", aksen: "#FFE08A", lembut: "#FFF4EC" },
+  { n: "Pastel", bg: "#F9D8D6", fg: "#3B1F1E", aksen: "#C2414B", lembut: "#FFF5F4" },
 ];
 type Tema = (typeof TEMA)[number];
 
 const FORMAT = [
   { k: "post", n: "Postingan IG", w: 1080, h: 1080 },
+  { k: "feed", n: "Feed 4:5", w: 1080, h: 1350 },
   { k: "story", n: "Status WA / Story", w: 1080, h: 1920 },
   { k: "brosur", n: "Brosur Menu", w: 1240, h: 1754 },
   { k: "papan", n: "Papan Menu", w: 1920, h: 1080 },
@@ -69,7 +84,79 @@ function WA({ wa, size }: { wa: string; t?: Tema; size: number }) {
   );
 }
 
-function Template({ k, d, t }: { k: FormatK; d: Data; t: Tema }) {
+/** Gaya tambahan untuk postingan/feed/story: foto penuh, promo harga coret, testimoni pelanggan */
+function TemplateGaya({ k, d, t, gaya }: { k: FormatK; d: Data; t: Tema; gaya: Exclude<GayaK, "klasik"> }) {
+  const f = FORMAT.find((x) => x.k === k)!;
+  const s = f.w / 1080; // skala huruf
+  const tinggi = f.h / f.w;
+  const base: React.CSSProperties = { width: f.w, height: f.h, fontFamily: font, position: "relative", overflow: "hidden", boxSizing: "border-box", color: t.fg, background: t.bg };
+  const foto = d.foto ? <img src={d.foto} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : null;
+
+  if (gaya === "foto") {
+    return (
+      <div style={{ ...base, color: "#fff" }}>
+        {foto ?? <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", fontSize: 420 * s, background: t.lembut }}>{d.emoji}</div>}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.15) 50%, rgba(0,0,0,.85) 100%)" }} />
+        <p style={{ position: "absolute", top: 60 * s, left: 70 * s, right: 70 * s, margin: 0, fontSize: 40 * s, fontWeight: 800 }}>{d.usaha}</p>
+        {d.badge && <span style={{ position: "absolute", top: 54 * s, right: 70 * s, background: t.aksen, color: "#1d1d1d", fontWeight: 800, fontSize: 30 * s, padding: `${10 * s}px ${26 * s}px`, borderRadius: 999 }}>{d.badge}</span>}
+        <div style={{ position: "absolute", left: 70 * s, right: 70 * s, bottom: (tinggi > 1.5 ? 140 : 70) * s, display: "flex", flexDirection: "column", gap: 18 * s }}>
+          <h1 style={{ fontSize: (tinggi > 1.5 ? 120 : 100) * s, fontWeight: 800, lineHeight: 1, margin: 0 }}>{d.judul || d.menu}</h1>
+          {d.subjudul && <p style={{ fontSize: 40 * s, fontWeight: 600, margin: 0, opacity: 0.92 }}>{d.subjudul}</p>}
+          <div style={{ display: "flex", alignItems: "center", gap: 24 * s, flexWrap: "wrap", marginTop: 10 * s }}>
+            {d.harga && <span style={{ background: t.aksen, color: "#1d1d1d", fontSize: 64 * s, fontWeight: 800, padding: `${6 * s}px ${30 * s}px`, borderRadius: 24 * s }}>{d.harga}</span>}
+            <WA wa={d.wa} size={36 * s} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (gaya === "promo") {
+    return (
+      <div style={{ ...base, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: `${80 * s}px ${70 * s}px`, justifyContent: "space-between" }}>
+        <p style={{ margin: 0, fontSize: 40 * s, fontWeight: 700, opacity: 0.9 }}>{d.usaha}</p>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22 * s }}>
+          <span style={{ background: t.aksen, color: "#1d1d1d", fontSize: 54 * s, fontWeight: 800, padding: `${8 * s}px ${40 * s}px`, borderRadius: 999, transform: "rotate(-3deg)" }}>{d.badge || "PROMO"}</span>
+          <h1 style={{ fontSize: 104 * s, fontWeight: 800, lineHeight: 1, margin: 0 }}>{d.judul || d.menu}</h1>
+          <div style={{ position: "relative" }}><Visual d={d} t={t} ukuran={(tinggi > 1.5 ? 600 : 400) * s} /></div>
+          {d.hargaCoret && <p style={{ margin: 0, fontSize: 56 * s, fontWeight: 700, textDecoration: "line-through", textDecorationThickness: 6 * s, opacity: 0.75 }}>{d.hargaCoret}</p>}
+          {d.harga && <p style={{ margin: 0, fontSize: 140 * s, fontWeight: 800, lineHeight: 1, color: t.aksen }}>{d.harga}</p>}
+          {d.subjudul && <p style={{ margin: 0, fontSize: 38 * s, fontWeight: 600 }}>{d.subjudul}</p>}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 * s }}>
+          {d.ajakan && <p style={{ margin: 0, fontSize: 38 * s, fontWeight: 800 }}>{d.ajakan}</p>}
+          <WA wa={d.wa} size={38 * s} />
+        </div>
+      </div>
+    );
+  }
+
+  // testimoni
+  return (
+    <div style={{ ...base, background: t.lembut, color: "#1d1d1d", padding: `${80 * s}px ${70 * s}px`, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <p style={{ margin: 0, fontSize: 40 * s, fontWeight: 800, color: t.bg === "#F9D8D6" ? t.aksen : t.bg }}>{d.usaha}</p>
+        <span style={{ fontSize: 44 * s, color: "#F5B400", letterSpacing: 4 * s }}>★★★★★</span>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 30 * s }}>
+        <span style={{ fontSize: 220 * s, lineHeight: 0.6, fontWeight: 800, color: t.bg === "#F9D8D6" ? t.aksen : t.bg }}>“</span>
+        <p style={{ margin: 0, fontSize: (tinggi > 1.5 ? 70 : 60) * s, fontWeight: 700, lineHeight: 1.25 }}>{d.testimoni || "Enak banget, anak-anak sampai minta tambah. Pasti order lagi!"}</p>
+        <p style={{ margin: 0, fontSize: 38 * s, fontWeight: 600, opacity: 0.7 }}>— {d.pemberi || "Pelanggan setia"}</p>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 30 * s, background: t.bg, color: t.fg, borderRadius: 40 * s, padding: 30 * s }}>
+        {d.foto ? <img src={d.foto} alt="" style={{ width: 180 * s, height: 180 * s, objectFit: "cover", borderRadius: 28 * s }} /> : <div style={{ width: 180 * s, height: 180 * s, borderRadius: 28 * s, background: t.lembut, display: "grid", placeItems: "center", fontSize: 100 * s }}>{d.emoji}</div>}
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 * s }}>
+          <p style={{ margin: 0, fontSize: 48 * s, fontWeight: 800 }}>{d.menu}</p>
+          {d.harga && <p style={{ margin: 0, fontSize: 44 * s, fontWeight: 800, color: t.aksen }}>{d.harga}</p>}
+          {d.wa && <p style={{ margin: 0, fontSize: 30 * s, fontWeight: 700, opacity: 0.9 }}>Pesan via WA {d.wa}</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Template({ k, d, t, gaya = "klasik" }: { k: FormatK; d: Data; t: Tema; gaya?: GayaK }) {
+  if (gaya !== "klasik" && (k === "post" || k === "story" || k === "feed")) return <TemplateGaya k={k} d={d} t={t} gaya={gaya} />;
   const f = FORMAT.find((x) => x.k === k)!;
   const base: React.CSSProperties = { width: f.w, height: f.h, background: t.bg, color: t.fg, fontFamily: font, position: "relative", overflow: "hidden", boxSizing: "border-box" };
   const deko = (
@@ -80,16 +167,17 @@ function Template({ k, d, t }: { k: FormatK; d: Data; t: Tema }) {
     </>
   );
 
-  if (k === "post" || k === "story") {
+  if (k === "post" || k === "story" || k === "feed") {
     const story = k === "story";
+    const feed = k === "feed";
     return (
       <div style={{ ...base, padding: story ? 90 : 70, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", justifyContent: "space-between" }}>
         {deko}
         <p style={{ fontSize: story ? 44 : 38, fontWeight: 700, opacity: 0.9, position: "relative" }}>{d.usaha}</p>
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: story ? 40 : 24 }}>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: story ? 40 : feed ? 28 : 24 }}>
           <Badge teks={d.badge} t={t} size={story ? 36 : 28} />
           <h1 style={{ fontSize: story ? 120 : 96, fontWeight: 800, lineHeight: 1.02, margin: 0 }}>{d.judul || d.menu}</h1>
-          <Visual d={d} t={t} ukuran={story ? 640 : 380} />
+          <Visual d={d} t={t} ukuran={story ? 640 : feed ? 520 : 380} />
           <p style={{ fontSize: story ? 46 : 36, fontWeight: 600, maxWidth: "90%", margin: 0 }}>{d.subjudul}</p>
           {d.harga && <p style={{ fontSize: story ? 96 : 72, fontWeight: 800, color: t.aksen, margin: 0 }}>{d.harga}</p>}
         </div>
@@ -163,12 +251,14 @@ function Template({ k, d, t }: { k: FormatK; d: Data; t: Tema }) {
 export default function Desain() {
   const { user, profil } = useAuth();
   const [menuList, setMenuList] = useState<Menu[]>([]);
-  const [fmt, setFmt] = useState<FormatK>("post");
+  const [fmt, setFmt] = useState<FormatK>("feed");
+  const [gaya, setGaya] = useState<GayaK>("klasik");
+  const [pakaiMenu, setPakaiMenu] = useState<string | null>(null);
   const [tema, setTema] = useState(0);
   const [proses, setProses] = useState("");
   const [err, setErr] = useState("");
   const [d, setD] = useState<Data>({
-    usaha: "Nama Usahamu", menu: "Risol Mayo", harga: "Rp5.000", wa: "", judul: "Risol Mayo Lumer", subjudul: "Kulit renyah, isi mayo melimpah", ajakan: "Pesan sekarang via WA", badge: "Fresh tiap hari", foto: fotoResep("risol-mayo-sosis") ?? null, emoji: "🌯", daftar: [],
+    usaha: "Nama Usahamu", menu: "Risol Mayo", harga: "Rp5.000", wa: "", judul: "Risol Mayo Lumer", subjudul: "Kulit renyah, isi mayo melimpah", ajakan: "Pesan sekarang via WA", badge: "Fresh tiap hari", foto: fotoResep("risol-mayo-sosis") ?? null, emoji: "🌯", daftar: [], hargaCoret: "Rp6.000", testimoni: "", pemberi: "",
   });
   const ref = useRef<HTMLDivElement>(null);
   const wadah = useRef<HTMLDivElement>(null);
@@ -195,6 +285,21 @@ export default function Desain() {
   const f = FORMAT.find((x) => x.k === fmt)!;
   const skala = lebar / f.w;
   const t = TEMA[tema];
+
+  /** Isi desain dari menu jualan: nama, harga, dan fotonya (diubah ke data URL agar ikut terekspor ke PNG) */
+  const pilihMenu = async (m: Menu) => {
+    setPakaiMenu(m.id);
+    const harga = "Rp" + Number(m.harga).toLocaleString("id-ID");
+    setD((x) => ({ ...x, menu: m.nama, judul: m.nama, harga, subjudul: m.deskripsi?.slice(0, 60) || x.subjudul, emoji: m.emoji || x.emoji, foto: m.foto_url ?? x.foto }));
+    if (!m.foto_url) return;
+    try {
+      const blob = await (await fetch(m.foto_url)).blob();
+      const url = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result as string); r.onerror = rej; r.readAsDataURL(blob); });
+      setD((x) => (x.menu === m.nama ? { ...x, foto: url } : x));
+    } catch (e) {
+      laporGalat(e, "desain:foto-menu");
+    }
+  };
 
   const isiAI = async () => {
     setErr("");
@@ -253,10 +358,29 @@ export default function Desain() {
         {FORMAT.map((x) => <button key={x.k} className={`chip ${fmt === x.k ? "chip-aktif" : ""}`} onClick={() => setFmt(x.k)}>{x.n}</button>)}
       </div>
 
+      {(fmt === "post" || fmt === "feed" || fmt === "story") && (
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2" role="group" aria-label="Gaya desain">
+          {GAYA.map((x) => <button key={x.k} aria-pressed={gaya === x.k} className={`chip min-h-10 text-xs ${gaya === x.k ? "bg-brand-900 text-white" : "bg-kertas shadow-none"}`} onClick={() => setGaya(x.k)}>{x.n}</button>)}
+        </div>
+      )}
+      {menuList.length > 0 && (
+        <section aria-label="Pakai menu jualanmu" className="mb-2">
+          <p className="mb-1 text-xs font-semibold text-tinta/70">Pakai menu & foto jualanmu</p>
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+            {menuList.map((m) => (
+              <button key={m.id} type="button" aria-pressed={pakaiMenu === m.id} onClick={() => pilihMenu(m)} className={`flex w-20 shrink-0 flex-col items-center gap-1 rounded-2xl p-1.5 text-center text-[11px] font-bold leading-tight ${pakaiMenu === m.id ? "bg-brand-100 ring-2 ring-brand-600" : ""}`}>
+                {m.foto_url ? <img src={m.foto_url} alt="" className="size-14 rounded-xl object-cover" loading="lazy" /> : <span className="grid size-14 place-items-center rounded-xl bg-kertas text-2xl">{m.emoji || m.nama[0]}</span>}
+                <span className="line-clamp-2">{m.nama}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div ref={wadah} className="mt-2 w-full">
         <div className="overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/10" style={{ width: lebar, height: f.h * skala, background: fmt === "stiker" ? "repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0/20px 20px" : undefined }}>
           <div style={{ transform: `scale(${skala})`, transformOrigin: "top left", width: f.w, height: f.h }}>
-            <div ref={ref}><Template k={fmt} d={d} t={t} /></div>
+            <div ref={ref}><Template k={fmt} d={d} t={t} gaya={gaya} /></div>
           </div>
         </div>
       </div>
@@ -292,6 +416,16 @@ export default function Desain() {
           {input("badge", "Label kecil")}
           {input("ajakan", "Ajakan")}
         </div>
+        {gaya === "promo" && input("hargaCoret", "Harga normal (dicoret)", "Rp15.000")}
+        {gaya === "testimoni" && (
+          <>
+            <div>
+              <label className="label">Testimoni pelanggan</label>
+              <textarea className="input min-h-20" maxLength={160} value={d.testimoni} placeholder="Salin ulasan dari chat WA pelanggan" onChange={(e) => setD({ ...d, testimoni: e.target.value })} />
+            </div>
+            {input("pemberi", "Nama pemberi testimoni", "Bu Rina, Bekasi")}
+          </>
+        )}
         <div className="grid grid-cols-[1fr_6rem] gap-3">
           {input("wa", "Nomor WhatsApp", "0812xxxx")}
           {input("emoji", "Emoji")}
