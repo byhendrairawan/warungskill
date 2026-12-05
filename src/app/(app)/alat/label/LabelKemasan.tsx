@@ -4,7 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { toPng } from "html-to-image";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { db } from "@/lib/db";
+import { ambil } from "@/lib/db";
+import { laporGalat } from "@/lib/lapor";
 import type { Kategori } from "@/data/kategori";
 import type { DataHpp } from "@/lib/hpp";
 import {
@@ -157,13 +158,13 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
 
   useEffect(() => {
     if (!user) return;
-    db()
-      .then((sb) => sb.from("hpp").select("id,nama,items,satuan").order("updated_at", { ascending: false }))
-      .then(({ data }) => {
+    ambil((sb) => sb.from("hpp").select("id,nama,items,satuan").order("updated_at", { ascending: false }))
+      .then((data) => {
         const list = (data as HppRingkas[]) ?? [];
         setHppList(list);
         setHppId((id) => id || list[0]?.id || "");
-      });
+      })
+      .catch((e) => laporGalat(e, "label:muat-hpp"));
   }, [user]);
 
   // Isi otomatis dari resep yang dipilih

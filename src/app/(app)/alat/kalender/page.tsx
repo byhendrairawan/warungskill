@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { db } from "@/lib/db";
+import { ambil } from "@/lib/db";
+import { laporGalat } from "@/lib/lapor";
 import { tanyaAI } from "@/lib/ai";
 import { rupiah, angka } from "@/lib/hitung";
 import { tglLokal, type Menu } from "@/lib/menu";
@@ -44,11 +45,14 @@ export default function Kalender() {
   }, [profil]);
   useEffect(() => {
     if (!user) return;
-    db().then((sb) => sb.from("menu").select("*").order("urutan").order("created_at")).then(({ data }) => {
-      const m = (data as Menu[]) ?? [];
-      setMenuDb(m);
-      setMenuTeks((x) => x || m.slice(0, 6).map((i) => i.nama).join(", "));
-    });
+    // Hanya untuk mengisi otomatis daftar menu; bila gagal, pengguna tetap bisa mengetik sendiri
+    ambil((sb) => sb.from("menu").select("*").order("urutan").order("created_at"))
+      .then((data) => {
+        const m = (data as Menu[]) ?? [];
+        setMenuDb(m);
+        setMenuTeks((x) => x || m.slice(0, 6).map((i) => i.nama).join(", "));
+      })
+      .catch((e) => laporGalat(e, "kalender:muat-menu"));
   }, [user]);
 
   const menu = menuTeks.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 10);

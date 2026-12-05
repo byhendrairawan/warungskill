@@ -3,9 +3,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { Memuat, PerluMasuk } from "@/components/ui";
-import { db } from "@/lib/db";
+import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { ambil, db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
+import { laporGalat } from "@/lib/lapor";
+import { BATAS } from "@/lib/batas";
 import { Copy, ExternalLink, Share2, Store } from "lucide-react";
 import { QrisPenjual } from "@/components/QrisPenjual";
 
@@ -21,24 +23,31 @@ export default function TokoSaya() {
   const [ada, setAda] = useState(false);
   const [pesan, setPesan] = useState("");
   const [jumlahMenu, setJumlahMenu] = useState(0);
+  const [galatMuat, setGalatMuat] = useState("");
+  const [ulang, setUlang] = useState(0);
 
   useEffect(() => {
     if (!user) return;
-    db().then((sb) => {
-    sb.from("menu").select("id", { count: "exact", head: true }).eq("tampil_toko", true).then(({ count }) => setJumlahMenu(count ?? 0));
-    sb.from("toko").select("*").maybeSingle().then(({ data }) => {
-      if (data) {
-        setAda(true);
-        setT(data as Toko);
-      } else {
-        const nama = profil?.nama_usaha || "";
-        setT({ slug: keSlug(nama), nama, tagline: "", whatsapp: profil?.whatsapp || "", area: profil?.kota || "", cara_pesan: "Pesan H-1 (PO). Bayar transfer/QRIS atau COD area terdekat.", warna: WARNA[0], aktif: true });
-      }
-    });
-    });
-  }, [user, profil]);
+    setGalatMuat("");
+    ambil((sb) => sb.from("menu").select("id", { count: "exact", head: true }).eq("tampil_toko", true).then((r) => ({ data: r.count, error: r.error })))
+      .then((n) => setJumlahMenu(n ?? 0))
+      .catch((e) => laporGalat(e, "toko-saya:hitung-menu"));
+    ambil((sb) => sb.from("toko").select("*").maybeSingle())
+      .then((data) => {
+        if (data) {
+          setAda(true);
+          setT(data as Toko);
+        } else {
+          const nama = (profil?.nama_usaha || "").slice(0, BATAS.toko.nama);
+          setT({ slug: keSlug(nama), nama, tagline: "", whatsapp: profil?.whatsapp || "", area: (profil?.kota || "").slice(0, BATAS.toko.area), cara_pesan: "Pesan H-1 (PO). Bayar transfer/QRIS atau COD area terdekat.", warna: WARNA[0], aktif: true });
+        }
+      })
+      // Bila gagal, jangan tampilkan form "Buat toko" baru: menyimpannya akan bentrok dengan toko yang sudah ada
+      .catch((e) => setGalatMuat(pesanGalat(e, "Gagal memuat data toko")));
+  }, [user, profil, ulang]);
 
   if (siap && !user) return <main><Header judul="Toko Online" /><PerluMasuk pesan="Buka toko online gratis, pesanan langsung ke WhatsApp" ikon={Store} manfaat={["Link toko sendiri untuk dibagikan ke pelanggan", "Pembeli pilih menu, pesanan masuk ke WA-mu", "Tanpa biaya bulanan dan tanpa potongan"]} /></main>;
+  if (galatMuat) return <main><Header judul="Toko Online" /><GagalMuat pesan={galatMuat} onUlang={() => setUlang((n) => n + 1)} /></main>;
   if (!t) return <main><Header judul="Toko Online" /><Memuat /></main>;
 
   const url = typeof window !== "undefined" ? `${window.location.origin}/toko/${t.slug}` : "";
@@ -50,9 +59,10 @@ export default function TokoSaya() {
     if (!/^[0-9]{9,15}$/.test(wa)) return setPesan("Nomor WhatsApp tidak valid. Contoh: 081234567890");
     const slug = keSlug(t.slug);
     if (slug.length < 3) return setPesan("Alamat link minimal 3 huruf/angka.");
-    const row = { slug, nama: t.nama.trim().slice(0, 100), tagline: (t.tagline ?? "").slice(0, 150), whatsapp: wa, area: (t.area ?? "").slice(0, 150), cara_pesan: (t.cara_pesan ?? "").slice(0, 400), warna: t.warna, aktif: t.aktif };
-    const sb = await db();
-    const { error } = ada ? await sb.from("toko").update(row).eq("user_id", user!.id) : await sb.from("toko").insert(row);
+    const row = { slug, nama: t.nama.trim().slice(0, BATAS.toko.nama), tagline: (t.tagline ?? "").slice(0, BATAS.toko.tagline), whatsapp: wa, area: (t.area ?? "").slice(0, BATAS.toko.area), cara_pesan: (t.cara_pesan ?? "").slice(0, BATAS.toko.cara_pesan), warna: t.warna, aktif: t.aktif };
+    const { error } = await db()
+      .then((sb) => (ada ? sb.from("toko").update(row).eq("user_id", user!.id) : sb.from("toko").insert(row)))
+      .catch((e: unknown) => ({ error: e as { code?: string } }));
     if (error) return setPesan(error.code === "23505" ? "Alamat toko sudah dipakai orang lain, coba nama lain." : pesanGalat(error));
     setAda(true);
     setT({ ...t, ...row });
@@ -76,17 +86,17 @@ export default function TokoSaya() {
       )}
 
       <form onSubmit={simpan} className="kartu space-y-3 p-4">
-        <div><label className="label">Nama toko</label><input aria-label="Nama toko" className="input" value={t.nama} required onChange={(e) => setT({ ...t, nama: e.target.value, slug: ada ? t.slug : keSlug(e.target.value) })} /></div>
+        <div><label className="label">Nama toko</label><input aria-label="Nama toko" className="input" maxLength={BATAS.toko.nama} value={t.nama} required onChange={(e) => setT({ ...t, nama: e.target.value, slug: ada ? t.slug : keSlug(e.target.value) })} /></div>
         <div>
           <label className="label">Alamat link</label>
           <div className="flex items-center rounded-2xl border border-black/10 bg-white pl-3 text-sm text-tinta/65">
             /toko/<input aria-label="Alamat link toko" className="w-full rounded-r-2xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
           </div>
         </div>
-        <div><label className="label">Tagline</label><input aria-label="Tagline" className="input" value={t.tagline ?? ""} placeholder="mis. Camilan renyah, bikin nagih" onChange={(e) => setT({ ...t, tagline: e.target.value })} /></div>
+        <div><label className="label">Tagline</label><input aria-label="Tagline" className="input" maxLength={BATAS.toko.tagline} value={t.tagline ?? ""} placeholder="mis. Camilan renyah, bikin nagih" onChange={(e) => setT({ ...t, tagline: e.target.value })} /></div>
         <div><label className="label">Nomor WhatsApp penerima pesanan</label><input aria-label="Nomor WhatsApp penerima pesanan" className="input" inputMode="tel" required value={t.whatsapp} placeholder="08xxxxxxxxxx" onChange={(e) => setT({ ...t, whatsapp: e.target.value })} /></div>
-        <div><label className="label">Area antar / kota</label><input aria-label="Area antar / kota" className="input" value={t.area ?? ""} placeholder="mis. Bekasi Timur & sekitarnya" onChange={(e) => setT({ ...t, area: e.target.value })} /></div>
-        <div><label className="label">Cara pesan & bayar</label><textarea aria-label="Cara pesan & bayar" className="input" rows={2} value={t.cara_pesan ?? ""} onChange={(e) => setT({ ...t, cara_pesan: e.target.value })} /></div>
+        <div><label className="label">Area antar / kota</label><input aria-label="Area antar / kota" className="input" maxLength={BATAS.toko.area} value={t.area ?? ""} placeholder="mis. Bekasi Timur & sekitarnya" onChange={(e) => setT({ ...t, area: e.target.value })} /></div>
+        <div><label className="label">Cara pesan & bayar</label><textarea aria-label="Cara pesan & bayar" className="input" rows={2} maxLength={BATAS.toko.cara_pesan} value={t.cara_pesan ?? ""} onChange={(e) => setT({ ...t, cara_pesan: e.target.value })} /></div>
         <div>
           <label className="label">Warna toko</label>
           <div className="flex flex-wrap gap-2.5">{WARNA.map((w) => <button type="button" key={w} aria-label={`Warna ${NAMA_WARNA[w] ?? w}`} aria-pressed={t.warna === w} onClick={() => setT({ ...t, warna: w })} className={`size-11 shrink-0 rounded-full ring-offset-2 ring-offset-white transition active:scale-90 ${t.warna === w ? "ring-[3px] ring-tinta" : ""}`} style={{ background: w }} />)}</div>

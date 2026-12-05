@@ -3,8 +3,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { Memuat, PerluMasuk } from "@/components/ui";
-import { db } from "@/lib/db";
+import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { ambilSemua } from "@/lib/db";
+import { pesanGalat } from "@/lib/galat";
+import { tabelBelumAda } from "@/components/TabJualan";
 import { angka, rupiah } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
 import { geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
@@ -32,6 +34,8 @@ export default function LaporanKur() {
   const [p, setP] = useState<Profil>(KOSONG);
   const [data, setData] = useState<{ jual: Penjualan[]; keluar: Pengeluaran[] } | null>(null);
   const [bulanIni, setBulanIni] = useState(false);
+  const [galat, setGalat] = useState("");
+  const [ulang, setUlang] = useState(0);
   // Bulan berjalan belum lengkap, jadi bawaannya laporan berhenti di bulan lalu supaya rata-rata tidak turun
   const bulanAkhir = bulanIni ? tglLokal().slice(0, 7) : geserBulan(tglLokal().slice(0, 7), -1);
   const bulan = daftarBulan(bulanAkhir, n);
@@ -52,14 +56,21 @@ export default function LaporanKur() {
     if (!user) return;
     setData(null);
     const awal = rentangBulan(daftarBulan(bulanAkhir, n)[0]).awal, akhir = rentangBulan(bulanAkhir).akhir;
-    db().then(async (sb) => {
-      const [j, k] = await Promise.all([
-        sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").limit(20000),
-        sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).limit(20000),
-      ]);
-      setData({ jual: (j.data as Penjualan[]) ?? [], keluar: (k.data as Pengeluaran[]) ?? [] });
-    });
-  }, [user, n, bulanAkhir]);
+    setGalat("");
+    let batal = false;
+    // Ambil semua baris (Supabase membatasi 1.000 baris per permintaan) supaya angka laporan ke bank tidak terpotong
+    Promise.all([
+      ambilSemua<Penjualan>((sb) => sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id")),
+      ambilSemua<Pengeluaran>((sb) => sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id"))
+        .catch((e) => {
+          if (tabelBelumAda(e)) return [] as Pengeluaran[];
+          throw e;
+        }),
+    ])
+      .then(([jual, keluar]) => { if (!batal) setData({ jual, keluar }); })
+      .catch((e) => { if (!batal) setGalat(pesanGalat(e, "Gagal memuat data laporan")); });
+    return () => { batal = true; };
+  }, [user, n, bulanAkhir, ulang]);
 
   if (siap && !user) return <main><Header judul="Laporan untuk KUR" kembali="/jualan/laporan" /><PerluMasuk pesan="Daftar gratis untuk membuat laporan keuangan siap ajukan KUR" ikon={Landmark} /></main>;
 
@@ -108,7 +119,9 @@ export default function LaporanKur() {
         <h2 className="mt-6 flex items-center gap-2 text-lg font-extrabold"><FileText size={20} className="text-brand-700" />Pratinjau laporan</h2>
       </div>
 
-      {!data ? (
+      {galat ? (
+        <div className="mt-4 print:hidden"><GagalMuat pesan={galat} onUlang={() => setUlang((x) => x + 1)} /></div>
+      ) : !data ? (
         <Memuat />
       ) : (
         <article className="laporan-cetak mt-2 rounded-2xl bg-white p-5 text-[13px] leading-relaxed text-tinta shadow-lembut print:mt-0 print:rounded-none print:p-0 print:shadow-none">

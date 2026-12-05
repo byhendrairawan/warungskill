@@ -6,6 +6,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { PerluMasuk } from "@/components/ui";
 import { db } from "@/lib/db";
+import { BATAS } from "@/lib/batas";
 import { Tags, Store, Heart, LogOut, UserCircle2 } from "lucide-react";
 
 export default function Akun() {
@@ -36,7 +37,7 @@ export default function Akun() {
         {([["nama", "Nama panggilan"], ["nama_usaha", "Nama usaha"], ["whatsapp", "Nomor WhatsApp"], ["kota", "Kota"]] as const).map(([k, l]) => (
           <div key={k}>
             <label htmlFor={`akun-${k}`} className="label">{l}</label>
-            <input id={`akun-${k}`} className="input" value={f[k]} onChange={(e) => { setF({ ...f, [k]: e.target.value }); setOk(false); }} inputMode={k === "whatsapp" ? "tel" : undefined} placeholder={k === "whatsapp" ? "08123456789" : undefined} autoComplete={k === "whatsapp" ? "tel" : k === "nama" ? "nickname" : k === "kota" ? "address-level2" : "organization"} />
+            <input id={`akun-${k}`} className="input" maxLength={BATAS.profil[k]} value={f[k]} onChange={(e) => { setF({ ...f, [k]: e.target.value }); setOk(false); }} inputMode={k === "whatsapp" ? "tel" : undefined} placeholder={k === "whatsapp" ? "08123456789" : undefined} autoComplete={k === "whatsapp" ? "tel" : k === "nama" ? "nickname" : k === "kota" ? "address-level2" : "organization"} />
           </div>
         ))}
         {gagal && <p role="alert" className="text-sm font-semibold text-cabai-600">{gagal}</p>}

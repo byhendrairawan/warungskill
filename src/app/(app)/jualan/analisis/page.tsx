@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan } from "@/components/TabJualan";
-import { Memuat, PerluMasuk } from "@/components/ui";
-import { db } from "@/lib/db";
+import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { ambilSemua } from "@/lib/db";
+import { pesanGalat } from "@/lib/galat";
 import { angka, rupiah } from "@/lib/hitung";
 import type { Penjualan } from "@/lib/menu";
 import { analisisMenu, rentangHari, KELOMPOK, type Kelompok } from "@/lib/analisis-menu";
@@ -25,15 +26,20 @@ export default function AnalisisMenu() {
   const [hari, setHari] = useState(30);
   const [jual, setJual] = useState<Penjualan[] | null>(null);
   const [buka, setBuka] = useState<string | null>(null);
+  const [galat, setGalat] = useState("");
+  const [ulang, setUlang] = useState(0);
 
   useEffect(() => {
     if (!user) return;
     setJual(null);
     const { awal, akhir } = rentangHari(hari);
-    db()
-      .then((sb) => sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir))
-      .then(({ data }) => setJual((data as Penjualan[]) ?? []));
-  }, [user, hari]);
+    setGalat("");
+    let batal = false;
+    ambilSemua<Penjualan>((sb) => sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id"))
+      .then((d) => { if (!batal) setJual(d); })
+      .catch((e) => { if (!batal) setGalat(pesanGalat(e, "Gagal memuat catatan jualan")); });
+    return () => { batal = true; };
+  }, [user, hari, ulang]);
 
   if (siap && !user)
     return (
@@ -66,7 +72,9 @@ export default function AnalisisMenu() {
         ))}
       </div>
 
-      {!a ? (
+      {galat ? (
+        <GagalMuat pesan={galat} onUlang={() => setUlang((x) => x + 1)} />
+      ) : !a ? (
         <Memuat />
       ) : a.menu.length === 0 ? (
         <div className="rounded-2xl bg-kertas p-5 text-center text-sm text-tinta/70">
