@@ -56,7 +56,7 @@ export default function HalamanKelas() {
           </section>
         );
       })}
-      <p className="flex items-center gap-1.5 text-xs text-tinta/60"><Headphones size={14} /> Audio & <Gambar size={14} /> gambar ikut tersedia di kelas terkait.</p>
+      <p className="flex items-center gap-1.5 text-xs text-tinta/65"><Headphones size={14} /> Audio & <Gambar size={14} /> gambar ikut tersedia di kelas terkait.</p>
     </main>
   );
 }

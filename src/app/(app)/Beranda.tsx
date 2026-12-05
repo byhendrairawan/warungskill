@@ -1,10 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAuth, useChecklist } from "@/components/AuthProvider";
-import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
+import type { Kategori, ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah } from "@/lib/hitung";
-import { fotoResep } from "@/data/foto-resep";
 import { FotoResep } from "@/components/ui";
 import { ambil } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
@@ -118,23 +117,21 @@ function HariIni() {
   );
 }
 
-const KAT_BERANDA = (Object.keys(KATEGORI) as Kategori[]).map((k) => ({ k, t: KATEGORI[k].pendek }));
 
-export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
+type Wakil = { k: Kategori; t: string; r: ResepKartu };
+
+export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, jumlah }: { contoh: ResepKartu; modalKecil: ResepKartu[]; wakil: Wakil[]; jumlah: number }) {
   // Resep contoh di hero: angka nyata dari data, bukan janji kosong
-  const CONTOH = RESEP.find((r) => r.slug === "risol-mayo-sosis") ?? RESEP[0];
   const { user, profil, harga } = useAuth();
   const { data: cek, toggle } = useChecklist();
   const selesai = LANGKAH.filter((l) => cek[l.k]).length;
   const [semua, setSemua] = useState(false);
   const tampil = semua ? LANGKAH : LANGKAH.filter((l) => !cek[l.k]).slice(0, 3);
-  const modalKecil = [...RESEP]
-    .filter((r) => fotoResep(r.slug))
-    .sort((a, b) => hitungResep(a, harga).totalBelanja - hitungResep(b, harga).totalBelanja)
-    .slice(0, 6);
+  const modalKecil = useMemo(
+    () => calon.map((r) => ({ r, h: hitungResep(r, harga) })).sort((a, b) => a.h.totalBelanja - b.h.totalBelanja).slice(0, 6),
+    [calon, harga],
+  );
   const hc = hitungResep(CONTOH, harga);
-  // Wakil tiap kategori: resep pertama yang sudah berfoto
-  const wakil = KAT_BERANDA.map((x) => ({ ...x, r: RESEP.find((r) => r.kategori === x.k && fotoResep(r.slug)) ?? RESEP.find((r) => r.kategori === x.k) })).filter((x) => x.r);
 
   return (
     <main className="pt-[max(12px,env(safe-area-inset-top))]">
@@ -174,7 +171,7 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
 
       <Link href="/resep" className="relative mx-4 -mt-7 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-tinta/70 shadow-angkat active:bg-kertas">
         <Search size={20} />
-        <span className="flex-1 text-[15px] font-medium">Cari {RESEP.length} resep siap jual…</span>
+        <span className="flex-1 text-[15px] font-medium">Cari {jumlah} resep siap jual…</span>
       </Link>
 
       {user ? (
@@ -274,8 +271,7 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
           <Link href="/resep" className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">Semua resep</Link>
         </div>
         <div className="gulir-x -mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
-          {modalKecil.map((r) => {
-            const h = hitungResep(r, harga);
+          {modalKecil.map(({ r, h }) => {
             return (
               <Link key={r.slug} href={`/resep/${r.slug}`} className="w-52 shrink-0 snap-start">
                 <span className="relative block h-36 overflow-hidden rounded-[20px] shadow-lembut">

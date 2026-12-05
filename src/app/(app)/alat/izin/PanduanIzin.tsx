@@ -52,7 +52,7 @@ export default function PanduanIzin() {
                           <span className={`grid size-6 place-items-center rounded-full ${cek[l.k] ? "bg-brand-600 text-white" : "ring-[1.5px] ring-tinta/30"}`}>{cek[l.k] && <Check size={14} strokeWidth={3} />}</span>
                         </button>
                         <span className="pt-2.5 text-sm">
-                          <b className={cek[l.k] ? "text-tinta/55 line-through" : ""}>{l.t}</b>
+                          <b className={cek[l.k] ? "text-tinta/65 line-through" : ""}>{l.t}</b>
                           <span className="mt-0.5 block text-tinta/75">{l.d}</span>
                         </span>
                       </li>

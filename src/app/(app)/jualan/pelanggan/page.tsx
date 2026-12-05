@@ -125,7 +125,7 @@ export default function HalamanPelanggan() {
                 <p className="truncate text-xs text-tinta/70">{stat[p.id] ? `${stat[p.id].n} pesanan · terakhir ${new Date(stat[p.id].terakhir + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" })}` : p.wa || "Tanpa nomor"}{p.catatan ? ` · ${p.catatan}` : ""}</p>
               </div>
               {nomorWa(p.wa) && <a href={linkWa(p.wa, `Halo Kak ${p.nama.split(" ")[0]} 👋`)} target="_blank" rel="noreferrer" aria-label={`Chat ${p.nama} di WhatsApp`} className="grid size-10 place-items-center rounded-full bg-untung-50 text-untung"><MessageCircle size={18} /></a>}
-              <button type="button" onClick={() => setForm(p)} aria-label={`Ubah ${p.nama}`} className="grid size-10 place-items-center rounded-full text-tinta/60 active:bg-kertas"><Pencil size={16} /></button>
+              <button type="button" onClick={() => setForm(p)} aria-label={`Ubah ${p.nama}`} className="grid size-10 place-items-center rounded-full text-tinta/65 active:bg-kertas"><Pencil size={16} /></button>
             </li>
           ))}
           {tampil.length === 0 && <li className="p-4 text-center text-sm text-tinta/70">Tidak ada yang cocok.</li>}
@@ -149,14 +149,20 @@ function FormPelanggan({ awal, semuaTag, selesai }: { awal: Partial<Pelanggan>; 
   const [proses, setProses] = useState(false);
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (proses) return;
     if (!f.nama.trim()) return setErr("Isi nama pelanggan.");
     setProses(true);
     const row = { nama: f.nama.trim(), wa: f.wa.replace(/[^\d+]/g, "") || null, catatan: f.catatan.trim() || null, tag: f.tag.trim() || null };
-    const sb = await db();
-    const { data, error } = awal.id ? await sb.from("pelanggan").update(row).eq("id", awal.id).select("*").single() : await sb.from("pelanggan").insert(row).select("*").single();
-    setProses(false);
-    if (error) return setErr(pesanGalat(error));
-    selesai(data as Pelanggan);
+    try {
+      const sb = await db();
+      const { data, error } = awal.id ? await sb.from("pelanggan").update(row).eq("id", awal.id).select("*").single() : await sb.from("pelanggan").insert(row).select("*").single();
+      if (error) throw error;
+      selesai(data as Pelanggan);
+    } catch (e) {
+      setErr(pesanGalat(e));
+    } finally {
+      setProses(false);
+    }
   };
   return (
     <form onSubmit={simpan} className="mt-2 space-y-3">

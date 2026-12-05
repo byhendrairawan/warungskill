@@ -15,6 +15,9 @@ export type IdeUsaha = {
   margin: number;
 };
 
+/** Resep bahan dasar (untuk dipakai memasak menu lain), tidak cocok jadi ide jualan utama */
+const BAHAN_DASAR = /^(kaldu|bumbu dasar|base)\b/i;
+
 export type OpsiIde = { modal: number; punyaAlat: Set<string>; masakPerHari?: number; hariJualan?: number; tanpaNonHalal?: boolean };
 
 export function ideDariModal(resep: ResepKartu[], o: OpsiIde, ov?: HargaOverride, maks = 12): IdeUsaha[] {
@@ -23,6 +26,7 @@ export function ideDariModal(resep: ResepKartu[], o: OpsiIde, ov?: HargaOverride
   const hasil: IdeUsaha[] = [];
   for (const r of resep) {
     if (o.tanpaNonHalal && r.nonHalal) continue;
+    if (BAHAN_DASAR.test(r.nama)) continue; // kaldu & bumbu dasar: bahan masakan, bukan menu jualan
     const h = hitungResep(r, ov);
     if (h.untungPerPorsi <= 0) continue;
     const alatBeli = r.alat.filter((k) => !o.punyaAlat.has(k)).map((k) => ALAT_MAP[k]).filter(Boolean).map((a) => ({ nama: a.nama, harga: a.harga }));

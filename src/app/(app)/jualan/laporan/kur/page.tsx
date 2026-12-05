@@ -170,17 +170,17 @@ export default function LaporanKur() {
                   <div className="w-1/2 rounded-t bg-brand-600 print:bg-[#C94A0A]" style={{ height: `${(x.omzet / maks) * 100}%`, printColorAdjust: "exact" }} />
                   <div className="w-1/2 rounded-t bg-untung print:bg-[#1F7A4D]" style={{ height: `${(Math.max(0, x.laba) / maks) * 100}%`, printColorAdjust: "exact" }} />
                 </div>
-                <span className="text-[10px] text-tinta/60">{labelBulan(x.bulan).slice(0, 3)}</span>
+                <span className="text-[10px] text-tinta/65">{labelBulan(x.bulan).slice(0, 3)}</span>
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-tinta/60">■ Omzet (oranye) ■ Laba bersih (hijau)</p>
+          <p className="text-[10px] text-tinta/65">■ Omzet (oranye) ■ Laba bersih (hijau)</p>
 
           {rekap.length > 0 && (
             <>
               <h3 className="mt-4 font-extrabold">D. Rincian pengeluaran</h3>
               <table className="mt-1 w-full"><tbody>
-                {rekap.map((x) => <tr key={x.k}><td className="py-0.5 text-tinta/70">{x.t}</td><td className="text-right tabular-nums">{rupiah(x.jumlah)}</td><td className="w-14 text-right text-tinta/60">{angka((x.jumlah / Math.max(1, total.keluar)) * 100)}%</td></tr>)}
+                {rekap.map((x) => <tr key={x.k}><td className="py-0.5 text-tinta/70">{x.t}</td><td className="text-right tabular-nums">{rupiah(x.jumlah)}</td><td className="w-14 text-right text-tinta/65">{angka((x.jumlah / Math.max(1, total.keluar)) * 100)}%</td></tr>)}
               </tbody></table>
             </>
           )}
@@ -202,7 +202,7 @@ export default function LaporanKur() {
           ) : (
             <p className="mt-1">Laba bersih belum cukup untuk menanggung cicilan. Perbaiki laba dulu sebelum mengajukan pinjaman.</p>
           )}
-          <p className="mt-1 text-[11px] text-tinta/60">Perkiraan pribadi, bukan keputusan bank. Bank menilai sendiri kelayakan dan plafon.</p>
+          <p className="mt-1 text-[11px] text-tinta/65">Perkiraan pribadi, bukan keputusan bank. Bank menilai sendiri kelayakan dan plafon.</p>
 
           <div className="mt-6 grid grid-cols-2 gap-4 text-center">
             <div />
@@ -213,7 +213,7 @@ export default function LaporanKur() {
               <p className="font-bold underline">{p.pemilik || "(....................)"}</p>
             </div>
           </div>
-          <p className="mt-4 border-t border-tinta/20 pt-1 text-[10px] text-tinta/55">Disusun dari catatan penjualan & pengeluaran harian di aplikasi WarungSkill. {kb.bulanAktif < n ? `Ada ${n - kb.bulanAktif} bulan tanpa catatan.` : ""}</p>
+          <p className="mt-4 border-t border-tinta/20 pt-1 text-[10px] text-tinta/70">Disusun dari catatan penjualan & pengeluaran harian di aplikasi WarungSkill. {kb.bulanAktif < n ? `Ada ${n - kb.bulanAktif} bulan tanpa catatan.` : ""}</p>
         </article>
       )}
 

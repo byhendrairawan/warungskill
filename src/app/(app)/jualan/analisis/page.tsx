@@ -96,7 +96,7 @@ export default function AnalisisMenu() {
 
           <section aria-label="Peta menu" className="relative">
             <div className="grid grid-cols-[1.25rem_1fr_1fr] grid-rows-[1fr_1fr_1.25rem] gap-1.5">
-              <span className="row-span-2 flex items-center justify-center text-[11px] font-semibold text-tinta/60 [writing-mode:vertical-rl] rotate-180">Untung per porsi →</span>
+              <span className="row-span-2 flex items-center justify-center text-[11px] font-semibold text-tinta/65 [writing-mode:vertical-rl] rotate-180">Untung per porsi →</span>
               {KOTAK.map((k) => {
                 const isi = a.menu.filter((m) => m.kelompok === k);
                 const K = KELOMPOK[k];
@@ -106,14 +106,14 @@ export default function AnalisisMenu() {
                     <p className="text-[11px] leading-tight text-tinta/65">{K.ringkas}</p>
                     <ul className="mt-1.5 space-y-0.5 text-xs font-semibold">
                       {isi.slice(0, 4).map((m) => <li key={m.kunci} className="truncate">{m.nama}</li>)}
-                      {isi.length > 4 && <li className="text-tinta/60">+{isi.length - 4} lainnya</li>}
+                      {isi.length > 4 && <li className="text-tinta/65">+{isi.length - 4} lainnya</li>}
                       {isi.length === 0 && <li className="font-normal text-tinta/45">—</li>}
                     </ul>
                   </div>
                 );
               })}
               <span />
-              <span className="col-span-2 text-center text-[11px] font-semibold text-tinta/60">Laris (porsi terjual) →</span>
+              <span className="col-span-2 text-center text-[11px] font-semibold text-tinta/65">Laris (porsi terjual) →</span>
             </div>
           </section>
 

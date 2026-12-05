@@ -12,13 +12,19 @@ const keamanan = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+// Versi rilis (dipakai di URL katalog resep supaya cache browser selalu cocok dengan rilis)
+const VERSI = (process.env.VERCEL_GIT_COMMIT_SHA ?? Date.now().toString(36)).slice(0, 12);
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_VERSI: VERSI },
   async headers() {
     return [
       { source: "/:path*", headers: keamanan },
       // Foto resep jarang berubah: simpan di cache browser 1 hari (+7 hari sambil diperbarui di belakang)
       { source: "/resep/:file*.webp", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      // Katalog resep: alamatnya memuat versi rilis (?v=), jadi aman disimpan lama
+      { source: "/data/katalog.json", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // Service worker harus selalu dicek ulang agar pembaruan cepat sampai
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
     ];

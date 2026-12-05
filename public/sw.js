@@ -2,7 +2,7 @@
 // - Halaman: ambil dari jaringan dulu, pakai salinan terakhir bila offline.
 // - Berkas statis (JS/CSS/font/foto): ambil dari cache dulu, karena namanya berubah tiap rilis.
 // Tidak pernah menyimpan /api atau data akun (Supabase ada di domain lain dan tidak disentuh).
-const VERSI = "ws-v4";
+const VERSI = "ws-v5";
 const HALAMAN = `${VERSI}-halaman`;
 const STATIS = `${VERSI}-statis`;
 const AWAL = ["/", "/resep", "/hpp", "/jualan", "/jualan/pesanan", "/harga-bahan", "/manifest.webmanifest", "/icon.svg"];
@@ -19,7 +19,16 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-const statis = (url) => url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/resep/") && url.pathname.endsWith(".webp") || /\.(png|svg|woff2)$/.test(url.pathname);
+const statis = (url) => url.pathname.startsWith("/_next/static/") || url.pathname === "/data/katalog.json" || url.pathname.startsWith("/resep/") && url.pathname.endsWith(".webp") || /\.(png|svg|woff2)$/.test(url.pathname);
+
+// Batasi isi cache statis (foto resep bisa ribuan): buang yang paling lama tersimpan
+const MAKS_STATIS = 500;
+async function rapikan() {
+  const c = await caches.open(STATIS);
+  const k = await c.keys();
+  if (k.length > MAKS_STATIS) await Promise.all(k.slice(0, k.length - MAKS_STATIS).map((r) => c.delete(r)));
+}
+let tungguRapikan = null;
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -30,7 +39,13 @@ self.addEventListener("fetch", (e) => {
   if (statis(url)) {
     e.respondWith(
       caches.match(req).then((ada) => ada || fetch(req).then((res) => {
-        if (res.ok) { const salin = res.clone(); caches.open(STATIS).then((c) => c.put(req, salin)); }
+        if (res.ok) {
+          const salin = res.clone();
+          caches.open(STATIS).then((c) => c.put(req, salin)).then(() => {
+            clearTimeout(tungguRapikan);
+            tungguRapikan = setTimeout(rapikan, 5000);
+          });
+        }
         return res;
       })),
     );

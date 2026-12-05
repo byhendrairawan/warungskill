@@ -54,7 +54,7 @@ export default function PemutarMateri({ kelas, m, seb, ber, ke, dari }: Props) {
         </a>
       )}
       {(m.jenis === "pdf" || m.jenis === "video") && m.mb > 30 && (
-        <p className="text-center text-xs text-tinta/60">File cukup besar ({Math.round(m.mb)} MB). Pakai Wi-Fi supaya kuota hemat.</p>
+        <p className="text-center text-xs text-tinta/65">File cukup besar ({Math.round(m.mb)} MB). Pakai Wi-Fi supaya kuota hemat.</p>
       )}
 
       <nav aria-label="Materi lain" className="mt-5 grid grid-cols-2 gap-2.5">

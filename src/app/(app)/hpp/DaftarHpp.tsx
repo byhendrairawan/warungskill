@@ -1,4 +1,5 @@
 "use client";
+import { denganKatalog } from "@/components/DenganKatalog";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -13,7 +14,7 @@ import { Plus, ChevronRight, ChevronDown, Calculator, TrendingUp } from "lucide-
 import { cekHargaBerubah, perluPerhatian } from "@/lib/peringatan-hpp";
 
 
-export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
+function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
   const { user, siap, harga } = useAuth();
   const [semua, setSemua] = useState(false);
   const [list, setList] = useState<(DataHpp & { id: string; updated_at: string })[] | null>(null);
@@ -99,3 +100,5 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
     </main>
   );
 }
+
+export default denganKatalog(DaftarHpp, "Kalkulator HPP");

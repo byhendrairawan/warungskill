@@ -1,4 +1,5 @@
 "use client";
+import { denganKatalog } from "@/components/DenganKatalog";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -19,7 +20,7 @@ const FILTER = [
   { k: "untung", t: "Margin ≥ 50%" },
 ] as const;
 
-export default function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?: Record<string, string> }) {
+function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?: Record<string, string> }) {
   const NEGARA = useMemo(
     () => ["Indonesia", ...Array.from(new Set(RESEP.flatMap((r) => (r.asal ? negaraDari(r.asal) : [])))).filter((n) => n !== "Indonesia").sort()],
     [RESEP],
@@ -198,7 +199,7 @@ export default function DaftarResep({ resep: RESEP, ebook = {} }: { resep: Resep
         <div className="mt-2 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm ring-1 ring-brand-100">
           <BookOpen size={16} className="shrink-0 text-brand-700" aria-hidden />
           <p className="flex-1">Resep dari <b>{ebook[buku]}</b></p>
-          <button onClick={lepasBuku} aria-label="Tampilkan semua resep" className="grid size-9 place-items-center rounded-lg text-tinta/60 hover:bg-black/5"><X size={16} /></button>
+          <button onClick={lepasBuku} aria-label="Tampilkan semua resep" className="grid size-9 place-items-center rounded-lg text-tinta/65 hover:bg-black/5"><X size={16} /></button>
         </div>
       )}
       <div className="mt-2 flex items-center justify-between text-sm">
@@ -247,3 +248,5 @@ export default function DaftarResep({ resep: RESEP, ebook = {} }: { resep: Resep
     </main>
   );
 }
+
+export default denganKatalog(DaftarResep, "Resep siap jual");

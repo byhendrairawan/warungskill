@@ -196,7 +196,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
                     <span className="flex-1 font-semibold">{b.nama}</span>
                     {perlu && catatan[kunci(b)]?.trim() && <Check size={16} className="text-untung" aria-label="Bukti sudah dicatat" />}
                     <span className={`shrink-0 rounded-lg px-2 py-0.5 text-[11px] font-bold ring-1 ${lbl.kelas}`}>{lbl.teks}</span>
-                    {b.tingkat !== "tidak-boleh" && <ChevronDown size={16} className={`shrink-0 text-tinta/50 transition ${terbuka ? "rotate-180" : ""}`} />}
+                    {b.tingkat !== "tidak-boleh" && <ChevronDown size={16} className={`shrink-0 text-tinta/65 transition ${terbuka ? "rotate-180" : ""}`} />}
                   </button>
                   {terbuka && (
                     <div className="mt-2 space-y-2 text-sm">
@@ -242,7 +242,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
                   <label className="flex cursor-pointer gap-3 px-4 py-3">
                     <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-brand-600" checked={!!syarat[s.id]} onChange={() => centang(s.id)} />
                     <span>
-                      <span className={`block text-sm font-semibold ${syarat[s.id] ? "text-tinta/60 line-through" : ""}`}>{s.t}</span>
+                      <span className={`block text-sm font-semibold ${syarat[s.id] ? "text-tinta/65 line-through" : ""}`}>{s.t}</span>
                       {s.d && <span className="block text-xs text-tinta/65">{s.d}</span>}
                     </span>
                   </label>

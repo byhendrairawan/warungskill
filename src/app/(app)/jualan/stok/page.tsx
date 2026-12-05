@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
@@ -28,6 +28,7 @@ export default function HalamanStok() {
   const [status, setStatus] = useState("");
   const [form, setForm] = useState<Partial<Stok> | null>(null);
   const [masak, setMasak] = useState(false);
+  const tunda = useRef(new Map<string, { t: ReturnType<typeof setTimeout>; asal: Stok }>());
 
   const muat = useCallback(async () => {
     setGalat("");
@@ -55,14 +56,24 @@ export default function HalamanStok() {
   const urut = urutStok(daftar);
   const perlu = urut.filter((s) => levelStok(s) !== "aman");
 
-  const ubahJumlah = async (s: Stok, jumlah: number) => {
+  // Ketukan +/- beruntun langsung tampil, tapi baru disimpan 0,7 detik setelah ketukan terakhir:
+  // lebih hemat kuota & urutan simpan tidak bisa tertukar (angka akhir selalu benar).
+  const ubahJumlah = (s: Stok, jumlah: number) => {
     const j = Math.max(0, Math.round(jumlah * 100) / 100);
+    const asal = tunda.current.get(s.id)?.asal ?? s;
+    clearTimeout(tunda.current.get(s.id)?.t);
     setDaftar((d) => d!.map((x) => (x.id === s.id ? { ...x, jumlah: j } : x)));
-    const { error } = await (await db()).from("stok_bahan").update({ jumlah: j, updated_at: new Date().toISOString() }).eq("id", s.id);
-    if (error) {
-      setDaftar((d) => d!.map((x) => (x.id === s.id ? s : x)));
-      setStatus(pesanGalat(error));
-    }
+    const t = setTimeout(async () => {
+      tunda.current.delete(s.id);
+      const { error } = await db()
+        .then((sb) => sb.from("stok_bahan").update({ jumlah: j, updated_at: new Date().toISOString() }).eq("id", s.id))
+        .catch((e: unknown) => ({ error: e }));
+      if (error) {
+        setDaftar((d) => d!.map((x) => (x.id === s.id ? asal : x)));
+        setStatus(pesanGalat(error));
+      }
+    }, 700);
+    tunda.current.set(s.id, { t, asal });
   };
 
   return (
@@ -150,18 +161,27 @@ export default function HalamanStok() {
 function FormStok({ awal, selesai }: { awal: Partial<Stok>; selesai: (s: Stok, hapus?: boolean) => void }) {
   const [f, setF] = useState({ nama: awal.nama ?? "", satuan: awal.satuan ?? "gram", jumlah: awal.jumlah ?? 0, batas: awal.batas ?? 0 });
   const [err, setErr] = useState("");
+  const [proses, setProses] = useState(false);
   const pilihNama = (nama: string) => {
     const b = BAHAN.find((x) => x.nama.toLowerCase() === nama.toLowerCase());
     setF({ ...f, nama, satuan: b && !awal.id ? b.satuan : f.satuan, batas: b && !awal.id && !f.batas ? b.isiBeli : f.batas });
   };
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (proses) return;
     if (!f.nama.trim()) return setErr("Isi nama bahan.");
-    const row = { nama: f.nama.trim(), satuan: f.satuan, jumlah: Math.max(0, f.jumlah), batas: Math.max(0, f.batas), updated_at: new Date().toISOString() };
-    const sb = await db();
-    const { data, error } = awal.id ? await sb.from("stok_bahan").update(row).eq("id", awal.id).select("*").single() : await sb.from("stok_bahan").insert(row).select("*").single();
-    if (error) return setErr(pesanGalat(error));
-    selesai({ ...(data as Stok), jumlah: Number(data.jumlah), batas: Number(data.batas) });
+    const row = { nama: f.nama.trim(), satuan: f.satuan, jumlah: Math.max(0, f.jumlah || 0), batas: Math.max(0, f.batas || 0), updated_at: new Date().toISOString() };
+    setProses(true);
+    try {
+      const sb = await db();
+      const { data, error } = awal.id ? await sb.from("stok_bahan").update(row).eq("id", awal.id).select("*").single() : await sb.from("stok_bahan").insert(row).select("*").single();
+      if (error) throw error;
+      selesai({ ...(data as Stok), jumlah: Number(data.jumlah), batas: Number(data.batas) });
+    } catch (e) {
+      setErr(pesanGalat(e));
+    } finally {
+      setProses(false);
+    }
   };
   return (
     <form onSubmit={simpan} className="mt-2 space-y-3">
@@ -175,7 +195,7 @@ function FormStok({ awal, selesai }: { awal: Partial<Stok>; selesai: (s: Stok, h
       </div>
       <p className="text-xs text-tinta/65">Batas minimum: begitu stok sampai angka ini, bahan ditandai &quot;Menipis&quot;.</p>
       {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}
-      <button className="tombol w-full">Simpan</button>
+      <button className="tombol w-full" disabled={proses}>{proses ? "Menyimpan..." : "Simpan"}</button>
       {awal.id && (
         <button type="button" className="flex min-h-11 w-full items-center justify-center gap-1 text-sm font-bold text-cabai-600" onClick={async () => {
           if (!confirm(`Hapus ${awal.nama} dari stok?`)) return;

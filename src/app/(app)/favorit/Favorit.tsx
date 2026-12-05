@@ -1,4 +1,5 @@
 "use client";
+import { denganKatalog } from "@/components/DenganKatalog";
 import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -8,7 +9,7 @@ import type { ResepKartu } from "@/data/kategori";
 import { ambil } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 
-export default function Favorit({ resep }: { resep: ResepKartu[] }) {
+function Favorit({ resep }: { resep: ResepKartu[] }) {
   const RESEP_MAP = Object.fromEntries(resep.map((r) => [r.slug, r]));
   const { user, harga, siap } = useAuth();
   const [slugs, setSlugs] = useState<string[] | null>(null);
@@ -31,3 +32,5 @@ export default function Favorit({ resep }: { resep: ResepKartu[] }) {
     </main>
   );
 }
+
+export default denganKatalog(Favorit, "Favoritku", "/akun");

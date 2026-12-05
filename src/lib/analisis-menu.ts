@@ -21,10 +21,10 @@ export type MenuDianalisis = {
 };
 
 export const KELOMPOK: Record<Kelompok, { nama: string; ringkas: string; warna: string }> = {
-  andalan: { nama: "Andalan", ringkas: "Laris & untung besar", warna: "#16A34A" },
-  "laris-tipis": { nama: "Laris tapi tipis", ringkas: "Banyak dibeli, untungnya kecil", warna: "#F59E0B" },
-  potensial: { nama: "Potensial", ringkas: "Untung besar, belum laris", warna: "#0EA5E9" },
-  beban: { nama: "Perlu dievaluasi", ringkas: "Kurang laris & untung kecil", warna: "#DC2626" },
+  andalan: { nama: "Andalan", ringkas: "Laris & untung besar", warna: "#1F7A3D" },
+  "laris-tipis": { nama: "Laris tapi tipis", ringkas: "Banyak dibeli, untungnya kecil", warna: "#A15C00" },
+  potensial: { nama: "Potensial", ringkas: "Untung besar, belum laris", warna: "#0B6FA4" },
+  beban: { nama: "Perlu dievaluasi", ringkas: "Kurang laris & untung kecil", warna: "#B42318" },
 };
 
 const bulat500 = (n: number) => Math.ceil(n / 500) * 500;

@@ -36,7 +36,7 @@ export default function TokoSaya() {
       .then((data) => {
         if (data) {
           setAda(true);
-          setT(data as Toko);
+          setT({ ...(data as Toko), warna: /^#[0-9a-f]{6}$/i.test((data as Toko).warna ?? "") ? (data as Toko).warna : WARNA[0] });
         } else {
           const nama = (profil?.nama_usaha || "").slice(0, BATAS.toko.nama);
           setT({ slug: keSlug(nama), nama, tagline: "", whatsapp: profil?.whatsapp || "", area: (profil?.kota || "").slice(0, BATAS.toko.area), cara_pesan: "Pesan H-1 (PO). Bayar transfer/QRIS atau COD area terdekat.", warna: WARNA[0], aktif: true });
