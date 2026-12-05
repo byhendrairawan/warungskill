@@ -15,8 +15,12 @@ async function ambil(slug: string) {
   if (!error) {
     const toko = Array.isArray(t) ? t[0] : null;
     if (!toko) return null;
-    const { data: menu } = await sb.rpc("menu_toko", { p_slug: slug });
-    return { toko, menu: (menu ?? []) as MenuPublik[] };
+    const [{ data: menu }, { data: qris }] = await Promise.all([
+      sb.rpc("menu_toko", { p_slug: slug }),
+      // Fungsi terpisah supaya toko tetap jalan walau migrasi QRIS belum dipasang
+      sb.rpc("toko_qris", { p_slug: slug }),
+    ]);
+    return { toko: { ...toko, qris: typeof qris === "string" ? qris : null }, menu: (menu ?? []) as MenuPublik[] };
   }
   // Cadangan sementara bila fungsi database belum terpasang: hanya kolom aman.
   const { data: toko } = await sb.from("toko").select("user_id,slug,nama,tagline,whatsapp,area,cara_pesan,warna").eq("slug", slug).eq("aktif", true).maybeSingle();
@@ -46,7 +50,7 @@ export default async function Toko({ params }: { params: Promise<{ slug: string 
       </header>
       <main className="-mt-4 rounded-t-3xl bg-krem px-4 pt-5">
         {toko.cara_pesan && <p className="kartu mb-4 p-3 text-sm"><b>Cara pesan:</b> {toko.cara_pesan}</p>}
-        <Keranjang menu={menu} wa={toko.whatsapp} nama={toko.nama} warna={toko.warna} />
+        <Keranjang menu={menu} wa={toko.whatsapp} nama={toko.nama} warna={toko.warna} slug={toko.slug} qris={"qris" in toko ? (toko.qris as string | null) : null} />
         <p className="mt-10 text-center text-xs text-tinta/65">Toko dibuat dengan <Link href="/" className="font-semibold">WarungSkill</Link></p>
       </main>
     </div>

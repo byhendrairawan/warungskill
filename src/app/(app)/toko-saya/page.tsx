@@ -7,8 +7,9 @@ import { Memuat, PerluMasuk } from "@/components/ui";
 import { db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { Copy, ExternalLink, Share2, Store } from "lucide-react";
+import { QrisPenjual } from "@/components/QrisPenjual";
 
-type Toko = { slug: string; nama: string; tagline: string; whatsapp: string; area: string; cara_pesan: string; warna: string; aktif: boolean };
+type Toko = { slug: string; nama: string; tagline: string; whatsapp: string; area: string; cara_pesan: string; warna: string; aktif: boolean; qris?: string | null };
 const WARNA = ["#C94A0A", "#1F7A4D", "#E5484D", "#8B5CF6", "#0EA5E9", "#DB2777", "#854D0E"];
 const NAMA_WARNA: Record<string, string> = { "#C94A0A": "Oranye", "#1F7A4D": "Hijau", "#E5484D": "Merah", "#8B5CF6": "Ungu", "#0EA5E9": "Biru", "#DB2777": "Merah muda", "#854D0E": "Cokelat" };
 
@@ -94,6 +95,7 @@ export default function TokoSaya() {
         <button className="tombol w-full">{ada ? "Simpan perubahan" : "Buat toko"}</button>
         {pesan && <p className="text-center text-sm font-semibold text-brand-600">{pesan}</p>}
       </form>
+      {ada && <QrisPenjual userId={user!.id} awal={t.qris ?? null} />}
       <p className="mt-3 text-center text-sm text-tinta/70">
         {jumlahMenu} menu tampil di toko. <Link href="/jualan/menu" className="inline-flex min-h-11 items-center font-bold text-brand-700">Atur menu & foto</Link>
       </p>
