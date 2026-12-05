@@ -144,6 +144,7 @@ KHUSUS = {
     "terasi": {"bungkus": 5, "buah": 5, "cm": 3},
     "petai": {"papan": 25, "buah": 25},
     "udang": {"ekor": 15},
+    "cumi": {"ekor": 60},
     "ikan-asin": {"potong": 20},
     "kerupuk": {},
     "mi-instan": {"bungkus": 1},
@@ -153,6 +154,7 @@ KHUSUS = {
 # Pola nama -> key. Urutan penting: yang lebih spesifik dulu.
 POLA = [
     (r"margarin pastry|pastry margarin|korsvet", "margarin"), (r"daun ketumbar|akar (daun )?ketumbar|cilantro|peterseli|parsley", "seledri"), (r"lokio|kucai", "daun-bawang"), (r"thousand island|salad dressing", "mayones"), (r"corn ?flakes|sereal", "oat"), (r"temu kunci", "kencur"), (r"\bmiso\b", "gochujang"), (r"\bcola\b|minuman soda|soft ?drink", "soda-lemon"), (r"\btofu\b", "tahu-sutra"), (r"ayam asap|smoked chicken", "ayam-fillet"), (r"saus spageti|italian sauce|saus italia|saus bolognese", "saus-tomat"), (r"minyak jintan", "jintan"), (r"smoked beef|beef slice|daging asap", "daging-sapi"), (r"lemak sapi", "shortening"), (r"\bsttp\b|tripoly|pengenyal", "baking-powder"), (r"bandeng|ikan gabus|\bgabus\b", "ikan-segar"), (r"kepala udang|kaldu udang|air kaldu", "air"), (r"bumbu spekuk|spekoek|bubuk kayu manis", "kayu-manis"), (r"cappuccino instan|kopi instan", "kopi-bubuk"), (r"sagu tani", "tapioka"), (r"gula batok", "gula-merah"), (r"jeruk kunci", "jeruk-nipis"), (r"tetelan", "daging-sapi"), (r"bengkuang", "buah-campur"), (r"kulit ikan|kulit tenggiri", "ikan-tenggiri"), (r"\bsuun\b", "bihun"), (r"lengkeng", "buah-kaleng"), (r"keju lembar|keju slice", "keju"),
+    (r"daging has|has luar", "daging-sapi"), (r"saus inggris", "kecap-inggris"), (r"bumbu (rawon|opor|gulai|rendang|kare|kari)", "bumbu-kari"), (r"\bbabat\b|\bbabat\b", "daging-sapi"), (r"daun mengkudu|daun pepaya", "bayam"), (r"bunga bawang", "daun-bawang"), (r"kecombrang|honje", "lengkuas"), (r"oncom", "tempe"), (r"leunca", "terong"), (r"otak-otak", "ikan-tenggiri"), (r"sayuran campur|mixed vegetable", "wortel"),
     (r"air pandan|jus pandan|sari pandan", "daun-pandan"), (r"cendol|dawet", "cendol"), (r"(biscoff|lotus) spread|\bspread\b", "selai-cokelat"),
     # ayam & protein
     (r"sayap ayam|chicken wing", "sayap-ayam"), (r"ceker|kaki ayam", "ceker-ayam"), (r"hati ayam|ati ampela|hati dan ampela|ampela", "hati-ayam"),

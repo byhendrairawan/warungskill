@@ -1,0 +1,2296 @@
+# Nasi Goreng Bunga | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm margarin, untuk menumis
+A: 100 gram udang Kupas, cincang
+A: 5 siung bawang putih, cincang
+A: 50 gram buncis, potong kecil
+A: 50 gram jagung pipilan
+A: 50 gram wortel, potong dadu kecil
+A: 500 gram nasi putih
+A: 1 sdt merica bubuk
+A: 1 sdt saus tiram
+A: 1/2 sdt minyak wijen
+A: 1 sdt kaldu bubuk Instan rasa ayam
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih sampai harum. @3
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan wortel, buncis, jagung, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan saus tiram, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Keju | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm margarin, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 1 butir telur, kocok sebentar
+A: 2 lembar smoked beef, potong dadu kecil
+A: 3 sdm kacang polong
+A: 500 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt kecap asin
+A: 1/2 sdt merica bubuk
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, smoked beef, masak sampai berubah warna dan matang. @4
+L: Masukkan kacang polong, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Sulai Daging | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 3 siung bawang putih, cincang
+A: 1 sdm bumbu gulai instan
+A: 150 gram daging has, potong-potong
+A: 100 ml santan
+A: 350 gram nasi putih
+A: 1 sdm irisan daun bawang
+A: Garam secukupnya
+A: 1/2 sdt merica bubuk
+A: 1/2 sdt kaldu bubuk instan rasa daging
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bumbu instan sampai harum. @3
+L: Tambahkan daging, masak sampai berubah warna dan matang. @4
+L: Tuang santan, masak sambil diaduk sampai sedikit menyusut. @3
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Bumbu Rawon | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 1 sdm bumbu rawon instan
+A: 100 gram daging has, potong-potong
+A: 350 gram nasi putih
+A: 2 batang daun bawang, iris halus
+A: 50 gram taoge pendek
+A: Garam secukupnya
+A: 1 sdt kaldu bubuk instan rasa daging
+A: 1/2 sdt merica bubuk
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bumbu instan sampai harum. @3
+L: Tambahkan daging, masak sampai berubah warna dan matang. @4
+L: Masukkan taoge, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Masak Opor | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 3 siung bawang putih, cincang
+A: 2 sdm bawang bombai cincang
+A: 1 sdm bumbu opor instan
+A: 100 ml santan
+A: 300 gram nasi putih
+A: 100 gram filet dada ayam rebus, suwir-suwir
+A: 100 gram wortel, potong dadu kecil, rebus sebentar
+A: 150 gram kentang, potong dadu kecil, rebus sebentar
+A: 1/4 sdt ketumbar bubuk
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai, bumbu instan sampai harum. @3
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan wortel, kentang, aduk sampai sayuran setengah layu. @2
+L: Tuang santan, masak sambil diaduk sampai sedikit menyusut. @3
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Kare Kepiting | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 4 siung bawang putih, cincang
+A: 50 gram bawang bombai, cincang
+A: 1 sdm bumbu kare instan
+A: 100 gram daging kepiting
+A: 100 ml santan
+A: 350 gram nasi putih
+A: 1 batang daun bawang, iris halus
+A: Garam secukupnya
+A: 1/2 sdt merica bubuk
+A: 1/2 sdt kaldu bubuk instan rasa ayam
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai, bumbu instan sampai harum. @3
+L: Tambahkan ayam, daging, kepiting, masak sampai berubah warna dan matang. @4
+L: Tuang santan, masak sambil diaduk sampai sedikit menyusut. @3
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Istimewa | makanan-berat | 🍳 | 1 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 3 buah sosis, potong-potong
+A: 5 butir bakso, potong-potong
+A: 1 piring nasi putih
+A: 3 sdm saus sambal
+A: 2 sdm saus tomat
+A: 2 sdm kecap manis kecap manis, kecap asin, merica, garam, kecap
+A: 1 sdm kecap asin Inggris, Sen kaldu bubuk
+A: 1/4 sdt merica bubuk dan bumbu
+A: Garam secukupnya
+A: 1/4 sdt kaldu bubuk instan rasa ayam"
+L: Panaskan minyak di wajan, lalu tumis bawang putih sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, sosis, bakso, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, saus tomat, saus sambal, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Dua Cabai | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 5 butir bawang merah, iris
+A: 3 siung bawang putih, iris
+A: 2 buah cabai merah, iris
+A: 2 buah cabai hijau, iris
+A: 2 butir telur, kocok sebentar
+A: 100 gram filet dada ayam, potong-potong
+A: 5 buah sosis, potong-potong
+A: 100 gram petai
+A: 350 gram nasi putih
+A: 2 sdm kecap ikan
+A: 1 sdm kecap asin
+A: 1/2 sdt merica bubuk
+A: 1/2 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt minyak wijen
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, sosis, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan petai, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap asin, kecap ikan, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Melayu | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sam minyak, untuk menumis
+A: 1 sdm margarin, untuk menumis
+A: 100 gram udang kupas
+A: 100 gram filet dada ayam, potong-potong
+A: 500 gram nasi putih
+A: 100 gram wortel, potong dadu, rebus sebentar
+A: 100 gram kacang panjang, potong-potong
+A: Garam secukupnya
+A: 1 sdt merica bubuk
+A: 1/2 sdt ketumbar bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 2 sdm irisan seledri
+A: 3 siung bawang putih
+A: 5 butir bawang merah
+A: 5 buah cabai merah
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan margarin di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, cabai sampai harum. @3
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan wortel, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan seledri, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Kuning Ayam Kerukut | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1/2 buah bawang bombai, cincang
+A: 5 siung bawang putih, cincang
+A: 1 ruas kunyit, parut, ambil airnya
+A: 2 lembar daun jeruk
+A: 2 lembar daun salam
+A: 1 sdt air jeruk nipis
+A: 100 ml santan
+A: 400 gram nasi putih
+A: 1/2 sdt merica bubuk
+A: 1/2 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt ketumbar
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai sampai harum. @3
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Tuang santan, masak sambil diaduk sampai sedikit menyusut. @3
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Tuna | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sim minyak, untuk menumis
+A: 5 butir bawang merah, cincang
+A: 5 buah cabai rawit, potong-potong
+A: 3 batang bunga bawang, potong-potong
+A: 1 kaleng tuna pedas garam
+A: 300 gram nasi putih
+A: 1/4 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam goreng dan acar mentimun
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, cabai sampai harum. @3
+L: Tambahkan ayam, tuna, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan bunga bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Strawberry | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm margarin, untuk menumis
+A: 2 sdm bawang bombai cincang
+A: 3 siung bawang putih, cincang
+A: 1 butir telur, kocok sebentar
+A: 3 lembar smoked beef, potong-potong
+A: 300 gram nasi putih
+A: 1 sdm kecap inggris
+A: 1/2 sdt merica bubuk merica, kaldu bubuk, saus tomat, saus
+A: 1 sdt kaldu bubuk instan rasa ayam sambal, minyak wijen
+A: 1 sdm saus tomat
+A: 1 sdt saus sambal
+A: 1/4 sdt minyak wijen sebentar
+A: Garam secukupnya
+A: 150 gram strawberry, potong-potong
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bawang bombai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, smoked beef, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap inggris, saus tomat, saus sambal, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan strawberry, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Bebek | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 1 sdm margarin, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 1 batang serai, iris halus
+A: 150 gram udang kupas
+A: 1 butir telur, kocok sebentar
+A: 400 gram nasi putih
+A: 1 potong bebek goreng, suwir-suwir
+A: 1 sdt merica hitam bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm kecap manis bubuk, kecap manis, minyak wijen, kecap asin
+A: 1/2 sdt minyak wijen dan garam
+A: 1 sdm kecap asin
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih, serai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, bebek, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Babat | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 2 batang daun bawang, potong kasar
+A: 250 gram babat rebus, potong-potong
+A: 400 gram nasi putih
+A: 2 sdm kecap asin
+A: 1/4 sdt merica bubuk
+A: 2 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa daging
+A: 3 siung bawang putih
+A: 7 butir bawang merah
+A: 5 butir kemiri
+A: 5 buah cabai merah besar, buanggajjinya
+A: 1/4 sdt terasi
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan daging, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Nanas | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm margarin, untuk menumis
+A: 3 sdm bawang bombai cincang
+A: 100 gram udang kupas
+A: 500 gram nasi putih
+A: 3 sdm saus tomat
+A: 1 sdt saus sambal
+A: 1 sdm kecap manis
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam manis, merica, kaldu bubuk, dan minyak wijen
+A: 1/2 sdt minyak wijen
+A: 200 gram nanas, potong-potong
+A: 5 siung bawang putih dan acar mentimun
+A: 7 butir bawang merah
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan margarin di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, bawang bombai sampai harum. @3
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tomat, saus sambal, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan nanas, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Kecap | makanan-berat | 🍳 | 3 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 2 buah cabai merah besar, buang bijinya, iris halus
+A: 1 batang daun bawang, potong kasar
+A: 600 gram nasi putih
+A: 3 sdm kecap manis
+A: 1 sdm kecap ikan
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm kecap inggris
+A: 1/2 sdt minyak wijen
+A: 2 sdm saus tomat
+A: 8 butir bawang merah
+A: 5 siung bawang putih
+A: 2 butir kemiri
+A: 7 buah cabai merah keriting
+A: 1 sdt terasi
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap ikan, kecap inggris, saus tomat, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Tomat Istimewa | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin
+A: 3 sdm saus tomat
+A: 500 gram nasi putih
+A: 1 potong ayam goreng, suwir-suwir
+A: 2 sdm kecap manis
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 5 buah cabai merah bumbu
+A: 3 siung bawang putih
+A: 5 butir bawang merah telur ceplok, udang goreng,
+A: 1 sdt terasi goreng
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan margarin di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tomat, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Hijau | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 7 butir bawang merah, iris halus
+A: 5 siung bawang putih, iris halus
+A: 1 sdm udang kering, rendam, haluskan
+A: 2 butir telur, kocok sebentar
+A: 200 gram sawi, iris halus
+A: 50 gram smoked beef, potong-potong
+A: 500 gram nasi putih
+A: 1/2 sdt merica bubuk
+A: 1 sdm kecap asin
+A: 1 sdt kaldu bubuk instan rasa daging
+A: 1/4 sdt minyak wijen
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, daging, smoked beef, masak sampai berubah warna dan matang. @4
+L: Masukkan sawi, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap asin, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Rica-Rica | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1 batang serai, memarkan
+A: 2 lembar daun jeruk, buang tulang daunnya, iris halus
+A: 5 buah cabai rawit, iris halus
+A: 1 butir telur, kocok sebentar
+A: 400 gram nasi putih
+A: 1 kaleng ikan tuna
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 8 buah cabai merah
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 1 ruas jahe
+A: 1 ruas kunyit
+A: 2 butir kemiri
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, serai, jahe, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, tuna, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Oriental | makanan-berat | 🍳 | 2 porsi | 25
+A: 1 sdm minyak wijen, untuk menumis
+A: 2 sdm minyak goreng, untuk menumis
+A: 3 siung bawang putih
+A: 4 cm jahe, cincang
+A: 2 butir telur, kocok sebentar
+A: 100 gram wortel, iris tipis memanjang
+A: 50 gram kacang polong
+A: 100 gram teri medan goreng
+A: 500 gram nasi
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt merica bubuk
+A: Garam secukupnya
+A: 1/2 sdt saus tiram
+L: Panaskan minyak di wajan, lalu tumis bawang putih, jahe sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan wortel, kacang polong, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan saus tiram, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Seafood Bumbu Serai | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 3 siung bawang putih, cincang bawang bombai
+A: 1/2 buah bawang bombai, cincang
+A: 1 batang serai, iris halus orak-arik
+A: 1 batang daun bawang, potong kasar daun kemangi, irisan cabai, dan cumi
+A: 2 buah cabai merah besar, buang biji, iris halus
+A: 1 ruas jahe, cincang
+A: 2 butir telur, kocok sebentar tiram, kecap manis, kaldu bubuk, dan garam
+A: 100 gram udang kupas
+A: 100 gram cumi-cumi kupas kulit, potong-potong
+A: 400 gram nasi putih
+A: 1/2 sdt merica bubuk
+A: 1 sdm saus tiram
+A: 2 sdm kecap manis bawang goreng dan acar mentimun
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+A: 100 gram nanas, potong dadu
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai, serai, jahe, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, cumi, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tiram, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan nanas, kemangi, daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Seafood Bawang Bombai | makanan-berat | 🍳 | 2 porsi | 25
+A: 1 sdm minyak wijen, untuk menumis
+A: 2 sdm minyak, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 1/2 buah bawang bombai, cincang
+A: 2 cmjahe, cincang
+A: 200 gram udang kupas
+A: 100 gram filet kakap, potong-potong
+A: 60 gram cumi-cumi, potong-potong
+A: 500 gram nasi putih
+A: 1 sdm kecap manis
+A: 1 sdt kecap asin
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+A: 1/4 sdt saus inggris
+A: 100 gram nanas, potong-potong
+A: 50 gram kacang polong
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai, jahe sampai harum. @3
+L: Tambahkan udang, ayam, cumi, masak sampai berubah warna dan matang. @4
+L: Masukkan kacang polong, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, saus inggris, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan nanas, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Ikan Asin | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 7 siung bawang putih, cincang
+A: 2 butir telur, kocok sebentar
+A: 250 gram udang kupas
+A: 2 batang daun bawang, potong kasar
+A: 2 buah cabai merah, iris serong
+A: 100 gram jamur merang, potong-potong
+A: 500 gram nasi putih
+A: 50 gram teri medan goreng
+A: 50 gram kacang polong
+A: 1/4 sdt merica bubuk
+A: 1 sdt kecap asin
+A: 1 sdtkaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan kacang polong, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Hongkong | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 1 sdm margarin, untuk menumis
+A: 7 siung bawang putih, cincang
+A: 2 batang daun bawang, potong kasar
+A: 2 butir telur, kocok sebentar
+A: 100 gram filet dada ayam, potong-potong
+A: 150 gram udang kupas
+A: 6 butir bakso ikan, potong-potong
+A: 450 gram nasi
+A: 2 buah cabai merah besar, buang bijinya, iris halus
+A: 1 sdt kecap ikan
+A: 1 sdt saus inggris
+A: 1/2 sdt merica bubuk
+A: 1 sdm air jahe
+A: 1 sdt kaldu bubuk inst
+A: Garam secukupny
+L: Panaskan margarin di wajan, lalu tumis bawang putih, jahe, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, bakso, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap ikan, saus inggris, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Canton | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 4 siung bawang putih cincang
+A: 1 cmjahe, cincang
+A: 1 batang daun bawang, potong kasar
+A: 100 gram udang kupas
+A: 5 butir bakso ikan, potong-potong
+A: 2 lembar smoked beef, potong-potong
+A: 300 gram nasi putih
+A: 50 gram kacang polong
+A: 2 sdm kecap asin
+A: 4 sim merica bubuk
+A: 1/2 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih, jahe sampai harum. @3
+L: Tambahkan udang, ayam, bakso, masak sampai berubah warna dan matang. @4
+L: Masukkan kacang polong, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Kunyit | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 100 gram udang kupas
+A: 5 butir bakso ikan, potong-potong
+A: 500 gram nasi putih
+A: 1 sdm kecap asin
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 3 siung bawang putih
+A: 5 cm kunyit
+A: 1 sdt terasi dadar, dan emping
+A: 3 buah cabai rawit
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang putih, terasi, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, bakso, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Tuna Dengan Telur | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 3 siung bawang putih, cincang
+A: 5 butir bawang merah, cincang
+A: 2 ruas jahe, cincang
+A: 1 butir telur, kocok sebentar
+A: 100 gram ikan tuna kalengan
+A: 1 buah cabai merah besar, buang bijinya,iris halus
+A: 300 gram nasi putih merah, dan jahe
+A: 1/2 sdt merica bubuk
+A: 1 sdm kecap ikan
+A: 5 sdm kecap manis rata
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya manis, kaldu bubuk, dan garam
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, jahe, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, tuna, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap ikan, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Bali | makanan-berat | 🍳 | 2 porsi | 25
+A: 5 sdm minyak, untuk menumis
+A: 5 butir bawang merah, iris halus
+A: 3 siung bawang putih, iris halus
+A: 2 butir telur, kocok sebentar
+A: 200 gram filet dada ayam, potong dadu
+A: 100 gram udang kupas
+A: 50 gram Kol, iris halus
+A: 1 sdt air jeruk nipis
+A: 500 gram nasi putih
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 2 sdm kecap manis
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 7 buah cabai merah
+A: 1 buah tomat
+A: 1 sdt terasi
+A: 1 ruas kencur
+A: 1/4 sdt ketumbar
+A: 2 butir kemiri
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan kol, tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Daun Mengkudu | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 2 butir telur, kocok sebentar
+A: 5 lembar daun mengkudu, iris halus
+A: 350 gram nasi putih
+A: 3 sdm kecap manis
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 5 buah cabai merah
+A: 3 buah cabai hijau
+A: 3 butir kemiri
+A: 1 ruas jari kunyit
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Sosis | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 7 butir bawang merah, iris halus
+A: 3 siung bawang putih, cincang
+A: 5 buah cabai merah, iris halus
+A: 3 buah cabai rawit, iris halus
+A: 1 batang daun bawang, potong kasar bawang putih
+A: 2 butir telur, kocok sebentar merah, cabai rawit, dan daun bawang
+A: 1 potong filet dada ayam, potong-potong
+A: 5 buah sosis, potong-potong
+A: 400 gram nasi putih
+A: 2 sdm kecap ikan
+A: 1 sdm kecap asin minyak wijen, kaldu bubuk, merica, dan garam
+A: 1/4 sdt saus inggris
+A: 1/4 sdt minyak wijen 2
+A: 1 sdt kaldu bubuk instan
+A: 1/2 sdt merica bubuk . , : g dan acar mentimun
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, sosis, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap asin, kecap ikan, saus inggris, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Hitam Cumi | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 5 siung bawang putih, cincang putih dan bawang bombai
+A: 100 gram bawang bombai, cincang
+A: 2 batang daun bawang, iris halus
+A: 2 buah cabai merah besar, buang bijinya, iris halus
+A: 2 butir telur, kocok sebentar
+A: 200 gram cumi-cumi, potong-potong
+A: 100 ml tinta cumi warna
+A: 500 gram nasi putih
+A: 1 sdt merica bubuk bubuk, garam, dan saus tiram
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+A: 1 sdt saus tiram
+A: bawang goreng, acar mentimun,
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bawang bombai, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, cumi, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan saus tiram, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Kemangi | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 7 butir bawang merah, iris halus bawang putih
+A: 5 siung bawang putih, iris halus merah, cabai rawit, dan terasi
+A: 1 batang serai, iris halus
+A: 5 buah cabai rawit, iris
+A: 2 buah cabai merah keriting, iris dan garam
+A: 1/4 sdt terasi matang
+A: 400 gram nasi putih
+A: 100 gram teri medan goreng irisan daun bawang
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt merica bubuk goreng, irisan telur dadar, dan acar mentimun
+A: Garam secukupnya
+A: 3 ikat daun kemangi, petik daunnya
+A: 1 batang daun bawang, potong kasar
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, serai, terasi, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan kemangi, daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Teri Ikan Asin | makanan-berat | 🍳 | 1 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 5 butir bawang merah, iris
+A: 3 siung bawang putih, iris
+A: 3 buah cabai merah besar, buang bijinya, iris halus
+A: 3 butir kemiri, haluskan
+A: 2 sdt bumbu kari bubuk
+A: 200 gram nasi putih
+A: 2 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt merica bubuk
+A: Garam secukupnya
+A: 1 batang daun bawang, iris halus
+A: 50 gram teri medan goreng
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, cabai sampai harum. @3
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Ikan Wader | makanan-berat | 🍳 | 1 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 7 siung bawang putih, cincang
+A: 3 sdm saus tiram
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm kecap manis
+A: Garam secukupnya kaldu, garam, dan kecap manis
+A: 150 gram nasi putih
+A: 2 batang daun bawang, potong kasar
+A: 75 gram ikan wader goreng
+L: Panaskan minyak di wajan, lalu tumis bawang putih sampai harum. @3
+L: Tambahkan ayam, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tiram, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Ala Magelang | makanan-berat | 🍳 | 1 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1/2 buah tomat, potong-potong
+A: 2 butir telur, kocok sebentar
+A: 100 gram Kol, iris halus
+A: 2 batang daun bawang, potong kasar
+A: 250 gram nasi putih
+A: 50 gram ml telur, rendam air panas
+A: 150 gram ayam goreng suwir
+A: 5 sdm kecap manis
+A: 1/4 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 3 buah cabai merah keriting
+A: 3 buah cabai rawit merah
+A: 2 butir kemiri
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan kol, tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Ikan Asin Spesial | makanan-berat | 🍳 | 1 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 7 butir bawang merah, iris
+A: 2 batang daun bawang, potong kasar
+A: 3 buah cabai hijau, iris serong
+A: 2 buah cabai merah, iris serong
+A: 2 butir telur, kocok sebentar
+A: 1 papan petai, potong-potong
+A: 250 gram nasi putih
+A: 100 gram ikan jambal roti, potong-potong, goreng
+A: 1 sdm kecap ikan
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan petai, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap ikan, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Jamur | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 2 sdm bawang bombai cincang
+A: 1 sdt jahe cincang
+A: 100 gram udang kupas
+A: 5 buah jamur shiitake segar, potong-potong
+A: 300 gram nasi putih
+A: 1 sdt garam
+A: 1/2 sdt merica bubuk
+A: 2 sdm kecap asin
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 3 sdm kacang polong
+A: 1 buah cabai merah besar, buang bijinya, iris halus
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai, jahe, cabai sampai harum. @3
+L: Tambahkan udang, ayam, jamur, masak sampai berubah warna dan matang. @4
+L: Masukkan kacang polong, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Kambing | makanan-berat | 🍳 | 1 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 3 lembar daun jeruk, buang tulang daunnya
+A: 2 batang daun bawang, potong-potong
+A: 150 gram daging kambing muda, potong-potong
+A: 1/2 buah tomat, potong-potong
+A: 250 gram nasi putih
+A: 3 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa daging
+A: 1 sdt ketumbar
+A: 1/4 sdt merica
+A: 3 butir kemiri
+A: 7 butir bawang merah
+A: 3 siung bawang putih
+A: 1/2 sdt terasi
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi sampai harum. @3
+L: Tambahkan daging, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Sosis Telur | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm margarin, untuk menumis
+A: 7 butir bawang merah, cincang
+A: 5 siung bawang putih, cincang
+A: 2 buah cabai merah, iris halus
+A: 1 batang daun bawang, iris halus
+A: 2 butir telur, kocok sebentar
+A: 2 buah sosis sapi, potong-potong
+A: 300 gram nasi putih
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt saus tiram
+A: 1 sdt saus inggris
+A: 1/4 sdt minyak wijen
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, sosis, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan saus tiram, saus inggris, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Terasi | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 5 butir bakso, potong-potong
+A: 100 gram sawi, potong-potong
+A: 1 potong daun bawang, potong kasar
+A: 500 gram nasi
+A: 2 sdm kecap manis
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 8 buah cabai merah
+A: 7 butir bawang merah
+A: 3 siung bawang putih
+A: 2 sdt terasi
+A: 5 butir kemiri
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, bakso, masak sampai berubah warna dan matang. @4
+L: Masukkan sawi, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Rendang | makanan-berat | 🍳 | 1 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1 sdm bumbu rendang instan
+A: 100 gram daging has, potong-potong
+A: 2 lembar daun jeruk, buang tulang daunnya
+A: 1 buah cabai merah besar, buang bijinya, iris halus
+A: 200 gram nasi putih
+A: 1/2 sdt merica bubuk
+A: 1 sdt bumbu kaldu instan rasa daging
+A: 2 sdm kecap manis
+L: Panaskan minyak di wajan, lalu tumis bumbu instan, cabai sampai harum. @3
+L: Tambahkan daging, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Madura | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin
+A: 300 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt merica bubuk
+A: 8 buah cabai rawit
+A: 5 siung bawang putih
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan margarin di wajan, lalu tumis bumbu halus, bawang putih, cabai sampai harum. @3
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Petai Hijau | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1/2 buah bawang bombai, cincang
+A: 150 gram filet dada ayam, potong-potong
+A: 500 gram nasi putih
+A: 1 sdm kecap manis
+A: 1/4 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 2 papan petai, potong-potong bawang bombai
+A: 10 buah cabai hijau merica
+A: 5 buah cabai rawit hijau
+A: 7 siung bawang putih
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang putih, bawang bombai, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan petai, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Yogya | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 5 butir bawang merah, iris
+A: 3 siung bawang putih, iris
+A: 1/2 buah bawang bombai, cincang
+A: 2 butir telur, kocok sebentar
+A: 250 gram filet dada ayam, potong-potong
+A: 150 gram udang kupas
+A: 1 sdm cabai merah halus
+A: 5 buah cabai hijau, iris halus
+A: 500 gram nasi putih
+A: 5 sdm kecap manis
+A: 1 sdm kecap asin
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt merica bubuk
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, bawang bombai, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Hitam | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 2 batang serai, iris halus
+A: 5 lembar daun jeruk, buang tulang daunnya
+A: 350 gram cumi-cumi, potong-potong berserta tintanya
+A: 5 buah cabai merah besar, buang bijinya, iris halus
+A: 2 batang daun bawang, iris halus
+A: 500 gram nasi putih
+A: 2 sdt kaldu bubuk instan rasa ayam
+A: 15 butir bawang merah
+A: 10 siung bawang putih
+A: 1 sdt merica bubuk
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, serai, cabai sampai harum. @3
+L: Tambahkan ayam, cumi, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Teri Medan | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 1/2 buah bawang bombai, cincang
+A: 50 gram taoge, buang akarnya
+A: 1 batang daun bawang, potong kasar
+A: 350 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt merica bubuk
+A: 1/4 sdt minyak wijen
+A: 100 gram teri medan goreng
+A: 7 butir bawang merah
+A: 5 siung bawang merah
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang bombai sampai harum. @3
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan taoge, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Kencur | makanan-berat | 🍳 | 1 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 3 ruas kencur, iris halus
+A: 150 gram udang kupas
+A: 1 batang daun bawang, potong kasar
+A: 250 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 5 buah cabai merah keriting
+A: 3 buah cabai rawit merah
+A: 7 butir bawang merah
+A: 3 siung bawang putih
+A: 2 ruas kencur
+A: 1/2 sdt merica
+A: 1 sdt terasi
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Terasi Spesial | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 500 gram nasi putih
+A: 1/2 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 2 batang daun bawang, iris halus
+A: 8 buah cabai merah
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 2 sdt terasi
+A: 5 butir kemiri
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan kol, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Daun Mengkudu Spesial | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 10 lembar daun mengkudu, iris halus
+A: 100 gram teri medan goreng
+A: 400 gram nasi putih
+A: 3 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 10 butir bawang merah
+A: 7 siung bawang putih
+A: 5 buah cabai merah
+A: 1 sdt terasi
+A: 4 ruas kunyit
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Kambing Spesial | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1 sdt bumbu gulai bubuk
+A: 150 gram daging Kambing, potong-potong
+A: 2 batang daun bawang, potong kasar
+A: 500 gram nasi putih
+A: 5 sdm kecap manis
+A: 1 buah cabai merah besar, buang bijinya, iris halus
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt merica bubuk
+A: 10 buah cabai merah keriting
+A: 7 butir bawang merah
+A: 5 siung bawang putih
+A: 5 butir kemiri
+A: 1 sdt terasi
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang putih, terasi, bumbu instan, cabai sampai harum. @3
+L: Tambahkan ayam, daging, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Seafood | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 8 siung bawang putih, cincang
+A: 200 gram cumi, potong-potong
+A: 100 gram udang kupas
+A: 2 batang daun bawang, iris halus
+A: 500 gram nasi putih
+A: 1 sdm kecap ikan
+A: 1 sdm kecap asin
+A: 1 sdm saus tiram
+A: 1 sdm kecap manis
+A: 1/2 sdt minyak wijen
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt merica bubuk
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih sampai harum. @3
+L: Tambahkan udang, ayam, cumi, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, kecap ikan, saus tiram, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Sosis Spesial | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 3 butir telur, kocok sebentar
+A: 1 batang daun bawang, potong kasar
+A: 2 buah cabai merah besar, buang bijinya, iris halus
+A: 150 gram filet dada ayam, potong dadu
+A: 400 gram nasi putih
+L: Panaskan minyak di wajan, lalu tumis cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan garam dan merica. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Kuning | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 500 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 100 gram teri medan goreng
+A: 5 cm kunyit
+A: 6 butir bawang merah
+A: 3 siung bawang putih
+A: 5 cm kencur
+A: 1/4 sdt merica
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan margarin di wajan, lalu tumis bumbu halus, bawang merah, bawang putih sampai harum. @3
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Ikan Tongkol | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 150 gram daging ikan tongkol, suwir-suwir
+A: 1 batang daun bawang, iris halus
+A: 1 batang seledri, iris halus
+A: 1 buah cabai merah besar, buang bijinya, iris halus
+A: 300 gram nasi putih
+A: 1 sdm kecap manis
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 7 buah cabai merah
+A: 5 buah cabai rawit
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, cabai sampai harum. @3
+L: Tambahkan ayam, daging, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan kol, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, seledri, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Kacang Polong | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 3 sdm bawang bombai cincang
+A: 1 sdt bawang putih cincang
+A: 100 gram udang kupas
+A: 5 butir bakso ikan, potong-potong
+A: 350 gram nasi putih
+A: 2 sdm saus tomat
+A: 1 sdm saus sambal
+A: 3 sdm kecap manis
+A: 1/2 sdt merica bubuk
+A: 1 sdm saus inggris
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+A: 200 gram kacang polong
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bawang bombai sampai harum. @3
+L: Tambahkan udang, ayam, bakso, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tomat, saus sambal, saus inggris, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Istimewa Jamur | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 150 gram udang kupas
+A: 100 gram daging Kepiting Ayam goreng suwir
+A: 100 gram jamur kancing, potong-potong
+A: 2 batang daun bawang, iris halus
+A: 1 buah cabai merah, buang bijinya, iris halus
+A: 350 gram nasi putih
+A: 1/4 sdt merica bubuk
+A: 1 sdt saus inggris daun bawang, dan irisan cabai
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 2 sdm saus tomat
+A: 1 sdm kecap manis kaldu bubuk, dan kecap manis
+A: 10 buah cabai merah, rebus, buang bijinya suwir, acar mentimun,
+A: 8 butir bawang merah
+A: 5 butir kemiri
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan margarin di wajan, lalu tumis bumbu halus, bawang merah, cabai sampai harum. @3
+L: Tambahkan udang, ayam, daging, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tomat, saus inggris, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Bali Spesial | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 10 buah cabai merah
+A: 2 butir telur, kocok sebentar
+A: 8 butir bawang merah
+A: 150 gram udang kupas
+A: 3 siung bawang putih
+A: 5 butir bakso, potong-potong
+A: 1/4 sdt terasi
+A: 1 batang daun bawang, potong kasar
+A: 1/4 sdt merica
+A: 100 gram Kol, iris halus
+A: Garam secukupnya
+A: 5 buah cabai rawit, iris halus
+A: 400 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasaayam —
+A: 1 sdm kecap manis
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, bakso, masak sampai berubah warna dan matang. @4
+L: Masukkan kol, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Mercon | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 7 butir bawang merah, iris
+A: 5 siung bawang putih, iris
+A: 7 buah cabai rawit merah, iris
+A: 3 buah cabai merah besar, buang biji, iris halus
+A: 1 batang serai, iris halus
+A: 3 lembar daun jeruk, iris halus
+A: 2 butir telur, kocok sebentar
+A: 100 gram filet dada ayam, potong-potong
+A: 300 gram nasi
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+A: 50 gram taoge, buang akarnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, serai, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan taoge, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Petai | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 2 butir telur, kocok sebentar
+A: 200 gram udang kupas
+A: 150 gram filet dada ayam, potong-potong
+A: 400 gram nasi putih
+A: 2 papan petai, potong-potong
+A: 7 butir bawang merah dan ayam
+A: 5 buah cabai merah
+A: 3 siung bawang putih
+A: 1 sdt terasi
+A: 1 sdt kaldu bubuk instan r
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan petai, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Udang | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 150 gram udang kupas
+A: 100 gram filet dada ayam, potong-potong
+A: 400 gram nasi putih
+A: 2 batang daun bawang, iris halus
+A: 3 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 7 buah cabai merah
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 1/4 sdt merica
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, cabai sampai harum. @3
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Sila | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 2 batang daun bawang, iris halus
+A: 2 butir telur, kocok sebentar
+A: 300 gram nasi putih kocok
+A: 1 sdt kecap ikan garam, kaldu bubuk, merica, dan kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt kecap manis
+A: 3 sdm kecap manis dan bawang putih
+A: Garam secukupnya Jamur
+A: merica, minyak wijen, dan garam
+A: 3 sdm minyak, untuk menumis
+A: 1 buah bawang bombai, cincang
+A: 3 siung bawang putih, cincang
+A: 5 buah sosis, potong-potong —
+A: 7 buah jamur kancing, potong-potong »
+A: 2 sim saus tiram 1
+A: 2 sdm saus sambal
+A: 1 sdt kecap manis
+A: 1/4 sdt merica bubuk
+A: 1/4 sdt minyak wijen
+A: Garam secukupnya
+A: 50 ml air
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bawang bombai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, sosis, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap ikan, saus tiram, saus sambal, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Honje | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 150 gram udang kupas
+A: 500 gram nasi putih
+A: 2 batang daun bawang, iris halus
+A: 1 batang kecombrang (honje), iris halus
+A: 7 buah cabai merah
+A: 5 buah cabai rawit hijau
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 1 sdt kaldu bubuk instan rasa ayam goreng, kerupuk, dan
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Magelangan | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sam minyak, untuk menumis ananda
+A: 300 gram nasi putih
+A: 100 gram ml telur, rebus, tiriskan  usekgarsd
+A: 1 potong filet dada ayam rebus, suwir-suwir
+A: 2 batang daun bawang, iris halus
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam daun bawang, kecap manis, merica, dan kaldu
+A: 7 butir bawang merah
+A: 5 siung bawang putih goreng, irisan telur dadar, dan irisan tomat
+A: 5 butir kemiri
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Ayam | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 1 butir telur, kocok sebentar
+A: 3 buah cabai merah besar, buang bijinya, iris halus
+A: 100 gram ayam giling
+A: 1 batang daun bawang, potong kasar
+A: 450 gram nasi putih
+A: 1 sdm kecap asin
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Seafood Spesial | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 7 butir bawang merah, cincang
+A: 5 siung bawang putih, cincang
+A: 2 butir telur, kocok sebentar
+A: 5 ekor cumi-cumi, potong-potong
+A: 10 ekor udang kupas ukuran sedang
+A: 350 gram nasi putih
+A: 1 sdm cabai merah halus
+A: 1 batang daun bawang, iris halus
+A: 1 batang seledri, iris halus
+A: 1 sdm saus tiram
+A: 1 sdm saus tomat
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, cumi, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan saus tiram, saus tomat, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, seledri, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Bakar Umi | makanan-berat | 🍳 | 2 porsi | 25
+A: 600 gram piring nasi putih
+A: 2 sdm minyak bawang
+A: 1/2 sdt merica bubuk
+A: Garam secukupnya
+A: Daun pisang secukupnya, untuk
+A: 3 sdm minyak, untuk menumis
+A: 8 butir bawang merah, iris halus
+A: 5 siung bawang putih, iris halus
+A: 5 buah cabai merah, iris halus
+A: 5 buah cabai hijau, iris halus
+A: 5 lembar daun jeruk, buang
+A: 3 ruas lengkuas, memarkan
+A: 2 lembar daun salam
+A: 300 gram cumi-cumi, potong-
+A: 1 sdt merica bubuk
+A: 1 sdt kecap manis
+A: 1/2 sdt gula pasir
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang merah, bawang putih, cabai sampai harum. @3
+L: Tambahkan cumi, masak sampai berubah warna dan matang. @4
+L: Bumbui tumisan dengan kecap manis, merica, kaldu bubuk, garam, aduk sampai matang. @3
+L: Ambil selembar daun pisang, beri nasi dan isian, lalu gulung dan semat ujungnya dengan lidi.
+L: Bakar di atas panggangan atau teflon sampai daun kecokelatan dan harum. @10
+L: Sajikan hangat dengan sambal dan lalapan.
+T: Bungkus nasi bakar sejak pagi dan simpan di wadah tertutup, lalu bakar saat ada pesanan supaya selalu disajikan hangat.
+
+# Nasi Bakar Jambal | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin
+A: 500 gram nasi putih
+A: Garam secukupnya
+A: Daun pisang secukupnya, untuk membungkus
+A: 3 sdm minyak, untuk menumis
+A: 8 butir bawang merah, iris halus
+A: 5 siung bawang putih, iris halus
+A: 3 lembar daun jeruk, buang tulang daunnya
+A: 5 buah cabai merah, iris halus
+A: 3 buah cabai hijau, iris halus
+A: 1 sdm kecap manis
+A: 1/2 sdt merica bubuk
+A: Garam secukupnya
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 300 gram ikan asin jambal, potong, goreng
+L: Panaskan margarin di wajan, lalu tumis bawang merah, bawang putih, cabai sampai harum. @3
+L: Tambahkan ayam, ikan, masak sampai berubah warna dan matang. @4
+L: Bumbui tumisan dengan kecap manis, merica, kaldu bubuk, garam, aduk sampai matang. @3
+L: Ambil selembar daun pisang, beri nasi dan isian, lalu gulung dan semat ujungnya dengan lidi.
+L: Bakar di atas panggangan atau teflon sampai daun kecokelatan dan harum. @10
+L: Sajikan hangat dengan sambal dan lalapan.
+T: Bungkus nasi bakar sejak pagi dan simpan di wadah tertutup, lalu bakar saat ada pesanan supaya selalu disajikan hangat.
+
+# Nasi Bakar Ayam Pedas | makanan-berat | 🍳 | 4 porsi | 25
+A: 700 gram nasi putih
+A: Kering tempe secukupnya
+A: Daun pisang secukupnya
+A: 3 sdm minyak, untuk menumis
+A: 3 lembar daun jeruk, buang
+A: 2 batang serai, memarkan
+A: 2 lembar daun salam
+A: 2 cm lengkuas, memarkan
+A: 2 sdm air asam jawa
+A: 300 ml santan
+A: 300 gram filet dada ayam
+A: 7 butir bawang merah
+A: 5 siung bawang putih
+A: 5 butir kemiri
+A: 8 buah cabai merah
+A: 15 buah cabai rawit merah
+A: 1/2 sdt merica bubuk
+A: 2 ruas kunyit
+A: 1 sdt terasi
+A: 1 sdm gula pasir
+A: 1/2 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, serai, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, tempe, masak sampai berubah warna dan matang. @4
+L: Tuang santan, masak sambil diaduk sampai sedikit menyusut. @3
+L: Bumbui tumisan dengan merica, garam, aduk sampai matang. @3
+L: Ambil selembar daun pisang, beri nasi dan isian, lalu gulung dan semat ujungnya dengan lidi.
+L: Bakar di atas panggangan atau teflon sampai daun kecokelatan dan harum. @10
+L: Sajikan hangat dengan sambal dan lalapan.
+T: Bungkus nasi bakar sejak pagi dan simpan di wadah tertutup, lalu bakar saat ada pesanan supaya selalu disajikan hangat.
+
+# Nasi Bakar Kambing | makanan-berat | 🍳 | 2 porsi | 25
+A: 500 gram nasi
+A: Daun pisang secukupnya, untuk membungkus
+A: 3 sdm minyak, untuk menumis
+A: 5 lembar daun jeruk, buang tulang daunnya
+A: 2 batang serai, memarkan
+A: 2 lembar daun salam
+A: 2 ruas lengkuas, memarkan
+A: 200 gram daging kambing, potong-potong
+A: 500 ml santan
+A: 2 sdm air asam jawa
+A: 2 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt ketumbar
+A: 15 buah cabai rawit merah
+A: 1/2 sdt merica
+A: 1/4 sdt terasi
+A: 1/4 sdt jintan
+A: 5 butir kemiri
+A: 8 butir bawang merah
+A: 1 sdt gula
+A: 3 siung bawang putih
+A: Garam secukupnya
+A: 8 buah cabai merah
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, serai, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, daging, masak sampai berubah warna dan matang. @4
+L: Tuang santan, masak sambil diaduk sampai sedikit menyusut. @3
+L: Bumbui tumisan dengan kecap manis, merica, kaldu bubuk, garam, aduk sampai matang. @3
+L: Ambil selembar daun pisang, beri nasi dan isian, lalu gulung dan semat ujungnya dengan lidi.
+L: Bakar di atas panggangan atau teflon sampai daun kecokelatan dan harum. @10
+L: Sajikan hangat dengan sambal dan lalapan.
+T: Bungkus nasi bakar sejak pagi dan simpan di wadah tertutup, lalu bakar saat ada pesanan supaya selalu disajikan hangat.
+
+# Nasi Goreng Kampung | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1 batang daun bawang, potong kasar
+A: 1 buah cabai merah besar, buang bijinya, iris halus
+A: 300 gram nasi putih
+A: 50 gram teri medan goreng
+A: 3 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt terasi
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 7 buah cabai merah
+A: 1/2 sdt merica
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Betawi | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1 batang daun bawang, potong kasar
+A: 200 gram daging kambing, potong-potong
+A: 5 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa daging
+A: 500 gram nasi putih
+A: 1/2 sdt merica
+A: 1/4 sdt ketumbar
+A: 1/4 sdt jintan
+A: 1/4 sdt jintan (klabet)
+A: 8 butir bawang merah
+A: 5 siung bawang putih
+A: 5 buah cabai merah
+A: 1/4 sdt terasi
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan daging, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Beras Merah | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm margarin, untuk menumis
+A: 5 siung bawang putih, cincang halus ayam dan udang
+A: 7 butir bawang merah, cincang halus
+A: 150 gram filet dada ayam, potong-potong orak-arik
+A: 100 gram udang kupas cabai merah
+A: 2 butir telur, kocok sebentar
+A: 3 buah cabai hijau, buang biji, potong
+A: 500 gram nasi merah
+A: 3 sdm kecap manis goreng dan kerupuk
+A: 1 sdm kecap asin
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Pataya | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 50 gram bawang bombai, cincang
+A: 5 siung bawang putih, cincang
+A: 3 buah cabai merah besar, buang bijinya
+A: 200 gram filet dada ayam, potong-potong
+A: 100 gram taoge
+A: 100 gram sawi, potong-potong
+A: 500 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt saus tiram
+A: 1/4 sdt merica bubuk
+A: 1/4 sdt minyak wijen
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai, cabai sampai harum. @3
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan sawi, taoge, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan saus tiram, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Tom Yam | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 100 gram udang kupas
+A: 100 gram cumi-cumi, potong-potong
+A: 100 gram filet dada ayam, potong-potong
+A: 100 gram wortel, potong seperti batang korek api
+A: 100 gram Kol, iris halus
+A: 1 butir telur, kocok sebentar
+A: 400 gram nasi putih
+A: 1 sdm daun ketumbar cincang
+A: 1 sdm kecap ikan
+A: 1/4 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 10 buah cabai merah kering
+A: 1 batang serai, iris halus
+A: 5 siung bawang putih
+A: 7 butir bawang merah
+A: 1 sdm udang kering
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, serai, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, cumi, masak sampai berubah warna dan matang. @4
+L: Masukkan wortel, kol, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap ikan, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Kerabu | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 3 lembar daun jeruk, iris halus
+A: 1 batang serai, iris halus
+A: 5 buah cabai merah, iris halus warna
+A: 50 gram udang kupas kecap manis, dan garam
+A: 100 gram cumi-cumi, potong-potong matang
+A: 300 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam goreng, acar mentimun, dan kerupuk
+A: 1 sdm kecap manis
+A: Garam secukupnya
+L: Panaskan minyak di wajan, lalu tumis bawang putih, serai, cabai sampai harum. @3
+L: Tambahkan udang, ayam, cumi, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Paprika Ayam | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 50 gram bawang bombai cincang
+A: 3 siung bawang putih, cincang
+A: 1 butir telur, kocok sebentar
+A: 400 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm kecap manis
+A: 1 sdm kecap ikan
+A: 1/2 sdt merica bubuk
+A: 50 gram cabai Kering cincang
+A: Garam secukupnya
+A: 2 sdm margarin, untuk menumis
+A: 100 gram bawang bombai cincang
+A: 5 butir bawang merah, cincang
+A: 3 siung bawang putih, cincang
+A: 100 gram filet dada ayam, potong-potong
+A: 100 gram cumi-cumi, potong-potong
+A: 1/2 buah paprika merah, potong dadu sedang
+A: 2 lembar daun jeruk, buang tulang daunnya
+A: 2 sdm cabai merah halus
+A: 2 sdm kecap manis
+A: 2 sim saus tiram
+A: 3 sdm saus tomat
+A: 1/4 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt gula pasir
+A: Garam secukupnya
+A: 3 utas kacang panjang, potong-potong
+A: 50 gram lobak, potong-potong
+A: 50 gram brokoli, rebus perkuntum, rebus sebentar
+A: 1 sdm tepung maizena, larutkan dengan sedikit air
+L: Panaskan margarin di wajan, lalu tumis bawang merah, bawang putih, bawang bombai, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, cumi, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan kol, brokoli, paprika, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap ikan, saus tiram, saus tomat, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Bilis Telur | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 7 siung bawang putih, cincang
+A: 2 butir telur, kocok sebentar
+A: 350 gram nasi putih
+A: 100 gram sayuran campur (wortel, buncis, jagung)
+A: 100 gram ikan bilis goreng
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm saus tiram
+A: 2 sdm kecap manis
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tiram, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng China | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm margarin, untuk menumis
+A: 8 butir bawang merah, cincang
+A: 5 siung bawang putih, cincang
+A: 2 butir telur, kocok sebentar
+A: 1 batang daun bawang, potong kasar
+A: 1 sdm saus sambal
+A: 350 gram nasi putih
+A: 100 gram udang kupas
+A: 1/2 sdt merica bubuk
+A: 1 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt minyak wijen
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang merah, bawang putih sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus sambal, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Leunca | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 2 butir telur
+A: 2 batang daun bawang, potong kasar
+A: 100 gram oncom (tempe fermentasi), potong-potong
+A: 2 buah cabai merah besar, buang bijinya
+A: 400 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt merica bubuk
+A: 2 sdm kecap manis
+A: 150 gram leunca (terong kecil)
+A: 7 buah cabai merah keriting
+A: 5 buah cabai rawit merah
+A: 7 butir bawang merah
+A: 3 siung bawang putih
+A: 2 ruas kencur
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Otak-otak | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin
+A: 1 buah bawang bombai, cincang
+A: 5 siung bawang putih, cincang
+A: 1 butir telur, kocok sebentar
+A: 2 buah cabai merah besar, buang bijinya, iris halus
+A: 150 gram otak-otak ikan tenggiri, potong-potong
+A: 100 gram sosis, potong-potong
+A: 400 gram nasi putih
+A: 1 sdm saus tiram
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdm kecap manis
+A: 2 sim saus sambal
+A: 1 sdm saus tomat
+A: 1 sdm air jahe
+A: 1/2 sdt saus inggris
+A: 1/2 sdt minyak wijen
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bawang bombai, jahe, cabai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, sosis, otak-otak, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tiram, saus tomat, saus sambal, saus inggris, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Klasik | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 1 sdm margarin, untuk menumis
+A: 2 batang daun bawang, iris halus
+A: 300 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 3 sdm kecap manis
+A: 3 butir kemiri
+A: 7 buah cabai merah
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 1 sdt terasi
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan margarin di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Tuna Super Pedas | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 1/2 buah bawang bombai, cincang
+A: 200 gram tuna pedas kalengan
+A: 400 gram nasi putih
+A: 1/4 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm kecap manis
+A: Garam secukupnya
+A: 1 batang daun bawang, iris halus
+A: 10 buah cabai rawit merah, iris halus
+A: 10 buah cabai rawit hijau, iris halus
+A: 1 sdm irisan daun ketumbar
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bawang bombai, cabai sampai harum. @3
+L: Tambahkan ayam, tuna, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Aceh | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 150 gram udang kupas
+A: 2 batang daun bawang, potong kasar
+A: 1 batang seledri, potong kasar
+A: 350 gram nasi putih
+A: 2 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 8 buah cabai merah
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: 1/2 sdt merica
+A: 1 sdt terasi
+A: 3 butir kemiri
+A: 1/4 sdt pala
+A: 1/2 buah tomat
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, seledri, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Ayam Panggang Madu | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 1/2 buah bawang bombai, cincang
+A: 5 siung bawang putih, cincang
+A: 100 gram udang kupas
+A: 150 gram filet ayam char siuw, potong-potong
+A: 1 butir telur, kocok sebentar
+A: 400 gram nasi putih
+A: 2 batang daun bawang, iris halus
+A: 2 sdm kecap manis
+A: 1 sdm saus tiram
+A: 1 sdt merica bubuk
+A: 1 sdt minyak wijen
+A: 2 sdm saus tomat
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bawang bombai sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan tomat, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tiram, saus tomat, merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Bakar Kambing | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 200 gram daging kambing giling
+A: 1 batang daun bawang, iris halus
+A: 500 gram nasi putih
+A: 5 sdm kecap manis
+A: 1 sdm kecap asin
+A: 1/2 sdt kaldu bubuk instan rasa daging
+A: 1 sdt ketumbar
+A: 1/4 sdt jintan
+A: 5 butir kemiri
+A: 7 butir bawang merah
+A: 4 siung bawang putih
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih sampai harum. @3
+L: Tambahkan daging, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Filipina | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm margarin, untuk menumis
+A: 1 buah bawang bombai, cincang
+A: 8 siung bawang putih, cincang
+A: 150 gram filet dada ayam, potong-potong
+A: 100 gram daging asap, potong-potong
+A: 450 gram nasi putih
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt minyak wijen
+A: Garam secukupnya
+A: 100 gram keju cheddar, potong dadu kecil
+L: Panaskan margarin di wajan, lalu tumis bawang putih, bawang bombai sampai harum. @3
+L: Tambahkan ayam, daging, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan merica, kaldu bubuk, minyak wijen, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan keju, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Masak dengan api besar dan aduk terus supaya nasi beraroma smoky khas nasi goreng gerobak.
+
+# Nasi Goreng Vietnam | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 100 gram bawang bombai, cincang
+A: 5 siung bawang putih, cincang
+A: 50 gram filet ikan kakap, potong-potong
+A: 50 gram udang kupas
+A: 50 gram cumi-cumi, potong-potong
+A: 50 gram daging kepiting
+A: 1 sdm udang kering, rendam, haluskan
+A: 500 gram nasi putih
+A: 1 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt saus tiram
+A: 1 sdm kecap asin
+A: Garam secukupnya
+A: 100 gram nanas, cincang
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai sampai harum. @3
+L: Tambahkan udang, ayam, daging, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap asin, saus tiram, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan nanas, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Untuk jualan, siapkan bumbu tumisan dalam jumlah banyak di awal agar tiap porsi bisa dimasak kurang dari 5 menit.
+
+# Nasi Goreng Telur Asin | makanan-berat | 🍳 | 3 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 8 siung bawang putih, cincang
+A: 2 sdm udang Kering, haluskan
+A: 6 butir telur asin rebus, ambil kuningnya, iris
+A: 600 gram nasi putih
+A: 2 sdm kecap ikan
+A: 1 sdm saus tiram
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt merica bubuk
+A: Garam secukupnya
+A: 1 sdm irisan kucai
+L: Panaskan minyak di wajan, lalu tumis bawang putih sampai harum. @3
+L: Tambahkan udang, ayam, ikan, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap ikan, saus tiram, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Bakar Isi Ayam | makanan-berat | 🍳 | 2 porsi | 25
+A: 500 gram nasi putih
+A: 50 gram teri medan goreng
+A: 100 ml santan
+A: 3 sdm margarin, untuk menumis
+A: 300 gram filet dada ayam, potong-potong
+A: 3 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Daun pisang secukupnya, untuk membungkus
+A: 1/4 sdt merica
+A: 1/4 sdt ketumbar
+A: 1/4 sdt jintan
+A: 5 butir kemiri
+A: 7 butir bawang merah
+A: 3 siung bawang putih
+A: 1 ruas jahe
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan margarin di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, jahe sampai harum. @3
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Tuang santan, masak sambil diaduk sampai sedikit menyusut. @3
+L: Bumbui tumisan dengan kecap manis, merica, kaldu bubuk, garam, aduk sampai matang. @3
+L: Ambil selembar daun pisang, beri nasi dan isian, lalu gulung dan semat ujungnya dengan lidi.
+L: Bakar di atas panggangan atau teflon sampai daun kecokelatan dan harum. @10
+L: Sajikan hangat dengan sambal dan lalapan.
+T: Bungkus nasi bakar sejak pagi dan simpan di wadah tertutup, lalu bakar saat ada pesanan supaya selalu disajikan hangat.
+
+# Nasi Bakar Daging Sapi | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1 buah bawang bombai, cincang
+A: 5 siung bawang putih, cincang
+A: 1 ruas jahe, cincang
+A: 200 gram daging sapi, potong-potong
+A: 10 buah cabai rawit, belah dua
+A: 1/2 buah paprika, potong dadu kecil
+A: 1 sdm daun ketumbar cincang
+A: 500 gram nasi putih
+A: 1 sdt merica bubuk
+A: 1 sdm saus tiram
+A: 1 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+A: 4 lembar daun pisang
+L: Panaskan minyak di wajan, lalu tumis bawang putih, bawang bombai, jahe, cabai sampai harum. @3
+L: Tambahkan ayam, daging, masak sampai berubah warna dan matang. @4
+L: Masukkan paprika, aduk sampai sayuran setengah layu. @2
+L: Bumbui tumisan dengan kecap manis, saus tiram, merica, kaldu bubuk, garam, aduk sampai matang. @3
+L: Ambil selembar daun pisang, beri nasi dan isian, lalu gulung dan semat ujungnya dengan lidi.
+L: Bakar di atas panggangan atau teflon sampai daun kecokelatan dan harum. @10
+L: Sajikan hangat dengan sambal dan lalapan.
+T: Bungkus nasi bakar sejak pagi dan simpan di wadah tertutup, lalu bakar saat ada pesanan supaya selalu disajikan hangat.
+
+# Nasi Tutug Oncom | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 150 gram oncom (tempe fermentasi), bakar, haluskan
+A: 350 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt merica bubuk
+A: 1 batang daun bawang, iris halus
+A: 1ikat daun kemangi, petik daunnya
+A: 10 cm kencur
+A: 7 butir bawang merah
+A: 3 siung bawang putih
+A: 5 buah cabai merah
+A: Garam secukupnya
+A: 4 lembar daun pisang
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, cabai sampai harum. @3
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Bumbui tumisan dengan merica, kaldu bubuk, garam, aduk sampai matang. @3
+L: Ambil selembar daun pisang, beri nasi dan isian, lalu gulung dan semat ujungnya dengan lidi.
+L: Bakar di atas panggangan atau teflon sampai daun kecokelatan dan harum. @10
+L: Sajikan hangat dengan sambal dan lalapan.
+T: Bungkus nasi bakar sejak pagi dan simpan di wadah tertutup, lalu bakar saat ada pesanan supaya selalu disajikan hangat.
+
+# Nasi Bakar Udang | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 1 ruas lengkuas, cincang
+A: 5 lembar daun jeruk, iris halus
+A: 1 batang serai, iris halus
+A: 2 lembar daun salam
+A: 100 gram udang kupas
+A: 300 gram nasi putih
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt merica bubuk
+A: Garam secukupnya
+A: 2 ikat daun kemangi, petik daunnya
+A: Daun pisang secukupnya, untuk
+A: 5 buah cabai merah
+A: 3 buah cabai rawit « 1ruas kemiri
+A: 3 butir kemiri
+A: 1/2 sdt terasi
+A: 5 butir bawang merah
+A: 3 siung bawang putih
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, serai, terasi, cabai sampai harum. @3
+L: Tambahkan udang, ayam, masak sampai berubah warna dan matang. @4
+L: Bumbui tumisan dengan merica, kaldu bubuk, garam, aduk sampai matang. @3
+L: Ambil selembar daun pisang, beri nasi dan isian, lalu gulung dan semat ujungnya dengan lidi.
+L: Bakar di atas panggangan atau teflon sampai daun kecokelatan dan harum. @10
+L: Sajikan hangat dengan sambal dan lalapan.
+T: Bungkus nasi bakar sejak pagi dan simpan di wadah tertutup, lalu bakar saat ada pesanan supaya selalu disajikan hangat.
+
+# Nasi Goreng Tahu | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 1 sdm margarin, untuk menumis
+A: 5 siung bawang putih, cincang
+A: 2 butir telur, kocok sebentar
+A: 400 gram nasi putih
+A: 1/2 sdt merica bubuk
+A: 1 sdm kecap asin
+A: 2 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Garam secukupnya
+A: 2 buah tahu takwa, potong-potong, goreng
+A: 2 batang daun bawang, iris halus
+L: Panaskan margarin di wajan, lalu tumis bawang putih sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, tahu, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kecap asin, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Cicipi sebelum diangkat dan sesuaikan garam serta kaldu, karena rasa kecap dan saus tiap merek berbeda.
+
+# Nasi Goreng Mawut | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm margarin, untuk menumis
+A: 7 siung bawang putih, cincang
+A: 5 butir bawang merah, cincang
+A: 2 butir telur, kocok sebentar
+A: 300 gram nasi putih
+A: 150 gram filet dada ayam rebus, suwir-suwir
+A: 2 lembar Kol, iris halus
+A: 2 batang daun bawang, potong kasar
+A: 1 buah wortel, potong memanjang seperti
+A: 200 gram ml telur, rebus, tiriskan
+A: 5 sdm kecap manis
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt saus tiram
+A: Garam secukupnya
+L: Panaskan margarin di wajan, lalu tumis bawang merah, bawang putih sampai harum. @3
+L: Masukkan telur, aduk cepat sampai jadi orak-arik.
+L: Tambahkan ayam, masak sampai berubah warna dan matang. @4
+L: Masukkan wortel, kol, aduk sampai sayuran setengah layu. @2
+L: Masukkan nasi, lalu bumbui dengan kecap manis, saus tiram, merica, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Terakhir masukkan daun bawang, aduk sebentar, lalu angkat.
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Jangan masak lebih dari 2 porsi sekaligus di wajan rumahan supaya panasnya tetap merata.
+
+# Nasi Goreng Teri | makanan-berat | 🍳 | 2 porsi | 25
+A: 2 sdm minyak, untuk menumis
+A: 300 gram nasi putih
+A: 5 sdm kecap manis
+A: 1/4 sdt kaldu bubuk instan rasa ayam
+A: 50 gram teri medan goreng
+A: 7 butir bawang merah
+A: 5 siung bawang putih
+A: 3 butir kemiri
+A: 1 sdt terasi
+A: 8 buah cabai merah
+A: Garam secukupnya
+L: Haluskan bahan bumbu halus dengan blender atau ulekan.
+L: Panaskan minyak di wajan, lalu tumis bumbu halus, bawang merah, bawang putih, terasi, cabai sampai harum. @3
+L: Tambahkan ayam, teri, masak sampai berubah warna dan matang. @4
+L: Masukkan nasi, lalu bumbui dengan kecap manis, kaldu bubuk, garam. Aduk dengan api besar sampai bumbu rata dan nasi tidak menggumpal. @5
+L: Sajikan hangat dengan bawang goreng, kerupuk, atau acar mentimun.
+T: Pakai nasi yang sudah dingin atau nasi sisa semalam supaya butirannya tidak lembek dan tidak menggumpal.
+
+# Nasi Goreng Jawa | makanan-berat | 🍳 | 2 porsi | 25
+A: 3 sdm minyak, untuk menumis
+A: 400 gram nasi putih
+A: 200 gram daging has, potong-potong
+A: 100 gram udang kupas
+A: 2 batang daun bawang, potong kasar
+A: 5 sdm kecap manis
+A: 1 sdt kaldu bubuk instan rasa daging
+A: 5 buah cabai merah besar, buang bijinya
+A: 1 sdt terasi
+A: 8 butir bawang merah
+A: 5 siung bawang putih
+A: 1 sdt ketumbar
+A: 1/2 sdt merica
+L: Haluskan cabai, terasi, bawang merah, bawang putih, ketumbar, dan merica.
+L: Panaskan minyak, tumis bumbu halus sampai wangi dan matang. @4
+L: Masukkan daging dan udang, masak sampai daging berubah warna dan empuk. @6
+L: Masukkan nasi, kecap manis, dan kaldu bubuk. Aduk dengan api besar sampai warnanya cokelat merata. @5
+L: Tambahkan daun bawang, aduk sebentar, lalu sajikan dengan kerupuk dan acar.
+T: Bumbu halus yang ditumis sampai benar-benar matang membuat nasi goreng Jawa lebih harum dan awet untuk dijual.
+
+# Nasi Goreng Sambal Goreng Hati | makanan-berat | 🍳 | 2 porsi | 30
+A: 3 sdm minyak, untuk menumis
+A: 400 gram nasi putih
+A: 200 gram hati ayam rebus, potong-potong
+A: 1 papan petai, potong-potong
+A: 3 buah cabai merah besar, buang bijinya, iris halus
+A: 1 sdt kaldu bubuk instan
+A: 1/4 sdt merica
+A: 10 buah cabai merah
+A: 5 butir kemiri
+A: 8 butir bawang merah
+A: 5 siung bawang putih
+A: 1 sdm ebi, rendam
+A: 1 buah tomat
+A: 1 ruas jahe
+A: Garam secukupnya
+L: Haluskan cabai merah, kemiri, bawang merah, bawang putih, ebi, tomat, dan jahe.
+L: Panaskan minyak, tumis bumbu halus sampai harum dan berminyak. @5
+L: Masukkan hati ayam, petai, dan irisan cabai, aduk sampai bumbu meresap. @3
+L: Masukkan nasi, kaldu bubuk, merica, dan garam. Aduk dengan api besar sampai rata. @5
+L: Sajikan dengan bawang goreng, acar mentimun, dan kerupuk.
+T: Rebus hati ayam dengan sedikit jahe dan garam lebih dulu supaya tidak amis dan teksturnya tetap lembut.
+
+# Nasi Bakar Bawang Udang | makanan-berat | 🍃 | 4 porsi | 60
+A: 800 ml air
+A: 300 gram beras, cuci bersih
+A: 1 sdm minyak goreng
+A: 1 sdt minyak wijen
+A: 5 siung bawang putih, cincang
+A: 1/2 buah bawang bombai, cincang
+A: 100 gram udang kupas
+A: 3 lembar daun jeruk, buang tulang daunnya
+A: Garam secukupnya
+A: 2 batang daun bawang, iris halus
+A: 4 lembar daun pisang
+L: Masak beras dengan air sampai menjadi nasi pulen. @25
+L: Panaskan minyak dan minyak wijen, tumis bawang putih, bawang bombai, dan daun jeruk sampai harum. @3
+L: Masukkan udang dan garam, masak sampai udang berubah warna, lalu campurkan ke nasi bersama daun bawang. @4
+L: Bagi nasi ke atas daun pisang, gulung, dan semat dengan lidi.
+L: Bakar di atas teflon atau panggangan sampai daun kecokelatan dan harum. @10
+T: Pakai daun pisang yang sudah dilayukan di atas api supaya tidak sobek saat digulung.
+
+# Nasi Goreng Jagung Teri | makanan-berat | 🌽 | 3 porsi | 50
+A: 500 ml air
+A: 200 gram beras
+A: 100 gram beras jagung, rendam 3 jam
+A: 3 sdm minyak, untuk menumis
+A: 1 sdm irisan bawang putih
+A: 2 sdm irisan bawang merah
+A: 7 buah cabai rawit merah
+A: 100 gram kol, iris halus
+A: 2 sdm kecap ikan
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt merica bubuk
+A: 1 sdt saus tiram
+A: Garam secukupnya
+A: 100 gram teri medan goreng
+L: Masak beras dan beras jagung dengan air sampai matang, lalu kukus sebentar dan dinginkan. @30
+L: Panaskan minyak, tumis bawang putih, bawang merah, dan cabai rawit sampai harum. @3
+L: Masukkan kol, aduk sampai layu. @2
+L: Masukkan nasi jagung, kecap ikan, saus tiram, kaldu, merica, dan garam. Aduk rata dengan api besar. @5
+L: Tambahkan teri goreng, aduk sebentar, lalu sajikan.
+T: Beras jagung harus direndam cukup lama supaya matangnya bersamaan dengan beras biasa.
+
+# Nasi Bakar Teri Kemangi | makanan-berat | 🍃 | 6 porsi | 75
+A: 500 gram beras, cuci bersih
+A: 800 ml santan
+A: 4 lembar daun salam
+A: 4 batang serai, memarkan
+A: Garam secukupnya
+A: 3 sdm minyak, untuk menumis
+A: 4 siung bawang putih, iris halus
+A: 7 butir bawang merah, iris
+A: 3 buah cabai merah besar, iris halus
+A: 3 buah cabai hijau besar, iris halus
+A: 10 buah cabai rawit
+A: 2 cm lengkuas, memarkan
+A: 10 mata petai, potong-potong
+A: 200 gram teri medan, goreng
+A: 1/2 sdt gula pasir
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: Daun kemangi secukupnya
+A: 6 lembar daun pisang
+L: Masak beras dengan santan, daun salam, serai, dan garam sampai menjadi nasi uduk yang pulen. @30
+L: Panaskan minyak, tumis bawang, cabai, dan lengkuas sampai harum. @4
+L: Masukkan petai, teri, gula, dan kaldu bubuk, aduk rata sampai tumisan matang. @3
+L: Ambil daun pisang, beri nasi, isi tumisan teri dan kemangi, lalu gulung dan semat dengan lidi.
+L: Bakar di atas panggangan sampai daun pisang kecokelatan dan harum. @10
+T: Nasi bakar bisa disiapkan pagi hari dan dibakar saat ada pesanan supaya selalu disajikan hangat.
+
