@@ -3,7 +3,8 @@ import Link from "next/link";
 import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
-import { LockKeyhole, CheckCircle2, CloudOff, RotateCw, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
 
 const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
@@ -153,5 +154,35 @@ export function NumInput({
       value={Number.isFinite(value) && value !== 0 ? value : value === 0 ? "" : ""}
       onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))}
     />
+  );
+}
+
+/** Lembar bawah (bottom sheet) untuk filter & pilihan tambahan. Memakai <dialog> bawaan: fokus terkunci & tombol Esc menutup. */
+export function LembarBawah({ buka, tutup, judul, children, kaki }: { buka: boolean; tutup: () => void; judul: string; children: React.ReactNode; kaki?: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (buka && !d.open) d.showModal();
+    if (!buka && d.open) d.close();
+  }, [buka]);
+  return (
+    <dialog
+      ref={ref}
+      onClose={tutup}
+      onClick={(e) => e.target === e.currentTarget && tutup()}
+      aria-label={judul}
+      className="lembar m-0 mt-auto w-full max-w-none bg-transparent p-0 backdrop:bg-brand-900/45 backdrop:backdrop-blur-[2px]"
+    >
+      <div className="mx-auto max-h-[85dvh] max-w-xl overflow-y-auto rounded-t-[28px] bg-krem px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] text-tinta">
+        <span aria-hidden className="mx-auto mb-2 block h-1.5 w-10 rounded-full bg-tinta/15" />
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-extrabold">{judul}</h2>
+          <button type="button" onClick={tutup} aria-label="Tutup" className="-mr-2 grid size-11 place-items-center rounded-full active:bg-kertas"><X size={20} /></button>
+        </div>
+        {children}
+        {kaki && <div className="sticky bottom-0 -mx-4 mt-4 bg-krem px-4 pt-2">{kaki}</div>}
+      </div>
+    </dialog>
   );
 }

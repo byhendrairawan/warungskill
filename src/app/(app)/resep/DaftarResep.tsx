@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { KartuResep } from "@/components/ui";
+import { KartuResep, LembarBawah } from "@/components/ui";
 import { KATEGORI, KATEGORI_LAMA, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep } from "@/lib/hitung";
 import { fotoResep } from "@/data/foto-resep";
@@ -29,6 +29,7 @@ export default function DaftarResep({ resep: RESEP, ebook = {} }: { resep: Resep
   const [f, setF] = useState<Set<string>>(new Set());
   const [asal, setAsal] = useState("semua");
   const [buku, setBuku] = useState<string | null>(null);
+  const [lembar, setLembar] = useState(false);
 
   // Dari Beranda: /resep?kategori=minuman langsung membuka kategorinya (nama lama tetap dikenali)
   useEffect(() => {
@@ -103,6 +104,7 @@ export default function DaftarResep({ resep: RESEP, ebook = {} }: { resep: Resep
   );
   const PER_KELOMPOK = 4;
 
+  const jumlahFilter = f.size + (asal !== "semua" ? 1 : 0);
   const adaFilter = q !== "" || kat !== "semua" || f.size > 0 || asal !== "semua" || !!buku;
   const lepasBuku = () => {
     setBuku(null);
@@ -114,41 +116,75 @@ export default function DaftarResep({ resep: RESEP, ebook = {} }: { resep: Resep
     <main>
       <Header judul="Resep siap jual" />
       <div className="sticky top-[max(56px,calc(env(safe-area-inset-top)+52px))] z-20 -mx-4 bg-krem/90 px-4 pb-2 backdrop-blur-md">
-        <label className="relative block">
-          <span className="sr-only">Cari resep</span>
-          <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tinta/55" />
-          <input type="search" enterKeyHint="search" className="input rounded-full border-0 pl-10 pr-10 shadow-lembut" placeholder="Cari resep, mis. cireng" value={q} onChange={(e) => setQ(e.target.value)} />
-          {q && (
-            <button type="button" aria-label="Hapus pencarian" onClick={() => setQ("")} className="absolute right-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-lg text-tinta/55 hover:bg-black/5">
-              <X size={18} />
-            </button>
-          )}
-        </label>
+        <div className="flex gap-2">
+          <label className="relative block flex-1">
+            <span className="sr-only">Cari resep</span>
+            <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-tinta/55" />
+            <input type="search" enterKeyHint="search" className="input rounded-full border-0 pl-10 pr-10 shadow-lembut" placeholder="Cari resep, mis. cireng" value={q} onChange={(e) => setQ(e.target.value)} />
+            {q && (
+              <button type="button" aria-label="Hapus pencarian" onClick={() => setQ("")} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-tinta/55 hover:bg-black/5">
+                <X size={18} />
+              </button>
+            )}
+          </label>
+          <button
+            type="button"
+            onClick={() => setLembar(true)}
+            aria-label={`Filter resep${jumlahFilter ? `, ${jumlahFilter} aktif` : ""}`}
+            className={`relative grid size-12 shrink-0 place-items-center rounded-full shadow-lembut transition active:scale-95 ${jumlahFilter ? "bg-brand-900 text-white" : "bg-white text-tinta"}`}
+          >
+            <SlidersHorizontal size={20} />
+            {jumlahFilter > 0 && <span className="absolute -top-0.5 -right-0.5 grid size-5 place-items-center rounded-full bg-brand-600 text-[11px] font-extrabold text-white ring-2 ring-krem">{jumlahFilter}</span>}
+          </button>
+        </div>
         <div ref={barisKat} className="gulir-x relative -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
-          <button aria-pressed={kat === "semua"} className={`chip ${kat === "semua" ? "chip-aktif" : ""}`} onClick={() => pilihKat("semua")}>Semua ({RESEP.length})</button>
+          <button aria-pressed={kat === "semua"} className={`chip ${kat === "semua" ? "chip-aktif" : ""}`} onClick={() => pilihKat("semua")}>Semua <span className="font-medium">{RESEP.length}</span></button>
           {(Object.keys(KATEGORI) as Kategori[]).map((k) => (
             <button key={k} aria-pressed={kat === k} className={`chip ${kat === k ? "chip-aktif" : ""}`} onClick={() => pilihKat(k)}>
-              {KATEGORI[k].pendek} ({RESEP.filter((r) => r.kategori === k).length})
-            </button>
-          ))}
-        </div>
-        <div className="gulir-x -mx-4 mt-1.5 flex items-center gap-2 overflow-x-auto px-4 pb-1">
-          <Globe size={16} className="shrink-0 text-tinta/55" aria-hidden />
-          {["semua", ...NEGARA].map((n) => (
-            <button key={n} aria-pressed={asal === n} className={`chip text-xs ${asal === n ? "chip-aktif" : ""}`} onClick={() => setAsal(n)}>
-              {n === "semua" ? "Semua negara" : n}
-            </button>
-          ))}
-        </div>
-        <div className="gulir-x -mx-4 mt-1.5 flex items-center gap-2 overflow-x-auto px-4 pb-1">
-          <SlidersHorizontal size={16} className="shrink-0 text-tinta/55" aria-hidden />
-          {FILTER.map(({ k, t }) => (
-            <button key={k} aria-pressed={f.has(k)} className={`chip text-xs ${f.has(k) ? "bg-brand-100 text-brand-700" : ""}`} onClick={() => toggle(k)}>
-              {f.has(k) && <Check size={14} strokeWidth={3} />}{t}
+              {KATEGORI[k].pendek} <span className="font-medium">{RESEP.filter((r) => r.kategori === k).length}</span>
             </button>
           ))}
         </div>
       </div>
+      {jumlahFilter > 0 && (
+        <div className="gulir-x -mx-4 mt-1 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Filter aktif">
+          {asal !== "semua" && (
+            <button onClick={() => setAsal("semua")} className="chip bg-brand-100 text-xs text-brand-700" aria-label={`Hapus filter ${asal}`}><Globe size={14} />{asal}<X size={14} /></button>
+          )}
+          {FILTER.filter(({ k }) => f.has(k)).map(({ k, t }) => (
+            <button key={k} onClick={() => toggle(k)} className="chip bg-brand-100 text-xs text-brand-700" aria-label={`Hapus filter ${t}`}>{t}<X size={14} /></button>
+          ))}
+        </div>
+      )}
+      <LembarBawah
+        buka={lembar}
+        tutup={() => setLembar(false)}
+        judul="Filter resep"
+        kaki={
+          <div className="flex gap-2">
+            <button type="button" onClick={() => { setF(new Set()); setAsal("semua"); }} className="tombol-2 flex-1" disabled={!jumlahFilter}>Hapus</button>
+            <button type="button" onClick={() => setLembar(false)} className="tombol flex-[2]">Tampilkan {hasil.length} resep</button>
+          </div>
+        }
+      >
+        <h3 className="mt-3 text-sm font-bold text-tinta/80">Cocok untuk usahamu</h3>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          {FILTER.map(({ k, t }) => (
+            <button key={k} type="button" aria-pressed={f.has(k)} onClick={() => toggle(k)} className={`flex min-h-12 items-center gap-2 rounded-2xl px-3 text-left text-sm font-bold transition active:scale-[.98] ${f.has(k) ? "bg-brand-600 text-white" : "bg-white shadow-lembut"}`}>
+              <span className={`grid size-5 shrink-0 place-items-center rounded-md ${f.has(k) ? "bg-white text-brand-600" : "ring-[1.5px] ring-tinta/25"}`}>{f.has(k) && <Check size={14} strokeWidth={3} />}</span>
+              {t}
+            </button>
+          ))}
+        </div>
+        <h3 className="mt-5 flex items-center gap-1.5 text-sm font-bold text-tinta/80"><Globe size={16} aria-hidden />Asal menu</h3>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {["semua", ...NEGARA].map((n) => (
+            <button key={n} type="button" aria-pressed={asal === n} className={`chip ${asal === n ? "chip-aktif" : ""}`} onClick={() => setAsal(n)}>
+              {n === "semua" ? "Semua negara" : n}
+            </button>
+          ))}
+        </div>
+      </LembarBawah>
       {buku && (
         <div className="mt-2 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm ring-1 ring-brand-100">
           <BookOpen size={16} className="shrink-0 text-brand-700" aria-hidden />
