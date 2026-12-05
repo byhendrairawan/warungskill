@@ -3,7 +3,8 @@ import Link from "next/link";
 import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { bacaAngka } from "@/lib/satuan";
 import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
 
@@ -131,28 +132,47 @@ export function FotoMenu({ m, besar }: { m: { nama: string; foto_url: string | n
   );
 }
 
+/**
+ * Kolom angka yang menerima koma desimal gaya Indonesia ("0,5", "1.500").
+ * <input type="number"> di Chrome Android menolak koma pada sebagian keyboard dan diam-diam mengosongkan nilai,
+ * jadi dipakai type="text" + inputMode="decimal" dengan teks lokal selama mengetik.
+ */
 export function NumInput({
   value,
   onChange,
   className = "input",
   placeholder,
-  min = 0,
+  label,
+  desimal = true,
 }: {
   value: number;
   onChange: (n: number) => void;
   className?: string;
   placeholder?: string;
-  min?: number;
+  label: string;
+  desimal?: boolean;
 }) {
+  const tampil = (n: number) => (Number.isFinite(n) && n !== 0 ? String(n).replace(".", ",") : "");
+  const [teks, setTeks] = useState(() => tampil(value));
+  // Nilai berubah dari luar (mis. pilih bahan katalog): ikuti, kecuali sedang mengetik angka yang sama
+  useEffect(() => {
+    setTeks((t) => (bacaAngka(t) === value || (t === "" && !value) ? t : tampil(value)));
+  }, [value]);
   return (
     <input
-      type="number"
-      inputMode="decimal"
-      min={min}
+      type="text"
+      inputMode={desimal ? "decimal" : "numeric"}
+      autoComplete="off"
+      aria-label={label}
       className={className}
       placeholder={placeholder}
-      value={Number.isFinite(value) && value !== 0 ? value : value === 0 ? "" : ""}
-      onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))}
+      value={teks}
+      onChange={(e) => {
+        const t = e.target.value.replace(desimal ? /[^\d.,]/g : /[^\d.]/g, "");
+        setTeks(t);
+        const n = bacaAngka(t);
+        if (Number.isFinite(n)) onChange(Math.max(0, n));
+      }}
     />
   );
 }

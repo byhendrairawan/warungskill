@@ -1,5 +1,6 @@
 // Stok bahan: peringatan hampir habis dan pengurangan stok setelah masak.
 import type { ItemHpp } from "@/lib/hpp";
+import { beratKotor, konversi } from "@/lib/satuan";
 
 export type Stok = { id: string; nama: string; satuan: string; jumlah: number; batas: number; updated_at?: string };
 
@@ -21,7 +22,9 @@ const kunci = (s: string) => s.trim().toLowerCase();
 
 /**
  * Hitung stok setelah masak `kali` kali memakai bahan dari hitungan HPP.
- * Hanya bahan dengan nama & satuan yang sama yang dikurangi; sisanya dilaporkan supaya pengguna tahu.
+ * Bahan dicocokkan lewat nama; satuan sejenis dikonversi (stok dalam kg, resep dalam gram).
+ * Yang dipotong adalah berat kotor (termasuk susut), karena itulah yang keluar dari stok.
+ * Satuan yang tidak bisa dikonversi (gram vs ml) dilaporkan supaya pengguna tahu.
  */
 export function kurangiSetelahMasak(stok: Stok[], items: ItemHpp[], kali: number) {
   const perubahan: { id: string; nama: string; dari: number; jadi: number; satuan: string }[] = [];
@@ -30,12 +33,13 @@ export function kurangiSetelahMasak(stok: Stok[], items: ItemHpp[], kali: number
   for (const i of items) {
     if (i.jenis === "lain" || !i.nama.trim() || !(i.pakai > 0)) continue;
     const s = peta.get(kunci(i.nama));
-    if (!s || kunci(s.satuan) !== kunci(i.satuan)) {
+    const keluar = s ? konversi(beratKotor(i.pakai, i.susut) * kali, i.satuan, s.satuan) : null;
+    if (!s || keluar === null) {
       tidakCocok.push(i.nama.trim());
       continue;
     }
     const dari = perubahan.find((p) => p.id === s.id)?.jadi ?? s.jumlah;
-    const jadi = Math.max(0, Math.round((dari - i.pakai * kali) * 100) / 100);
+    const jadi = Math.max(0, Math.round((dari - keluar) * 1000) / 1000);
     const ada = perubahan.find((p) => p.id === s.id);
     if (ada) ada.jadi = jadi;
     else perubahan.push({ id: s.id, nama: s.nama, dari, jadi, satuan: s.satuan });
