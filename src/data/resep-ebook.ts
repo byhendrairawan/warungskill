@@ -7,5 +7,6 @@ import { RESEP_PEMPEK } from "./resep-ebook-pempek";
 import { RESEP_KUE_CAKE } from "./resep-ebook-kue-cake";
 import { RESEP_DIMSUM } from "./resep-ebook-dimsum";
 import { RESEP_AYAM_GEPREK } from "./resep-ebook-ayam-geprek";
+import { RESEP_MARTABAK } from "./resep-ebook-martabak";
 
-export const RESEP_EBOOK = [...RESEP_PUDING, ...RESEP_AYAM_POPULER, ...RESEP_FROZEN_FOOD, ...RESEP_PEMPEK, ...RESEP_KUE_CAKE, ...RESEP_DIMSUM, ...RESEP_AYAM_GEPREK];
+export const RESEP_EBOOK = [...RESEP_PUDING, ...RESEP_AYAM_POPULER, ...RESEP_FROZEN_FOOD, ...RESEP_PEMPEK, ...RESEP_KUE_CAKE, ...RESEP_DIMSUM, ...RESEP_AYAM_GEPREK, ...RESEP_MARTABAK];
