@@ -1,0 +1,1526 @@
+# Roti Cokelat | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut roti cokelat dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 20 gram cokelat bubuk
+A: 30 gram susu bubuk
+A: 100 gram gula bubuk
+A: 1/4 sdt esens vanili
+A: 100 gram margarin
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, gula bubuk, esens vanili dan susu evaporasi), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 180°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Roti Susu | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut roti susu dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 50 gram susu bubuk
+A: 100 gram gula bubuk
+A: 100 gram margarin
+A: 1/4 sdt esens vanili
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, gula bubuk, esens vanili dan susu evaporasi), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 200°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Roti Nanas | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut roti nanas dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 500 gram nanas parut
+A: 150 gram gula pasir
+A: 1/4 sdt garam
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, nanas parut, susu evaporasi dan air es), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 200°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Roti Vla | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut roti vla dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 50 gram vla instan
+A: 125 ml susu cair
+A: 1 sdm susu kental manis
+A: 1/2 sdt garam
+A: 1 sdt pandan pasta
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, vla instan, pandan pasta dan susu evaporasi), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 200°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Roti Kornet Jagung | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut roti kornet jagung dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 4 kaleng kornet
+A: 1/4 sdt penyedap rasa, jika suka
+A: 1/4 sdt pala bubuk
+A: 1/4 sdt merica bubuk
+A: 1 sdm bawang goreng
+A: 50 gram jagung pipilan dalam kaleng, tiriskan
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, kornet, penyedap rasa dan pala bubuk), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 200°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Pandan Bun | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut pandan bun dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 200 ml santan sedang
+A: 250 gram gula pasir
+A: 1/4 sdt garam
+A: 1/4 sdt esens vanili
+A: 5 kuning telur
+A: 3 putih telur
+A: 1 sdm tepung maizena
+A: 1 sdt pandan pasta
+A: 100 gram gula bubuk
+A: 80 gram susu bubuk
+A: 100 ml air
+A: 100 ml evaporated milk
+A: 200 gram tepung terigu protein rendah
+A: 1/4 sdt esens vanili
+A: 1 sdt pasta pandan
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, esens vanili, pandan pasta dan gula bubuk), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 180°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Cheese Bun | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut cheese bun dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 100 gram vla instan
+A: 200 ml susu cair dingin
+A: 100 gram cheese spread
+A: 100 gram gula bubuk
+A: 80 gram susu bubuk
+A: 100 ml air
+A: 100 ml evaporated milk
+A: 200 gram tepung terigu protein rendah
+A: 1/2 sdt esens vanili
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, vla instan, cheese spread dan gula bubuk), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 180°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Roti Sayur Mayones | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut roti sayur mayones dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 300 gram mix vegetable
+A: 320 gram mayonnaise
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, mix vegetable, mayonnaise dan susu evaporasi), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 180°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Roti Udang Keju Mayo | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut roti udang keju mayo dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 300 gram udang kupas, masak, bekukan
+A: 110 gram keju cheddar parut
+A: 90 gram bawang bombai, potong dadu kecil
+A: 4 gram merica hitam bubuk
+A: 300 gram mayonnaise
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, udang kupas, keju cheddar parut dan bawang bombai), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 200°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Cheese Connection | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut cheese connection dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, susu evaporasi, air es dan tepung terigu protein tinggi), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 180°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Marcopolo Bread | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut marcopolo bread dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 250 gram milky
+A: 250 gram gula bubuk
+A: 3 butir telur
+A: 30 gram susu bubuk
+A: 200 gram tepung terigu protein sedang
+A: 1 sdt coffee mocca
+A: 20 gram bordeaux cocoa powder
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, milky, gula bubuk dan coffee mocca), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 180°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Rock Mountain Bread | roti | 🍞 | 30 pcs | 180
+D: Roti manis lembut rock mountain bread dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 150 gram tepung terigu protein sedang
+A: 125 gram gula pasir
+A: 3 butir kuning telur
+A: 1 butir putih telur
+A: 75 ml susu evaporasi
+A: 140 ml air es
+A: 10 gram ragi instan
+A: 5 gram bread improver
+A: 25 gram susu bubuk
+A: 40 gram mentega
+A: 40 gram margarin
+A: 8 gram garam
+A: 250 gram keju cheddar parut
+A: 100 gram super compound white, cairkan
+A: 250 gram milky
+A: 125 gram gula bubuk
+A: 2 butir telur
+A: 250 gram tepung terigu protein sedang
+A: 250 gram susu bubuk
+L: Uleni bahan adonan roti (terigu, gula, ragi, improver, susu bubuk, telur, cairan) sampai setengah kalis, lalu masukkan mentega, margarin, dan garam. Uleni lagi sampai kalis elastis.
+L: Bulatkan adonan, tutup plastik, dan istirahatkan sekitar 15 menit.
+L: Bagi adonan sesuai ukuran jual, bulatkan, dan diamkan lagi 10 menit.
+L: Pipihkan tiap bulatan, beri isian atau bentuk sesuai resep (gula pasir, ragi instan, bread improver, keju cheddar parut, super compound white dan milky), lalu tata di loyang.
+L: Diamkan sampai mengembang dua kali lipat, kurang lebih 45 sampai 60 menit, lalu oles kuning telur atau susu.
+L: Panggang di suhu 180°C sampai kecokelatan. @15
+T: Pakai air es agar suhu adonan tidak terlalu panas dan roti tetap lembut. Bagi adonan dengan timbangan supaya ukuran seragam.
+
+# Risoles Ragout Sapi | jajanan-gurih | 🥟 | 20 pcs | 75
+D: Camilan gurih risoles ragout sapi dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 150 gram tepung terigu protein sedang
+A: 1/2 sdt garam
+A: 1/4 sdt penyedap rasa, jika suka
+A: 150 gram telur
+A: 125 ml susu cair
+A: 175 ml air
+A: 3 sdm minyak sayur
+A: 1 sdm bawang putih cincang
+A: 2 sdm bawang merah iris
+A: 200 gram daging cincang
+A: 175 gram buncis, potong serasi, rebus
+A: 175 gram wortel, potong serasi, rebus
+A: 40 ml susu kental manis
+A: 8 gram garam
+A: 25 gram gula pasir
+A: 2 gram merica bubuk
+A: 5 gram penyedap rasa, jika suka
+A: 1 gram pala bubuk
+A: 40 gram tepung terigu
+A: 120 ml susu cair
+L: Siapkan isian: tumis bumbu sampai harum, masukkan bahan isian dan masak sampai matang dan kering, dinginkan. @10
+L: Buat kulit dari tepung terigu protein sedang, garam, tepung terigu, telur, susu cair dan air sampai adonan licin dan tidak lengket.
+L: Ambil sedikit kulit, beri isian, lalu bentuk dan rapatkan pinggirnya.
+L: Bila perlu, gulingkan ke putih telur dan tepung panir.
+L: Goreng dalam minyak panas api sedang sampai kuning kecokelatan, tiriskan. @10
+T: Isian harus benar-benar dingin dan kering sebelum dibungkus supaya kulit tidak sobek saat digoreng. Bisa dibekukan untuk dijual sebagai frozen food.
+
+# Pastel Roti Tawar | jajanan-gurih | 🥟 | 20 pcs | 75
+D: Camilan gurih pastel roti tawar dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 2 sdm mentega
+A: 2 sdm minyak, untuk menumis
+A: 1 buah bawang bombai, potong kecil-kecil
+A: 100 gram daging ayam cincang
+A: 100 gram wortel, potong kecil-kecil
+A: 100 gram buncis, potong kecil-kecil
+A: 100 gram jamur kalengan, potong kecil-kecil
+A: 50 gram daging asap, potong kecil-kecil
+A: 100 gram sosis, potong kecil-kecil
+A: 2 sdm irisan seledri
+A: 1/2 sdt merica bubuk
+A: 1/4 sdt garam
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 2 sdm gula pasir
+A: 1 sdt penyedap rasa, jika suka
+A: 2 butir telur, kocok sebentar
+A: 20 lembar roti tawar
+A: tepung roti secukupnya
+L: Tumis bawang dan bahan isian sampai matang, bumbui, lalu dinginkan. @10
+L: Buang kulit roti tawar, lalu pipihkan dengan rolling pin.
+L: Beri isian di atas roti, gulung atau lipat, dan rekatkan ujungnya dengan sedikit telur kocok.
+L: Celupkan ke telur kocok lalu gulingkan ke tepung roti sampai rata.
+L: Goreng dalam minyak panas api sedang sampai kuning keemasan, tiriskan. @8
+T: Isian harus benar-benar dingin dan kering sebelum dibungkus supaya kulit tidak sobek saat digoreng. Bisa dibekukan untuk dijual sebagai frozen food.
+
+# Kroket Roti Columbus | jajanan-gurih | 🥟 | 20 pcs | 75
+D: Camilan gurih kroket roti columbus dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 400 gram roti tawar tanpa kulit
+A: 450 ml susu cair
+A: 1/2 sdt merica bubuk
+A: 1 sdt penyedap rasa, jika suka
+A: 4 butir telur
+A: 1 sdt garam
+A: 2 sdm mentega
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt gula pasir
+A: 50 gram wortel, potong kecil-kecil, rebus
+L: Tumis bawang dan bahan isian sampai matang, bumbui, lalu dinginkan. @10
+L: Buang kulit roti tawar, lalu pipihkan dengan rolling pin.
+L: Beri isian di atas roti, gulung atau lipat, dan rekatkan ujungnya dengan sedikit telur kocok.
+L: Celupkan ke telur kocok lalu gulingkan ke tepung roti sampai rata.
+L: Goreng dalam minyak panas api sedang sampai kuning keemasan, tiriskan. @8
+T: Isian harus benar-benar dingin dan kering sebelum dibungkus supaya kulit tidak sobek saat digoreng. Bisa dibekukan untuk dijual sebagai frozen food.
+
+# Pempek Lenjer Cuko | jajanan-gurih | 🐟 | 20 pcs | 90
+D: Pempek kenyal pempek lenjer cuko dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 500 gram ikan tenggiri filet
+A: 200 ml aires
+A: 25 gram garam
+A: 10 gram penyedap rasa
+A: 250 ml air es
+A: 300 gram sagu tani
+A: 400 gram sagu tani, untuk tambahan
+A: 400 gram gula merah
+A: 100 gram gula pasir
+A: 1 liter air
+A: 1/4 sdm cuka
+A: 100 gram bawang putih
+A: 10 gram cabai rawit merah
+A: 20 gram cabai merah keriting
+A: 20 gram garam lenjer
+L: Campur ikan tenggiri filet, aires, garam, penyedap rasa, air es dan air sampai lembut dan lengket.
+L: Masukkan tepung sagu sedikit demi sedikit, aduk dengan tangan sampai adonan bisa dibentuk (jangan diuleni terlalu lama).
+L: Bentuk adonan sesuai jenis pempek, isi telur bila perlu.
+L: Rebus dalam air mendidih yang diberi sedikit minyak sampai pempek mengapung, angkat dan tiriskan. @15
+L: Untuk cuko, rebus gula merah, gula pasir, air, bawang putih, dan cabai yang dihaluskan sampai mendidih, tambahkan cuka, lalu saring. @20
+L: Goreng pempek sebentar sebelum disajikan dengan cuko.
+T: Pakai ikan yang sangat segar dan air es supaya pempek kenyal dan tidak amis.
+
+# Pempek Lenggang | jajanan-gurih | 🐟 | 20 pcs | 90
+D: Pempek kenyal pempek lenggang dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 500 gram ikan tenggiri filet
+A: 200 ml air es
+A: 25 gram garam
+A: 10 gram penyedap rasa
+A: 250 ml air es
+A: 400 gram sagu tani
+A: 300 gram sagu tani, untuk tambahan
+A: 2 butir telur, kocok sebentar
+A: 1/4 sdt garam
+A: 3 sdt merica bubuk
+A: 1/4 sdt penyedap rasa
+A: 400 gram gula merah
+A: 100 gram gula pasir
+A: 1 liter air
+A: 1/4 sdm cuka
+A: 100 gram bawang putih
+A: 10 gram cabai rawit merah
+A: 20 gram cabai merah keriting
+A: 20 gram garam
+L: Campur ikan tenggiri filet, air es, garam, penyedap rasa dan air sampai lembut dan lengket.
+L: Masukkan tepung sagu sedikit demi sedikit, aduk dengan tangan sampai adonan bisa dibentuk (jangan diuleni terlalu lama).
+L: Bentuk adonan sesuai jenis pempek, isi telur bila perlu.
+L: Rebus dalam air mendidih yang diberi sedikit minyak sampai pempek mengapung, angkat dan tiriskan. @15
+L: Untuk cuko, rebus gula merah, gula pasir, air, bawang putih, dan cabai yang dihaluskan sampai mendidih, tambahkan cuka, lalu saring. @20
+L: Goreng pempek sebentar sebelum disajikan dengan cuko.
+T: Pakai ikan yang sangat segar dan air es supaya pempek kenyal dan tidak amis.
+
+# Pempek Panggang | jajanan-gurih | 🐟 | 20 pcs | 90
+D: Pempek kenyal pempek panggang dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 500 gram ikan tenggiri filet
+A: 100 ml santan kental
+A: 25 gram garam
+A: 10 gram penyedap rasa
+A: 300 ml air es
+A: 300 gram sagu tani
+A: 100 gram sagu tani, untuk tambahan
+A: 400 gram gula merah
+A: 100 gram gula pasir
+A: 1 liter air
+A: 1/4 sdm cuka
+A: 100 gram bawang putih
+A: 10 gram cabai rawit merah
+A: 20 gram cabai merah keriting
+A: 20 gram garam
+L: Campur ikan tenggiri filet, garam, penyedap rasa, air es dan air sampai lembut dan lengket.
+L: Masukkan tepung sagu sedikit demi sedikit, aduk dengan tangan sampai adonan bisa dibentuk (jangan diuleni terlalu lama).
+L: Bentuk adonan sesuai jenis pempek, isi telur bila perlu.
+L: Rebus dalam air mendidih yang diberi sedikit minyak sampai pempek mengapung, angkat dan tiriskan. @15
+L: Untuk cuko, rebus gula merah, gula pasir, air, bawang putih, dan cabai yang dihaluskan sampai mendidih, tambahkan cuka, lalu saring. @20
+L: Goreng pempek sebentar sebelum disajikan dengan cuko.
+T: Pakai ikan yang sangat segar dan air es supaya pempek kenyal dan tidak amis.
+
+# Ayam Goreng Tulang Lunak | makanan-berat | 🍗 | 8 porsi | 45
+D: Lauk rumahan ayam goreng tulang lunak dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 2 ekor ayam
+A: 2 liter air
+A: 2 ruas jari lengkuas, memarkan
+A: 2 batang serai, memarkan
+A: 3 lembar daun salam
+A: 2 lembar daun jeruk purut
+A: 25 gram bawang putih
+A: 35 gram garam
+A: 20 gram gula pasir
+A: 30 gram kemiri
+A: 1/4 sdt merica
+A: 1 sdt ketumbar
+L: Bersihkan dan potong bahan utama (ayam, lengkuas dan serai).
+L: Haluskan atau iris bumbu, lalu tumis dengan sedikit minyak sampai harum.
+L: Masukkan bahan utama, aduk sampai berubah warna, lalu tambahkan air. Masak sampai matang dan bumbu meresap. @20
+L: Koreksi rasa dengan garam, gula, dan kaldu bubuk, lalu angkat dan sajikan.
+T: Bumbui bahan utama lebih dulu atau ungkep supaya rasa meresap sampai dalam.
+
+# Daging Lapis Surabaya | makanan-berat | 🍗 | 8 porsi | 45
+D: Lauk rumahan daging lapis surabaya dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 1 kg daging sapi tenderloin (has dalam)
+A: 20 gram bawang putih, haluskan
+A: 45 gram bawang merah, haluskan
+A: 20 gram kunyit, haluskan
+A: 2 gram cengkih
+A: 6 lembar daun jeruk purut
+A: 3 batang serai, memarkan
+A: 3 lembar daun salam
+A: 30 gram lengkuas, memarkan
+A: 1 batang kayu manis ( +
+A: 100 gram kemiri goreng, haluskan
+A: 80 gram cabai merah, haluskan
+A: 1/2 sdt jintan bubuk
+A: 85 gram saus tomat
+A: 50 gram gula merah
+A: 20 gram asam Jawa
+A: 1 sdt garam
+A: 2 sdt gula pasir
+A: 1/4 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa daging sapi
+A: 1 liter air
+A: 200 ml santan
+L: Bersihkan dan potong bahan utama (daging sapi tenderloin, bawang putih dan bawang merah).
+L: Haluskan atau iris bumbu, lalu tumis dengan sedikit minyak sampai harum.
+L: Masukkan bahan utama, aduk sampai berubah warna, lalu tambahkan air dan santan. Masak sampai matang dan bumbu meresap. @20
+L: Koreksi rasa dengan garam, gula, dan kaldu bubuk, lalu angkat dan sajikan.
+T: Bumbui bahan utama lebih dulu atau ungkep supaya rasa meresap sampai dalam.
+
+# Semur Bola Daging | makanan-berat | 🍗 | 8 porsi | 45
+D: Lauk rumahan semur bola daging dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 1 kg daging sapi giling
+A: 1 sdt garam
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt gula pasir
+A: 1 sdt bumbu penyedap, Jika suka
+A: 1/4 sdt merica bubuk
+A: 1 sdt pala bubuk
+A: 3 butir bawang merah, haluskan
+A: 2 siung bawang putih, haluskan
+A: 1/2 sdt cengkih bubuk
+A: 1 sdt pala bubuk
+A: 1 sdt garam sapi
+A: 1 sdt bumbu penyedap, jika suka
+A: 1/2 sdt merica bubuk
+A: 1 butir telur, kocok
+A: 4 sdm kecap manis
+A: 3 sdm saus tomat
+A: 2 sdt kaldu bubuk instan rasa ayam
+A: 2 buah bawang bombai, iris panjang
+A: 1 buah tomat, iris kasar
+A: 100 gram wortel, potong seperti batang korek api
+A: 100 gram buncis, potong
+A: 200 gram kentang goreng
+L: Bersihkan dan potong bahan utama (daging sapi giling, kaldu bubuk instan rasa ayam dan gula pasir).
+L: Haluskan atau iris bumbu, lalu tumis dengan sedikit minyak sampai harum.
+L: Masukkan bahan utama, aduk sampai berubah warna, lalu tambahkan sedikit air. Masak sampai matang dan bumbu meresap. @20
+L: Koreksi rasa dengan garam, gula, dan kaldu bubuk, lalu angkat dan sajikan.
+T: Bumbui bahan utama lebih dulu atau ungkep supaya rasa meresap sampai dalam.
+
+# Sup Jamur Tiga Warna Solo | makanan-berat | 🍲 | 6 porsi | 60
+D: Hidangan berkuah hangat sup jamur tiga warna solo dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 3 sdm minyak, untuk menumis
+A: 15 gram bawang putih, iris halus
+A: 25 gram bawang merah, iris halus
+A: 50 gram bawang bombai, potong dadu kecil
+A: 2 liter kaldu
+A: 1/2 sdt garam
+A: 2 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm kaldu cair
+A: 1/4 sdt penyedap rasa
+A: 1 sdm gula pasir
+A: 1/4 sdt merica bubuk
+A: 1/2 sdt pala bubuk
+A: 250 gram jamur payung/ shimeji, bersihkan, potong dadu
+A: 250 gram jamur merang, bersihkan, potong 4 bagian, rebus
+A: 250 gram jamur kuping, bersihkan, potong dadu
+A: 2 batang daun bawang, iris halus
+L: Haluskan atau iris bumbu: bawang putih, bawang merah, bawang bombai, merica bubuk dan daun bawang.
+L: Tumis bumbu dengan sedikit minyak sampai harum dan matang.
+L: Masukkan bahan utama (pala bubuk, jamur payung/ shimeji, jamur merang dan jamur kuping), aduk sampai berubah warna.
+L: Tuang minyak dan kaldu cair, masak sampai mendidih dan bahan empuk. @30
+L: Bumbui dengan garam, gula, dan kaldu bubuk sampai rasanya pas, lalu sajikan panas.
+T: Masak kuah dalam jumlah besar lalu bagi per porsi supaya hemat gas dan rasa tiap porsi sama.
+
+# Sup Lidah Sapi Kacang Merah | makanan-berat | 🍲 | 6 porsi | 60
+D: Hidangan berkuah hangat sup lidah sapi kacang merah dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 30 gram margarin, untuk menumis
+A: 4 siung bawang putih, cincang
+A: 80 gram bawang bombai, potong dadu
+A: 3 buah pala, memarkan
+A: 800 gram lidah, bersihkan, rebus, dan potong dadu
+A: 2 liter kaldu
+A: 2 sdt kaldu bubuk instan rasa ayam
+A: 1 sdt garam
+A: 1/4 sdt penyedap rasa
+A: 1/4 sdt merica bubuk
+A: 3 sdt gula pasir
+A: 250 gram kacang merah, rebus, tiriskan
+L: Haluskan atau iris bumbu: bawang putih, bawang bombai dan merica bubuk.
+L: Tumis bumbu dengan sedikit minyak sampai harum dan matang.
+L: Masukkan bahan utama (pala, lidah dan kacang merah), aduk sampai berubah warna.
+L: Tuang air atau kaldu, masak sampai mendidih dan bahan empuk. @30
+L: Bumbui dengan garam, gula, dan kaldu bubuk sampai rasanya pas, lalu sajikan panas.
+T: Masak kuah dalam jumlah besar lalu bagi per porsi supaya hemat gas dan rasa tiap porsi sama.
+
+# Soto Pemalang | makanan-berat | 🍲 | 6 porsi | 60
+D: Hidangan berkuah hangat soto pemalang dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 3 sdm minyak, untuk menumis
+A: 2 lembar daun salam
+A: 20 gram jahe, iris tipis
+A: 30 gram lengkuas, iris tipis
+A: 2 batang serai, memarkan
+A: 500 gram daging sandung lamur, rebus, potong- potong
+A: 2 liter air
+A: 1 sdt garam
+A: 2 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm gula pasir
+A: 1 sdt penyedap rasa
+A: 1/2 sdt merica bubuk
+A: 2 sdm gula merah sisir
+A: 200 ml santan kental
+A: 10 gram bawang putih
+A: 25 gram bawang merah
+A: 50 gram kunyit
+A: 100 gram kemiri
+L: Haluskan atau iris bumbu: jahe, lengkuas, serai, merica bubuk, bawang putih dan bawang merah.
+L: Tumis bumbu dengan sedikit minyak sampai harum dan matang.
+L: Masukkan bahan utama (daun salam dan daging sandung lamur), aduk sampai berubah warna.
+L: Tuang minyak, air dan santan kental, masak sampai mendidih dan bahan empuk. @30
+L: Bumbui dengan garam, gula, dan kaldu bubuk sampai rasanya pas, lalu sajikan panas.
+T: Masak kuah dalam jumlah besar lalu bagi per porsi supaya hemat gas dan rasa tiap porsi sama.
+
+# Soto Daging | makanan-berat | 🍲 | 6 porsi | 60
+D: Hidangan berkuah hangat soto daging dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 3 sdm minyak, untuk menumis
+A: 2 lembar daun salam
+A: 20 gram jahe, iris halus
+A: 30 gram lengkuas, iris halus
+A: 2 batang serai, memarkan
+A: 500 gram daging sandung lamur, rebus, potong- potong
+A: 2 liter air
+A: 1 sdt garam
+A: 2 sdt kaldu bubuk instan rasa ayam
+A: 1 sdm gula pasir
+A: 1 sdt penyedap rasa
+A: 1/4 sdt merica bubuk
+A: 200 ml santan kental
+A: 10 gram bawang putih
+A: 25 gram bawang merah
+A: 50 gram kunyit
+A: 100 gram kemiri
+L: Haluskan atau iris bumbu: jahe, lengkuas, serai, merica bubuk, bawang putih dan bawang merah.
+L: Tumis bumbu dengan sedikit minyak sampai harum dan matang.
+L: Masukkan bahan utama (daun salam dan daging sandung lamur), aduk sampai berubah warna.
+L: Tuang minyak, air dan santan kental, masak sampai mendidih dan bahan empuk. @30
+L: Bumbui dengan garam, gula, dan kaldu bubuk sampai rasanya pas, lalu sajikan panas.
+T: Masak kuah dalam jumlah besar lalu bagi per porsi supaya hemat gas dan rasa tiap porsi sama.
+
+# Udang Mayonnaise | makanan-berat | 🍗 | 4 porsi | 45
+D: Lauk rumahan udang mayonnaise dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 250 gram udang jerbung, kupas
+A: 1/4 sdt bumbu penyedap, jika suka
+A: 1/2 sdt merica bubuk
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/2 sdt garam
+A: 400 gram mayonnaise
+A: 100 gram susu kental manis
+A: 1 sdt french mustard
+A: 1 sdt air jeruk lemon
+L: Bersihkan dan potong bahan utama (udang jerbung, bumbu penyedap dan merica bubuk).
+L: Haluskan atau iris bumbu, lalu tumis dengan sedikit minyak sampai harum.
+L: Masukkan bahan utama, aduk sampai berubah warna, lalu tambahkan susu kental manis dan air jeruk lemon. Masak sampai matang dan bumbu meresap. @20
+L: Koreksi rasa dengan garam, gula, dan kaldu bubuk, lalu angkat dan sajikan.
+T: Bumbui bahan utama lebih dulu atau ungkep supaya rasa meresap sampai dalam.
+
+# Fettuccine Laksa Udang Jamur | makanan-berat | 🍲 | 6 porsi | 60
+D: Hidangan berkuah hangat fettuccine laksa udang jamur dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 40 ml minyak, untuk menumis
+A: 10 gram bawang putih cincang
+A: 4 ekor udang peci, bersihkan
+A: 80 gram jamur merang, potong, rebus sebentar
+A: 80 gram jamur shiitake, potong
+A: 60 gram jamur kuping, rendam, potong
+A: 120 gram fettuccine, rebus
+A: 5 gram daun kemangi
+A: 10 gram bawang goreng
+A: 50 ml minyak, untuk menumis
+A: 30 gram margarin, untuk menumis
+A: 5 gram bawang putih cincang
+A: 10 gram bawang merah cincang
+A: 15 gram kunyit, haluskan
+A: 25 gram irisan daun bawang
+A: 2 sdt bumbu kare Malaysia, siap beli
+A: 400 ml kaldu ayam
+A: 200 ml santan sedang dari
+A: 1/2 butir kelapa
+A: 1 sdt garam
+A: 1 sdt kaldu bubuk instan rasa ayam
+A: 1/4 sdt merica bubuk
+A: 2 sdt gula pasir
+A: 1/4 sdt penyedap rasa, jika suka
+A: 80 gram kepala udang bubuk
+L: Haluskan atau iris bumbu: bawang putih cincang, bawang goreng, bawang merah cincang, kunyit, daun bawang dan merica bubuk.
+L: Tumis bumbu dengan sedikit minyak sampai harum dan matang.
+L: Masukkan bahan utama (udang peci, jamur merang, jamur shiitake, jamur kuping, fettuccine dan daun kemangi), aduk sampai berubah warna.
+L: Tuang minyak dan santan sedang dari, masak sampai mendidih dan bahan empuk. @30
+L: Bumbui dengan garam, gula, dan kaldu bubuk sampai rasanya pas, lalu sajikan panas.
+T: Masak kuah dalam jumlah besar lalu bagi per porsi supaya hemat gas dan rasa tiap porsi sama.
+
+# Caramel Creme Brulle | dessert | 🍮 | 15 cup | 60
+D: Puding lembut caramel creme brulle dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 700 ml susu cair
+A: 20 gram jelly instant powder
+A: 150 gram cream brulle powder
+A: 150 ml krim kental
+A: 225 gram gula pasir
+A: 60 gram air
+A: 25 gram mentega
+A: 400 ml krim kental
+A: 1 sdt permen karamel
+L: Siapkan cetakan atau cup yang sudah dibilas air matang.
+L: Campur jelly instant powder dan gula pasir di panci, lalu tuang susu cair, krim kental dan air sedikit demi sedikit sambil diaduk.
+L: Masak dengan api sedang sambil terus diaduk sampai mendidih. @10
+L: Masukkan jelly instant powder, cream brulle powder, gula pasir dan permen karamel, aduk rata, lalu matikan api.
+L: Tuang ke cetakan atau cup, biarkan sampai set di suhu ruang, lalu simpan di kulkas sebelum dijual.
+T: Tuang puding ke cup saat masih panas tapi tidak mendidih supaya permukaannya mulus. Simpan di kulkas dan jual dalam 2 sampai 3 hari.
+
+# Puding Susu Mangga | dessert | 🍮 | 15 cup | 60
+D: Puding lembut puding susu mangga dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 12 liter air
+A: 2 liter susu cair
+A: 1/2 sdt garam
+A: 700 gram gula pasir barbie
+A: 3 bungkus agar-agar bubuk warna putih
+A: 30 gram agar-agar bubuk super
+A: 2 sdt pasta mangga
+L: Siapkan cetakan atau cup yang sudah dibilas air matang.
+L: Campur garam, gula pasir barbie, agar-agar bubuk warna putih dan agar-agar bubuk super di panci, lalu tuang air dan susu cair sedikit demi sedikit sambil diaduk.
+L: Masak dengan api sedang sambil terus diaduk sampai mendidih. @10
+L: Masukkan gula pasir barbie, agar-agar bubuk warna putih, agar-agar bubuk super dan pasta mangga, aduk rata, lalu matikan api.
+L: Tuang ke cetakan atau cup, biarkan sampai set di suhu ruang, lalu simpan di kulkas sebelum dijual.
+T: Tuang puding ke cup saat masih panas tapi tidak mendidih supaya permukaannya mulus. Simpan di kulkas dan jual dalam 2 sampai 3 hari.
+
+# Hawaian Juice | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar hawaian juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 gram kelapa kopyor, ambil daging dan airnya
+A: 50 ml minuman bersoda berwarna merah
+A: 75 gram strawberry
+A: 1 sdm air jeruk lemon
+A: 70 ml susu kental manis
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan kelapa kopyor, minuman bersoda berwarna merah, strawberry, air jeruk lemon, susu kental manis dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Tomato Juice ala Mexico | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar tomato juice ala mexico dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 150 gram tomat, potong- potong
+A: 1 sdm air jeruk lemon
+A: 50 gram nanas, potong- potong
+A: 50 gram blueberry yoghurt
+A: 100 gram sirup fruktosa
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan tomat, air jeruk lemon, nanas, blueberry yoghurt, sirup fruktosa dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# San Fransisco Fruit Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar san fransisco fruit juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 50 gram avokad, kupas, potong-potong
+A: 50 gram jeruk Sunkist, kupas, potong-potong
+A: 25 gram mangga, potong- potong
+A: 25 gram melon, kupas, potong-potong
+A: 50 gram strawberry yoghurt
+A: 90 gram sirup fruktosa
+A: 25 ml air soda
+A: 1 sdm air jeruk lemon
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan avokad, jeruk sunkist, mangga, melon, strawberry yoghurt dan sirup fruktosa ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Jeruk Nipis Cooler | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar jeruk nipis cooler dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 gram nanas, potong- potong
+A: 40 ml grenadine syrup
+A: 50 gram belimbing, potong-potong
+A: 3 buah ceri merah
+A: 1 sdm jeruk nipis
+A: 100 gram es batu
+A: 25 gram sirup fruktosa
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan nanas, grenadine syrup, belimbing, ceri merah, jeruk nipis dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Spanish Ginger Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar spanish ginger juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 ml ginger ale
+A: 1 sdm air jeruk lemon
+A: 60 ml sirup fruktosa
+A: 125 gram mentimun jepang
+A: 1/2 sdt jus jahe
+A: 100 gram strawberry
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan ginger ale, air jeruk lemon, sirup fruktosa, mentimun jepang, jus jahe dan strawberry ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Warm Party Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar warm party juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 gram strawberry
+A: 50 gram peach kalengan, tiriskan airnya dan potong-potong
+A: 50 gram nanas, potong- potong
+A: 50 gram blueberry yoghurt
+A: 2 sdm air jeruk lemon
+A: 15 gram gula aren
+A: 80 ml sirup fruktosa
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan strawberry, peach kalengan, nanas, blueberry yoghurt, air jeruk lemon dan gula aren ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Lovely Strawberry Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar lovely strawberry juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 gram strawberry
+A: 50 gram peach kalengan, tiriskan dan potong- potong
+A: 50 gram nanas
+A: 2 sdm air jeruk nipis
+A: 15 gram gula aren
+A: 40 gram sirup fruktosa
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan strawberry, peach kalengan, nanas, air jeruk nipis, gula aren dan sirup fruktosa ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Fresca Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar fresca juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 15 gram strawberry
+A: 15 gram blueberry
+A: 15 gram raspberry
+A: 10 gram jeruk Sunkist, potong-potong
+A: 1 sdm air jeruk lemon
+A: 50 gram sirup fruktosa
+A: 100 gram es batu Minuman bersoda manis secukupnya
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan strawberry, blueberry, raspberry, jeruk sunkist, air jeruk lemon dan sirup fruktosa ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Berry Soda | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar berry soda dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 30 ml cranberry syrup
+A: 60 ml sirup fruktosa
+A: 1 sdt air jeruk lemon
+A: 1 sdm blueberry
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan cranberry syrup, sirup fruktosa, air jeruk lemon, blueberry dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Peach Magic | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar peach magic dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 60 gram peach, cincang
+A: 40 ml orange juice
+A: 1 sdt air jeruk lemon
+A: 30 ml sirsak juice dalam kemasan
+A: 30 ml sirup fruktosa
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan peach, orange juice, air jeruk lemon, sirsak juice dalam kemasan, sirup fruktosa dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Kiwi Fizz | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar kiwi fizz dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 30 ml kiwi syrup
+A: 30 ml orange juice
+A: 2 sdm air jeruk lemon
+A: 100 gram es batu
+A: 4 buah kiwi, potong kecil
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan kiwi syrup, orange juice, air jeruk lemon, es batu dan kiwi ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Passion Fruit Soda | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar passion fruit soda dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 30 ml fruit de la passion
+A: 1/2 buah markisa
+A: 1 sdt air jeruk lemon
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan fruit de la passion, markisa, air jeruk lemon dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Mella D Mentha | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar mella d mentha dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 25 ml grenadine balls/ /monin
+A: 30 ml jus mangga kweni/ sirup mangga
+A: 35 gram semangka, cincang
+A: 2 lembar daun mint, cincang
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan grenadine balls/ /monin, jus mangga kweni/ sirup mangga, semangka, daun mint dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Fresh Orange Juice | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar fresh orange juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 3 buah jeruk siam, peras
+A: 1 buah jeruk Sunkist, peras
+A: 30 ml sirup fruktosa
+A: 120 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan jeruk siam, jeruk sunkist, sirup fruktosa dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Fresh Strawberry Juice | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar fresh strawberry juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 250 gram strawberry, bekukan
+A: 30 ml strawberry syrup
+A: 20 ml sirup fruktosa
+A: 1 sdt air jeruk lemon
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan strawberry, strawberry syrup, sirup fruktosa dan air jeruk lemon ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Berry & Citrus | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar berry & citrus dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 90 ml orange juice
+A: 15 gram blueberry
+A: 50 gram raspberry
+A: 50 gram strawberry
+A: 50 gram blackberry
+A: 60 ml sirup fruktosa
+A: 125 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan orange juice, blueberry, raspberry, strawberry, blackberry dan sirup fruktosa ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Lemon Juice | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar lemon juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 2 sdm air jeruk nipis
+A: 75 gram sirup fruktosa
+A: 100 ml air es
+A: 125 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan air jeruk nipis, sirup fruktosa, air es dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Healthy Greens | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar healthy greens dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 3 lembar caisim/pakcoi
+A: 20 ml sirup fruktosa
+A: 9 gram nanas
+A: 2 buah kamboi tanpa biji
+A: 20 ml air
+A: 50 gram apel
+A: 1 sdt air jeruk lemon
+A: 1 mata nangka
+A: 125 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan caisim/pakcoi, sirup fruktosa, nanas, kamboi tanpa biji, air dan apel ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Hawaian Blend | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar hawaian blend dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 75 gram mangga arumanis
+A: 75 gram nanas
+A: 60 ml orange juice
+A: 50 gram peach
+A: 45 ml sirup fruktosa
+A: 40 gram sari kelapa
+A: 125 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan mangga arumanis, nanas, orange juice, peach, sirup fruktosa dan sari kelapa ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Raspberry Banana | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar raspberry banana dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 50 gram raspberry
+A: 30 gram pisang ambon
+A: 30 ml yoghurt plain
+A: 45 ml jus apel dalam kemasan
+A: 40 ml sirup fruktosa
+A: 30 ml susu kental manis
+A: 30 ml madu
+A: 10 ml strawberry syrup
+A: 125 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan raspberry, pisang ambon, yoghurt plain, jus apel dalam kemasan, sirup fruktosa dan susu kental manis ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Caramel Avocado | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar caramel avocado dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 225 gram gula pasir
+A: 60 gram air
+A: 25 gram unsalted butter
+A: 40 ml krim kental
+A: 1 sdt coffee mocca pasta
+A: 1 sdm pasta caramel
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan gula pasir, air, unsalted butter, krim kental, coffee mocca pasta dan pasta caramel ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Purple Sunrise | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar purple sunrise dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 30 gram blueberry
+A: 30 gram lychee kalengan, tiriskan
+A: 30 ml air leci
+A: 1 sdt air jeruk lemon
+A: 75 gram nanas
+A: 50 ml madu
+A: 125 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan blueberry, lychee kalengan, air leci, air jeruk lemon, nanas dan madu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Tricolore Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar tricolore juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 75 gram avokad
+A: 50 ml sirup fruktosa
+A: 25 gram es batu
+A: 50 gram mangga, potong
+A: 30 gram sirup fruktosa
+A: 50 gram es batu
+A: 50 gram strawberry
+A: 15 ml strawberry syrup
+A: 20 gram sirup fruktosa
+A: 50 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan avokad, sirup fruktosa, es batu, mangga, strawberry dan strawberry syrup ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Lady In Red Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar lady in red juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 50 gram belimbing
+A: 50 gram tomat
+A: 1 sdm strawberry syrup
+A: 100 gram es batu
+A: 50 ml sirup fruktosa
+A: 50 ml air jeruk
+A: 50 ml minuman bersoda manis
+A: 2 sdm yoghurt plain
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan belimbing, tomat, strawberry syrup, es batu, sirup fruktosa dan air jeruk ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Strawberry Smoothie | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar strawberry smoothie dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 6 gram strawberry
+A: 1/4 sdm yoghurt plain
+A: 50 ml sirup fruktosa
+A: 100 ml minuman bersoda manis berwarna merah
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan strawberry, yoghurt plain, sirup fruktosa, minuman bersoda manis berwarna merah dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Joker Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar joker juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 50 ml air buah lychee kalengan
+A: 100 ml air soda
+A: 10 ml grenadine syrup
+A: 100 gram es batu
+A: 1 sdm air jeruk nipis
+A: 50 gram strawberry, potong-potong
+A: 50 gram nanas, potong kotak
+A: 100 ml lychee kalengan, potong-potong
+A: 50 gram sirup fruktosa
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan air buah lychee kalengan, air soda, grenadine syrup, es batu, air jeruk nipis dan strawberry ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Pinky Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar pinky juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 ml air jeruk
+A: 100 gram jambu batu
+A: 5 gram semangka
+A: 2 sdm yoghurt plain
+A: 150 ml minuman bersoda manis
+A: 100 gram es batu
+A: 50 gram sirup fruktosa
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan air jeruk, jambu batu, semangka, yoghurt plain, minuman bersoda manis dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Juice Merah Putih | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar juice merah putih dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 gram sirsak
+A: 2 sdm yoghurt plain
+A: 50 gram es batu
+A: 50 ml sirup fruktosa
+A: 200 gram pepaya
+A: 2 sdm jeruk nipis
+A: 50 ml sirup fruktosa
+A: 50 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan sirsak, yoghurt plain, es batu, sirup fruktosa, pepaya dan jeruk nipis ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Love Story Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar love story juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 40 gram strawberry
+A: 35 gram nanas
+A: 60 gram apel
+A: 100 gram es batu
+A: 20 ml jeruk nipis
+A: 75 ml sirup fruktosa
+A: 50 ml minuman bersoda manis berwarna merah
+A: 2 sdm yoghurt plain
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan strawberry, nanas, apel, es batu, jeruk nipis dan sirup fruktosa ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Tropical Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar tropical juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 50 gram melon
+A: 50 gram jambu biji
+A: 50 gram sirsak
+A: 75 gram nanas
+A: 60 gram strawberry
+A: 100 ml sirup fruktosa
+A: 100 ml air soda
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan melon, jambu biji, sirsak, nanas, strawberry dan sirup fruktosa ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Sunrise Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar sunrise juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 ml air jeruk
+A: 100 gram mangga
+A: 50 gram nanas
+A: 2 sdm syrup markisa
+A: 2 sdm yoghurt plain
+A: 40 gram strawberry, belah
+A: 100 gram es batu
+A: 50 ml sirup fruktosa
+A: 50 gram nanas, potong dadu
+A: 14 buah markisa
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan air jeruk, mangga, nanas, syrup markisa, yoghurt plain dan strawberry ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Fantastic Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar fantastic juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 50 gram nanas, potong- potong
+A: 50 gram nangka, potong- potong
+A: 1 sdm air jeruk nipis
+A: 100 gram es batu
+A: 1 sdm sirup markisa
+A: 1 sdm madu
+A: 100 ml minuman bersoda manis
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan nanas, nangka, air jeruk nipis, es batu, sirup markisa dan madu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Healthy Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar healthy juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 75 gram tomat, potong- potong
+A: 35 gram wortel, potong- potong
+A: 65 gram apel
+A: 100 gram es batu
+A: 1 sdm susu kental manis
+A: 2 sdm madu
+A: 60 ml air jeruk lemon
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan tomat, wortel, apel, es batu, susu kental manis dan madu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Philipine Juice | minuman | 🥤 | 3 gelas | 10
+D: Minuman buah segar philipine juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 75 gram nanas, potong- potong
+A: 50 gram jambu batu
+A: 50 gram sirsak
+A: 100 gram es batu
+A: 2 sdm air jeruk nipis
+A: 50 ml sirup fruktosa
+A: 175 ml air jeruk lemon
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan nanas, jambu batu, sirsak, es batu, air jeruk nipis dan sirup fruktosa ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Juvenile Juice | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar juvenile juice dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 65 gram strawberry, potong-potong
+A: 60 gram nanas, potong- potong
+A: 2 sdm yoghurt plain
+A: 85 ml sirup fruktosa
+A: 125 ml air jeruk lemon
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan strawberry, nanas, yoghurt plain, sirup fruktosa, air jeruk lemon dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Fruit Punch | minuman | 🥤 | 2 gelas | 10
+D: Minuman buah segar fruit punch dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 50 gram melon, potong- potong
+A: 50 gram pepaya, potong- potong
+A: 75 gram nanas, potong- potong
+A: 2 sdm strawberry syrup/ grenadine
+A: 150 ml minuman bersoda manis
+A: 100 gram es batu
+L: Siapkan semua buah, potong kecil supaya mudah diblender.
+L: Masukkan melon, pepaya, nanas, strawberry syrup/ grenadine, minuman bersoda manis dan es batu ke dalam blender.
+L: Blender sampai halus dan tercampur rata, cicipi lalu sesuaikan manisnya.
+L: Tuang ke gelas saji dan sajikan selagi dingin.
+T: Pakai buah matang supaya manis alami dan gula bisa dikurangi. Untuk jualan, siapkan buah potong dalam wadah tertutup di kulkas agar cepat dibuat saat ada pesanan.
+
+# Suiker Cheese Cookies | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah suiker cheese cookies dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 125 gram mentega
+A: 100 gram margarin
+A: 120 gram gula bubuk
+A: 1/2 sdt esens vanili
+A: 3 kuning telur
+A: 1/2 sdt garam
+A: 400 gram tepung terigu protein sedang
+A: 1 sdt baking powder
+A: 50 gram susu bubuk
+A: 50 gram gula palem
+A: 100 gram keju cheddar parut
+L: Panaskan oven 150°C dan olesi loyang dengan sedikit margarin.
+L: Kocok mentega, margarin, gula bubuk dan gula palem sebentar sampai lembut, lalu masukkan kuning telur dan aduk rata.
+L: Masukkan garam, tepung terigu protein sedang, baking powder dan susu bubuk sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan esens vanili dan keju cheddar parut.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 150°C sampai kering dan kecokelatan. @30
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
+# Nastar Sakura | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah nastar sakura dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 150 gram mentega
+A: 100 gram margarin
+A: 90 gram gula bubuk
+A: 4 kuning telur
+A: 2 putih telur
+A: 1 sdt emplex
+A: 30 gram susu bubuk
+A: 400 gram tepung terigu protein sedang
+A: 500 gram selai nanas / selai aprikot, siap pakai
+A: 5 kuning telur
+A: 1 sdm air
+A: 1/4 sdt minyak sayur
+A: 2 tetes pewarna kuning telur
+L: Panaskan oven 150°C dan olesi loyang dengan sedikit margarin.
+L: Kocok mentega, margarin dan gula bubuk sebentar sampai lembut, lalu masukkan kuning telur, putih telur dan pewarna kuning telur dan aduk rata.
+L: Masukkan susu bubuk dan tepung terigu protein sedang sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan emplex dan selai nanas / selai aprikot.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 150°C sampai kering dan kecokelatan. @15
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
+# Kastengel | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah kastengel dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 150 gram mentega
+A: 150 gram margarin
+A: 2 kuning telur
+A: 1 sdt penyedap rasa (bila suka)
+A: 1 sdt emplex
+A: 1 sdt garam
+A: 50 ml fresh cream
+A: 125 gram keju parmesan, parut
+A: 125 gram keju cheddar, parut
+A: 25 gram tepung maizena
+A: 25 gram susu bubuk
+A: 500 gram tepung terigu protein sedang
+A: 1 sdt baking powder
+A: 5 kuning telur
+A: 1 sdm air
+A: 1/4 sdt minyak sayur
+A: 2 tetes pewarna kuning telur
+L: Panaskan oven 150°C dan olesi loyang dengan sedikit margarin.
+L: Kocok mentega dan margarin sebentar sampai lembut, lalu masukkan kuning telur dan pewarna kuning telur dan aduk rata.
+L: Masukkan garam, tepung maizena, susu bubuk, tepung terigu protein sedang dan baking powder sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan penyedap rasa, emplex, fresh cream, keju parmesan dan keju cheddar.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 150°C sampai kering dan kecokelatan. @20
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
+# Spring Onion Cookies | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah spring onion cookies dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 150 gram mentega
+A: 100 gram margarin
+A: 25 gram gula bubuk
+A: 1 sdt garam
+A: 1 sdt emplex
+A: 1/4 sdt merica bubuk
+A: 2 kuning telur
+A: 60 gram bawang goreng, haluskan
+A: 75 gram keju parmesan parut
+A: 75 gram keju cheddar parut
+A: 50 gram almond powder cheese cookies
+A: 400 gram tepung terigu protein sedang
+A: 1 sdt baking powder
+A: 50 gram susu bubuk
+A: 5 kuning telur
+A: 1 sdm air
+A: 1/4 sdt minyak sayur
+A: 2 tetes pewarna kuning telur
+A: 50 gram tepung roti
+A: 50 gram-bawang goreng
+L: Panaskan oven 150°C dan olesi loyang dengan sedikit margarin.
+L: Kocok mentega, margarin dan gula bubuk sebentar sampai lembut, lalu masukkan kuning telur dan pewarna kuning telur dan aduk rata.
+L: Masukkan garam, tepung terigu protein sedang, baking powder, susu bubuk dan tepung roti sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan emplex, merica bubuk, bawang goreng, keju parmesan parut, keju cheddar parut dan almond powder cheese cookies.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 150°C sampai kering dan kecokelatan. @20
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
+# Cheese Yolk Puff | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah cheese yolk puff dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 350 gram tepung terigu protein tinggi
+A: 1 sdt double acting
+A: 2 butir telur
+A: 1 sdt garam
+A: 100 ml air
+A: 100 gram margarin
+A: 200 gram korsvet (pastry margarin)
+A: 100 gram mentega
+A: 50 gram margarin
+A: 250 gram tepung terigu protein sedang
+A: 100 gram keju cheddar parut
+A: 100 gram keju parmesan parut
+A: 70 gram kuning telur matang, haluskan
+A: 5 kuning telur
+A: 1 sdm air
+A: 1/2 sdt minyak sayur
+A: 2 tetes pewarna kuning telur
+L: Panaskan oven 160°C dan olesi loyang dengan sedikit margarin.
+L: Kocok margarin dan mentega sebentar sampai lembut, lalu masukkan telur, kuning telur matang, kuning telur dan pewarna kuning telur dan aduk rata.
+L: Masukkan tepung terigu protein tinggi, garam dan tepung terigu protein sedang sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan double acting, korsvet, keju cheddar parut dan keju parmesan parut.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 160°C sampai kering dan kecokelatan. @20
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
+# Durian Crispy Cookies | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah durian crispy cookies dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 125 gram mentega
+A: 100 gram margarin
+A: 75 gram gula bubuk
+A: 100 gram gula pasir halus (kastor)
+A: 1/2 sdt garam
+A: 1 sdt emplex
+A: 2 kuning telur
+A: 1 putih telur
+A: 1 sdt baking powder
+A: 40 gram susu bubuk
+A: 50 gram durian bubuk
+A: 25 gram tepung maizena, sangrai
+A: 350 gram tepung terigu protein sedang
+A: 5 kuning telur
+A: 1 sdmair
+A: 1/4 sdt minyak sayur
+A: 2 tetes pewarna kuning telur
+L: Panaskan oven 150°C dan olesi loyang dengan sedikit margarin.
+L: Kocok mentega, margarin, gula bubuk dan gula pasir halus sebentar sampai lembut, lalu masukkan kuning telur, putih telur dan pewarna kuning telur dan aduk rata.
+L: Masukkan garam, baking powder, susu bubuk, tepung maizena dan tepung terigu protein sedang sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan emplex dan durian bubuk.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 150°C sampai kering dan kecokelatan. @15
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
+# Biskuit Ebi Gurih | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah biskuit ebi gurih dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 150 gram mentega
+A: 150 gram margarin
+A: 125 gram gula bubuk
+A: 1 sdt emplex
+A: 1 sdt garam
+A: 1 sdt penyedap rasa (bila suka)
+A: 1 butir telur
+A: 1 sdt baking powder
+A: 40 gram susu bubuk
+A: 400 gram tepung terigu protein sedang
+A: 5 kuning telur
+A: 1 sdm air
+A: 1/4 sdt minyak sayur tetes pewarna kuning telur
+A: 100 gram ebi, sangrai
+A: 1/4 sdt penyedap rasa, bila suka
+A: 1/4 sdt merica bubuk
+A: 1 sdm gula bubuk
+L: Panaskan oven 150°C dan olesi loyang dengan sedikit margarin.
+L: Kocok mentega, margarin dan gula bubuk sebentar sampai lembut, lalu masukkan telur, kuning telur dan minyak sayur tetes pewarna kuning telur dan aduk rata.
+L: Masukkan garam, baking powder, susu bubuk dan tepung terigu protein sedang sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan emplex, penyedap rasa, ebi dan merica bubuk.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 150°C sampai kering dan kecokelatan. @15
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
+# Brownies Cookies | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah brownies cookies dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 100 gram mentega
+A: 75 gram margarin
+A: 300 gram dark cooking chocolate, lelehkan
+A: 1/4 sdt vanili bubuk
+A: 1/2 sdt garam
+A: 5 butir telur
+A: 300 gram gula pasir
+A: 300 gram tepung terigu protein sedang
+A: 50 gram cokelat bubuk
+A: 1 sdt baking powder
+A: 30 gram almond, untuk taburan
+L: Panaskan oven 150°C dan olesi loyang dengan sedikit margarin.
+L: Kocok mentega, margarin dan gula pasir sebentar sampai lembut, lalu masukkan telur dan aduk rata.
+L: Masukkan garam, tepung terigu protein sedang, cokelat bubuk dan baking powder sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan dark cooking chocolate, vanili bubuk dan almond.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 150°C sampai kering dan kecokelatan. @15
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
+# Wafer Cheese Cookies | kue-manis | 🍪 | 5 toples | 90
+D: Kue kering renyah wafer cheese cookies dengan takaran pas untuk produksi dan hitungan modal yang jelas.
+A: 200 gram mentega
+A: 100 gram margarin
+A: 125 gram gula bubuk
+A: 1 sdt emplex
+A: 1/2 sdt vanili bubuk
+A: 2 kuning telur
+A: 50 ml fresh cream
+A: 100 gram keju cheedar parut
+A: 100 gram keju bubuk
+A: 1 sdt baking powder
+A: 500 gram tepung terigu protein sedang
+A: 5 kuning telur
+A: 1 sdm air
+A: 2 sdt minyak sayur
+A: 2 tetes pewarna kuning telur
+A: 250 gram wafer, potong
+L: Panaskan oven 150°C dan olesi loyang dengan sedikit margarin.
+L: Kocok mentega, margarin dan gula bubuk sebentar sampai lembut, lalu masukkan kuning telur dan pewarna kuning telur dan aduk rata.
+L: Masukkan baking powder dan tepung terigu protein sedang sambil diayak, aduk sampai adonan bisa dipulung. Tambahkan emplex, vanili bubuk, fresh cream, keju cheedar parut, keju bubuk dan wafer.
+L: Bentuk adonan sesuai selera, tata di loyang dengan jarak supaya tidak menempel satu sama lain.
+L: Panggang di suhu 150°C sampai kering dan kecokelatan. @15
+L: Dinginkan sampai benar-benar dingin baru masukkan ke toples kedap udara supaya tetap renyah.
+T: Simpan kue kering dalam toples kedap udara setelah benar-benar dingin agar renyah lebih lama. Timbang adonan per biji supaya ukuran seragam dan HPP pas.
+
