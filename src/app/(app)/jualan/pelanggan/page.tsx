@@ -1,0 +1,221 @@
+"use client";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/components/AuthProvider";
+import { Header } from "@/components/Nav";
+import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
+import { GagalMuat, LembarBawah, Memuat, PerluMasuk } from "@/components/ui";
+import { db } from "@/lib/db";
+import { BATAS } from "@/lib/batas";
+import { pesanGalat } from "@/lib/galat";
+import { rupiah } from "@/lib/hitung";
+import { isiTemplat, linkWa, nomorWa } from "@/lib/wa";
+import { Users, Plus, Search, Megaphone, MessageCircle, Pencil, Check, Trash2 } from "lucide-react";
+
+type Pelanggan = { id: string; nama: string; wa: string | null; catatan: string | null; tag: string | null; created_at: string };
+type Statistik = { n: number; total: number; terakhir: string };
+
+const TEMPLAT = [
+  { t: "Menu baru", isi: "Halo Kak {nama} 👋 ada menu baru nih di dapur kami! Mau dicoba? Bisa PO untuk besok ya. Balas pesan ini untuk pesan 🙏" },
+  { t: "Promo", isi: "Halo Kak {nama}, khusus pelanggan setia: diskon 10% untuk pesanan minggu ini 🎉 Balas \"MAU\" untuk lihat menunya ya." },
+  { t: "Buka PO", isi: "Halo Kak {nama} 😊 PO untuk hari Sabtu sudah dibuka, kuota terbatas. Mau pesan apa Kak?" },
+  { t: "Terima kasih", isi: "Terima kasih Kak {nama} sudah langganan 🙏 Kalau berkenan, boleh kirim ulasan singkatnya ya, sangat membantu usaha kami." },
+];
+
+export default function HalamanPelanggan() {
+  const { user, siap } = useAuth();
+  const [daftar, setDaftar] = useState<Pelanggan[] | null>(null);
+  const [stat, setStat] = useState<Record<string, Statistik>>({});
+  const [belumAda, setBelumAda] = useState(false);
+  const [galat, setGalat] = useState("");
+  const [q, setQ] = useState("");
+  const [tag, setTag] = useState<string | null>(null);
+  const [form, setForm] = useState<Partial<Pelanggan> | null>(null);
+  const [promo, setPromo] = useState(false);
+
+  const muat = useCallback(async () => {
+    setGalat("");
+    try {
+      const sb = await db();
+      const { data, error } = await sb.from("pelanggan").select("*").order("nama").limit(2000);
+      if (error) {
+        if (tabelBelumAda(error)) return setBelumAda(true);
+        throw error;
+      }
+      setDaftar(data as Pelanggan[]);
+      // Riwayat belanja dari pesanan PO (pelengkap; abaikan bila gagal)
+      const { data: ps } = await sb.from("pesanan").select("pelanggan_id,total,ambil_tgl,status").not("pelanggan_id", "is", null).neq("status", "batal").limit(5000);
+      const s: Record<string, Statistik> = {};
+      (ps ?? []).forEach((p: { pelanggan_id: string; total: number; ambil_tgl: string }) => {
+        const x = (s[p.pelanggan_id] ??= { n: 0, total: 0, terakhir: "" });
+        x.n++;
+        x.total += Number(p.total);
+        if (p.ambil_tgl > x.terakhir) x.terakhir = p.ambil_tgl;
+      });
+      setStat(s);
+    } catch (e) {
+      setGalat(pesanGalat(e, "Gagal memuat pelanggan"));
+    }
+  }, []);
+  useEffect(() => {
+    if (user) muat();
+  }, [user, muat]);
+
+  const semuaTag = useMemo(() => [...new Set((daftar ?? []).map((p) => p.tag?.trim()).filter(Boolean) as string[])].sort(), [daftar]);
+  const tampil = (daftar ?? []).filter((p) => (!tag || p.tag === tag) && (!q || p.nama.toLowerCase().includes(q.toLowerCase()) || (p.wa ?? "").includes(q)));
+
+  if (siap && !user) return <main><Header judul="Pelanggan" /><TabJualan /><PerluMasuk pesan="Daftar gratis untuk menyimpan daftar pelanggan" ikon={Users} manfaat={["Nomor WA pelanggan rapi di satu tempat", "Kirim promo personal sekali ketuk", "Tahu siapa pelanggan paling setia"]} /></main>;
+  if (belumAda) return <main><Header judul="Pelanggan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
+  if (galat && !daftar) return <main><Header judul="Pelanggan" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
+  if (!daftar) return <main><Header judul="Pelanggan" /><TabJualan /><Memuat /></main>;
+
+  const adaWa = tampil.filter((p) => nomorWa(p.wa));
+  const setia = [...daftar].filter((p) => stat[p.id]).sort((a, b) => stat[b.id].total - stat[a.id].total).slice(0, 3);
+
+  return (
+    <main>
+      <Header judul="Pelanggan" kanan={<button onClick={() => setForm({})} className="flex min-h-11 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-lembut active:scale-95"><Plus size={16} />Tambah</button>} />
+      <TabJualan />
+
+      {daftar.length > 0 && (
+        <button type="button" onClick={() => setPromo(true)} className="flex w-full items-center gap-3 rounded-[20px] bg-brand-900 p-4 text-left text-white shadow-angkat active:scale-[.99]">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600"><Megaphone size={22} aria-hidden /></span>
+          <span className="flex-1"><span className="block font-extrabold">Kirim promo lewat WA</span><span className="block text-xs text-white/70">Pesan personal ke {adaWa.length} pelanggan{tag ? ` bertanda "${tag}"` : ""}</span></span>
+        </button>
+      )}
+
+      {setia.length > 0 && (
+        <section className="mt-4">
+          <h2 className="text-base font-extrabold">Paling setia</h2>
+          <div className="gulir-x -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
+            {setia.map((p) => (
+              <div key={p.id} className="kartu w-44 shrink-0 p-3">
+                <p className="truncate font-bold">{p.nama}</p>
+                <p className="text-xs text-tinta/70">{stat[p.id].n} pesanan · {rupiah(stat[p.id].total)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <label className="relative mt-4 block">
+        <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-tinta/55" />
+        <span className="sr-only">Cari pelanggan</span>
+        <input type="search" className="input rounded-full pl-10" placeholder="Cari nama atau nomor" value={q} onChange={(e) => setQ(e.target.value)} />
+      </label>
+      {semuaTag.length > 0 && (
+        <div className="gulir-x -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 pb-1">
+          <button type="button" aria-pressed={!tag} onClick={() => setTag(null)} className={`chip min-h-10 text-xs ${!tag ? "chip-aktif" : ""}`}>Semua ({daftar.length})</button>
+          {semuaTag.map((t) => <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={`chip min-h-10 text-xs ${tag === t ? "chip-aktif" : ""}`}>{t}</button>)}
+        </div>
+      )}
+
+      {daftar.length === 0 ? (
+        <div className="kartu mt-4 p-5 text-center">
+          <p className="font-semibold">Belum ada pelanggan</p>
+          <p className="mt-1 text-sm text-tinta/70">Pemesan dari menu Pesanan PO otomatis masuk ke sini. Kamu juga bisa menambah sendiri.</p>
+          <button className="tombol mt-3" onClick={() => setForm({})}><Plus size={18} />Tambah pelanggan</button>
+        </div>
+      ) : (
+        <ul className="kartu mt-3 divide-y divide-garis overflow-hidden">
+          {tampil.map((p) => (
+            <li key={p.id} className="flex items-center gap-3 px-4 py-3">
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 font-extrabold text-brand-700">{p.nama.trim()[0]?.toUpperCase()}</span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold">{p.nama}{p.tag && <span className="ml-1.5 rounded-full bg-kertas px-1.5 py-0.5 text-[11px] font-bold text-tinta/70">{p.tag}</span>}</p>
+                <p className="truncate text-xs text-tinta/70">{stat[p.id] ? `${stat[p.id].n} pesanan · terakhir ${new Date(stat[p.id].terakhir + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" })}` : p.wa || "Tanpa nomor"}{p.catatan ? ` · ${p.catatan}` : ""}</p>
+              </div>
+              {nomorWa(p.wa) && <a href={linkWa(p.wa, `Halo Kak ${p.nama.split(" ")[0]} 👋`)} target="_blank" rel="noreferrer" aria-label={`Chat ${p.nama} di WhatsApp`} className="grid size-10 place-items-center rounded-full bg-untung-50 text-untung"><MessageCircle size={18} /></a>}
+              <button type="button" onClick={() => setForm(p)} aria-label={`Ubah ${p.nama}`} className="grid size-10 place-items-center rounded-full text-tinta/60 active:bg-kertas"><Pencil size={16} /></button>
+            </li>
+          ))}
+          {tampil.length === 0 && <li className="p-4 text-center text-sm text-tinta/70">Tidak ada yang cocok.</li>}
+        </ul>
+      )}
+
+      <LembarBawah buka={!!form} tutup={() => setForm(null)} judul={form?.id ? "Ubah pelanggan" : "Tambah pelanggan"}>
+        {form && <FormPelanggan key={form.id ?? "baru"} awal={form} semuaTag={semuaTag} selesai={(p, hapus) => { setDaftar((d) => (hapus ? d!.filter((x) => x.id !== p.id) : d!.some((x) => x.id === p.id) ? d!.map((x) => (x.id === p.id ? p : x)) : [...d!, p].sort((a, b) => a.nama.localeCompare(b.nama)))); setForm(null); }} />}
+      </LembarBawah>
+
+      <LembarBawah buka={promo} tutup={() => setPromo(false)} judul="Kirim promo lewat WA">
+        {promo && <KirimPromo penerima={adaWa} />}
+      </LembarBawah>
+    </main>
+  );
+}
+
+function FormPelanggan({ awal, semuaTag, selesai }: { awal: Partial<Pelanggan>; semuaTag: string[]; selesai: (p: Pelanggan, hapus?: boolean) => void }) {
+  const [f, setF] = useState({ nama: awal.nama ?? "", wa: awal.wa ?? "", catatan: awal.catatan ?? "", tag: awal.tag ?? "" });
+  const [err, setErr] = useState("");
+  const [proses, setProses] = useState(false);
+  const simpan = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!f.nama.trim()) return setErr("Isi nama pelanggan.");
+    setProses(true);
+    const row = { nama: f.nama.trim(), wa: f.wa.replace(/[^\d+]/g, "") || null, catatan: f.catatan.trim() || null, tag: f.tag.trim() || null };
+    const sb = await db();
+    const { data, error } = awal.id ? await sb.from("pelanggan").update(row).eq("id", awal.id).select("*").single() : await sb.from("pelanggan").insert(row).select("*").single();
+    setProses(false);
+    if (error) return setErr(pesanGalat(error));
+    selesai(data as Pelanggan);
+  };
+  return (
+    <form onSubmit={simpan} className="mt-2 space-y-3">
+      <div><label htmlFor="pl-nama" className="label">Nama</label><input id="pl-nama" className="input" maxLength={BATAS.pelanggan.nama} value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} /></div>
+      <div><label htmlFor="pl-wa" className="label">Nomor WhatsApp</label><input id="pl-wa" className="input" inputMode="tel" maxLength={BATAS.pelanggan.wa} placeholder="0812…" value={f.wa} onChange={(e) => setF({ ...f, wa: e.target.value })} /></div>
+      <div>
+        <label htmlFor="pl-tag" className="label">Kelompok (opsional)</label>
+        <input id="pl-tag" list="daftar-tag" className="input" maxLength={BATAS.pelanggan.tag} placeholder="mis. Langganan, Kantor, Reseller" value={f.tag} onChange={(e) => setF({ ...f, tag: e.target.value })} />
+        <datalist id="daftar-tag">{["Langganan", "Reseller", "Kantor", "Tetangga", ...semuaTag].filter((v, i, a) => a.indexOf(v) === i).map((t) => <option key={t} value={t} />)}</datalist>
+      </div>
+      <div><label htmlFor="pl-catatan" className="label">Catatan (opsional)</label><input id="pl-catatan" className="input" maxLength={BATAS.pelanggan.catatan} placeholder="mis. suka pedas, alamat" value={f.catatan} onChange={(e) => setF({ ...f, catatan: e.target.value })} /></div>
+      {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}
+      <button className="tombol w-full" disabled={proses}>{proses ? "Menyimpan..." : "Simpan"}</button>
+      {awal.id && (
+        <button type="button" className="flex min-h-11 w-full items-center justify-center gap-1 text-sm font-bold text-cabai-600" onClick={async () => {
+          if (!confirm(`Hapus ${awal.nama}?`)) return;
+          const { error } = await (await db()).from("pelanggan").delete().eq("id", awal.id!);
+          if (error) return setErr(pesanGalat(error, "Gagal menghapus"));
+          selesai(awal as Pelanggan, true);
+        }}><Trash2 size={15} />Hapus pelanggan</button>
+      )}
+    </form>
+  );
+}
+
+/** WhatsApp tidak mengizinkan kirim massal otomatis dari app biasa, jadi pesan dikirim satu per satu dengan sekali ketuk. */
+function KirimPromo({ penerima }: { penerima: Pelanggan[] }) {
+  const [teks, setTeks] = useState(TEMPLAT[0].isi);
+  const [terkirim, setTerkirim] = useState<Set<string>>(new Set());
+  const berikut = penerima.find((p) => !terkirim.has(p.id));
+  const kirim = (p: Pelanggan) => {
+    window.open(linkWa(p.wa, isiTemplat(teks, p.nama)), "_blank");
+    setTerkirim((s) => new Set(s).add(p.id));
+  };
+  if (!penerima.length) return <p className="mt-2 text-sm text-tinta/70">Belum ada pelanggan dengan nomor WhatsApp yang benar.</p>;
+  return (
+    <div className="mt-2 space-y-3">
+      <div className="gulir-x -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
+        {TEMPLAT.map((t) => <button key={t.t} type="button" aria-pressed={teks === t.isi} onClick={() => setTeks(t.isi)} className={`chip min-h-10 shrink-0 text-xs ${teks === t.isi ? "chip-aktif" : ""}`}>{t.t}</button>)}
+      </div>
+      <div>
+        <label htmlFor="promo-teks" className="label">Pesan ({"{nama}"} diganti nama pelanggan)</label>
+        <textarea id="promo-teks" className="input min-h-28 text-sm" value={teks} onChange={(e) => setTeks(e.target.value)} maxLength={1000} />
+      </div>
+      <p className="rounded-xl bg-kertas px-3 py-2 text-xs text-tinta/75">Contoh: {isiTemplat(teks, penerima[0].nama)}</p>
+      {berikut ? (
+        <button type="button" className="tombol w-full" onClick={() => kirim(berikut)}><MessageCircle size={18} />Kirim ke {berikut.nama} ({terkirim.size + 1}/{penerima.length})</button>
+      ) : (
+        <p className="flex items-center justify-center gap-1.5 rounded-full bg-untung-50 py-3 text-sm font-bold text-untung"><Check size={16} />Semua {penerima.length} pesan sudah dibuka di WA</p>
+      )}
+      <ul className="divide-y divide-garis rounded-2xl bg-white px-3 shadow-lembut">
+        {penerima.map((p) => (
+          <li key={p.id} className="flex items-center gap-2 py-2 text-sm">
+            <span className="min-w-0 flex-1 truncate">{p.nama}</span>
+            {terkirim.has(p.id) ? <span className="flex items-center gap-1 text-xs font-bold text-untung"><Check size={14} />Dibuka</span> : <button type="button" onClick={() => kirim(p)} className="min-h-10 rounded-full px-3 text-xs font-bold text-brand-700 active:bg-brand-50">Kirim</button>}
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs text-tinta/65">Kirim ke pelanggan yang pernah membeli atau setuju dihubungi, dan jangan terlalu sering supaya nomormu tidak dilaporkan spam.</p>
+    </div>
+  );
+}
