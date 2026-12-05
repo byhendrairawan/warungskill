@@ -136,4 +136,7 @@ export const BAHAN_TAMBAHAN: Bahan[] = [
   b("crab-stick", "Crab stick", "gram", 250, 25000, "1 pak 250 g (±10 batang)"),
   b("saus-charsiew", "Saus charsiew halal botolan", "gram", 250, 25000, "1 botol 250 g"),
   b("butter-blend", "Butter blend (campuran mentega & margarin)", "gram", 250, 30000, "1 blok 250 g"),
+  b("krimer", "Krimer bubuk (susu nabati kemasan)", "gram", 500, 30000, "1 pak 500 g"),
+  b("nata-de-coco", "Nata de coco", "gram", 1000, 15000, "1 pak 1 kg"),
+  b("minuman-probiotik", "Minuman susu probiotik botol", "ml", 325, 11000, "5 botol @65 ml"),
 ];
