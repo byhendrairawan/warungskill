@@ -31,6 +31,8 @@ export type Resep = {
   emoji: string;
   asal?: string; // negara asal tren, mis. "Korea Selatan"
   nonHalal?: boolean; // mengandung babi / bahan non-halal
+  sumber?: string; // slug kelas/ebook asal resep (lihat data/materi.ts), mis. "puding"
+  bahanAsli?: string[]; // takaran bahan persis seperti di ebook
   deskripsi: string;
   kesulitan: "Mudah" | "Sedang";
   durasiMenit: number;
@@ -49,5 +51,5 @@ export type Resep = {
 /** Data minimal untuk kartu daftar & hitung modal (tanpa deskripsi, langkah, tips). */
 export type ResepKartu = Pick<
   Resep,
-  "slug" | "nama" | "kategori" | "emoji" | "asal" | "nonHalal" | "kesulitan" | "durasiMenit" | "hasil" | "satuan" | "hargaJual" | "gasPerMasak" | "bahan" | "kemasan" | "alat"
+  "slug" | "nama" | "kategori" | "emoji" | "asal" | "nonHalal" | "sumber" | "kesulitan" | "durasiMenit" | "hasil" | "satuan" | "hargaJual" | "gasPerMasak" | "bahan" | "kemasan" | "alat"
 >;

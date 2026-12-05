@@ -19,6 +19,19 @@ export const FOTO_RESEP = new Set<string>([
   "risol-mayo-sosis",
   "sempol-ayam",
   "tahu-crispy-cabe-garam",
-  "tahu-walik-crispy"
+  "tahu-walik-crispy",
+  "puding-blueberry",
+  "puding-cheese",
+  "puding-choco-hazelnut",
+  "puding-honey-lemon",
+  "puding-jeruk",
+  "puding-klepon",
+  "puding-leci",
+  "puding-nanas",
+  "puding-oreo",
+  "puding-red-velvet",
+  "puding-regal",
+  "puding-sirsak",
+  "silky-puding-mangga"
 ]);
 export const fotoResep = (slug: string) => (FOTO_RESEP.has(slug) ? `/resep/${slug}.webp` : null);

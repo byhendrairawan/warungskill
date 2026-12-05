@@ -3,8 +3,8 @@ import { RESEP, RESEP_MAP } from "./resep";
 import type { Resep, ResepKartu } from "./kategori";
 
 export function kartu(r: Resep): ResepKartu {
-  const { slug, nama, kategori, emoji, asal, nonHalal, kesulitan, durasiMenit, hasil, satuan, hargaJual, gasPerMasak, bahan, kemasan, alat } = r;
-  return { slug, nama, kategori, emoji, asal, nonHalal, kesulitan, durasiMenit, hasil, satuan, hargaJual, gasPerMasak, bahan, kemasan, alat };
+  const { slug, nama, kategori, emoji, asal, nonHalal, sumber, kesulitan, durasiMenit, hasil, satuan, hargaJual, gasPerMasak, bahan, kemasan, alat } = r;
+  return { slug, nama, kategori, emoji, asal, nonHalal, sumber, kesulitan, durasiMenit, hasil, satuan, hargaJual, gasPerMasak, bahan, kemasan, alat };
 }
 
 /** Semua resep dalam bentuk ringkas (tanpa deskripsi, langkah, tips) */

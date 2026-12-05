@@ -6,7 +6,7 @@ import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah } from "@/lib/hitung";
 import { fotoResep } from "@/data/foto-resep";
 import { FotoResep } from "@/components/ui";
-import { BookOpen, Calculator, Store, Wallet, Sparkles, Palette, Tags, UserCircle2, Check, ChevronRight, ChevronDown, Search, TrendingUp } from "lucide-react";
+import { BookOpen, Calculator, Store, Wallet, Sparkles, Palette, Tags, UserCircle2, Check, ChevronRight, ChevronDown, Search, TrendingUp, GraduationCap } from "lucide-react";
 
 const LANGKAH = [
   { k: "pilih-menu", t: "Pilih menu andalan", href: "/resep" },
@@ -184,6 +184,15 @@ export default function Beranda({ resep: RESEP }: { resep: ResepKartu[] }) {
           })}
         </div>
       </section>
+
+      <Link href="/kelas" className="kartu kartu-tekan mt-5 flex items-center gap-3 p-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700"><GraduationCap size={22} strokeWidth={2} /></span>
+        <div className="flex-1">
+          <p className="font-bold">Kelas & materi</p>
+          <p className="text-xs text-tinta/70">Video kursus, ebook, dan panduan bisnis kuliner dari WarungSkill.</p>
+        </div>
+        <ChevronRight size={18} className="text-tinta/40" />
+      </Link>
 
       <Link href="/harga-bahan" className="kartu kartu-tekan mt-5 flex items-center gap-3 p-4">
         <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700"><Tags size={22} strokeWidth={2} /></span>

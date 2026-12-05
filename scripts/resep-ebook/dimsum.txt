@@ -1,0 +1,662 @@
+# Dimsum Ayam Udang | jajanan-gurih | 🥟 | 30 buah | 60
+A: 500 gram fillet dada ayam
+A: 250 gram udang
+A: 5 sdm tepung tapioka
+A: 1 sdm minyak wijen
+A: 2 sdm kecap asin
+A: 1 sdm saus tiram
+A: 1 sdt merica bubuk
+A: 1/2 sdt kaldu bubuk
+A: 1/2 sdt garam
+A: 1 sdt gula pasir
+A: 1 butir putih telur
+A: 4 siung bawang putih
+A: 2 batang daun bawang, iris
+A: 1 buah wortel, parut (topping)
+A: 30 lembar kulit dimsum
+L: Giling ayam, udang, bawang putih, dan semua bumbu dengan chopper sampai halus dan rata. @5
+L: Aduk irisan daun bawang ke adonan.
+L: Isi kulit dimsum dengan adonan, bentuk mangkuk terbuka, lalu beri wortel parut di atasnya.
+L: Kukus dengan api sedang sampai matang. @25
+L: Sajikan dengan saus cocolan.
+T: Kukus dimsum hanya 10 menit kalau mau disimpan beku, lalu kukus lagi saat akan dijual.
+
+# Dimsum Ayam Labu Siam | jajanan-gurih | 🥟 | 20 buah | 70
+A: 250 gram ayam fillet, cincang
+A: 2 sdm bawang putih goreng
+A: 1 sdm bawang merah goreng
+A: 1 butir telur kecil
+A: 1 batang daun bawang, iris halus
+A: 1 sdm saus tiram
+A: 1 sdm minyak wijen
+A: 1/4 sdt garam
+A: 1/2 sdt kaldu jamur
+A: 4 1/2 sdm tepung tapioka
+A: 150 gram labu siam, parut dan peras
+A: 20 lembar kulit dimsum
+L: Campur ayam cincang, bawang goreng, telur, saus tiram, minyak wijen, garam, dan kaldu jamur.
+L: Masukkan labu siam dan daun bawang, lalu tapioka. Aduk sampai adonan menyatu dan agak lengket.
+L: Bungkus adonan dengan kulit dimsum.
+L: Kukus sampai matang. @25
+T: Labu siam membuat dimsum lebih juicy sekaligus menekan biaya daging per buah.
+
+# Dimsum Ayam Udang Wortel | jajanan-gurih | 🥟 | 10 buah | 40
+A: 100 gram daging ayam
+A: 50 gram udang, cincang kasar
+A: 3 sdm tepung tapioka
+A: 1 butir telur
+A: 2 sdm wortel parut
+A: 1/2 sdt merica
+A: 1/2 sdt kaldu bubuk
+A: 1 sdm saus tiram
+A: 1 sdm kecap asin
+A: 10 lembar kulit dimsum
+L: Haluskan daging ayam dengan blender.
+L: Campur ayam, udang, tapioka, telur, wortel, merica, kaldu, saus tiram, dan kecap asin sampai rata.
+L: Beri 1 sdm adonan di tengah kulit dimsum, lipat dan rapatkan pinggirnya.
+L: Kukus sampai matang. @18
+T: Resep kecil ini pas untuk uji rasa sebelum produksi besar. Versi ini tanpa bawang putih dan daun bawang, cocok untuk anak-anak.
+
+# Dimsum Mentai Ayam Juicy | jajanan-gurih | 🔥 | 107 buah | 300
+A: 1500 gram paha ayam, fillet sendiri
+A: 1000 gram dada ayam, fillet sendiri
+A: 200 gram kulit ayam
+A: 230 gram tepung tapioka
+A: 2 sdm maizena
+A: 2 butir putih telur
+A: 3/4 sdm baking soda
+A: 6 sdm saus tiram
+A: 6 sdm kecap asin
+A: 6 sdm kecap asin manis (raja rasa)
+A: 1 sdm minyak wijen
+A: 1 bungkus kaldu bubuk
+A: 300 ml air dingin
+A: 500 gram kulit dimsum diameter 8 cm
+A: 750 ml saus mentai
+A: 1 sdm aonori bubuk
+L: Fillet ayam, cuci, lalu tiriskan sekitar 30 menit. Potong kecil kulit dan daging ayam.
+L: Giling kulit ayam sampai halus seperti bubur, lalu giling daging ayam sebentar saja supaya tekstur tetap juicy. @10
+L: Campur keduanya dengan baking soda dan air, uleni dan banting sampai kalis. Bumbui dengan saus tiram, kecap, minyak wijen, putih telur, dan kaldu, banting lagi sampai lengket. Diamkan di chiller 10 menit. @15
+L: Aduk sebentar tapioka dan maizena, lalu simpan di chiller 30 sampai 60 menit supaya mudah dibentuk.
+L: Isi kulit dimsum sekitar 32 gram adonan, kukus 10 menit untuk stok atau 15 menit untuk langsung dijual. @60
+L: Tata di wadah aluminium foil, beri saus mentai, bakar permukaannya dengan torch sampai kecokelatan, lalu taburi aonori. @30
+T: Adonan bisa disimpan 2 hari di chiller atau 1 bulan di freezer dalam wadah kedap udara.
+
+# Dimsum Kres | jajanan-gurih | 🥟 | 49 buah | 60
+A: 700 gram paha ayam giling
+A: 300 gram dada ayam giling
+A: 1 butir putih telur
+A: 1 batang daun bawang, iris dan tumis
+A: 4 siung bawang putih, iris dan tumis
+A: 100 gram tepung tapioka
+A: 1 sdt garam
+A: 1 sdm gula pasir
+A: 1 1/2 sdt merica
+A: 4 sdm minyak wijen
+A: 4 sdm saus tiram
+A: 3 sdm kecap asin
+A: 1 sdt kaldu bubuk
+A: 49 lembar kulit dimsum diameter 8 cm
+A: 25 gram jamur kuping, cacah halus (topping)
+A: 1 buah wortel, parut (topping)
+A: 50 gram keju cheddar, parut (topping)
+L: Campur semua bahan isian. Rebus sedikit adonan untuk mencicipi dan koreksi rasa. @5
+L: Isi kulit dimsum sekitar 27 gram adonan, rapatkan sambil dibentuk dengan bantuan garpu, lalu beri topping.
+L: Kukus sampai matang. @20
+L: Sajikan dengan chili oil atau saus mentai.
+T: Tiriskan ayam yang sudah dicuci sampai tidak menetes sebelum digiling supaya teksturnya kres.
+
+# Dimsum Rambutan | jajanan-gurih | 🟠 | 20 buah | 40
+A: 200 gram ayam, potong dadu
+A: 2 sdm ebi
+A: 3 sdm tepung tapioka
+A: 1 sdm tepung terigu
+A: 2 butir telur
+A: 1 siung bawang putih, goreng
+A: 2 siung bawang merah, goreng
+A: 1/2 sdt kaldu bubuk
+A: 1/4 sdt merica bubuk
+A: 1/4 sdt cabai bubuk
+A: 1 bungkus kulit pangsit
+A: minyak goreng secukupnya, untuk menggoreng
+L: Haluskan ayam dan telur, masukkan ebi, bawang goreng, kaldu, merica, dan cabai bubuk. Tambahkan terigu dan tapioka, haluskan lagi. @5
+L: Potong kulit pangsit memanjang tipis.
+L: Bulatkan adonan, lalu gulingkan di potongan kulit pangsit sampai berbentuk seperti rambutan.
+L: Goreng sampai kuning keemasan, atau simpan beku sebagai stok frozen food. @15
+T: Bentuk rambutan yang unik membuat dimsum ini menarik untuk menu anak dan bazar.
+
+# Dimsum Goreng Amplop | jajanan-gurih | ✉️ | 25 buah | 60
+A: 250 gram paha ayam fillet dengan kulit
+A: 50 gram udang, kupas
+A: 2 siung bawang putih
+A: 1 butir putih telur
+A: 70 gram tepung tapioka
+A: 1 sdt garam
+A: 2 sdt gula pasir
+A: 1/2 sdt merica bubuk
+A: 1/2 sdt kaldu bubuk
+A: 3 sdm air es
+A: 1 sdm saus tiram
+A: 2 1/2 sdm minyak wijen
+A: 30 gram jamur kuping, iris
+A: 2 batang daun bawang, iris
+A: 25 lembar kulit lumpia
+A: minyak goreng secukupnya, untuk menggoreng
+A: chili oil secukupnya, untuk cocolan
+L: Giling semua bahan kecuali jamur kuping dan daun bawang dengan chopper sampai halus. @5
+L: Aduk jamur kuping dan daun bawang ke adonan.
+L: Beri 1 sdm adonan di atas kulit lumpia, lipat membentuk amplop.
+L: Goreng di minyak panas sampai matang dan kuning keemasan. @20
+L: Sajikan dengan chili oil.
+T: Lipatan amplop membuat dimsum goreng mudah disusun rapi di kotak untuk pesanan online.
+
+# Dimsum Goreng Keju Lumer | jajanan-gurih | 🧀 | 25 buah | 60
+A: 250 gram paha ayam fillet tanpa kulit
+A: 50 gram udang
+A: 2 batang daun bawang, potong-potong
+A: 3 siung bawang putih
+A: 1 sdm gula pasir
+A: 1 sdm saus tiram
+A: 1/2 sdm minyak wijen
+A: 1/2 sdm kecap asin
+A: 1/4 sdm garam
+A: 1/2 sdm merica bubuk
+A: 1/2 sdt kaldu bubuk
+A: 1 butir telur
+A: 75 gram es batu
+A: 5 sdm tepung tapioka
+A: 140 gram cheese spread
+A: 25 lembar kulit lumpia
+A: 2 sdm tepung terigu (perekat)
+A: minyak goreng secukupnya, untuk menggoreng
+L: Tumis daun bawang dan bawang putih sampai layu. Giling bersama ayam, udang, es batu, telur, dan semua bumbu sampai halus. @8
+L: Pindahkan ke wadah, aduk dengan tapioka.
+L: Beri sedikit adonan di kulit lumpia, tambahkan cheese spread, lipat, lalu rekatkan dengan campuran terigu dan air.
+L: Kukus sampai matang, tiriskan. Simpan di freezer bila belum langsung digoreng. @30
+L: Goreng sampai kecokelatan dan sajikan selagi hangat. @15
+T: Mengukus dulu sebelum digoreng membuat isi matang sempurna dan kulit tidak gosong.
+
+# Dimsum Goreng Keju Mozzarella | jajanan-gurih | 🧀 | 15 buah | 40
+A: 250 gram paha ayam fillet
+A: 1/2 butir putih telur
+A: 1 1/2 siung bawang putih, cincang
+A: 1 sdm saus tiram
+A: 1 sdm minyak wijen
+A: 2 1/2 sdm minyak sayur
+A: 1 1/2 sdt gula pasir
+A: 1 sdt kaldu bubuk
+A: 1/4 sdt garam
+A: 1/4 sdt merica bubuk
+A: 3 sdm tepung tapioka
+A: 40 ml air es
+A: 75 gram udang, cincang kasar
+A: 1 batang daun bawang, cincang kasar
+A: 100 gram keju mozzarella, potong dadu
+A: 15 lembar kulit pangsit
+A: 2 sdm saus sambal (saus)
+A: 2 1/2 sdm saus tomat (saus)
+A: 2 buah cabai rawit merah, cincang (saus)
+A: 1/2 sdm kecap asin (saus)
+A: 1/2 sdt air jeruk nipis (saus)
+A: minyak goreng secukupnya, untuk menggoreng
+L: Blender 175 gram ayam dengan putih telur, bawang putih, bumbu, minyak, tapioka, dan air es sampai halus. Aduk dengan sisa ayam, udang, dan daun bawang yang dicincang kasar. @5
+L: Ratakan 1 sdt adonan di kulit, beri keju mozzarella, tutup lagi dengan adonan, lalu lipat bentuk amplop.
+L: Kukus dengan api sedang sampai matang, biarkan sampai suhu ruang. @15
+L: Goreng sampai kekuningan, tiriskan. @10
+L: Campur bahan saus dengan sedikit air panas dan sajikan sebagai cocolan.
+T: Pakai mozzarella blok yang dipotong dadu supaya lumernya terasa saat digigit.
+
+# Dimsum Goreng Keju Oles | jajanan-gurih | 🧀 | 15 buah | 40
+A: 500 gram dada ayam
+A: 75 gram keju oles
+A: 2 siung bawang putih, parut
+A: 2 sdm minyak wijen
+A: 1 butir telur
+A: 1 sdm garam
+A: 1 sdm kaldu jamur
+A: 15 lembar kulit lumpia
+A: minyak goreng secukupnya, untuk menggoreng
+L: Giling daging ayam, campur dengan telur, bawang putih, minyak wijen, garam, dan kaldu jamur. @5
+L: Isi kulit lumpia dengan adonan ayam, beri keju oles tepat di tengah, lalu lipat rapat.
+L: Goreng sampai kuning keemasan, tiriskan. @20
+L: Sajikan hangat dengan saus favorit.
+T: Pastikan keju ada di tengah adonan ayam supaya tidak bocor keluar saat digoreng.
+
+# Dimsum Ayam Wortel dan Jamur | jajanan-gurih | 🥕 | 100 buah | 90
+A: 1 kg dada ayam fillet
+A: 1 bonggol bawang putih, iris dan goreng
+A: 100 gram bawang goreng
+A: 300 ml air es
+A: 1 sdm garam
+A: 3 sdm saus tiram
+A: 1 sdm minyak wijen
+A: 1 bungkus merica bubuk
+A: 200 gram tepung tapioka
+A: 2 buah wortel, parut
+A: 1 buah labu siam sedang, parut dan peras
+A: 30 gram jamur kuping, rendam air panas dan iris
+A: 1 batang daun bawang, iris tipis dan tumis
+A: 100 lembar kulit dimsum diameter 9 cm
+L: Giling ayam dengan bawang putih goreng, bawang goreng, air es, garam, saus tiram, minyak wijen, dan merica. @8
+L: Aduk tumisan daun bawang, labu siam, dan tapioka ke adonan.
+L: Bagi adonan dua: satu dicampur jamur kuping, satu lagi dicampur wortel.
+L: Bentuk dengan kulit dimsum, beri wortel parut di atasnya.
+L: Kukus di kukusan besar yang sudah dioles minyak sampai matang. @40
+T: Untuk stok beku, lapisi tiap susun dengan plastik supaya dimsum tidak menempel.
+
+# Dimsum Goreng Keju Bantal | jajanan-gurih | 🧀 | 12 buah | 45
+A: 250 gram daging ayam fillet
+A: 1 butir telur
+A: 2 sdm tepung tapioka
+A: 3 siung bawang putih
+A: 1/2 sdt garam
+A: 1/2 sdt kaldu bubuk
+A: 1 sdt merica bubuk
+A: 1/2 sdt gula pasir
+A: 1 sdt saus tiram
+A: 1 sdt minyak goreng
+A: 75 gram keju mozzarella
+A: 12 lembar kulit lumpia
+A: 2 sdm tepung terigu (perekat)
+A: minyak goreng secukupnya, untuk menggoreng
+L: Haluskan ayam, bawang putih, telur, dan semua bumbu sampai lembut, lalu aduk dengan tapioka. @5
+L: Letakkan 1 sampai 2 sdm adonan di kulit lumpia, beri keju di tengah, tutup dengan sedikit adonan lagi.
+L: Lipat membentuk bantal, rekatkan dengan campuran terigu dan air.
+L: Kukus 15 menit, dinginkan 10 menit supaya bentuknya kokoh. @15
+L: Goreng di minyak panas sedang sampai keemasan dan renyah. @12
+T: Mendinginkan setelah dikukus membuat dimsum tidak pecah saat digoreng.
+
+# Shrimp Balls Dimsum | jajanan-gurih | 🦐 | 23 buah | 40
+A: 500 gram udang
+A: 100 gram rebung, potong dadu
+A: 2 batang daun bawang bagian putih
+A: 1 sdm bawang putih halus
+A: 1 sdt jahe halus
+A: 1/2 sdt kaldu jamur
+A: 1/2 sdt garam
+A: 1 sdt gula pasir
+A: 1/4 sdt merica bubuk
+A: 1 sdm maizena
+A: 1 bungkus kulit spring roll
+A: 1 liter minyak, untuk menggoreng
+A: 1 bungkus kecil mayones (saus)
+A: 3 sdm chili oil (saus)
+L: Campur mayones dan chili oil untuk saus.
+L: Campur semua bahan isian, marinasi minimal 20 menit.
+L: Tumpuk kulit spring roll, gulung, lalu iris tipis. Tutup dengan lap basah supaya tidak kering.
+L: Ambil 1 sdm isian, gulingkan di irisan kulit sambil dibulatkan. Simpan sebentar di kulkas supaya set.
+L: Goreng dengan api kecil sampai keemasan, sajikan dengan saus. @20
+T: Api kecil penting supaya bagian dalam matang sebelum kulitnya gosong.
+
+# Dimsum Kemerdekaan | jajanan-gurih | 🇮🇩 | 4 kotak | 60
+A: 750 gram dada ayam
+A: 250 gram kulit ayam
+A: 2 butir putih telur
+A: 2 sdt gula pasir
+A: 6 sdt kaldu bubuk
+A: 2 sdt merica bubuk
+A: 13 gram garam
+A: 2 sdt saus tiram
+A: 4 sdt minyak wijen
+A: 14 sdm air es
+A: 3 sdm minyak goreng
+A: 1 batang daun bawang
+A: 100 gram maizena
+A: 80 gram tepung tapioka
+A: 1 bungkus kulit dimsum
+A: 1 buah wortel, parut (garnish)
+A: pewarna merah secukupnya (garnish)
+L: Tumis daun bawang, lalu campur dengan bumbu lainnya. @5
+L: Giling ayam, kulit ayam, putih telur, tumisan, dan bumbu dengan chopper, lalu aduk dengan maizena dan tapioka. @8
+L: Oles kulit dimsum dengan campuran air dan pewarna merah supaya bernuansa merah putih, beri isian, lalu lipat sekelilingnya.
+L: Beri garnish wortel, kukus sampai matang. @30
+L: Sajikan, atau dinginkan lalu simpan di wadah tertutup untuk stok beku.
+T: Tema merah putih laris untuk pesanan Agustusan, buka pre-order dua minggu sebelumnya.
+
+# Tahu Dimsum Ayam | jajanan-gurih | 🟨 | 15 buah | 60
+A: 100 gram daging ayam, cincang halus
+A: 1/2 buah bawang bombay, potong dadu
+A: 1 siung bawang putih
+A: 1/2 sdt garam
+A: 1 sdt saus tiram
+A: 1 sdt kecap asin
+A: 1/4 sdt merica bubuk
+A: 1/2 buah wortel kecil, parut
+A: 2 sdm tepung tapioka
+A: 1 butir telur
+A: 1 batang daun bawang, iris
+A: 15 buah tahu kuning
+L: Campur semua bahan kecuali tahu.
+L: Keruk bagian tengah tahu dengan sendok, campurkan kerukannya ke adonan isian.
+L: Isi lubang tahu dengan adonan sampai penuh.
+L: Kukus sampai matang. @20
+T: Tahu dimsum lebih murah dari dimsum biasa karena tahu menggantikan kulit dan sebagian daging.
+
+# Siomay Ayam Haiwong | jajanan-gurih | 🥟 | 20 buah | 60
+A: 480 gram paha ayam fillet
+A: 16 gram tepung tapioka
+A: 6 gram garam
+A: 1 gram merica
+A: 12 gram kaldu bubuk
+A: 6 gram minyak wijen
+A: 2 sdm minyak ayam
+A: 2 gram bawang goreng
+A: 20 lembar kulit pangsit putih
+A: 30 gram tepung terigu (haiwong)
+A: 1/4 butir telur (haiwong)
+A: 35 ml air (haiwong)
+A: pewarna oranye secukupnya (haiwong)
+L: Haiwong: campur terigu, telur, air, dan pewarna oranye sampai kental, saring, kukus 15 menit lalu bekukan dan parut. @15
+L: Cuci ayam dengan campuran tapioka, baking soda, dan air, bilas sampai bersih lalu peras sampai kering. Giling kasar.
+L: Giling ayam dengan semua bumbu, minyak, dan tapioka sampai rata. Bekukan setengah supaya mudah dibentuk.
+L: Bentuk siomay 25 gram dengan kulit pangsit, beri haiwong parut di atasnya.
+L: Kukus 5 menit untuk stok beku atau 7 menit untuk langsung dijual, dihitung dari air mendidih. @10
+T: Adonan setengah beku lebih mudah dibentuk dan tidak mengubah rasa maupun tekstur.
+
+# Siomay Udang | jajanan-gurih | 🦐 | 30 buah | 60
+A: 480 gram paha ayam fillet (adonan ayam)
+A: 16 gram tepung tapioka (adonan ayam)
+A: 6 gram garam (adonan ayam)
+A: 12 gram kaldu bubuk (adonan ayam)
+A: 6 gram minyak wijen (adonan ayam)
+A: 2 sdm minyak ayam (adonan ayam)
+A: 250 gram udang (adonan udang)
+A: 6 gram tepung tapioka (adonan udang)
+A: 1 sdm minyak ayam (adonan udang)
+A: 1/2 sdt garam (adonan udang)
+A: 6 gram kaldu bubuk (adonan udang)
+A: 8 gram gula pasir (adonan udang)
+A: 8 gram selai kacang (adonan udang)
+A: 1 gram merica
+A: 30 lembar kulit dimsum kuning
+A: 30 gram haiwong parut
+A: 10 gram jamur kuping, cincang
+L: Siapkan adonan ayam dan adonan udang terpisah: cuci daging, giling kasar, lalu giling bersama bumbu masing-masing. Campur selai kacang ke adonan udang. @15
+L: Campur kedua adonan dengan jamur kuping, bekukan setengah.
+L: Bentuk siomay dengan kulit dimsum kuning, beri haiwong di atasnya.
+L: Kukus 5 sampai 7 menit sejak air mendidih. @10
+T: Selai kacang di adonan udang memberi rasa gurih manis khas siomay restoran dimsum.
+
+# Siomay Mozzarella | jajanan-gurih | 🧀 | 20 buah | 50
+A: 480 gram paha ayam fillet
+A: 16 gram tepung tapioka
+A: 6 gram garam
+A: 12 gram kaldu bubuk
+A: 6 gram minyak wijen
+A: 2 sdm minyak ayam
+A: 1 gram merica
+A: 100 gram keju mozzarella, potong dadu
+A: 1 batang daun bawang, cincang
+A: 20 lembar kulit dimsum merah muda
+L: Giling ayam dengan semua bumbu, minyak, dan tapioka sampai rata, bekukan setengah. @10
+L: Aduk daun bawang ke adonan.
+L: Bentuk siomay dengan kulit merah muda, sisipkan keju mozzarella di tengah.
+L: Kukus 5 sampai 7 menit sejak air mendidih. @10
+T: Kulit berwarna membedakan tiap varian siomay di etalase tanpa perlu label.
+
+# Siomay Crab Stick | jajanan-gurih | 🦀 | 20 buah | 50
+A: 480 gram paha ayam fillet
+A: 16 gram tepung tapioka
+A: 6 gram garam
+A: 12 gram kaldu bubuk
+A: 6 gram minyak wijen
+A: 2 sdm minyak ayam
+A: 1 gram merica
+A: 125 gram crab stick (±5 batang), potong
+A: 20 lembar kulit dimsum kuning
+L: Giling ayam dengan semua bumbu, minyak, dan tapioka sampai rata, bekukan setengah. @10
+L: Bentuk siomay dengan kulit kuning, tancapkan potongan crab stick di atasnya.
+L: Kukus 5 sampai 7 menit sejak air mendidih. @10
+T: Crab stick berwarna merah putih memberi tampilan mewah dengan tambahan biaya kecil.
+
+# Siomay Nori | jajanan-gurih | 🟩 | 20 buah | 50
+A: 480 gram paha ayam fillet
+A: 16 gram tepung tapioka
+A: 6 gram garam
+A: 12 gram kaldu bubuk
+A: 6 gram minyak wijen
+A: 2 sdm minyak ayam
+A: 1 gram merica
+A: 3 lembar nori
+L: Giling ayam dengan semua bumbu, minyak, dan tapioka sampai rata, bekukan setengah. @10
+L: Potong nori seukuran kulit, letakkan adonan di atasnya, lalu bentuk siomay.
+L: Kukus 5 sampai 7 menit sejak air mendidih. @10
+T: Nori menggantikan kulit pangsit, jadi siomay ini cocok untuk pembeli yang ingin rasa laut.
+
+# Siomay Ebi Kucai | jajanan-gurih | 🥟 | 25 buah | 50
+A: 480 gram paha ayam fillet
+A: 16 gram tepung tapioka
+A: 6 gram garam
+A: 12 gram kaldu bubuk
+A: 6 gram minyak wijen
+A: 2 sdm minyak ayam
+A: 1 gram merica
+A: 100 gram daun kucai, iris
+A: 25 gram ebi
+A: 25 gram jamur kuping, cincang
+A: 25 lembar kulit pangsit
+L: Rendam ebi 10 menit, tiriskan, sangrai tanpa minyak sampai kering, lalu cincang halus. @10
+L: Giling ayam dengan semua bumbu, minyak, dan tapioka, lalu aduk dengan ebi, kucai, dan jamur kuping. @10
+L: Bentuk siomay dengan kulit pangsit.
+L: Kukus 5 sampai 7 menit sejak air mendidih. @10
+T: Ebi yang disangrai kering lebih harum dan tidak membuat adonan amis.
+
+# Swekiaw Rebus | jajanan-gurih | 🥟 | 30 buah | 50
+A: 500 gram paha ayam fillet (adonan ayam)
+A: 250 gram udang (adonan udang)
+A: 20 gram tepung tapioka
+A: 8 gram garam
+A: 18 gram kaldu bubuk
+A: 8 gram minyak wijen
+A: 3 sdm minyak ayam
+A: 1 gram merica
+A: 3 gram daun ketumbar, cincang
+A: 5 gram wortel, potong kotak kecil
+A: 5 gram jamur kuping
+A: 30 lembar kulit pangsit diameter 10 cm
+L: Giling ayam dan udang bersama bumbu, minyak, dan tapioka, lalu aduk dengan daun ketumbar, wortel, dan jamur kuping. @10
+L: Bentuk swekiaw dengan kulit pangsit (atau lipat seperti yintun untuk variasi bentuk).
+L: Rebus 5 menit untuk stok beku atau 7 menit untuk langsung dijual. @10
+L: Sajikan dengan sedikit minyak wijen.
+T: Swekiaw cocok dijual dalam kuah kaldu ayam sebagai menu hangat saat musim hujan.
+
+# Spring Roll dan Bola Udang Kumis Naga | jajanan-gurih | 🐉 | 25 buah | 50
+A: 500 gram paha ayam fillet (adonan ayam)
+A: 250 gram udang (adonan udang)
+A: 20 gram tepung tapioka
+A: 8 gram garam
+A: 18 gram kaldu bubuk
+A: 3 sdm minyak ayam
+A: 3 gram daun ketumbar, cincang
+A: 5 gram daun bawang, cincang
+A: 15 lembar kulit spring roll besar
+A: minyak goreng secukupnya, untuk menggoreng
+L: Giling ayam dan udang bersama bumbu, minyak, dan tapioka, lalu aduk dengan daun ketumbar dan daun bawang. @10
+L: Spring roll: belah kulit besar menjadi segitiga, isi adonan, lalu gulung.
+L: Bola udang kumis naga: iris tipis sebagian kulit spring roll, bulatkan adonan, lalu gulingkan di irisan kulit.
+L: Goreng dengan minyak panas sedang supaya tidak cepat gosong. @20
+T: Dua bentuk dari satu adonan memperbanyak pilihan menu tanpa menambah bahan.
+
+# Kaki Ayam Dimsum Saus Charsiew | jajanan-gurih | 🐔 | 6 porsi | 180
+A: 600 gram ceker ayam
+A: 50 ml cuka
+A: 100 gram gula merah
+A: minyak goreng secukupnya, untuk menggoreng
+A: 1 batang daun bawang
+A: 1/2 buah bawang bombay
+A: 4 butir bawang merah
+A: 3 buah pekak (bunga lawang)
+A: 112 gram saus charsiew (bumbu)
+A: 12 gram tepung tapioka (bumbu)
+A: 19 gram saus lada hitam (bumbu)
+A: 5 gram garam (bumbu)
+A: 14 gram kaldu bubuk (bumbu)
+A: 19 gram gula pasir (bumbu)
+A: 112 ml air matang (bumbu)
+A: pewarna merah cabai secukupnya (bumbu)
+A: 18 gram bawang merah goreng (bumbu)
+A: 18 gram bawang putih goreng (bumbu)
+A: 7 gram minyak wijen (bumbu)
+L: Didihkan 2 liter air dengan cuka dan gula merah, celup ceker 15 detik, angkat dan tiriskan. @10
+L: Goreng ceker sampai kecokelatan. @15
+L: Rebus ceker di 2 liter air bersama daun bawang, bombay, bawang merah geprek, dan pekak dengan api kecil 1 jam dalam panci tertutup. Matikan api dan diamkan 30 menit, lalu tiriskan sampai dingin. @60
+L: Aduk semua bahan bumbu sesuai urutan, masukkan ceker, lalu marinasi semalam di freezer.
+L: Kukus ceker yang sudah kembali ke suhu ruang selama 10 menit sebelum disajikan. @10
+T: Proses celup, goreng, lalu rebus membuat kulit ceker mengembang dan lembut seperti di restoran dimsum.
+
+# Ayam Charsiew | makanan-berat | 🍖 | 5 porsi | 150
+A: 1 kg paha ayam fillet tanpa kulit
+A: 28 gram garam
+A: 200 gram gula pasir
+A: 15 gram kaldu bubuk
+A: 3 gram merica
+A: 1 butir telur
+A: 18 gram bawang merah, cincang
+A: 18 gram bawang putih, cincang
+A: 18 gram jahe, cincang
+A: pewarna merah secukupnya
+A: 200 ml air
+L: Aduk bawang merah, bawang putih, jahe, dan gula, lalu tambahkan telur, merica, kaldu, dan garam.
+L: Tuang air dan pewarna, aduk sampai semua larut.
+L: Rendam ayam fillet di bumbu selama 2 jam di suhu ruang.
+L: Masak ayam bersama bumbunya di wajan sampai matang dan bumbu menyusut. @30
+T: Tambahkan 1 sdm bumbu ngohiong untuk rasa yang lebih otentik. Ayam charsiew juga dipakai sebagai isi bapao.
+
+# Bapao Ayam Charsiew | roti | 🥟 | 15 buah | 120
+A: 300 gram tepung terigu protein rendah (biang)
+A: 150 ml air (biang)
+A: 4 gram baking powder (biang)
+A: 5 ml cuka (biang)
+A: 9 gram gula pasir (biang)
+A: 112 gram gula pasir (kulit)
+A: 1/2 sdm mentega putih (kulit)
+A: 2 gram ragi instan (kulit)
+A: 3 gram amoniak kue (kulit)
+A: 112 gram tepung terigu protein rendah (kulit)
+A: 11 gram baking powder (kulit)
+A: 56 ml air (kulit)
+A: 250 gram ayam charsiew, potong kecil (isi)
+A: 150 gram saus charsiew (isi)
+A: 1/4 buah bawang bombay, potong kotak dan tumis (isi)
+A: 5 gram minyak wijen (isi)
+A: 3 gram wijen sangrai (isi)
+L: Biang: aduk tepung, air, baking powder, cuka, dan gula sampai kalis. Simpan di kulkas semalam dalam wadah tertutup.
+L: Kulit: aduk biang, gula, mentega putih, dan ragi dengan mikser sampai gula larut. Masukkan amoniak yang dilarutkan sedikit air, lalu tepung dan baking powder. Tambahkan air sedikit demi sedikit sampai kalis. @15
+L: Isi: campur ayam charsiew, saus charsiew, bombay tumis, minyak wijen, dan wijen.
+L: Bagi kulit, pipihkan, isi, lalu bentuk bapao.
+L: Kukus sampai matang dan merekah. @15
+T: Biang yang didiamkan semalam membuat kulit bapao putih bersih dan merekah cantik.
+
+# Bapao Cokelat Lumer | roti | 🍫 | 12 buah | 90
+A: 300 gram tepung terigu protein rendah
+A: 56 gram gula pasir
+A: 6 gram ragi instan
+A: 6 gram baking powder
+A: 19 gram mentega putih
+A: 131 ml air
+A: 125 gram dark cooking chocolate (isi)
+A: 75 ml air (isi)
+A: 60 gram butter blend (isi)
+A: 18 gram gula halus (isi)
+A: 18 gram susu bubuk (isi)
+L: Isi: larutkan air, gula halus, dan susu bubuk, masukkan mentega dan cokelat, aduk di api kecil sampai larut. Dinginkan lalu bekukan setengah. @10
+L: Kulit: giling gula, ragi, dan separuh air sampai gula larut. Masukkan terigu, baking powder, dan mentega putih, lalu sisa air sedikit demi sedikit sampai kalis. @15
+L: Bagi adonan, pipihkan, isi dengan cokelat setengah beku, lalu bulatkan.
+L: Diamkan sampai mengembang, lalu kukus sampai matang. @15
+T: Isi cokelat yang setengah beku tidak bocor saat dibentuk dan lumer saat bapao dibelah.
+
+# Bapao Pasir Emas | roti | 🥟 | 12 buah | 90
+A: 300 gram tepung terigu protein rendah
+A: 56 gram gula pasir
+A: 6 gram ragi instan
+A: 6 gram baking powder
+A: 19 gram mentega putih
+A: 131 ml air
+A: 60 gram butter blend (isi)
+A: 75 gram gula halus (isi)
+A: 75 gram tepung custard (isi)
+A: 75 gram susu bubuk (isi)
+A: 2 sdm susu kental manis (isi)
+L: Isi: aduk mentega, gula halus, tepung custard, dan susu bubuk, tambahkan kental manis sedikit demi sedikit. Simpan di kulkas sampai mengeras.
+L: Kulit: giling gula, ragi, dan separuh air sampai gula larut. Masukkan terigu, baking powder, dan mentega putih, lalu sisa air sampai kalis. @15
+L: Bagi adonan, pipihkan, isi, lalu bulatkan.
+L: Diamkan sampai mengembang, lalu kukus sampai matang. @15
+T: Isi pasir emas bisa dibuat sekaligus banyak dan disimpan di kulkas sampai seminggu.
+
+# Bapao Telur Asin Lumer | roti | 🥚 | 12 buah | 120
+A: 300 gram tepung terigu protein rendah
+A: 56 gram gula pasir
+A: 6 gram ragi instan
+A: 6 gram baking powder
+A: 19 gram mentega putih
+A: 131 ml air
+A: 1 butir telur asin, ambil kuningnya (isi)
+A: 22 gram tepung custard (isi)
+A: 22 gram maizena (isi)
+A: 19 gram susu kental manis (isi)
+A: 30 gram butter blend (isi)
+A: 50 gram gula pasir (isi)
+A: 100 ml susu UHT (isi)
+A: 38 gram susu evaporasi (isi)
+A: 10 gram gelatin halal (isi)
+L: Isi: hancurkan kuning telur asin, kocok bersama custard, maizena, kental manis, dan mentega. Larutkan gula dan gelatin di susu UHT dan susu evaporasi, didihkan, lalu kocok bersama campuran telur asin selagi panas. @10
+L: Saring isi, dinginkan, lalu simpan di kulkas sekitar 3 jam sampai set.
+L: Kulit: giling gula, ragi, dan separuh air sampai gula larut. Masukkan terigu, baking powder, dan mentega putih, lalu sisa air sampai kalis. @15
+L: Bagi adonan, isi dengan isian telur asin, bulatkan, diamkan sampai mengembang, lalu kukus. @15
+T: Bapao telur asin lumer termasuk menu premium. Jual dengan harga lebih tinggi dari bapao biasa.
+
+# Saus Charsiew | makanan-berat | 🍯 | 2 botol | 30
+A: 4 butir bawang merah, geprek
+A: 1 batang daun bawang, geprek
+A: 1 ruas jahe, geprek
+A: 1/2 buah bawang bombay, geprek
+A: 488 ml air
+A: 245 gram gula pasir
+A: 9 gram kaldu bubuk
+A: 47 gram kecap asin
+A: 20 gram kecap asin hitam
+A: 20 gram selai kacang
+A: 67 gram saus tiram
+A: pewarna merah cabai secukupnya
+A: 150 ml air (larutan pengental)
+A: 37 gram maizena (larutan pengental)
+A: 37 gram tepung sagu (larutan pengental)
+L: Sangrai bawang merah, daun bawang, jahe, dan bombay tanpa minyak sampai wangi dan agak gosong. @5
+L: Masukkan air, gula, kaldu, dan kecap, lalu selai kacang dan saus tiram. Aduk rata, lalu angkat bumbu geprek dengan saringan. @10
+L: Beri pewarna sampai saus merah kehitaman, besarkan api sampai mendidih.
+L: Kecilkan api, tuang larutan maizena dan sagu, aduk sampai mengental. @5
+T: Saus charsiew dipakai untuk bapao, ceker, dan ayam charsiew, jadi buat sekaligus satu batch.
+
+# Saus Merah Dimsum | makanan-berat | 🌶️ | 3 botol | 20
+A: 1 kg saus sambal
+A: 50 ml air jeruk nipis
+A: 100 gram gula pasir
+A: 50 gram cabai merah besar, cincang kasar
+A: 40 gram bawang putih, cincang kasar
+A: 2 sdm minyak goreng
+L: Tumis bawang putih dan cabai dengan sedikit minyak sampai wangi. @5
+L: Masukkan saus sambal, gula, dan air jeruk, masak dengan api kecil sampai gula larut. @10
+L: Angkat dan simpan di botol. Encerkan dengan air matang saat akan dipakai.
+T: Satu botol saus bisa dijual terpisah sebagai pelengkap paket dimsum frozen.
+
+# Minyak Ayam Dimsum | makanan-berat | 🫗 | 4 botol | 30
+A: 250 gram kulit ayam
+A: 5 siung bawang merah
+A: 5 siung bawang putih
+A: 3 batang daun bawang
+A: 1 liter minyak goreng
+L: Panaskan minyak, masukkan bawang merah, bawang putih, dan daun bawang yang sudah digeprek.
+L: Masukkan kulit ayam, goreng dengan api sedang sampai kulit dan bawang kecokelatan. @20
+L: Saring dan simpan minyak di botol.
+T: Minyak ayam adalah rahasia aroma dimsum dan mi ayam. Kulit ayam gorengnya bisa dijual sebagai topping.
+
+# Kulit Dimsum | jajanan-gurih | ⚪ | 30 lembar | 30
+A: 115 gram tepung terigu
+A: 60 gram tepung tapioka
+A: 60 gram maizena
+A: 6 gram mentega putih
+A: 250 ml air panas
+L: Campur semua tepung dan mentega putih, tuang air panas sedikit demi sedikit sampai adonan tidak lengket di tangan. @10
+L: Gilas setipis mungkin.
+L: Cetak bulat dengan ring cutter berdiameter 5 sampai 8 cm.
+T: Kulit buatan sendiri lebih murah dan bisa diberi warna dengan pewarna makanan untuk tiap varian.

@@ -42,3 +42,4 @@ next-env.d.ts
 
 # foto mini dibuat otomatis saat build (scripts/foto-kecil.mjs)
 /public/resep/kecil/
+__pycache__/
