@@ -12,11 +12,11 @@ const TAB = [
 export function TabJualan() {
   const path = usePathname();
   return (
-    <nav aria-label="Pembukuan" className="-mt-1 mb-4 grid grid-cols-3 gap-1 rounded-2xl bg-kertas p-1">
+    <nav aria-label="Pembukuan" className="-mt-1 mb-4 grid grid-cols-3 gap-1 rounded-full bg-kertas p-1">
       {TAB.map(({ href, t }) => {
         const aktif = path === href;
         return (
-          <Link key={href} href={href} aria-current={aktif ? "page" : undefined} className={`flex min-h-10 items-center justify-center rounded-lg text-sm font-semibold ${aktif ? "bg-white text-tinta ring-1 ring-garis" : "text-tinta/70"}`}>
+          <Link key={href} href={href} aria-current={aktif ? "page" : undefined} className={`flex min-h-10 items-center justify-center rounded-full text-sm font-bold transition-colors ${aktif ? "bg-white text-tinta shadow-lembut" : "text-tinta/65 active:bg-white/60"}`}>
             {t}
           </Link>
         );

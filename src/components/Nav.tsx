@@ -45,27 +45,31 @@ export function BottomNav() {
 }
 
 /** true bila halaman sudah digulir sedikit, untuk memberi bayangan tipis di bawah judul */
-function useTergulir() {
+function useTergulir(batas = 4) {
   const [g, setG] = useState(false);
   useEffect(() => {
-    const cek = () => setG(window.scrollY > 4);
+    const cek = () => setG(window.scrollY > batas);
     cek();
     window.addEventListener("scroll", cek, { passive: true });
     return () => window.removeEventListener("scroll", cek);
-  }, []);
+  }, [batas]);
   return g;
 }
 
-export function Header({ judul, kembali, kanan }: { judul: string; kembali?: string; kanan?: React.ReactNode }) {
-  const tergulir = useTergulir();
+export function Header({ judul, kembali, kanan, diAtasFoto }: { judul: string; kembali?: string; kanan?: React.ReactNode; diAtasFoto?: boolean }) {
+  const tergulir = useTergulir(diAtasFoto ? 220 : 4);
+  // diAtasFoto: header transparan melayang di atas foto besar; judul baru muncul setelah foto lewat
+  const transparan = diAtasFoto && !tergulir;
   return (
-    <header className={`sticky top-0 z-30 -mx-4 mb-4 flex min-h-14 items-center gap-2 bg-krem/90 px-4 pt-[max(8px,env(safe-area-inset-top))] pb-2 backdrop-blur-md transition-shadow duration-300 ${tergulir ? "shadow-[0_1px_0_var(--color-garis),0_6px_16px_rgb(80_40_10/.06)]" : ""}`}>
+    <header
+      className={`sticky top-0 z-30 -mx-4 flex min-h-14 items-center gap-2 px-4 pt-[max(8px,env(safe-area-inset-top))] pb-2 transition-[background-color,box-shadow] duration-300 ${diAtasFoto ? "-mb-[64px]" : "mb-4"} ${transparan ? "bg-transparent" : "bg-krem/90 backdrop-blur-md"} ${tergulir ? "shadow-[0_1px_0_var(--color-garis),0_6px_16px_rgb(80_40_10/.06)]" : ""}`}
+    >
       {kembali && (
-        <Link href={kembali} aria-label="Kembali" className="-ml-1 grid size-11 place-items-center rounded-full bg-white shadow-lembut transition active:scale-90 active:bg-kertas">
+        <Link href={kembali} aria-label="Kembali" className="-ml-1 grid size-11 shrink-0 place-items-center rounded-full bg-white/95 shadow-lembut transition active:scale-90 active:bg-kertas">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
         </Link>
       )}
-      <h1 className="flex-1 truncate text-xl font-extrabold">{judul}</h1>
+      <h1 className={`flex-1 truncate text-xl font-extrabold transition-opacity duration-300 ${transparan ? "opacity-0" : ""}`}>{judul}</h1>
       {kanan}
     </header>
   );

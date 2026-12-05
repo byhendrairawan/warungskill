@@ -10,7 +10,7 @@ import { ambil, db } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { rupiah } from "@/lib/hitung";
 import { tglLokal, type Menu, type Penjualan } from "@/lib/menu";
-import { Minus, Plus, Settings2, Save, Wallet } from "lucide-react";
+import { Minus, Plus, Settings2, Save, Wallet, CalendarDays } from "lucide-react";
 
 export default function CatatJualan() {
   const { user, siap } = useAuth();
@@ -132,9 +132,9 @@ export default function CatatJualan() {
         </div>
         <div className="mt-3 flex h-32 items-end gap-2">
           {hari.map((h) => (
-            <button key={h.k} onClick={() => setTgl(h.k)} className="group flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${h.k}: ${rupiah(h.o)}`}>
+            <button key={h.k} onClick={() => setTgl(h.k)} aria-label={`Pilih ${h.label}, uang masuk ${rupiah(h.o)}`} className="group flex h-full flex-1 flex-col items-center justify-end gap-1" title={`${h.k}: ${rupiah(h.o)}`}>
               <div className="relative w-full flex-1">
-                <div className="absolute inset-x-0 bottom-0 rounded-t-md bg-brand-200" style={{ height: `${(h.o / maks) * 100}%` }} />
+                <div className={`absolute inset-x-0 bottom-0 rounded-t-md transition-colors ${h.k === tgl ? "bg-brand-500/45" : "bg-brand-200"}`} style={{ height: `${(h.o / maks) * 100}%` }} />
                 <div className="absolute inset-x-1 bottom-0 rounded-t-md bg-untung" style={{ height: `${(Math.max(0, h.u) / maks) * 100}%` }} />
               </div>
               <span className={`text-[11px] ${h.k === tgl ? "font-bold text-brand-600" : "text-tinta/65"}`}>{h.label}</span>
@@ -143,9 +143,26 @@ export default function CatatJualan() {
         </div>
       </section>
 
-      <section className="mt-4">
-        <label className="label">Tanggal</label>
-        <input aria-label="Tanggal" type="date" className="input" value={tgl} max={tglLokal()} onChange={(e) => setTgl(e.target.value)} />
+      <section aria-labelledby="judul-tgl" className="mt-5">
+        <div className="flex items-center justify-between">
+          <h2 id="judul-tgl" className="text-base font-extrabold">Catat untuk</h2>
+          <label className="relative flex min-h-10 items-center gap-1.5 rounded-full px-1 text-xs font-bold text-brand-700">
+            <CalendarDays size={16} aria-hidden />
+            {new Date(tgl + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+            <input aria-label="Pilih tanggal lain" type="date" className="absolute inset-0 w-full opacity-0" value={tgl} max={tglLokal()} onChange={(e) => e.target.value && setTgl(e.target.value)} />
+          </label>
+        </div>
+        <div className="gulir-x -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
+          {[...hari].reverse().map((h, i) => {
+            const aktif = h.k === tgl;
+            return (
+              <button key={h.k} type="button" aria-pressed={aktif} onClick={() => setTgl(h.k)} className={`flex min-h-[60px] w-[58px] shrink-0 flex-col items-center justify-center rounded-2xl text-xs font-bold transition active:scale-95 ${aktif ? "bg-brand-600 text-white shadow-[0_4px_12px_rgb(201_74_10/.3)]" : "bg-white shadow-lembut"}`}>
+                <span className={aktif ? "text-white/85" : "text-tinta/65"}>{i === 0 ? "Hari ini" : h.label}</span>
+                <span className="text-lg leading-tight font-extrabold">{Number(h.k.slice(8))}</span>
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       {menu.length === 0 ? (

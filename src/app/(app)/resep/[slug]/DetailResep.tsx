@@ -9,11 +9,12 @@ import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/
 import { ambil, db } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { pesanGalat } from "@/lib/galat";
-import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker, ShieldCheck, BookOpen } from "lucide-react";
+import { ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
 
 export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: string; judul: string } }) {
   const { harga, user } = useAuth();
   const [fav, setFav] = useState(false);
+  const [tab, setTab] = useState<"bahan" | "langkah">("bahan");
 
   useEffect(() => {
     if (!user || !r) return;
@@ -44,31 +45,42 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       <Header
         judul={r.nama}
         kembali="/resep"
+        diAtasFoto
         kanan={
-          <button onClick={toggleFav} aria-label={fav ? "Hapus dari favorit" : "Simpan ke favorit"} aria-pressed={fav} className="grid size-10 place-items-center rounded-full hover:bg-black/5">
-            <Heart size={22} className={fav ? "fill-cabai-500 text-cabai-500" : ""} />
+          <button onClick={toggleFav} aria-label={fav ? "Hapus dari favorit" : "Simpan ke favorit"} aria-pressed={fav} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/95 shadow-lembut transition active:scale-90">
+            <Heart size={22} className={`transition ${fav ? "scale-110 fill-cabai-500 text-cabai-500" : ""}`} />
           </button>
         }
       />
-      <FotoResep r={r} besar className="aspect-[4/3] w-full rounded-[28px] shadow-angkat" />
-      <p className="mt-4 text-sm text-tinta/65">{k.nama}{r.asal && <> · Tren dari {r.asal}</>}</p>
-      {r.nonHalal && (
-        <p role="note" className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-800 ring-1 ring-red-200">
-          Menu NON-HALAL (mengandung babi). Pasang label jelas di lapak & menu online, dan pisahkan alat masaknya dari menu halal.
-        </p>
-      )}
-      <h2 className="text-[26px] font-extrabold leading-tight">{r.nama}</h2>
-      <p className="mt-1 text-tinta/75">{r.deskripsi}</p>
-      <div className="mt-3 flex gap-4 text-sm text-tinta/70">
-        <span className="flex items-center gap-1"><Clock size={16} />{r.durasiMenit} menit</span>
-        <span className="flex items-center gap-1"><Gauge size={16} />{r.kesulitan}</span>
-        <span className="flex items-center gap-1"><Users size={16} />{r.hasil} {r.satuan}</span>
+      <FotoResep r={r} besar className="-mx-4 aspect-[5/4] w-[calc(100%+2rem)] max-w-none" />
+      <div className="relative -mx-4 -mt-7 rounded-t-[28px] bg-krem px-4 pt-5">
+        <p className="text-sm font-semibold text-brand-700">{k.nama}{r.asal && <span className="font-medium text-tinta/65"> · Tren dari {r.asal}</span>}</p>
+        <h2 className="mt-1 text-[26px] font-extrabold leading-tight">{r.nama}</h2>
+        {r.nonHalal && (
+          <p role="note" className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800 ring-1 ring-red-200">
+            Menu NON-HALAL (mengandung babi). Pasang label jelas di lapak & menu online, dan pisahkan alat masaknya dari menu halal.
+          </p>
+        )}
+        <p className="mt-1.5 text-tinta/75">{r.deskripsi}</p>
+        <dl className="mt-4 grid grid-cols-3 gap-2">
+          {[
+            { ik: Clock, l: "Waktu", v: `${r.durasiMenit} menit` },
+            { ik: Gauge, l: "Tingkat", v: r.kesulitan },
+            { ik: Users, l: "Hasil", v: `${r.hasil} ${r.satuan}` },
+          ].map(({ ik: Ik, l, v }) => (
+            <div key={l} className="flex flex-col items-center gap-0.5 rounded-2xl bg-white px-2 py-2.5 text-center shadow-lembut">
+              <Ik size={18} className="text-brand-600" aria-hidden />
+              <dt className="text-[11px] text-tinta/65">{l}</dt>
+              <dd className="text-sm font-bold leading-tight">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        {sumber && (
+          <Link href={`/kelas/${sumber.slug}`} className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-700">
+            <BookOpen size={16} />Dari materi: {sumber.judul}
+          </Link>
+        )}
       </div>
-      {sumber && (
-        <Link href={`/kelas/${sumber.slug}`} className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-700">
-          <BookOpen size={16} />Dari materi: {sumber.judul}
-        </Link>
-      )}
 
       <section className="nota mt-5" aria-label={`Hitungan per ${r.satuan}`}>
         <p className="pt-1 text-center text-xs font-semibold tracking-wide text-tinta/65">HITUNGAN PER {r.satuan.toUpperCase()}</p>
@@ -86,14 +98,32 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       </section>
 
       <Link href={`/resep/${r.slug}/masak`} className="tombol mt-4 w-full"><ChefHat size={20} />Mulai mode masak</Link>
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        <Link href={`/resep/${r.slug}/rencana`} className="tombol-2 text-sm"><ClipboardList size={18} />Rencana jualan</Link>
-        <Link href={`/hpp/baru?dari=${r.slug}`} className="tombol-2 text-sm"><Calculator size={18} />Ubah HPP</Link>
-        <Link href={`/alat/label?resep=${r.slug}`} className="tombol-2 col-span-2 text-sm"><Sticker size={18} />Buat label kemasan</Link>
+      <nav aria-label="Aksi resep" className="mt-2 grid grid-cols-3 gap-2">
+        {[
+          { href: `/resep/${r.slug}/rencana`, t: "Rencana jualan", ik: ClipboardList },
+          { href: `/hpp/baru?dari=${r.slug}`, t: "Ubah HPP", ik: Calculator },
+          { href: `/alat/label?resep=${r.slug}`, t: "Label kemasan", ik: Sticker },
+        ].map(({ href, t, ik: Ik }) => (
+          <Link key={t} href={href} className="kartu kartu-tekan flex min-h-[76px] flex-col items-center justify-center gap-1.5 px-1 text-center text-[12px] font-bold leading-tight">
+            <span className="grid size-9 place-items-center rounded-xl bg-brand-50 text-brand-700"><Ik size={18} aria-hidden /></span>
+            {t}
+          </Link>
+        ))}
+      </nav>
+
+      <div role="tablist" aria-label="Isi resep" className="sticky top-[max(56px,calc(env(safe-area-inset-top)+52px))] z-20 -mx-4 mt-7 bg-krem/90 px-4 py-2 backdrop-blur-md">
+        <div className="relative grid grid-cols-2 rounded-full bg-kertas p-1">
+          <span aria-hidden className={`gerak-pegas absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-lembut transition-transform duration-500 ${tab === "langkah" ? "translate-x-full" : ""}`} />
+          {([["bahan", `Bahan (${r.bahan.length})`], ["langkah", `Cara membuat (${r.langkah.length})`]] as const).map(([k, t]) => (
+            <button key={k} role="tab" id={`tab-${k}`} aria-controls={`isi-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={`relative min-h-10 rounded-full text-sm font-bold transition-colors ${tab === k ? "text-tinta" : "text-tinta/65"}`}>
+              {t}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <section className="mt-7">
-        <h3 className="judul text-lg font-bold">Bahan ({r.hasil} {r.satuan})</h3>
+      <section role="tabpanel" id="isi-bahan" aria-labelledby="tab-bahan" hidden={tab !== "bahan"} className="kartu mt-2 px-4 py-3">
+        <h3 className="judul text-lg font-bold">Bahan untuk {r.hasil} {r.satuan}</h3>
         <ul className="mt-1 divide-y divide-garis">
           {r.bahan.map(([key, q]) => {
             const b = bahanDenganHarga(key, harga);
@@ -134,9 +164,12 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
             </ul>
           </details>
         )}
+        <button type="button" onClick={() => { setTab("langkah"); window.scrollTo({ top: (document.getElementById("tab-bahan")?.closest("[role=tablist]") as HTMLElement | null)?.offsetTop ?? 0, behavior: "smooth" }); }} className="mt-3 flex min-h-11 w-full items-center justify-center gap-1 rounded-full bg-kertas text-sm font-bold text-brand-700 active:bg-brand-100">
+          Lanjut ke cara membuat<ChevronRight size={16} />
+        </button>
       </section>
 
-      <section className="mt-7">
+      <section role="tabpanel" id="isi-langkah" aria-labelledby="tab-langkah" hidden={tab !== "langkah"} className="kartu mt-2 px-4 py-4">
         <h3 className="judul text-lg font-bold">Cara membuat</h3>
         <ol className="mt-3 space-y-4">
           {r.langkah.map((l, i) => (
