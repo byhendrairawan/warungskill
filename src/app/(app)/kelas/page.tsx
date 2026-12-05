@@ -28,6 +28,11 @@ export default function HalamanKelas() {
           Belajar dari video praktik, ebook resep, dan materi bisnis. Bisa dibuka dari HP kapan saja.
         </p>
       </section>
+      <Link href="/kelas/video" className="kartu kartu-tekan mb-6 flex items-center gap-3 p-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-900 text-white"><PlayCircle size={22} aria-hidden /></span>
+        <span className="min-w-0 flex-1"><span className="block font-extrabold">Video singkat per topik</span><span className="block text-xs text-tinta/70">Ojol, rating, promo, sambal, pentol, dimsum</span></span>
+        <ChevronRight size={18} className="shrink-0 text-tinta/55" />
+      </Link>
       {(Object.keys(KELOMPOK) as KelompokKelas[]).map((g) => {
         const Ikon = IKON[g];
         return (

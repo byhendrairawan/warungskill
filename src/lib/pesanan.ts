@@ -1,0 +1,105 @@
+// Pesanan pre-order (PO): status bayar DP/lunas, rekap masak per tanggal, pesan WA pengingat.
+import { rupiah } from "@/lib/hitung";
+
+export type ItemPesanan = { menu_id: string | null; nama: string; jumlah: number; harga: number; modal: number };
+
+export type Pesanan = {
+  id: string;
+  pelanggan_id: string | null;
+  nama: string;
+  wa: string | null;
+  ambil_tgl: string; // yyyy-mm-dd
+  ambil_jam: string | null; // "10:00"
+  items: ItemPesanan[];
+  total: number;
+  dibayar: number;
+  status: "baru" | "selesai" | "batal";
+  catatan: string | null;
+  dicatat: boolean;
+  created_at?: string;
+};
+
+export type StatusBayar = "belum" | "dp" | "lunas";
+
+export const totalItem = (items: ItemPesanan[]) => items.reduce((s, i) => s + Math.max(0, i.jumlah) * Math.max(0, i.harga), 0);
+
+export function statusBayar(p: Pick<Pesanan, "total" | "dibayar">): StatusBayar {
+  if (p.dibayar <= 0) return "belum";
+  return p.dibayar >= p.total ? "lunas" : "dp";
+}
+
+export const sisaBayar = (p: Pick<Pesanan, "total" | "dibayar">) => Math.max(0, Number(p.total) - Number(p.dibayar));
+
+export const LABEL_BAYAR: Record<StatusBayar, string> = { belum: "Belum bayar", dp: "DP", lunas: "Lunas" };
+
+/** Tambah n hari ke tanggal yyyy-mm-dd (tanpa geser zona waktu) */
+export function tambahHari(tgl: string, n: number) {
+  const [y, m, d] = tgl.split("-").map(Number);
+  const x = new Date(Date.UTC(y, m - 1, d + n));
+  return x.toISOString().slice(0, 10);
+}
+
+export type Kelompok = "terlambat" | "hari-ini" | "besok" | "nanti" | "selesai";
+
+export function kelompokPesanan(p: Pick<Pesanan, "ambil_tgl" | "status">, hariIni: string): Kelompok {
+  if (p.status !== "baru") return "selesai";
+  if (p.ambil_tgl < hariIni) return "terlambat";
+  if (p.ambil_tgl === hariIni) return "hari-ini";
+  if (p.ambil_tgl === tambahHari(hariIni, 1)) return "besok";
+  return "nanti";
+}
+
+export const JUDUL_KELOMPOK: Record<Kelompok, string> = {
+  terlambat: "Lewat jadwal, belum selesai",
+  "hari-ini": "Diambil hari ini",
+  besok: "Diambil besok",
+  nanti: "Jadwal berikutnya",
+  selesai: "Selesai & batal",
+};
+
+/** Rekap masak: total tiap menu dari semua pesanan aktif di tanggal tsb, diurutkan terbanyak */
+export function rekapMasak(daftar: Pesanan[], tgl: string) {
+  const m = new Map<string, { nama: string; jumlah: number; pesanan: number }>();
+  for (const p of daftar) {
+    if (p.status === "batal" || p.ambil_tgl !== tgl) continue;
+    for (const i of p.items) {
+      if (!(i.jumlah > 0)) continue;
+      const k = i.nama.trim().toLowerCase();
+      const ada = m.get(k) ?? { nama: i.nama.trim(), jumlah: 0, pesanan: 0 };
+      ada.jumlah += i.jumlah;
+      ada.pesanan += 1;
+      m.set(k, ada);
+    }
+  }
+  return [...m.values()].sort((a, b) => b.jumlah - a.jumlah || a.nama.localeCompare(b.nama));
+}
+
+export const tglPanjang = (tgl: string) => new Date(tgl + "T00:00").toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" });
+
+const daftarItem = (p: Pesanan) => p.items.filter((i) => i.jumlah > 0).map((i) => `• ${i.nama} x${i.jumlah}`).join("\n");
+
+export function teksKonfirmasi(p: Pesanan, usaha = "") {
+  const sisa = sisaBayar(p);
+  return [
+    `Halo Kak ${p.nama.split(" ")[0]}, terima kasih sudah pesan${usaha ? ` di *${usaha}*` : ""} 🙏`,
+    "",
+    daftarItem(p),
+    `Total: *${rupiah(p.total)}*`,
+    p.dibayar > 0 ? `Sudah dibayar: ${rupiah(p.dibayar)}${sisa > 0 ? ` · sisa ${rupiah(sisa)}` : " (lunas)"}` : "",
+    `Diambil: ${tglPanjang(p.ambil_tgl)}${p.ambil_jam ? ` jam ${p.ambil_jam}` : ""}`,
+  ].filter((x) => x !== "").join("\n");
+}
+
+export function teksPengingat(p: Pesanan, usaha = "") {
+  const sisa = sisaBayar(p);
+  return [
+    `Halo Kak ${p.nama.split(" ")[0]} 👋 mengingatkan pesanan${usaha ? ` di *${usaha}*` : ""}:`,
+    daftarItem(p),
+    `Siap diambil ${tglPanjang(p.ambil_tgl)}${p.ambil_jam ? ` jam ${p.ambil_jam}` : ""}.`,
+    sisa > 0 ? `Sisa pembayaran ${rupiah(sisa)} ya Kak. Terima kasih 🙏` : "Terima kasih 🙏",
+  ].join("\n");
+}
+
+export function teksRekap(rekap: ReturnType<typeof rekapMasak>, tgl: string) {
+  return [`*Rekap masak ${tglPanjang(tgl)}*`, ...rekap.map((r) => `• ${r.nama}: ${r.jumlah} (${r.pesanan} pesanan)`), "", "Dibuat dengan WarungSkill"].join("\n");
+}

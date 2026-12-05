@@ -6,7 +6,8 @@ import type { ResepKartu } from "@/data/kategori";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { Stat, Memuat, GagalMuat } from "@/components/ui";
-import { BAHAN } from "@/data/bahan";
+import { BAHAN, BAHAN_MAP } from "@/data/bahan";
+import { bahanDenganHarga } from "@/lib/hitung";
 import { ambil, db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
 import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
@@ -16,6 +17,44 @@ import { cekHargaBerubah, perbaruiHarga } from "@/lib/peringatan-hpp";
 import { Plus, Trash2, Save, Store, Share2, Bike, ShieldCheck } from "lucide-react";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs"];
+
+/** Kemasan yang paling sering dipakai, untuk ditambah sekali ketuk */
+const KEMASAN_CEPAT = ["kemasan-mika", "kemasan-box-kecil", "kemasan-cup", "kemasan-plastik-klip", "kemasan-stiker", "kemasan-sendok"];
+
+/** Biaya per masak yang sering terlupa. Tenaga kerja dihitung dari jam kerja x upah per jam. */
+const BIAYA_CEPAT = [
+  { nama: "Gas", rp: 3000 },
+  { nama: "Listrik & air", rp: 2000 },
+  { nama: "Transport belanja", rp: 5000 },
+  { nama: "Penyusutan alat", rp: 1500 },
+];
+
+function TenagaKerja({ tambah }: { tambah: (nama: string, rp: number) => void }) {
+  const [buka, setBuka] = useState(false);
+  const [jam, setJam] = useState(2);
+  const [upah, setUpah] = useState(15000);
+  const [orang, setOrang] = useState(1);
+  if (!buka) return <button type="button" onClick={() => setBuka(true)} className="chip text-xs">+ Tenaga kerja</button>;
+  const total = Math.round(jam * upah * orang);
+  return (
+    <div className="mt-2 w-full rounded-2xl bg-brand-50 p-3">
+      <p className="text-sm font-bold">Tenaga kerja sekali masak</p>
+      <p className="text-xs text-tinta/70">Termasuk waktumu sendiri, supaya untungnya tidak semu.</p>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        <label className="text-xs text-tinta/70">Jam kerja<input aria-label="Jam kerja" type="number" inputMode="decimal" className="input mt-0.5 py-2" value={jam || ""} onChange={(e) => setJam(Number(e.target.value))} /></label>
+        <label className="text-xs text-tinta/70">Upah/jam<input aria-label="Upah per jam" type="number" inputMode="numeric" className="input mt-0.5 py-2" value={upah || ""} onChange={(e) => setUpah(Number(e.target.value))} /></label>
+        <label className="text-xs text-tinta/70">Orang<input aria-label="Jumlah orang" type="number" inputMode="numeric" className="input mt-0.5 py-2" value={orang || ""} onChange={(e) => setOrang(Number(e.target.value))} /></label>
+      </div>
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <span className="text-sm">= <b>{rupiah(total)}</b></span>
+        <span className="flex gap-1">
+          <button type="button" onClick={() => setBuka(false)} className="min-h-10 rounded-full px-3 text-sm font-bold text-tinta/70">Batal</button>
+          <button type="button" disabled={total <= 0} onClick={() => { tambah(`Tenaga kerja (${jam} jam${orang > 1 ? ` x ${orang} orang` : ""})`, total); setBuka(false); }} className="min-h-10 rounded-full bg-brand-600 px-4 text-sm font-bold text-white disabled:opacity-50">Tambahkan</button>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) => void; hapus: () => void }) {
   const pilihKatalog = (nama: string) => {
@@ -227,6 +266,25 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
             <Plus size={16} /> Tambah {j === "lain" ? "biaya" : j}
           </button>
           {j === "bahan" && <p className="mt-1 text-xs text-tinta/65">Tips: ketik nama bahan, pilih dari daftar agar harga terisi otomatis.</p>}
+          {j === "kemasan" && (
+            <div className="mt-1 flex flex-wrap gap-1.5" aria-label="Tambah kemasan cepat">
+              {KEMASAN_CEPAT.filter((k) => !d.items.some((i) => i.nama === BAHAN_MAP[k]?.nama)).map((k) => {
+                const b = bahanDenganHarga(k, harga)!;
+                return <button key={k} type="button" className="chip text-xs" onClick={() => set({ items: [...d.items, { id: uid(), nama: b.nama, jenis: "kemasan", pakai: d.porsi || 1, satuan: b.satuan, isiBeli: b.isiBeli, hargaBeli: b.hargaBeli }] })}>+ {b.nama.split(" ").slice(0, 2).join(" ")}</button>;
+              })}
+            </div>
+          )}
+          {j === "lain" && (
+            <>
+              <div className="mt-1 flex flex-wrap gap-1.5" aria-label="Tambah biaya cepat">
+                {BIAYA_CEPAT.filter((x) => !d.items.some((i) => i.jenis === "lain" && i.nama.toLowerCase().startsWith(x.nama.toLowerCase()))).map((x) => (
+                  <button key={x.nama} type="button" className="chip text-xs" onClick={() => set({ items: [...d.items, { id: uid(), nama: x.nama, jenis: "lain", pakai: 1, satuan: "", isiBeli: 1, hargaBeli: x.rp }] })}>+ {x.nama}</button>
+                ))}
+                <TenagaKerja tambah={(nama, rp) => set({ items: [...d.items, { id: uid(), nama, jenis: "lain", pakai: 1, satuan: "", isiBeli: 1, hargaBeli: rp }] })} />
+              </div>
+              <p className="mt-1 text-xs text-tinta/65">Biaya lain dihitung per sekali masak, lalu dibagi ke tiap {d.satuan || "porsi"}.</p>
+            </>
+          )}
         </section>
       ))}
 

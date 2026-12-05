@@ -8,10 +8,18 @@ import { rupiah } from "@/lib/hitung";
 import { ambil } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import type { ItemHpp } from "@/lib/hpp";
-import { Search, RotateCcw, Check } from "lucide-react";
+import { Search, RotateCcw, Check, MapPin, ReceiptText, ChevronRight } from "lucide-react";
+import { LembarBawah } from "@/components/ui";
+import { WILAYAH, faktorWilayah, hargaWilayah, tebakWilayah } from "@/lib/wilayah";
+import { cocokkanStruk, type CocokStruk } from "@/lib/struk";
 
 export default function HargaBahan() {
-  const { harga, setHarga, resetHarga, user } = useAuth();
+  const { harga, hargaSendiri, setHarga, resetHarga, user, wilayah, setWilayah, profil } = useAuth();
+  const [lembarWilayah, setLembarWilayah] = useState(false);
+  const [lembarStruk, setLembarStruk] = useState(false);
+  const faktor = faktorWilayah(wilayah);
+  const w = WILAYAH.find((x) => x.k === (wilayah ?? "jawa"))!;
+  const saranWilayah = !wilayah ? tebakWilayah(profil?.kota) : null;
   const [q, setQ] = useState("");
   const [baru, setBaru] = useState<string | null>(null);
   const [jenis, setJenis] = useState<"bahan" | "kemasan">("bahan");
@@ -38,6 +46,23 @@ export default function HargaBahan() {
         Ubah harga sesuai pasar atau toko langgananmu. Semua hitungan modal di resep dan rencana jualan ikut berubah.
         {!user && " (Tersimpan di perangkat ini. Masuk agar tersimpan di akun.)"}
       </p>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button type="button" onClick={() => setLembarWilayah(true)} className="kartu kartu-tekan flex items-center gap-2.5 p-3 text-left">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><MapPin size={20} aria-hidden /></span>
+          <span className="min-w-0 flex-1 leading-tight"><span className="block text-xs text-tinta/70">Wilayah harga</span><span className="block truncate text-sm font-bold">{w.nama}{faktor !== 1 ? ` (+${Math.round((faktor - 1) * 100)}%)` : ""}</span></span>
+        </button>
+        <button type="button" onClick={() => setLembarStruk(true)} className="kartu kartu-tekan flex items-center gap-2.5 p-3 text-left">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><ReceiptText size={20} aria-hidden /></span>
+          <span className="min-w-0 flex-1 leading-tight"><span className="block text-xs text-tinta/70">Perbarui dari</span><span className="block text-sm font-bold">Struk belanja</span></span>
+        </button>
+      </div>
+      {saranWilayah && saranWilayah !== "jawa" && (
+        <button type="button" onClick={() => setWilayah(saranWilayah)} className="mt-2 flex w-full items-center gap-2 rounded-xl bg-kunyit-100 px-3 py-2.5 text-left text-sm">
+          <MapPin size={16} className="shrink-0" aria-hidden />
+          <span className="flex-1">Kamu di {profil?.kota}? Pakai harga wilayah {WILAYAH.find((x) => x.k === saranWilayah)?.nama}.</span>
+          <ChevronRight size={16} aria-hidden />
+        </button>
+      )}
       {galat && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-900 ring-1 ring-red-200">{galat}</p>}
       {terdampak.length > 0 && (
         <p role="alert" className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-amber-200">
@@ -57,13 +82,14 @@ export default function HargaBahan() {
       <ul className="mt-3 space-y-2">
         {list.length === 0 && <li className="py-8 text-center text-sm text-tinta/70">Bahan &quot;{q}&quot; tidak ditemukan.</li>}
         {list.map((b) => {
-          const ov = harga[b.key];
-          const nilai = ov?.hargaBeli ?? b.hargaBeli;
+          const ov = hargaSendiri[b.key];
+          const nilai = harga[b.key]?.hargaBeli ?? b.hargaBeli;
+          const bawaan = hargaWilayah(b, faktor);
           return (
             <li key={b.key} className={`kartu flex items-center gap-3 p-3 ${ov ? "ring-2 ring-kunyit-500" : ""}`}>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{b.nama}</p>
-                <p className="text-xs text-tinta/70">per {b.kemasanBeli}{ov ? ` · bawaan ${rupiah(b.hargaBeli)}` : ""}</p>
+                <p className="text-xs text-tinta/70">per {b.kemasanBeli}{ov ? ` · bawaan ${rupiah(bawaan)}` : ""}</p>
                 {baru === b.key && <p role="status" className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-untung"><Check size={12} strokeWidth={3} /> Tersimpan, resep ikut dihitung ulang</p>}
               </div>
               <label className="relative">
@@ -97,6 +123,80 @@ export default function HargaBahan() {
           );
         })}
       </ul>
+
+      <LembarBawah buka={lembarWilayah} tutup={() => setLembarWilayah(false)} judul="Wilayah harga bahan">
+        <p className="text-sm text-tinta/70">Harga bawaan memakai rata-rata pasar Jawa. Di luar Jawa, semua harga bawaan dinaikkan sesuai perkiraan ongkos kirim. Harga yang kamu isi sendiri tidak ikut berubah.</p>
+        <ul className="mt-3 space-y-2">
+          {WILAYAH.map((x) => {
+            const aktif = (wilayah ?? "jawa") === x.k;
+            return (
+              <li key={x.k}>
+                <button type="button" aria-pressed={aktif} onClick={() => { setWilayah(x.k === "jawa" ? null : x.k); setLembarWilayah(false); }} className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left ${aktif ? "bg-brand-600 text-white" : "bg-white shadow-lembut"}`}>
+                  <span className="min-w-0 flex-1"><span className="block font-bold">{x.nama}</span><span className={`block truncate text-xs ${aktif ? "text-white/85" : "text-tinta/70"}`}>{x.contoh}</span></span>
+                  <span className="text-sm font-bold">{x.faktor === 1 ? "Bawaan" : `+${Math.round((x.faktor - 1) * 100)}%`}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-3 text-xs text-tinta/65">Wilayah tersimpan di HP ini. Persentase adalah perkiraan; ubah harga bahan yang paling sering kamu beli supaya hitungan paling tepat.</p>
+      </LembarBawah>
+
+      <LembarStruk buka={lembarStruk} tutup={() => setLembarStruk(false)} simpan={async (daftar) => {
+        for (const x of daftar) {
+          const g = await setHarga(x.bahan!.key, x.bahan!.isiBeli, x.hargaPerKemasan!);
+          if (g) return g;
+        }
+        setDiubah(daftar[0]?.bahan?.key ?? null);
+        return null;
+      }} />
     </main>
+  );
+}
+
+/** Tempel teks struk belanja, cocokkan ke katalog, lalu simpan harga yang dicentang */
+function LembarStruk({ buka, tutup, simpan }: { buka: boolean; tutup: () => void; simpan: (d: CocokStruk[]) => Promise<string | null> }) {
+  const [teks, setTeks] = useState("");
+  const [hasil, setHasil] = useState<CocokStruk[] | null>(null);
+  const [pilih, setPilih] = useState<Set<number>>(new Set());
+  const [status, setStatus] = useState("");
+  const baca = () => {
+    const h = cocokkanStruk(teks, BAHAN);
+    setHasil(h);
+    setPilih(new Set(h.map((x, i) => (x.bahan ? i : -1)).filter((i) => i >= 0)));
+    setStatus(h.length ? "" : "Belum ada baris barang + harga yang terbaca. Pastikan tiap barang satu baris, harga di akhir baris.");
+  };
+  const kirim = async () => {
+    if (!hasil) return;
+    const d = hasil.filter((x, i) => pilih.has(i) && x.bahan && x.hargaPerKemasan);
+    if (!d.length) return setStatus("Centang minimal satu bahan.");
+    setStatus("Menyimpan...");
+    const g = await simpan(d);
+    if (g) return setStatus(g);
+    setStatus(`${d.length} harga bahan diperbarui. Semua hitungan resep ikut berubah.`);
+    setHasil(null);
+    setTeks("");
+  };
+  return (
+    <LembarBawah buka={buka} tutup={tutup} judul="Perbarui harga dari struk" kaki={hasil ? <button className="tombol w-full" onClick={kirim}>Simpan {pilih.size} harga</button> : <button className="tombol w-full" onClick={baca} disabled={!teks.trim()}>Baca struk</button>}>
+        <p className="text-sm text-tinta/70">Tempel teks struk (di HP: buka foto struk di Galeri / Google Lens, tekan &quot;Salin teks&quot;) atau ketik: satu barang per baris, harga di akhir. Contoh: <i>Segitiga Biru 1kg 14.500</i></p>
+        {!hasil ? (
+          <textarea aria-label="Teks struk belanja" className="input mt-3 min-h-40 font-mono text-sm" value={teks} onChange={(e) => setTeks(e.target.value)} placeholder={"Tepung terigu 1kg 14.500\nTelur 1kg 29.000\nMinyak goreng 2L 38.000"} />
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {hasil.map((x, i) => (
+              <li key={i} className={`flex items-center gap-3 rounded-2xl p-3 ${x.bahan ? "bg-white shadow-lembut" : "bg-kertas/60"}`}>
+                <input type="checkbox" aria-label={`Pakai harga ${x.teks}`} className="size-5 accent-brand-600" disabled={!x.bahan} checked={pilih.has(i)} onChange={() => { const s = new Set(pilih); if (s.has(i)) s.delete(i); else s.add(i); setPilih(s); }} />
+                <span className="min-w-0 flex-1 text-sm leading-tight">
+                  <span className="block truncate font-semibold">{x.teks}</span>
+                  {x.bahan ? <span className="block text-xs text-tinta/70">→ {x.bahan.nama}: <b>{rupiah(x.hargaPerKemasan!)}</b> per {x.bahan.kemasanBeli}</span> : <span className="block text-xs text-tinta/65">Tidak ada di katalog, ubah manual di daftar</span>}
+                </span>
+              </li>
+            ))}
+            <li><button type="button" onClick={() => setHasil(null)} className="min-h-11 text-sm font-bold text-brand-700">Ubah teks struk</button></li>
+          </ul>
+        )}
+        {status && <p role="status" className="mt-2 text-sm font-semibold text-tinta/80">{status}</p>}
+    </LembarBawah>
   );
 }
