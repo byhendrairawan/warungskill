@@ -25,7 +25,7 @@ export default function Konten() {
   const [h, setH] = useState<Hasil | null>(null);
   const [proses, setProses] = useState(false);
   const [err, setErr] = useState("");
-  if (siap && !user) return <main><Header judul="Caption & Ide Video" kembali="/alat" /><PerluMasuk pesan="Daftar gratis untuk bikin caption & ide video" ikon={Sparkles} manfaat={["Caption IG & WA siap salin", "Ide hook video pendek yang bikin berhenti scroll", "Hashtag yang pas untuk jualan makanan"]} /></main>;
+  if (siap && !user) return <main><Header judul="Caption & Ide Video" kembali="/alat" /><PerluMasuk pesan="Masuk untuk bikin caption & ide video" ikon={Sparkles} manfaat={["Caption IG & WA siap salin", "Ide hook video pendek yang bikin berhenti scroll", "Hashtag yang pas untuk jualan makanan"]} /></main>;
 
   const buat = async (e: React.FormEvent) => {
     e.preventDefault();

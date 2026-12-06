@@ -121,7 +121,7 @@ export default function KelolaMenu() {
     }
   };
 
-  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Daftar gratis untuk mengatur menu jualan" ikon={Wallet} manfaat={["Simpan menu beserta harga dan modalnya", "Dipakai otomatis saat catat jualan & di toko online"]} /></main>;
+  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Masuk untuk mengatur menu jualan" ikon={Wallet} manfaat={["Simpan menu beserta harga dan modalnya", "Dipakai otomatis saat catat jualan & di toko online"]} /></main>;
   if (galat && !menu) return <main><Header judul="Menu Jualan" kembali="/jualan" /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!menu) return <main><Header judul="Menu Jualan" kembali="/jualan" /><Memuat /></main>;
 

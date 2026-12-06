@@ -38,7 +38,7 @@ export default function HalamanPengeluaran() {
     if (user) muat();
   }, [user, muat]);
 
-  if (siap && !user) return <main><Header judul="Pengeluaran" /><TabJualan /><PerluMasuk pesan="Daftar gratis untuk mencatat pengeluaran usaha" ikon={Receipt} manfaat={["Tahu ke mana saja uang usaha keluar", "Untung bersih bulanan dihitung otomatis", "Unduh laporan untuk Excel atau Google Sheets"]} /></main>;
+  if (siap && !user) return <main><Header judul="Pengeluaran" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pengeluaran usaha" ikon={Receipt} manfaat={["Tahu ke mana saja uang usaha keluar", "Untung bersih bulanan dihitung otomatis", "Unduh laporan untuk Excel atau Google Sheets"]} /></main>;
   if (belumAda) return <main><Header judul="Pengeluaran" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Pengeluaran" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pengeluaran" /><TabJualan /><Memuat /></main>;

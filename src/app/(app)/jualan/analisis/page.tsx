@@ -45,7 +45,7 @@ export default function AnalisisMenu() {
     return (
       <main>
         <Header judul="Analisis Menu" kembali="/jualan/laporan" />
-        <PerluMasuk pesan="Daftar gratis untuk melihat menu mana yang paling laris dan paling untung" ikon={ChartScatter} manfaat={["Menu andalan vs menu yang membebani", "Saran harga & promosi tiap menu", "Dihitung dari catatan jualanmu sendiri"]} />
+        <PerluMasuk pesan="Masuk untuk melihat menu mana yang paling laris dan paling untung" ikon={ChartScatter} manfaat={["Menu andalan vs menu yang membebani", "Saran harga & promosi tiap menu", "Dihitung dari catatan jualanmu sendiri"]} />
       </main>
     );
 

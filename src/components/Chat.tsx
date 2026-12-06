@@ -21,7 +21,7 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
     bawah.current?.scrollIntoView({ behavior: "smooth" });
   }, [pesan]);
 
-  if (siap && !user) return <PerluMasuk pesan="Daftar gratis untuk ngobrol dengan asisten AI" ikon={Sparkles} manfaat={["Jawaban khusus usaha kuliner rumahan", "Tanya kapan saja, dalam Bahasa Indonesia", "Riwayat obrolan tersimpan di akunmu"]} />;
+  if (siap && !user) return <PerluMasuk pesan="Masuk untuk ngobrol dengan asisten AI" ikon={Sparkles} manfaat={["Jawaban khusus usaha kuliner rumahan", "Tanya kapan saja, dalam Bahasa Indonesia", "Riwayat obrolan tersimpan di akunmu"]} />;
 
   const kirim = async (isi: string) => {
     if (!isi.trim() || proses) return;

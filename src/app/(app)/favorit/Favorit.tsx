@@ -22,7 +22,7 @@ function Favorit({ resep }: { resep: ResepKartu[] }) {
       .then((data) => setSlugs((data ?? []).map((d: { resep_slug: string }) => d.resep_slug)))
       .catch((e) => setGalat(pesanGalat(e, "Gagal memuat favorit")));
   }, [user, ulang]);
-  if (siap && !user) return <main><Header judul="Favoritku" kembali="/akun" /><PerluMasuk pesan="Daftar gratis untuk menyimpan resep favorit" ikon={Heart} manfaat={["Kumpulkan menu andalan di satu tempat", "Buka lagi dengan cepat saat mau masak", "Tersimpan di akun, aman ganti HP"]} /></main>;
+  if (siap && !user) return <main><Header judul="Favoritku" kembali="/akun" /><PerluMasuk pesan="Masuk untuk menyimpan resep favorit" ikon={Heart} manfaat={["Kumpulkan menu andalan di satu tempat", "Buka lagi dengan cepat saat mau masak", "Tersimpan di akun, aman ganti HP"]} /></main>;
   return (
     <main>
       <Header judul="Favoritku" kembali="/akun" />

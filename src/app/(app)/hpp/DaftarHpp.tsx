@@ -55,7 +55,7 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
           <Memuat />
         ) : list.length === 0 ? (
           <p className="rounded-2xl border-2 border-dashed border-garis p-4 text-sm text-tinta/75">
-            {user ? "Belum ada hitungan. Mulai dari resep baru atau dari resep bawaan di bawah." : "Kamu tetap bisa menghitung tanpa akun. Daftar gratis kalau ingin hitunganmu tersimpan."}
+            {user ? "Belum ada hitungan. Mulai dari resep baru atau dari resep bawaan di bawah." : "Masuk supaya hitunganmu tersimpan di akun."}
           </p>
         ) : (
           list.map((d) => {
