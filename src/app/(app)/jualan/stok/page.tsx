@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
-import { GagalMuat, LembarBawah, Memuat, PerluMasuk } from "@/components/ui";
+import { GagalMuat, LembarBawah, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { BAHAN } from "@/data/bahan";
 import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
@@ -189,9 +189,9 @@ function FormStok({ awal, selesai }: { awal: Partial<Stok>; selesai: (s: Stok, h
       <div><label htmlFor="st-nama" className="label">Nama bahan</label><input id="st-nama" list="katalog-stok" className="input" maxLength={BATAS.stok.nama} value={f.nama} onChange={(e) => pilihNama(e.target.value)} autoComplete="off" /></div>
       <p className="-mt-1 text-xs text-tinta/65">Pakai nama yang sama dengan di hitungan HPP supaya stok bisa berkurang otomatis setelah masak.</p>
       <div className="grid grid-cols-3 gap-2">
-        <div><label htmlFor="st-jml" className="label">Jumlah</label><input id="st-jml" type="number" inputMode="decimal" className="input px-3" value={f.jumlah || ""} onChange={(e) => setF({ ...f, jumlah: Number(e.target.value) })} /></div>
+        <div><label className="label">Jumlah</label><NumInput label="Jumlah" className="input px-3" value={f.jumlah} onChange={(n) => setF({ ...f, jumlah: n })} /></div>
         <div><label htmlFor="st-sat" className="label">Satuan</label><select id="st-sat" className="input px-2" value={f.satuan} onChange={(e) => setF({ ...f, satuan: e.target.value })}>{SATUAN.map((s) => <option key={s}>{s}</option>)}</select></div>
-        <div><label htmlFor="st-batas" className="label">Batas min.</label><input id="st-batas" type="number" inputMode="decimal" className="input px-3" value={f.batas || ""} onChange={(e) => setF({ ...f, batas: Number(e.target.value) })} /></div>
+        <div><label className="label">Batas min.</label><NumInput label="Batas minimum" className="input px-3" value={f.batas} onChange={(n) => setF({ ...f, batas: n })} /></div>
       </div>
       <p className="text-xs text-tinta/65">Batas minimum: begitu stok sampai angka ini, bahan ditandai &quot;Menipis&quot;.</p>
       {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}
