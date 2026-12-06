@@ -69,6 +69,11 @@ create table if not exists public.pembelian_log (
   dibuat timestamptz not null default now()
 );
 alter table public.pembelian_log enable row level security;
+alter table public.pembelian_log add column if not exists event text;
+alter table public.pembelian_log add column if not exists event_id text;
+alter table public.pembelian_log add column if not exists pesanan_id text;
+create unique index if not exists pembelian_log_event_id on public.pembelian_log (event_id) where event_id is not null;
+create index if not exists pembelian_log_pesanan on public.pembelian_log (pesanan_id, event);
 
 -- 5. Fungsi pengecek yang dipanggil app setiap dibuka
 create or replace function public.lisensi_aktif()
