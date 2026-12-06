@@ -4,15 +4,16 @@ import { useRouter } from "next/navigation";
 import { db } from "@/lib/db";
 import { Header } from "@/components/Nav";
 import { tujuanAman } from "@/lib/aman";
-import { Eye, EyeOff, BookOpen, Calculator, Store } from "lucide-react";
+import { Eye, EyeOff, BookOpen, Calculator, Store, ShoppingBag } from "lucide-react";
+import { LINK_BELI, WA_ADMIN } from "@/lib/lisensi";
 
 export default function Masuk() {
   const router = useRouter();
-  const [mode, setMode] = useState<"masuk" | "daftar">("daftar");
-  const [nama, setNama] = useState("");
+  const [mode, setMode] = useState<"masuk" | "lupa">("masuk");
   const [email, setEmail] = useState("");
   const [sandi, setSandi] = useState("");
   const [pesan, setPesan] = useState("");
+  const [info, setInfo] = useState("");
   const [proses, setProses] = useState(false);
   const [lihat, setLihat] = useState(false);
   const [lanjut, setLanjut] = useState("/");
@@ -21,7 +22,7 @@ export default function Masuk() {
     const q = new URLSearchParams(window.location.search);
     const tujuan = tujuanAman(q.get("lanjut"));
     setLanjut(tujuan);
-    if (q.get("mode") === "masuk") setMode("masuk");
+    if (q.get("mode") === "lupa" || q.get("mode") === "aktifkan") setMode("lupa");
     db().then((sb) => sb.auth.getSession()).then(({ data }) => { if (data.session) router.replace(tujuan); });
   }, [router]);
 
@@ -29,105 +30,96 @@ export default function Masuk() {
     e.preventDefault();
     setProses(true);
     setPesan("");
+    setInfo("");
+    if (mode === "lupa") {
+      try {
+        const r = await fetch("/api/akun/lupa", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email.trim() }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) setPesan(j.error ?? "Gagal mengirim. Coba lagi.");
+        else setInfo(j.pesan);
+      } catch {
+        setPesan("Koneksi internet bermasalah. Coba lagi.");
+      }
+      return setProses(false);
+    }
     const sb = await db();
-    if (mode === "daftar") {
-      const { data, error } = await sb.auth.signUp({ email: email.trim(), password: sandi, options: { data: { nama: nama.trim().slice(0, 80) } } });
-      if (error) {
-        setProses(false);
-        return setPesan(terjemah(error.message));
-      }
-      if (!data.session) {
-        // Coba langsung masuk (bila konfirmasi email tidak diwajibkan)
-        const { error: e2 } = await sb.auth.signInWithPassword({ email: email.trim(), password: sandi });
-        if (e2) {
-          setProses(false);
-          return setPesan("Akun dibuat. Cek email kamu untuk konfirmasi, lalu masuk.");
-        }
-      }
-    } else {
-      const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: sandi });
-      if (error) {
-        setProses(false);
-        return setPesan(terjemah(error.message));
-      }
+    const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: sandi });
+    if (error) {
+      setProses(false);
+      return setPesan(terjemah(error.message));
     }
     router.replace(lanjut);
     router.refresh();
   };
 
+  const beli = LINK_BELI || (WA_ADMIN ? `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent("Halo, saya mau beli akses WarungSkill.")}` : "");
+
   return (
     <main>
-      <Header judul={mode === "daftar" ? "Daftar Gratis" : "Masuk"} kembali="/" />
-      {mode === "daftar" && (
-        <div className="mb-4 flex justify-between gap-2 text-center text-xs font-semibold text-tinta/80">
-          {[
-            { i: BookOpen, t: "140+ resep siap jual" },
-            { i: Calculator, t: "Kalkulator HPP" },
-            { i: Store, t: "Toko online ke WA" },
-          ].map(({ i: I, t }) => (
-            <div key={t} className="flex flex-1 flex-col items-center gap-1 p-2">
-              <span className="grid size-11 place-items-center rounded-2xl bg-brand-100 text-brand-700"><I size={22} strokeWidth={2} /></span>
-              {t}
-            </div>
-          ))}
-        </div>
-      )}
+      <Header judul={mode === "lupa" ? "Buat / atur ulang kata sandi" : "Masuk"} />
+      <div className="mb-4 flex justify-between gap-2 text-center text-xs font-semibold text-tinta/80">
+        {[
+          { i: BookOpen, t: "1.100+ resep siap jual" },
+          { i: Calculator, t: "Kalkulator HPP" },
+          { i: Store, t: "Kasir & laporan" },
+        ].map(({ i: I, t }) => (
+          <div key={t} className="flex flex-1 flex-col items-center gap-1 p-2">
+            <span className="grid size-11 place-items-center rounded-2xl bg-brand-100 text-brand-700"><I size={22} strokeWidth={2} /></span>
+            {t}
+          </div>
+        ))}
+      </div>
       <div className="kartu p-5">
-        <div role="tablist" aria-label="Pilih daftar atau masuk" className="mb-4 grid grid-cols-2 rounded-full bg-brand-50 p-1">
-          {(["daftar", "masuk"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              role="tab"
-              aria-selected={mode === m}
-              onClick={() => { setMode(m); setPesan(""); }}
-              className={`min-h-11 rounded-full text-sm font-bold transition ${mode === m ? "bg-white text-brand-700 shadow-lembut" : "text-tinta/70"}`}
-            >
-              {m === "daftar" ? "Daftar baru" : "Sudah punya akun"}
-            </button>
-          ))}
-        </div>
+        {mode === "lupa" && (
+          <p className="mb-3 text-sm text-tinta/75">
+            Sudah membeli tapi belum punya kata sandi, atau lupa kata sandi? Masukkan email yang kamu pakai saat membeli. Kami kirim link untuk membuat kata sandi.
+          </p>
+        )}
         <form onSubmit={kirim} className="space-y-3">
-          {mode === "daftar" && (
-            <div>
-              <label htmlFor="nama" className="label">Nama panggilan</label>
-              <input id="nama" className="input" placeholder="mis. Bu Rina" value={nama} maxLength={80} onChange={(e) => setNama(e.target.value)} required autoComplete="nickname" />
-            </div>
-          )}
           <div>
             <label htmlFor="email" className="label">Email</label>
             <input id="email" type="email" inputMode="email" className="input" placeholder="nama@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" autoCapitalize="none" />
           </div>
-          <div>
-            <label htmlFor="sandi" className="label">Kata sandi</label>
-            <div className="relative">
-              <input
-                id="sandi"
-                type={lihat ? "text" : "password"}
-                className="input pr-12"
-                placeholder={mode === "daftar" ? "Minimal 8 karakter" : "Kata sandimu"}
-                value={sandi}
-                onChange={(e) => setSandi(e.target.value)}
-                required
-                minLength={8}
-                aria-describedby={mode === "daftar" ? "sandi-info" : undefined}
-                autoComplete={mode === "daftar" ? "new-password" : "current-password"}
-              />
-              <button
-                type="button"
-                onClick={() => setLihat(!lihat)}
-                aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-tinta/65 hover:bg-black/5"
-              >
-                {lihat ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
+          {mode === "masuk" && (
+            <div>
+              <label htmlFor="sandi" className="label">Kata sandi</label>
+              <div className="relative">
+                <input
+                  id="sandi"
+                  type={lihat ? "text" : "password"}
+                  className="input pr-12"
+                  placeholder="Kata sandimu"
+                  value={sandi}
+                  onChange={(e) => setSandi(e.target.value)}
+                  required
+                  autoComplete="current-password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLihat(!lihat)}
+                  aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+                  className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-tinta/65 hover:bg-black/5"
+                >
+                  {lihat ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
-            {mode === "daftar" && <p id="sandi-info" className="mt-1 text-xs text-tinta/65">Campur huruf & angka supaya lebih aman.</p>}
-          </div>
+          )}
           {pesan && <p role="alert" className="rounded-2xl bg-cabai-500/10 px-3 py-2 text-sm font-semibold text-cabai-600">{pesan}</p>}
-          <button className="tombol w-full" disabled={proses}>{proses ? "Sebentar..." : mode === "daftar" ? "Buat akun gratis" : "Masuk"}</button>
+          {info && <p role="status" className="rounded-2xl bg-untung/10 px-3 py-2 text-sm font-semibold text-untung">{info}</p>}
+          <button className="tombol w-full" disabled={proses}>{proses ? "Sebentar..." : mode === "lupa" ? "Kirim link ke email" : "Masuk"}</button>
         </form>
+        <button
+          type="button"
+          onClick={() => { setMode(mode === "masuk" ? "lupa" : "masuk"); setPesan(""); setInfo(""); }}
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center text-sm font-bold text-brand-700"
+        >
+          {mode === "masuk" ? "Lupa kata sandi / belum punya kata sandi?" : "Kembali ke halaman masuk"}
+        </button>
       </div>
+      {beli && (
+        <a href={beli} target="_blank" rel="noopener" className="tombol-2 mt-4 w-full"><ShoppingBag size={18} /> Belum punya akses? Beli WarungSkill</a>
+      )}
       <p className="mt-4 text-center text-xs text-tinta/65">Data usahamu hanya bisa dilihat oleh kamu sendiri.</p>
     </main>
   );

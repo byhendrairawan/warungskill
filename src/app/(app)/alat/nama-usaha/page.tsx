@@ -17,7 +17,7 @@ export default function NamaUsaha() {
   const [err, setErr] = useState("");
   const [disalin, setDisalin] = useState("");
 
-  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Daftar gratis untuk mencari nama usaha" ikon={Sparkles} manfaat={["Puluhan ide nama + tagline dalam hitungan detik", "Sesuai menu dan target pembelimu", "Simpan nama favorit ke profil usaha"]} /></main>;
+  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Masuk untuk mencari nama usaha" ikon={Sparkles} manfaat={["Puluhan ide nama + tagline dalam hitungan detik", "Sesuai menu dan target pembelimu", "Simpan nama favorit ke profil usaha"]} /></main>;
 
   const buat = async (e: React.FormEvent) => {
     e.preventDefault();

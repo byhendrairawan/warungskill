@@ -63,7 +63,7 @@ export default function HalamanPelanggan() {
   const semuaTag = useMemo(() => [...new Set((daftar ?? []).map((p) => p.tag?.trim()).filter(Boolean) as string[])].sort(), [daftar]);
   const tampil = (daftar ?? []).filter((p) => (!tag || p.tag === tag) && (!q || p.nama.toLowerCase().includes(q.toLowerCase()) || (p.wa ?? "").includes(q)));
 
-  if (siap && !user) return <main><Header judul="Pelanggan" /><TabJualan /><PerluMasuk pesan="Daftar gratis untuk menyimpan daftar pelanggan" ikon={Users} manfaat={["Nomor WA pelanggan rapi di satu tempat", "Kirim promo personal sekali ketuk", "Tahu siapa pelanggan paling setia"]} /></main>;
+  if (siap && !user) return <main><Header judul="Pelanggan" /><TabJualan /><PerluMasuk pesan="Masuk untuk menyimpan daftar pelanggan" ikon={Users} manfaat={["Nomor WA pelanggan rapi di satu tempat", "Kirim promo personal sekali ketuk", "Tahu siapa pelanggan paling setia"]} /></main>;
   if (belumAda) return <main><Header judul="Pelanggan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Pelanggan" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pelanggan" /><TabJualan /><Memuat /></main>;

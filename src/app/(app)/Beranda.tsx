@@ -179,7 +179,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
       ) : (
         <>
           <div className="mt-4 flex gap-2">
-            <Link href="/masuk" className="tombol flex-1">Daftar gratis</Link>
+            <Link href="/masuk" className="tombol flex-1">Masuk</Link>
             <Link href="/resep" className="tombol-2 flex-1">Lihat resep</Link>
           </div>
           <Link href="/hpp" className="mt-4 flex items-center gap-3.5 rounded-[20px] bg-brand-100 p-4 active:bg-brand-200">

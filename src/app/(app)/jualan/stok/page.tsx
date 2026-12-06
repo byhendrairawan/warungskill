@@ -48,7 +48,7 @@ export default function HalamanStok() {
     if (user) muat();
   }, [user, muat]);
 
-  if (siap && !user) return <main><Header judul="Stok Bahan" /><TabJualan /><PerluMasuk pesan="Daftar gratis untuk mencatat stok bahan" ikon={Package} manfaat={["Peringatan saat bahan hampir habis", "Stok berkurang otomatis setelah masak", "Daftar belanja langsung ke WA"]} /></main>;
+  if (siap && !user) return <main><Header judul="Stok Bahan" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat stok bahan" ikon={Package} manfaat={["Peringatan saat bahan hampir habis", "Stok berkurang otomatis setelah masak", "Daftar belanja langsung ke WA"]} /></main>;
   if (belumAda) return <main><Header judul="Stok Bahan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Stok Bahan" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Stok Bahan" /><TabJualan /><Memuat /></main>;

@@ -45,7 +45,7 @@ export default function HalamanLaporan() {
     if (user) muat();
   }, [user, muat]);
 
-  if (siap && !user) return <main><Header judul="Laporan" /><TabJualan /><PerluMasuk pesan="Daftar gratis untuk melihat laporan untung rugi" ikon={BarChart3} manfaat={["Untung bersih tiap bulan", "Menu paling laku dan paling untung", "Unduh untuk Excel atau Google Sheets"]} /></main>;
+  if (siap && !user) return <main><Header judul="Laporan" /><TabJualan /><PerluMasuk pesan="Masuk untuk melihat laporan untung rugi" ikon={BarChart3} manfaat={["Untung bersih tiap bulan", "Menu paling laku dan paling untung", "Unduh untuk Excel atau Google Sheets"]} /></main>;
 
   const bulanIni = tglLokal().slice(0, 7);
   const pemilih = (

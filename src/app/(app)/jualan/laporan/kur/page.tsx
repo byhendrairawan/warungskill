@@ -72,7 +72,7 @@ export default function LaporanKur() {
     return () => { batal = true; };
   }, [user, n, bulanAkhir, ulang]);
 
-  if (siap && !user) return <main><Header judul="Laporan untuk KUR" kembali="/jualan/laporan" /><PerluMasuk pesan="Daftar gratis untuk membuat laporan keuangan siap ajukan KUR" ikon={Landmark} /></main>;
+  if (siap && !user) return <main><Header judul="Laporan untuk KUR" kembali="/jualan/laporan" /><PerluMasuk pesan="Masuk untuk membuat laporan keuangan siap ajukan KUR" ikon={Landmark} /></main>;
 
   const b = data ? ringkasBulanan(data.jual, data.keluar, bulan) : [];
   const kb = kemampuanBayar(b, tenor);

@@ -41,7 +41,7 @@ export default function AjakTeman() {
     if (user) muat();
   }, [user, muat]);
 
-  if (siap && !user) return <main><Header judul="Ajak Teman" kembali="/akun" /><PerluMasuk pesan="Daftar gratis untuk mendapat link ajak teman" ikon={Gift} manfaat={["Dapat komisi tiap teman yang membeli", "Pantau teman yang sudah daftar", "Bagikan link sekali ketuk ke WA"]} /></main>;
+  if (siap && !user) return <main><Header judul="Ajak Teman" kembali="/akun" /><PerluMasuk pesan="Masuk untuk mendapat link ajak teman" ikon={Gift} manfaat={["Dapat komisi tiap teman yang membeli", "Pantau teman yang sudah daftar", "Bagikan link sekali ketuk ke WA"]} /></main>;
   if (belumAda) return <main><Header judul="Ajak Teman" kembali="/akun" /><div className="kartu p-5"><p className="font-semibold">Program ajak teman segera hadir</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat) return <main><Header judul="Ajak Teman" kembali="/akun" /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!kode) return <main><Header judul="Ajak Teman" kembali="/akun" /><Memuat /></main>;

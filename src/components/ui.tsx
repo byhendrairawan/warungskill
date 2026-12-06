@@ -86,7 +86,7 @@ export function PerluMasuk({
           </li>
         ))}
       </ul>
-      <Link href={`/masuk?lanjut=${lanjut}`} className="tombol mt-5 w-full">Daftar gratis</Link>
+      <Link href={`/masuk?lanjut=${lanjut}`} className="tombol mt-5 w-full">Masuk</Link>
       <p className="mt-3 text-center text-sm text-tinta/70">
         Sudah punya akun?{" "}
         <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="inline-flex min-h-11 items-center px-1 font-bold text-brand-700 underline-offset-2 hover:underline">Masuk</Link>

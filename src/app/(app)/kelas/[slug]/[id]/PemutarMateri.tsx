@@ -38,7 +38,7 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
     return (
       <main>
         <Header judul={kelas.judul} kembali={kembali} />
-        <PerluMasuk pesan="Daftar gratis untuk membuka materi kelas" ikon={GraduationCap} manfaat={["Video praktik, ebook resep, dan materi bisnis", "Bisa dibuka dari HP kapan saja", "Gratis, cukup pakai email"]} />
+        <PerluMasuk pesan="Masuk untuk membuka materi kelas" ikon={GraduationCap} manfaat={["Video praktik, ebook resep, dan materi bisnis", "Bisa dibuka dari HP kapan saja", "Gratis, cukup pakai email"]} />
       </main>
     );
 

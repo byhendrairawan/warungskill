@@ -45,6 +45,14 @@ export async function POST(req: Request) {
   const { data: u } = await sb.auth.getUser(token);
   if (!u.user) return galat("Sesi habis, silakan masuk lagi.", 401);
 
+  // 2b. Hanya pembeli (lisensi aktif). Bila SQL lisensi belum dijalankan, fungsi belum ada: lewati.
+  const { data: berlisensi, error: errLis } = await sb.rpc("lisensi_aktif");
+  if (!errLis && berlisensi !== true) return galat("Fitur AI khusus pembeli WarungSkill.", 403);
+  if (errLis && errLis.code !== "PGRST202" && errLis.code !== "42883") {
+    console.error(JSON.stringify({ tipe: "galat-ai", tahap: "lisensi", pesan: errLis.message, kode: errLis.code }));
+    return galat("AI sedang sibuk. Coba lagi sebentar lagi.", 503);
+  }
+
   // 3. Batas pemakaian: per jam (memori) + kuota harian per akun (database, berlaku di semua server)
   if (!bolehLanjut(u.user.id)) return galat("Batas pemakaian AI per jam tercapai. Coba lagi nanti ya.", 429);
   const { data: boleh, error: errKuota } = await sb.rpc("pakai_ai", { batas: 40 });

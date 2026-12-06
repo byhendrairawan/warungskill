@@ -85,7 +85,7 @@ export default function HalamanPesanan() {
   const rekap = useMemo(() => rekapMasak((daftar ?? []).filter((p) => p.status === "baru"), tglRekap), [daftar, tglRekap]);
 
   const judul = <Header judul="Pesanan PO" kanan={<button onClick={() => setForm(KOSONG())} className="flex min-h-11 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-lembut active:scale-95"><Plus size={16} />Baru</button>} />;
-  if (siap && !user) return <main><Header judul="Pesanan PO" /><TabJualan /><PerluMasuk pesan="Daftar gratis untuk mencatat pesanan PO" ikon={ClipboardList} manfaat={["DP & pelunasan tercatat rapi", "Rekap masak otomatis per tanggal", "Kirim pengingat ambil ke pelanggan lewat WA"]} /></main>;
+  if (siap && !user) return <main><Header judul="Pesanan PO" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pesanan PO" ikon={ClipboardList} manfaat={["DP & pelunasan tercatat rapi", "Rekap masak otomatis per tanggal", "Kirim pengingat ambil ke pelanggan lewat WA"]} /></main>;
   if (belumAda) return <main><Header judul="Pesanan PO" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Pesanan PO" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pesanan PO" /><TabJualan /><Memuat /></main>;
