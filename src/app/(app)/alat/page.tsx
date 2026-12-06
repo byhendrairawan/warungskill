@@ -5,7 +5,7 @@ import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, B
 const ALAT = [
   { href: "/alat/nama-usaha", t: "Cari Nama Usaha", d: "Nama + tagline yang gampang diingat", icon: Store, ai: true },
   { href: "/alat/konten", t: "Bikin Caption & Ide Video", d: "Caption IG/WA, hook video pendek, hashtag", icon: Megaphone, ai: true },
-  { href: "/alat/desain", t: "Desain Promosi", d: "Postingan, status WA, brosur, label stiker", icon: Palette, ai: true },
+  { href: "/alat/desain", t: "Studio Promosi", d: "Promo, PO, paket, menu hari ini + caption", icon: Palette, ai: true },
   { href: "/alat/kalender", t: "Kalender Konten 30 Hari", d: "Rencana posting harian + paket musiman (Lebaran, Natal, dll.)", icon: CalendarDays, ai: true },
   { href: "/alat/tanya-resep", t: "Tanya Resep", d: "Ganti bahan, tekan modal, ubah porsi", icon: ChefHat, ai: true },
   { href: "/alat/mentor", t: "Mentor Bisnis Kuliner", d: "Tanya strategi jualan kapan saja", icon: MessagesSquare, ai: true },
