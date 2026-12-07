@@ -36,6 +36,9 @@ export async function POST(req: Request) {
 
   // ---------- Scalev ----------
   if (tandaScalev !== null) {
+    // Event uji saat webhook diaktifkan di Scalev: selalu dijawab 200 (tidak mengubah apa pun),
+    // supaya webhook bisa diaktifkan sebelum kunci tanda tangan dipasang di Vercel.
+    if (/^\s*\{[^]*"event"\s*:\s*"business\.test_event"/.test(teks.slice(0, 300))) return ok("tes diterima");
     if (!tandaTanganScalevSah(teks, tandaScalev, process.env.SCALEV_SIGNING_SECRET)) return Response.json({ error: "Tanda tangan salah" }, { status: 401 });
     let body: unknown;
     try {
