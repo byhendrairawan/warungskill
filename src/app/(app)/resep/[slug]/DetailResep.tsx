@@ -58,7 +58,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
           </button>
         }
       />
-      <FotoResep r={r} besar className="-mx-4 aspect-[5/4] w-[calc(100%+2rem)] max-w-none" />
+      <FotoResep r={r} besar className="-mx-4 aspect-[5/4] w-[calc(100%+2rem)] max-w-none md:aspect-[16/9]" />
       <div className="relative -mx-4 -mt-7 rounded-t-[28px] bg-krem px-4 pt-5">
         <p className="text-sm font-semibold text-brand-700">{k.nama}{r.asal && <span className="font-medium text-tinta/65"> · Tren dari {r.asal}</span>}</p>
         <h2 className="mt-1 text-[26px] font-extrabold leading-tight">{r.nama}</h2>

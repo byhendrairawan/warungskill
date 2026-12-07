@@ -55,7 +55,7 @@ export default async function HalamanSatuKelas({ params }: Props) {
               <h2 className="mb-2 text-lg font-extrabold">{b.judul} <span className="text-sm font-semibold text-tinta/65">· {b.isi.length}</span></h2>
             )}
             {semuaGambar ? (
-              <ul className="grid grid-cols-2 gap-2.5">
+              <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
                 {b.isi.map((m, j) => (
                   <li key={m.id}>
                     <Link href={`/kelas/${k.slug}/${m.id}`} prefetch={false} className="block overflow-hidden rounded-2xl bg-white shadow-lembut active:scale-[.98]">

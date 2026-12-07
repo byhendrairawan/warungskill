@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Home, BookOpen, Calculator, Wallet, Sparkles } from "lucide-react";
+import { Home, BookOpen, Calculator, Wallet, Sparkles, GraduationCap, Store, Heart, Tags, UserRound, ShieldCheck } from "lucide-react";
+import { useLisensi } from "@/components/GerbangLisensi";
 
 const ITEMS = [
   { href: "/", label: "Beranda", icon: Home },
@@ -16,7 +17,7 @@ export function BottomNav() {
   const path = usePathname();
   const iAktif = ITEMS.findIndex(({ href }) => (href === "/" ? path === "/" : path.startsWith(href)));
   return (
-    <nav aria-label="Menu utama" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 print:hidden pb-[max(12px,env(safe-area-inset-bottom))]">
+    <nav aria-label="Menu utama" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 print:hidden lg:hidden pb-[max(12px,env(safe-area-inset-bottom))]">
       <ul className="pointer-events-auto relative mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[28px] bg-brand-900 p-1.5 shadow-[0_10px_30px_rgb(43_26_18/.35)]">
         {/* Penanda menu aktif yang bergeser halus antar-menu */}
         <span
@@ -40,6 +41,51 @@ export function BottomNav() {
           );
         })}
       </ul>
+    </nav>
+  );
+}
+
+
+const LAINNYA = [
+  { href: "/kelas", label: "Kelas & video", icon: GraduationCap },
+  { href: "/toko-saya", label: "Toko online", icon: Store },
+  { href: "/harga-bahan", label: "Harga bahan", icon: Tags },
+  { href: "/favorit", label: "Resep favorit", icon: Heart },
+  { href: "/akun", label: "Akun", icon: UserRound },
+];
+
+function cocok(path: string, href: string) {
+  return href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+}
+
+/** Menu samping untuk layar lebar (laptop/desktop, ≥1024px). Di HP/tablet yang tampil menu bawah. */
+export function SideNav() {
+  const path = usePathname();
+  const { admin } = useLisensi();
+  const lainnya = admin ? [...LAINNYA, { href: "/admin", label: "Admin pembeli", icon: ShieldCheck }] : LAINNYA;
+  const tautan = (href: string, label: string, Icon: typeof Home) => {
+    const aktif = cocok(path, href);
+    return (
+      <li key={href}>
+        <Link
+          href={href}
+          aria-current={aktif ? "page" : undefined}
+          className={`flex min-h-11 items-center gap-3 rounded-2xl px-3 text-sm font-bold transition-colors ${aktif ? "bg-brand-600 text-white shadow-[0_4px_14px_rgb(201_74_10/.35)]" : "text-[#E6D6CB] hover:bg-white/10 hover:text-white"}`}
+        >
+          <Icon size={20} strokeWidth={aktif ? 2.4 : 2} aria-hidden />
+          {label}
+        </Link>
+      </li>
+    );
+  };
+  return (
+    <nav aria-label="Menu utama" className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col gap-6 overflow-y-auto bg-brand-900 px-4 py-6 print:hidden lg:flex">
+      <Link href="/" className="px-3 text-xl font-extrabold text-white">WarungSkill</Link>
+      <ul className="flex flex-col gap-1">{ITEMS.map(({ href, label, icon }) => tautan(href, label, icon))}</ul>
+      <div>
+        <p className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-[#E6D6CB]/80">Lainnya</p>
+        <ul className="flex flex-col gap-1">{lainnya.map(({ href, label, icon }) => tautan(href, label, icon))}</ul>
+      </div>
     </nav>
   );
 }
