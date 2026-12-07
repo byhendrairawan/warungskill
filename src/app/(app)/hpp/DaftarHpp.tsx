@@ -83,7 +83,7 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
 
       <h2 className="mt-7 text-lg font-extrabold">Mulai dari resep bawaan</h2>
       <p className="text-xs text-tinta/70">Salin takaran resep lalu ubah bahan, porsi, atau harganya.</p>
-      <div className="mt-3 grid grid-cols-2 gap-3">
+      <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
         {(semua ? RESEP : RESEP.slice(0, 6)).map((r) => {
           return (
             <Link key={r.slug} href={`/hpp/baru?dari=${r.slug}`} className="kartu kartu-tekan flex items-center gap-2.5 p-2">
