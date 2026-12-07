@@ -3,7 +3,9 @@ import Link from "next/link";
 import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
-import { LockKeyhole, CheckCircle2, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { bacaAngka } from "@/lib/satuan";
+import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
 
 const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
@@ -42,7 +44,7 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
       <span className="relative block aspect-[11/10] overflow-hidden rounded-[22px] shadow-lembut">
         <FotoResep r={r} prioritas={prioritas} className="size-full transition duration-300 group-active:scale-[1.03]" />
         {r.nonHalal && <span className="absolute left-2 top-2 rounded-lg bg-red-700 px-1.5 py-0.5 text-[11px] font-bold text-white">NON-HALAL</span>}
-        <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-[13px] font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-tinta/60">/{r.satuan}</span></span>
+        <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-[13px] font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-tinta/65">/{r.satuan}</span></span>
       </span>
       <span className="line-clamp-2 text-[15px] font-bold leading-snug">{r.nama}</span>
       <span className="text-xs text-tinta/70">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</span>
@@ -84,11 +86,26 @@ export function PerluMasuk({
           </li>
         ))}
       </ul>
-      <Link href={`/masuk?lanjut=${lanjut}`} className="tombol mt-5 w-full">Daftar gratis</Link>
+      <Link href={`/masuk?lanjut=${lanjut}`} className="tombol mt-5 w-full">Masuk</Link>
       <p className="mt-3 text-center text-sm text-tinta/70">
         Sudah punya akun?{" "}
         <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="inline-flex min-h-11 items-center px-1 font-bold text-brand-700 underline-offset-2 hover:underline">Masuk</Link>
       </p>
+    </div>
+  );
+}
+
+/** Pengganti isi halaman saat data gagal dimuat: pesan jelas + tombol coba lagi (bukan daftar kosong yang menyesatkan). */
+export function GagalMuat({ pesan, onUlang }: { pesan: string; onUlang?: () => void }) {
+  return (
+    <div role="alert" className="kartu flex flex-col items-center gap-2 p-5 text-center">
+      <CloudOff size={32} strokeWidth={1.75} className="text-brand-700" aria-hidden />
+      <p className="text-sm text-tinta/80">{pesan}</p>
+      {onUlang && (
+        <button type="button" onClick={onUlang} className="tombol-2 mt-1">
+          <RotateCw size={16} /> Coba lagi
+        </button>
+      )}
     </div>
   );
 }
@@ -115,28 +132,77 @@ export function FotoMenu({ m, besar }: { m: { nama: string; foto_url: string | n
   );
 }
 
+/**
+ * Kolom angka yang menerima koma desimal gaya Indonesia ("0,5", "1.500").
+ * <input type="number"> di Chrome Android menolak koma pada sebagian keyboard dan diam-diam mengosongkan nilai,
+ * jadi dipakai type="text" + inputMode="decimal" dengan teks lokal selama mengetik.
+ */
 export function NumInput({
   value,
   onChange,
   className = "input",
   placeholder,
-  min = 0,
+  label,
+  desimal = true,
 }: {
   value: number;
   onChange: (n: number) => void;
   className?: string;
   placeholder?: string;
-  min?: number;
+  label: string;
+  desimal?: boolean;
 }) {
+  const tampil = (n: number) => (Number.isFinite(n) && n !== 0 ? String(n).replace(".", ",") : "");
+  const [teks, setTeks] = useState(() => tampil(value));
+  // Nilai berubah dari luar (mis. pilih bahan katalog): ikuti, kecuali sedang mengetik angka yang sama
+  useEffect(() => {
+    setTeks((t) => (bacaAngka(t) === value || (t === "" && !value) ? t : tampil(value)));
+  }, [value]);
   return (
     <input
-      type="number"
-      inputMode="decimal"
-      min={min}
+      type="text"
+      inputMode={desimal ? "decimal" : "numeric"}
+      autoComplete="off"
+      aria-label={label}
       className={className}
       placeholder={placeholder}
-      value={Number.isFinite(value) && value !== 0 ? value : value === 0 ? "" : ""}
-      onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))}
+      value={teks}
+      onChange={(e) => {
+        const t = e.target.value.replace(desimal ? /[^\d.,]/g : /[^\d.]/g, "");
+        setTeks(t);
+        const n = bacaAngka(t);
+        if (Number.isFinite(n)) onChange(Math.max(0, n));
+      }}
     />
+  );
+}
+
+/** Lembar bawah (bottom sheet) untuk filter & pilihan tambahan. Memakai <dialog> bawaan: fokus terkunci & tombol Esc menutup. */
+export function LembarBawah({ buka, tutup, judul, children, kaki }: { buka: boolean; tutup: () => void; judul: string; children: React.ReactNode; kaki?: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (buka && !d.open) d.showModal();
+    if (!buka && d.open) d.close();
+  }, [buka]);
+  return (
+    <dialog
+      ref={ref}
+      onClose={tutup}
+      onClick={(e) => e.target === e.currentTarget && tutup()}
+      aria-label={judul}
+      className="lembar m-0 mt-auto w-full max-w-none bg-transparent p-0 backdrop:bg-brand-900/45 backdrop:backdrop-blur-[2px]"
+    >
+      <div className="mx-auto max-h-[85dvh] max-w-xl overflow-y-auto rounded-t-[28px] bg-krem px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] text-tinta">
+        <span aria-hidden className="mx-auto mb-2 block h-1.5 w-10 rounded-full bg-tinta/15" />
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-extrabold">{judul}</h2>
+          <button type="button" onClick={tutup} aria-label="Tutup" className="-mr-2 grid size-11 place-items-center rounded-full active:bg-kertas"><X size={20} /></button>
+        </div>
+        {children}
+        {kaki && <div className="sticky bottom-0 -mx-4 mt-4 bg-krem px-4 pt-2">{kaki}</div>}
+      </div>
+    </dialog>
   );
 }

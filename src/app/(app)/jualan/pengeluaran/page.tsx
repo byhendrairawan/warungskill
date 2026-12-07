@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
-import { Memuat, PerluMasuk } from "@/components/ui";
+import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
 import { db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
@@ -19,20 +19,28 @@ export default function HalamanPengeluaran() {
   const [f, setF] = useState({ tanggal: tglLokal(), kategori: "bahan" as KategoriKeluar, jumlah: 0, keterangan: "" });
   const [status, setStatus] = useState("");
   const [proses, setProses] = useState(false);
+  const [galat, setGalat] = useState("");
 
   const muat = useCallback(async () => {
+    setGalat("");
     const { awal, akhir } = rentangBulan(bulan);
-    const { data, error } = await (await db()).from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal", { ascending: false }).order("created_at", { ascending: false });
-    if (tabelBelumAda(error)) return setBelumAda(true);
-    setDaftar((data as Pengeluaran[]) ?? []);
+    try {
+      const { data, error } = await (await db()).from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal", { ascending: false }).order("created_at", { ascending: false }).limit(1000);
+      if (tabelBelumAda(error)) return setBelumAda(true);
+      if (error) throw error;
+      setDaftar((data as Pengeluaran[]) ?? []);
+    } catch (e) {
+      setGalat(pesanGalat(e, "Gagal memuat pengeluaran"));
+    }
   }, [bulan]);
 
   useEffect(() => {
     if (user) muat();
   }, [user, muat]);
 
-  if (siap && !user) return <main><Header judul="Pengeluaran" /><TabJualan /><PerluMasuk pesan="Daftar gratis untuk mencatat pengeluaran usaha" ikon={Receipt} manfaat={["Tahu ke mana saja uang usaha keluar", "Untung bersih bulanan dihitung otomatis", "Unduh laporan untuk Excel atau Google Sheets"]} /></main>;
+  if (siap && !user) return <main><Header judul="Pengeluaran" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pengeluaran usaha" ikon={Receipt} manfaat={["Tahu ke mana saja uang usaha keluar", "Untung bersih bulanan dihitung otomatis", "Unduh laporan untuk Excel atau Google Sheets"]} /></main>;
   if (belumAda) return <main><Header judul="Pengeluaran" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
+  if (galat && !daftar) return <main><Header judul="Pengeluaran" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pengeluaran" /><TabJualan /><Memuat /></main>;
 
   const total = daftar.reduce((s, x) => s + Number(x.jumlah), 0);
@@ -43,7 +51,9 @@ export default function HalamanPengeluaran() {
     if (f.jumlah <= 0) return setStatus("Isi jumlah uang yang keluar dulu");
     setProses(true);
     setStatus("");
-    const { error } = await (await db()).from("pengeluaran").insert({ tanggal: f.tanggal, kategori: f.kategori, jumlah: Math.round(f.jumlah), keterangan: f.keterangan.trim().slice(0, 120) || null });
+    const { error } = await db()
+      .then((sb) => sb.from("pengeluaran").insert({ tanggal: f.tanggal, kategori: f.kategori, jumlah: Math.round(f.jumlah), keterangan: f.keterangan.trim().slice(0, 120) || null }))
+      .catch((e: unknown) => ({ error: e }));
     setProses(false);
     if (error) return setStatus(pesanGalat(error));
     setStatus("Tersimpan");
@@ -54,7 +64,9 @@ export default function HalamanPengeluaran() {
 
   const hapus = async (id: string) => {
     if (!confirm("Hapus catatan pengeluaran ini?")) return;
-    const { error } = await (await db()).from("pengeluaran").delete().eq("id", id);
+    const { error } = await db()
+      .then((sb) => sb.from("pengeluaran").delete().eq("id", id))
+      .catch((e: unknown) => ({ error: e }));
     if (error) return setStatus(pesanGalat(error, "Gagal menghapus"));
     muat();
   };

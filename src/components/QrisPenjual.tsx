@@ -34,7 +34,9 @@ export function QrisPenjual({ userId, awal }: { userId: string; awal: string | n
   const info = qris ? cekQris(qris) : null;
 
   const simpan = async (nilai: string | null) => {
-    const { error } = await (await db()).from("toko").update({ qris: nilai }).eq("user_id", userId);
+    const { error } = await db()
+      .then((sb) => sb.from("toko").update({ qris: nilai }).eq("user_id", userId))
+      .catch((e: unknown) => ({ error: e as { code?: string; message?: string } }));
     if (error) {
       setPesan(kolomBelumAda(error) ? "QRIS belum bisa disimpan: database perlu diperbarui dulu (migrasi-qris.sql). Hubungi admin aplikasi." : pesanGalat(error));
       return false;

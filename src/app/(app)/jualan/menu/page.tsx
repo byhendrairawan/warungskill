@@ -2,8 +2,9 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { FotoMenu, Memuat, PerluMasuk } from "@/components/ui";
-import { db } from "@/lib/db";
+import { FotoMenu, GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { ambil, db } from "@/lib/db";
+import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
 import type { Menu } from "@/lib/menu";
@@ -41,22 +42,33 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
       return setErr("Foto tidak bisa dibaca. Coba foto lain (JPG/PNG).");
     }
     const path = `${user.id}/${Date.now()}.jpg`;
-    const { error } = await (await db()).storage.from("foto-menu").upload(path, blob, { contentType: "image/jpeg", upsert: false });
-    if (error) setErr(pesanGalat(error, "Gagal unggah foto"));
-    else setF({ ...f, foto_url: (await db()).storage.from("foto-menu").getPublicUrl(path).data.publicUrl });
-    setProses(false);
+    try {
+      const sb = await db();
+      const { error } = await sb.storage.from("foto-menu").upload(path, blob, { contentType: "image/jpeg", upsert: false });
+      if (error) throw error;
+      setF({ ...f, foto_url: sb.storage.from("foto-menu").getPublicUrl(path).data.publicUrl });
+    } catch (e) {
+      setErr(pesanGalat(e, "Gagal unggah foto"));
+    } finally {
+      setProses(false);
+    }
   };
 
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
     setProses(true);
     if (f.harga < 0 || f.modal < 0) { setProses(false); return setErr("Harga tidak boleh minus."); }
-    const row = { nama: f.nama.trim().slice(0, 120), harga: f.harga, modal: f.modal, deskripsi: (f.deskripsi ?? "").slice(0, 500), emoji: (f.emoji ?? "").slice(0, 8), foto_url: f.foto_url, tampil_toko: f.tampil_toko };
-    const sb = await db();
-    const { error } = awal.id ? await sb.from("menu").update(row).eq("id", awal.id) : await sb.from("menu").insert(row);
-    setProses(false);
-    if (error) return setErr(pesanGalat(error));
-    onSelesai();
+    const row = { nama: f.nama.trim().slice(0, BATAS.menu.nama), harga: f.harga, modal: f.modal, deskripsi: (f.deskripsi ?? "").slice(0, BATAS.menu.deskripsi), emoji: (f.emoji ?? "").slice(0, 8), foto_url: f.foto_url, tampil_toko: f.tampil_toko };
+    try {
+      const sb = await db();
+      const { error } = awal.id ? await sb.from("menu").update(row).eq("id", awal.id) : await sb.from("menu").insert(row);
+      if (error) throw error;
+      onSelesai();
+    } catch (e) {
+      setErr(pesanGalat(e));
+    } finally {
+      setProses(false);
+    }
   };
 
   return (
@@ -67,7 +79,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
           <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
         </label>
         <div className="flex-1 space-y-2">
-          <input className="input" placeholder="Nama menu" maxLength={120} value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} required />
+          <input className="input" placeholder="Nama menu" maxLength={BATAS.menu.nama} value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} required />
           <input className="input" placeholder="Emoji (opsional)" value={f.emoji ?? ""} onChange={(e) => setF({ ...f, emoji: e.target.value })} maxLength={4} />
         </div>
       </div>
@@ -75,7 +87,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
         <div><label className="label">Harga jual</label><input aria-label="Harga jual" type="number" inputMode="numeric" className="input" value={f.harga || ""} onChange={(e) => setF({ ...f, harga: Number(e.target.value) })} required /></div>
         <div><label className="label">Modal (HPP)</label><input aria-label="Modal (HPP)" type="number" inputMode="numeric" className="input" value={f.modal || ""} onChange={(e) => setF({ ...f, modal: Number(e.target.value) })} /></div>
       </div>
-      <textarea className="input" rows={2} placeholder="Deskripsi singkat untuk toko online" maxLength={500} value={f.deskripsi ?? ""} onChange={(e) => setF({ ...f, deskripsi: e.target.value })} />
+      <textarea className="input" rows={2} placeholder="Deskripsi singkat untuk toko online" maxLength={BATAS.menu.deskripsi} value={f.deskripsi ?? ""} onChange={(e) => setF({ ...f, deskripsi: e.target.value })} />
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-5 accent-brand-600" checked={f.tampil_toko} onChange={(e) => setF({ ...f, tampil_toko: e.target.checked })} />Tampilkan di toko online</label>
       {err && <p className="text-sm text-cabai-500">{err}</p>}
       <div className="grid grid-cols-2 gap-3">
@@ -90,16 +102,34 @@ export default function KelolaMenu() {
   const { user, siap } = useAuth();
   const [menu, setMenu] = useState<Menu[] | null>(null);
   const [edit, setEdit] = useState<string | null>(null);
-  const muat = () => db().then((sb) => sb.from("menu").select("*").order("urutan").order("created_at")).then(({ data }) => setMenu((data as Menu[]) ?? []));
+  const [galat, setGalat] = useState("");
+  const muat = () => {
+    setGalat("");
+    ambil((sb) => sb.from("menu").select("*").order("urutan").order("created_at"))
+      .then((data) => setMenu((data as Menu[]) ?? []))
+      .catch((e) => setGalat(pesanGalat(e, "Gagal memuat menu")));
+  };
   useEffect(() => { if (user) muat(); }, [user]);
+  const hapus = async (m: Menu) => {
+    if (!confirm(`Hapus ${m.nama}?`)) return;
+    try {
+      const { error } = await (await db()).from("menu").delete().eq("id", m.id);
+      if (error) throw error;
+      muat();
+    } catch (e) {
+      setGalat(pesanGalat(e, "Gagal menghapus"));
+    }
+  };
 
-  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Daftar gratis untuk mengatur menu jualan" ikon={Wallet} manfaat={["Simpan menu beserta harga dan modalnya", "Dipakai otomatis saat catat jualan & di toko online"]} /></main>;
+  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Masuk untuk mengatur menu jualan" ikon={Wallet} manfaat={["Simpan menu beserta harga dan modalnya", "Dipakai otomatis saat catat jualan & di toko online"]} /></main>;
+  if (galat && !menu) return <main><Header judul="Menu Jualan" kembali="/jualan" /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!menu) return <main><Header judul="Menu Jualan" kembali="/jualan" /><Memuat /></main>;
 
   return (
     <main>
       <Header judul="Menu Jualan" kembali="/jualan" kanan={edit === null && <button className="flex min-h-11 items-center gap-1 rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-[0_4px_12px_rgb(201_74_10/.3)] active:scale-95" onClick={() => setEdit("baru")}><Plus size={16} />Tambah</button>} />
       {edit === "baru" && <div className="mb-3"><Form awal={{}} onBatal={() => setEdit(null)} onSelesai={() => { setEdit(null); muat(); }} /></div>}
+      {galat && <p role="alert" className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-900 ring-1 ring-red-200">{galat}</p>}
       <ul className="space-y-2">
         {menu.map((m) =>
           edit === m.id ? (
@@ -112,7 +142,7 @@ export default function KelolaMenu() {
                 <p className="text-xs text-tinta/70">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}{m.tampil_toko ? "" : " · disembunyikan dari toko"}</p>
               </div>
               <button aria-label={`Ubah ${m.nama}`} className="grid size-11 place-items-center rounded-full text-tinta/70 active:bg-kertas" onClick={() => setEdit(m.id)}><Pencil size={18} /></button>
-              <button aria-label={`Hapus ${m.nama}`} className="grid size-11 place-items-center rounded-full text-tinta/60 hover:text-cabai-600 active:bg-kertas" onClick={async () => { if (confirm(`Hapus ${m.nama}?`)) { await (await db()).from("menu").delete().eq("id", m.id); muat(); } }}><Trash2 size={18} /></button>
+              <button aria-label={`Hapus ${m.nama}`} className="grid size-11 place-items-center rounded-full text-tinta/65 hover:text-cabai-600 active:bg-kertas" onClick={() => hapus(m)}><Trash2 size={18} /></button>
             </li>
           ),
         )}

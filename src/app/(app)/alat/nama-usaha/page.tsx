@@ -17,7 +17,7 @@ export default function NamaUsaha() {
   const [err, setErr] = useState("");
   const [disalin, setDisalin] = useState("");
 
-  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Daftar gratis untuk mencari nama usaha" ikon={Sparkles} manfaat={["Puluhan ide nama + tagline dalam hitungan detik", "Sesuai menu dan target pembelimu", "Simpan nama favorit ke profil usaha"]} /></main>;
+  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Masuk untuk mencari nama usaha" ikon={Sparkles} manfaat={["Puluhan ide nama + tagline dalam hitungan detik", "Sesuai menu dan target pembelimu", "Simpan nama favorit ke profil usaha"]} /></main>;
 
   const buat = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,7 +62,7 @@ export default function NamaUsaha() {
                 {disalin === i.nama ? <Check size={18} className="text-brand-600" /> : <Copy size={18} />}
               </button>
             </div>
-            <button className="mt-2 text-xs font-semibold text-brand-600" onClick={() => simpanProfil({ nama_usaha: i.nama }).then(() => setDisalin(i.nama))}>Pakai sebagai nama usahaku</button>
+            <button className="mt-2 text-xs font-semibold text-brand-600" onClick={() => simpanProfil({ nama_usaha: i.nama.slice(0, 80) }).then((g) => (g ? setErr(g) : setDisalin(i.nama)))}>Pakai sebagai nama usahaku</button>
           </li>
         ))}
       </ul>

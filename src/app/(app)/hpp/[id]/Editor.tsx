@@ -5,11 +5,13 @@ import { useParams, useRouter } from "next/navigation";
 import type { ResepKartu } from "@/data/kategori";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { Stat, Memuat } from "@/components/ui";
-import { BAHAN } from "@/data/bahan";
-import { db } from "@/lib/db";
+import { Stat, Memuat, GagalMuat, NumInput } from "@/components/ui";
+import { batasSusut, beratKotor, faktorSatuan, isiMencurigakan, isiTerlaluBesar, pilihanSatuanBeli, saranSusut, satuanBeliOtomatis } from "@/lib/satuan";
+import { BAHAN, BAHAN_MAP } from "@/data/bahan";
+import { bahanDenganHarga } from "@/lib/hitung";
+import { ambil, db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
-import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
+import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, statusModal, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
 import Link from "next/link";
 import { PeringatanHpp } from "@/components/PeringatanHpp";
 import { cekHargaBerubah, perbaruiHarga } from "@/lib/peringatan-hpp";
@@ -17,10 +19,53 @@ import { Plus, Trash2, Save, Store, Share2, Bike, ShieldCheck } from "lucide-rea
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs"];
 
+/** Kemasan yang paling sering dipakai, untuk ditambah sekali ketuk */
+const KEMASAN_CEPAT = ["kemasan-mika", "kemasan-box-kecil", "kemasan-cup", "kemasan-plastik-klip", "kemasan-stiker", "kemasan-sendok"];
+
+/** Biaya per masak yang sering terlupa. Tenaga kerja dihitung dari jam kerja x upah per jam. */
+const BIAYA_CEPAT = [
+  { nama: "Gas", rp: 3000 },
+  { nama: "Listrik & air", rp: 2000 },
+  { nama: "Transport belanja", rp: 5000 },
+  { nama: "Penyusutan alat", rp: 1500 },
+];
+
+function TenagaKerja({ tambah }: { tambah: (nama: string, rp: number) => void }) {
+  const [buka, setBuka] = useState(false);
+  const [jam, setJam] = useState(2);
+  const [upah, setUpah] = useState(15000);
+  const [orang, setOrang] = useState(1);
+  if (!buka) return <button type="button" onClick={() => setBuka(true)} className="chip text-xs">+ Tenaga kerja</button>;
+  const total = Math.round(jam * upah * orang);
+  return (
+    <div className="mt-2 w-full rounded-2xl bg-brand-50 p-3">
+      <p className="text-sm font-bold">Tenaga kerja sekali masak</p>
+      <p className="text-xs text-tinta/70">Termasuk waktumu sendiri, supaya untungnya tidak semu.</p>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        <label className="text-xs text-tinta/70">Jam kerja<NumInput label="Jam kerja" className="input mt-0.5 py-2" value={jam} onChange={setJam} /></label>
+        <label className="text-xs text-tinta/70">Upah/jam<input aria-label="Upah per jam" type="number" inputMode="numeric" className="input mt-0.5 py-2" value={upah || ""} onChange={(e) => setUpah(Number(e.target.value))} /></label>
+        <label className="text-xs text-tinta/70">Orang<input aria-label="Jumlah orang" type="number" inputMode="numeric" className="input mt-0.5 py-2" value={orang || ""} onChange={(e) => setOrang(Number(e.target.value))} /></label>
+      </div>
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <span className="text-sm">= <b>{rupiah(total)}</b></span>
+        <span className="flex gap-1">
+          <button type="button" onClick={() => setBuka(false)} className="min-h-10 rounded-full px-3 text-sm font-bold text-tinta/70">Batal</button>
+          <button type="button" disabled={total <= 0} onClick={() => { tambah(`Tenaga kerja (${jam} jam${orang > 1 ? ` x ${orang} orang` : ""})`, total); setBuka(false); }} className="min-h-10 rounded-full bg-brand-600 px-4 text-sm font-bold text-white disabled:opacity-50">Tambahkan</button>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) => void; hapus: () => void }) {
+  const [bukaSusut, setBukaSusut] = useState(false);
+  const faktor = faktorSatuan(it.satuan, it.satuanBeli);
+  const isiTampil = it.isiBeli / faktor;
+  const susut = batasSusut(it.susut);
+  const saran = it.jenis === "bahan" ? saranSusut(it.nama) : null;
   const pilihKatalog = (nama: string) => {
     const b = BAHAN.find((x) => x.nama.toLowerCase() === nama.toLowerCase());
-    if (b) ubah({ nama: b.nama, satuan: b.satuan, isiBeli: b.isiBeli, hargaBeli: b.hargaBeli, jenis: b.jenis });
+    if (b) ubah({ nama: b.nama, satuan: b.satuan, isiBeli: b.isiBeli, satuanBeli: satuanBeliOtomatis(b.satuan, b.isiBeli), hargaBeli: b.hargaBeli, jenis: b.jenis });
     else ubah({ nama });
   };
   if (it.jenis === "lain") {
@@ -32,7 +77,7 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
         </div>
         <div className="w-28">
           <label className="block text-xs text-tinta/70">Rp</label>
-          <input aria-label="Rp" type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
+          <NumInput label="Rp" desimal={false} className="input py-2" value={it.hargaBeli} onChange={(n) => ubah({ hargaBeli: n })} />
         </div>
         <button onClick={hapus} aria-label="Hapus baris" className="grid size-10 shrink-0 place-items-center rounded-lg text-tinta/55 hover:bg-black/5 hover:text-cabai-500"><Trash2 size={18} /></button>
       </div>
@@ -44,25 +89,62 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
         <input list="katalog-bahan" aria-label={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} className="input flex-1 py-2" value={it.nama} placeholder={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} onChange={(e) => pilihKatalog(e.target.value)} />
         <button onClick={hapus} aria-label="Hapus baris" className="grid size-10 shrink-0 place-items-center rounded-lg text-tinta/55 hover:bg-black/5 hover:text-cabai-500"><Trash2 size={18} /></button>
       </div>
-      <div className="mt-2 grid grid-cols-[1fr_0.9fr_1.5fr] gap-2">
+      <div className="mt-2 grid grid-cols-[1.1fr_1.25fr_1.45fr] gap-1.5">
         <div>
           <label className="block truncate text-xs text-tinta/70">Harga beli</label>
-          <input aria-label="Harga beli" type="number" inputMode="numeric" className="input py-2" value={it.hargaBeli || ""} onChange={(e) => ubah({ hargaBeli: Number(e.target.value) })} />
+          <NumInput label="Harga beli" desimal={false} className="input px-2.5 py-2" value={it.hargaBeli} onChange={(n) => ubah({ hargaBeli: n })} />
         </div>
         <div>
           <label className="block truncate text-xs text-tinta/70">Isi kemasan</label>
-          <input aria-label="Isi kemasan" type="number" inputMode="decimal" className="input py-2" value={it.isiBeli || ""} onChange={(e) => ubah({ isiBeli: Number(e.target.value) })} />
+          <div className="flex">
+            <NumInput label="Isi kemasan" className="input min-w-0 rounded-r-none px-2 py-2" value={isiTampil} onChange={(n) => ubah({ isiBeli: n * faktor })} />
+            <select aria-label="Satuan isi kemasan" className="w-12 shrink-0 rounded-r-2xl border border-l-0 border-garis bg-white px-0.5 text-xs" value={faktor === 1 ? it.satuan : it.satuanBeli} onChange={(e) => ubah({ satuanBeli: e.target.value === it.satuan ? undefined : e.target.value, isiBeli: isiTampil * faktorSatuan(it.satuan, e.target.value) })}>
+              {pilihanSatuanBeli(it.satuan).map((s) => <option key={s}>{s}</option>)}
+            </select>
+          </div>
         </div>
         <div>
-          <label className="block truncate text-xs text-tinta/70">Dipakai</label>
+          <label className="block truncate text-xs text-tinta/70">Dipakai{susut ? " (bersih)" : ""}</label>
           <div className="flex">
-            <input aria-label="Jumlah dipakai" type="number" inputMode="decimal" className="input min-w-0 rounded-r-none px-2 py-2" value={it.pakai || ""} onChange={(e) => ubah({ pakai: Number(e.target.value) })} />
-            <select aria-label="Satuan" className="w-14 shrink-0 rounded-r-2xl border border-l-0 border-garis bg-white px-0.5 text-xs" value={it.satuan} onChange={(e) => ubah({ satuan: e.target.value })}>
+            <NumInput label="Jumlah dipakai" className="input min-w-0 rounded-r-none px-2 py-2" value={it.pakai} onChange={(n) => ubah({ pakai: n })} />
+            <select aria-label="Satuan" className="w-14 shrink-0 rounded-r-2xl border border-l-0 border-garis bg-white px-0.5 text-xs" value={it.satuan} onChange={(e) => ubah({ satuan: e.target.value, satuanBeli: undefined, isiBeli: it.isiBeli / faktor })}>
               {SATUAN.map((s) => <option key={s}>{s}</option>)}
             </select>
           </div>
         </div>
       </div>
+      {isiMencurigakan(it) && (
+        <p role="alert" className="mt-1.5 rounded-xl bg-kunyit-100 px-2.5 py-1.5 text-xs text-tinta">
+          Isi {angka(it.isiBeli)} {it.satuan} untuk {rupiah(it.hargaBeli)}? Kalau belinya per kilo/liter,{" "}
+          <button type="button" className="font-bold underline" onClick={() => ubah({ satuanBeli: it.satuan === "ml" ? "liter" : "kg", isiBeli: it.isiBeli * 1000 })}>
+            ubah ke {angka(it.isiBeli)} {it.satuan === "ml" ? "liter" : "kg"}
+          </button>
+        </p>
+      )}
+      {isiTerlaluBesar(it) && (
+        <p role="alert" className="mt-1.5 rounded-xl bg-kunyit-100 px-2.5 py-1.5 text-xs text-tinta">
+          Isi {angka(isiTampil)} {it.satuanBeli}? Kalau maksudnya {angka(isiTampil)} {it.satuan},{" "}
+          <button type="button" className="font-bold underline" onClick={() => ubah({ satuanBeli: undefined, isiBeli: isiTampil })}>
+            ubah ke {it.satuan}
+          </button>
+        </p>
+      )}
+      {it.jenis === "bahan" && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-tinta/70">
+          {susut || bukaSusut ? (
+            <label className="flex items-center gap-1.5">
+              Susut (kulit/tulang terbuang)
+              <NumInput label="Susut persen" className="input w-14 px-2 py-1 text-center" value={susut} onChange={(n) => ubah({ susut: batasSusut(n) || undefined })} />%
+            </label>
+          ) : (
+            <button type="button" className="min-h-8 font-semibold text-brand-700" onClick={() => setBukaSusut(true)}>+ Susut</button>
+          )}
+          {saran && saran.persen !== susut && (
+            <button type="button" className="chip min-h-8 text-xs" onClick={() => ubah({ susut: saran.persen })}>Biasanya ±{saran.persen}% ({saran.alasan})</button>
+          )}
+          {susut > 0 && it.pakai > 0 && <span className="w-full">Beli kotor ±{angka(beratKotor(it.pakai, susut))} {it.satuan} untuk dapat {angka(it.pakai)} {it.satuan} bersih.</span>}
+        </div>
+      )}
       <p className="mt-1 text-right text-xs text-tinta/70">Biaya: <b>{rupiah(biayaItem(it))}</b></p>
     </div>
   );
@@ -74,17 +156,32 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const { user, harga, siap } = useAuth();
   const [d, setD] = useState<DataHpp | null>(null);
   const [status, setStatus] = useState("");
+  const [sibuk, setSibuk] = useState(false); // cegah ketuk dobel membuat hitungan / menu kembar
   const [samakanMenu, setSamakanMenu] = useState(false); // modal di menu jualan ikut diperbarui saat disimpan
+  const [galatMuat, setGalatMuat] = useState("");
+  const [ulang, setUlang] = useState(0);
 
   useEffect(() => {
     if (!siap) return;
     if (id === "baru") {
       setD(dariResep(templat, harga) || structuredClone(HPP_KOSONG));
-    } else {
-      db().then((sb) => sb.from("hpp").select("*").eq("id", id).maybeSingle()).then(({ data }) => setD(data ? (data as DataHpp) : structuredClone(HPP_KOSONG)));
+      return;
     }
-  }, [id, siap]); // eslint-disable-line react-hooks/exhaustive-deps
+    setGalatMuat("");
+    // Bila gagal memuat, JANGAN tampilkan form kosong: pengguna mengira datanya hilang
+    // dan menyimpan ulang jadi hitungan ganda.
+    ambil((sb) => sb.from("hpp").select("*").eq("id", id).maybeSingle())
+      .then((data) => (data ? setD(data as DataHpp) : setGalatMuat("Hitungan ini tidak ditemukan. Mungkin sudah dihapus.")))
+      .catch((e) => setGalatMuat(pesanGalat(e, "Gagal memuat hitungan")));
+  }, [id, siap, ulang]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (galatMuat)
+    return (
+      <main>
+        <Header judul="Kalkulator HPP" kembali="/hpp" />
+        <GagalMuat pesan={galatMuat} onUlang={galatMuat.startsWith("Gagal") ? () => setUlang((n) => n + 1) : undefined} />
+      </main>
+    );
   if (!d) return <Memuat />;
   const h = hitungHpp(d);
   const saran = hargaSaran(h.hpp, d.target_margin);
@@ -92,6 +189,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const untung = jual - h.hpp;
   const modalAwal = h.total + d.modal_alat;
   const bep = balikModal(modalAwal, untung);
+  const sm = statusModal(h.hpp, jual);
   const set = (p: Partial<DataHpp>) => setD({ ...d, ...p });
   // Peringatan hanya untuk hitungan tersimpan; hitungan baru sudah memakai harga terbaru
   const cek = d.id ? cekHargaBerubah(d, harga) : null;
@@ -107,21 +205,33 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         ...d.items,
         jenis === "lain"
           ? { id: uid(), nama: "", jenis, pakai: 1, satuan: "", isiBeli: 1, hargaBeli: 0 }
-          : { id: uid(), nama: "", jenis, pakai: jenis === "kemasan" ? d.porsi : 0, satuan: jenis === "kemasan" ? "pcs" : "gram", isiBeli: jenis === "kemasan" ? 50 : 1000, hargaBeli: 0 },
+          : { id: uid(), nama: "", jenis, pakai: jenis === "kemasan" ? d.porsi : 0, satuan: jenis === "kemasan" ? "pcs" : "gram", isiBeli: jenis === "kemasan" ? 50 : 1000, satuanBeli: jenis === "kemasan" ? undefined : "kg", hargaBeli: 0 },
       ],
     });
 
   const simpan = async () => {
     if (!user) return router.push("/masuk");
+    if (sibuk) return;
+    setSibuk(true);
     setStatus("Menyimpan...");
+    try {
+      await simpanKe();
+    } catch (e) {
+      setStatus(pesanGalat(e));
+    } finally {
+      setSibuk(false);
+    }
+  };
+  const simpanKe = async () => {
     const row = { nama: d.nama || "Tanpa nama", porsi: d.porsi, satuan: d.satuan, items: d.items, target_margin: d.target_margin, harga_jual: jual, modal_alat: d.modal_alat, dari_resep: d.dari_resep, updated_at: new Date().toISOString() };
     if (d.id) {
       const { error } = await (await db()).from("hpp").update(row).eq("id", d.id);
       if (error) return setStatus(pesanGalat(error));
       if (samakanMenu && d.nama) {
         // Menu jualan dengan nama sama ikut memakai modal terbaru supaya laporan untungnya benar
-        const { data: m } = await (await db()).from("menu").update({ modal: Math.round(h.hpp), harga: jual }).eq("nama", d.nama).select("id");
+        const { data: m, error: em } = await (await db()).from("menu").update({ modal: Math.round(h.hpp), harga: jual }).eq("nama", d.nama).select("id");
         setSamakanMenu(false);
+        if (em) return setStatus(pesanGalat(em, "Gagal memperbarui menu jualan (hitungan sudah tersimpan)"));
         return setStatus(m?.length ? "Tersimpan. Modal & harga di menu jualan ikut diperbarui." : "Tersimpan");
       }
       setStatus("Tersimpan");
@@ -142,13 +252,18 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
 
   const jadikanMenu = async () => {
     if (!user) return router.push("/masuk");
-    const { error } = await (await db()).from("menu").insert({ nama: d.nama || "Menu baru", harga: jual, modal: Math.round(h.hpp) });
+    if (sibuk) return;
+    setSibuk(true);
+    const { error } = await db()
+      .then((sb) => sb.from("menu").insert({ nama: d.nama || "Menu baru", harga: jual, modal: Math.round(h.hpp) }))
+      .catch((e: unknown) => ({ error: e }));
+    setSibuk(false);
     setStatus(error ? pesanGalat(error, "Gagal menambah menu") : "Ditambahkan ke menu jualan");
   };
 
   const teks = [
     `*HPP ${d.nama || "Resep"}* (${d.porsi} ${d.satuan})`,
-    ...d.items.map((i) => `• ${i.nama || "-"}: ${rupiah(biayaItem(i))}`),
+    ...d.items.map((i) => `• ${i.nama || "-"}: ${rupiah(biayaItem(i))}${i.susut ? ` (susut ${i.susut}%)` : ""}`),
     `Total modal sekali masak: ${rupiah(h.total)}`,
     `HPP per ${d.satuan}: ${rupiah(h.hpp)}`,
     `Harga jual: ${rupiah(jual)} · Untung ${rupiah(untung)}/${d.satuan}`,
@@ -205,6 +320,25 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
             <Plus size={16} /> Tambah {j === "lain" ? "biaya" : j}
           </button>
           {j === "bahan" && <p className="mt-1 text-xs text-tinta/65">Tips: ketik nama bahan, pilih dari daftar agar harga terisi otomatis.</p>}
+          {j === "kemasan" && (
+            <div className="mt-1 flex flex-wrap gap-1.5" aria-label="Tambah kemasan cepat">
+              {KEMASAN_CEPAT.filter((k) => !d.items.some((i) => i.nama === BAHAN_MAP[k]?.nama)).map((k) => {
+                const b = bahanDenganHarga(k, harga)!;
+                return <button key={k} type="button" className="chip text-xs" onClick={() => set({ items: [...d.items, { id: uid(), nama: b.nama, jenis: "kemasan", pakai: d.porsi || 1, satuan: b.satuan, isiBeli: b.isiBeli, hargaBeli: b.hargaBeli }] })}>+ {b.nama.split(" ").slice(0, 2).join(" ")}</button>;
+              })}
+            </div>
+          )}
+          {j === "lain" && (
+            <>
+              <div className="mt-1 flex flex-wrap gap-1.5" aria-label="Tambah biaya cepat">
+                {BIAYA_CEPAT.filter((x) => !d.items.some((i) => i.jenis === "lain" && i.nama.toLowerCase().startsWith(x.nama.toLowerCase()))).map((x) => (
+                  <button key={x.nama} type="button" className="chip text-xs" onClick={() => set({ items: [...d.items, { id: uid(), nama: x.nama, jenis: "lain", pakai: 1, satuan: "", isiBeli: 1, hargaBeli: x.rp }] })}>+ {x.nama}</button>
+                ))}
+                <TenagaKerja tambah={(nama, rp) => set({ items: [...d.items, { id: uid(), nama, jenis: "lain", pakai: 1, satuan: "", isiBeli: 1, hargaBeli: rp }] })} />
+              </div>
+              <p className="mt-1 text-xs text-tinta/65">Biaya lain dihitung per sekali masak, lalu dibagi ke tiap {d.satuan || "porsi"}.</p>
+            </>
+          )}
         </section>
       ))}
 
@@ -234,6 +368,12 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
           <Stat label="Untung sekali masak" nilai={rupiah(untung * d.porsi)} warna={untung > 0 ? "text-untung" : "text-cabai-600"} />
           <Stat label="Balik modal" nilai={Number.isFinite(bep) ? `${angka(bep)} ${d.satuan}` : "Rugi"} kecil={`modal ${rupiah(modalAwal)}`} />
         </div>
+        {sm && untung > 0 && (
+          <p className={`mt-2 rounded-xl px-3 py-2 text-sm ${sm.tingkat === "sehat" ? "bg-untung-50 text-untung" : sm.tingkat === "tipis" ? "bg-kunyit-100 text-tinta" : "bg-cabai-500/10 text-cabai-600"}`}>
+            Modal <b>{angka(sm.persen)}%</b> dari harga jual.{" "}
+            {sm.tingkat === "sehat" ? "Sehat: patokan umum usaha kuliner rumahan 30–45%." : sm.tingkat === "tipis" ? "Agak tipis. Patokan umum 30–45%, cek lagi harga jual atau porsi." : "Terlalu tipis: sedikit saja harga bahan naik, kamu bisa rugi."}
+          </p>
+        )}
         {untung <= 0 && <p className="mt-2 text-sm font-semibold text-cabai-500">Harga jual di bawah modal. Naikkan harga atau kurangi biaya bahan.</p>}
         {h.hpp > 0 && jual > 0 && (
           <Link href={`/alat/harga-jual?nama=${encodeURIComponent(d.nama)}&hpp=${Math.round(h.hpp)}&jual=${Math.round(jual)}`} className="mt-3 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700">
@@ -251,12 +391,12 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       </section>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <button className="tombol" onClick={simpan}><Save size={18} />Simpan</button>
-        <button className="tombol-2" onClick={jadikanMenu}><Store size={18} />Jadikan menu</button>
+        <button className="tombol" onClick={simpan} disabled={sibuk}><Save size={18} />{sibuk && status === "Menyimpan..." ? "Menyimpan..." : "Simpan"}</button>
+        <button className="tombol-2" onClick={jadikanMenu} disabled={sibuk}><Store size={18} />Jadikan menu</button>
         <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan</a>
         {d.id && <button className="tombol-2 text-cabai-500" onClick={hapus}><Trash2 size={18} />Hapus</button>}
       </div>
-      {status && <p role="status" className={`mt-2 text-center text-sm font-semibold ${status.startsWith("Gagal") ? "text-cabai-600" : "text-untung"}`}>{status}</p>}
+      {status && <p role="status" className={`mt-2 text-center text-sm font-semibold ${/^Gagal|Coba lagi|offline|habis/.test(status) ? "text-cabai-600" : status === "Menyimpan..." ? "text-tinta/70" : "text-untung"}`}>{status}</p>}
       {!user && <p className="mt-2 text-center text-xs text-tinta/70">Masuk dulu supaya hitungan bisa disimpan.</p>}
     </main>
   );

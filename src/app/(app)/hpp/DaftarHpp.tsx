@@ -1,10 +1,12 @@
 "use client";
+import { denganKatalog } from "@/components/DenganKatalog";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { Memuat, FotoResep } from "@/components/ui";
-import { db } from "@/lib/db";
+import { Memuat, FotoResep, GagalMuat } from "@/components/ui";
+import { pesanGalat } from "@/lib/galat";
+import { ambil } from "@/lib/db";
 import { hitungHpp, type DataHpp } from "@/lib/hpp";
 import { rupiah } from "@/lib/hitung";
 import type { ResepKartu } from "@/data/kategori";
@@ -12,16 +14,21 @@ import { Plus, ChevronRight, ChevronDown, Calculator, TrendingUp } from "lucide-
 import { cekHargaBerubah, perluPerhatian } from "@/lib/peringatan-hpp";
 
 
-export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
+function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
   const { user, siap, harga } = useAuth();
   const [semua, setSemua] = useState(false);
   const [list, setList] = useState<(DataHpp & { id: string; updated_at: string })[] | null>(null);
+  const [galat, setGalat] = useState("");
+  const [ulang, setUlang] = useState(0);
 
   useEffect(() => {
     if (!siap) return;
     if (!user) return setList([]);
-    db().then((sb) => sb.from("hpp").select("*").order("updated_at", { ascending: false })).then(({ data }) => setList((data as never) ?? []));
-  }, [user, siap]);
+    setGalat("");
+    ambil((sb) => sb.from("hpp").select("*").order("updated_at", { ascending: false }))
+      .then((data) => setList((data as never) ?? []))
+      .catch((e) => setGalat(pesanGalat(e, "Gagal memuat hitungan tersimpan")));
+  }, [user, siap, ulang]);
 
   return (
     <main>
@@ -42,11 +49,13 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
         </p>
       )}
       <div className="mt-2 space-y-2">
-        {list === null ? (
+        {galat ? (
+          <GagalMuat pesan={galat} onUlang={() => setUlang((n) => n + 1)} />
+        ) : list === null ? (
           <Memuat />
         ) : list.length === 0 ? (
           <p className="rounded-2xl border-2 border-dashed border-garis p-4 text-sm text-tinta/75">
-            {user ? "Belum ada hitungan. Mulai dari resep baru atau dari resep bawaan di bawah." : "Kamu tetap bisa menghitung tanpa akun. Daftar gratis kalau ingin hitunganmu tersimpan."}
+            {user ? "Belum ada hitungan. Mulai dari resep baru atau dari resep bawaan di bawah." : "Masuk supaya hitunganmu tersimpan di akun."}
           </p>
         ) : (
           list.map((d) => {
@@ -91,3 +100,5 @@ export default function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
     </main>
   );
 }
+
+export default denganKatalog(DaftarHpp, "Kalkulator HPP");

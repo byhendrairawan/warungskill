@@ -16,6 +16,7 @@ export const BAHAN_TAMBAHAN: Bahan[] = [
   b("ayam-giling", "Daging ayam giling", "gram", 500, 30000, "500 g"),
   b("sapi-giling", "Daging sapi giling", "gram", 500, 70000, "500 g"),
   b("daging-sapi", "Daging sapi", "gram", 1000, 135000, "1 kg"),
+  b("tulang-sapi", "Tulang / karkas sapi", "gram", 1000, 40000, "1 kg"),
   b("daging-kambing", "Daging kambing", "gram", 1000, 140000, "1 kg"),
   b("bebek", "Daging bebek", "gram", 1000, 60000, "1 kg"),
   b("cumi", "Cumi segar", "gram", 500, 40000, "500 g"),

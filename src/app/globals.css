@@ -75,3 +75,10 @@ button, a, [role="tab"] { -webkit-user-select: none; user-select: none; }
   @page { size: A4; margin: 16mm 14mm; }
   body { background: #fff !important; }
 }
+
+/* Lembar bawah: naik halus dari bawah layar */
+@keyframes naik { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pudar { from { opacity: 0; } to { opacity: 1; } }
+dialog.lembar[open] > div { animation: naik .34s cubic-bezier(.2, .8, .2, 1) both; }
+dialog.lembar[open]::backdrop { animation: pudar .25s ease both; }
+dialog.lembar { max-height: 100dvh; }

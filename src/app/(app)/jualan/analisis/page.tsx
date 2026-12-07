@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan } from "@/components/TabJualan";
-import { Memuat, PerluMasuk } from "@/components/ui";
-import { db } from "@/lib/db";
+import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { ambilSemua } from "@/lib/db";
+import { pesanGalat } from "@/lib/galat";
 import { angka, rupiah } from "@/lib/hitung";
 import type { Penjualan } from "@/lib/menu";
 import { analisisMenu, rentangHari, KELOMPOK, type Kelompok } from "@/lib/analisis-menu";
@@ -25,21 +26,26 @@ export default function AnalisisMenu() {
   const [hari, setHari] = useState(30);
   const [jual, setJual] = useState<Penjualan[] | null>(null);
   const [buka, setBuka] = useState<string | null>(null);
+  const [galat, setGalat] = useState("");
+  const [ulang, setUlang] = useState(0);
 
   useEffect(() => {
     if (!user) return;
     setJual(null);
     const { awal, akhir } = rentangHari(hari);
-    db()
-      .then((sb) => sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir))
-      .then(({ data }) => setJual((data as Penjualan[]) ?? []));
-  }, [user, hari]);
+    setGalat("");
+    let batal = false;
+    ambilSemua<Penjualan>((sb) => sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id"))
+      .then((d) => { if (!batal) setJual(d); })
+      .catch((e) => { if (!batal) setGalat(pesanGalat(e, "Gagal memuat catatan jualan")); });
+    return () => { batal = true; };
+  }, [user, hari, ulang]);
 
   if (siap && !user)
     return (
       <main>
         <Header judul="Analisis Menu" kembali="/jualan/laporan" />
-        <PerluMasuk pesan="Daftar gratis untuk melihat menu mana yang paling laris dan paling untung" ikon={ChartScatter} manfaat={["Menu andalan vs menu yang membebani", "Saran harga & promosi tiap menu", "Dihitung dari catatan jualanmu sendiri"]} />
+        <PerluMasuk pesan="Masuk untuk melihat menu mana yang paling laris dan paling untung" ikon={ChartScatter} manfaat={["Menu andalan vs menu yang membebani", "Saran harga & promosi tiap menu", "Dihitung dari catatan jualanmu sendiri"]} />
       </main>
     );
 
@@ -66,7 +72,9 @@ export default function AnalisisMenu() {
         ))}
       </div>
 
-      {!a ? (
+      {galat ? (
+        <GagalMuat pesan={galat} onUlang={() => setUlang((x) => x + 1)} />
+      ) : !a ? (
         <Memuat />
       ) : a.menu.length === 0 ? (
         <div className="rounded-2xl bg-kertas p-5 text-center text-sm text-tinta/70">
@@ -88,7 +96,7 @@ export default function AnalisisMenu() {
 
           <section aria-label="Peta menu" className="relative">
             <div className="grid grid-cols-[1.25rem_1fr_1fr] grid-rows-[1fr_1fr_1.25rem] gap-1.5">
-              <span className="row-span-2 flex items-center justify-center text-[11px] font-semibold text-tinta/60 [writing-mode:vertical-rl] rotate-180">Untung per porsi →</span>
+              <span className="row-span-2 flex items-center justify-center text-[11px] font-semibold text-tinta/65 [writing-mode:vertical-rl] rotate-180">Untung per porsi →</span>
               {KOTAK.map((k) => {
                 const isi = a.menu.filter((m) => m.kelompok === k);
                 const K = KELOMPOK[k];
@@ -98,14 +106,14 @@ export default function AnalisisMenu() {
                     <p className="text-[11px] leading-tight text-tinta/65">{K.ringkas}</p>
                     <ul className="mt-1.5 space-y-0.5 text-xs font-semibold">
                       {isi.slice(0, 4).map((m) => <li key={m.kunci} className="truncate">{m.nama}</li>)}
-                      {isi.length > 4 && <li className="text-tinta/60">+{isi.length - 4} lainnya</li>}
+                      {isi.length > 4 && <li className="text-tinta/65">+{isi.length - 4} lainnya</li>}
                       {isi.length === 0 && <li className="font-normal text-tinta/45">—</li>}
                     </ul>
                   </div>
                 );
               })}
               <span />
-              <span className="col-span-2 text-center text-[11px] font-semibold text-tinta/60">Laris (porsi terjual) →</span>
+              <span className="col-span-2 text-center text-[11px] font-semibold text-tinta/65">Laris (porsi terjual) →</span>
             </div>
           </section>
 

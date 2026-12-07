@@ -3,8 +3,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { Memuat, PerluMasuk } from "@/components/ui";
-import { db } from "@/lib/db";
+import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { ambilSemua } from "@/lib/db";
+import { pesanGalat } from "@/lib/galat";
+import { tabelBelumAda } from "@/components/TabJualan";
 import { angka, rupiah } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
 import { geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
@@ -32,6 +34,8 @@ export default function LaporanKur() {
   const [p, setP] = useState<Profil>(KOSONG);
   const [data, setData] = useState<{ jual: Penjualan[]; keluar: Pengeluaran[] } | null>(null);
   const [bulanIni, setBulanIni] = useState(false);
+  const [galat, setGalat] = useState("");
+  const [ulang, setUlang] = useState(0);
   // Bulan berjalan belum lengkap, jadi bawaannya laporan berhenti di bulan lalu supaya rata-rata tidak turun
   const bulanAkhir = bulanIni ? tglLokal().slice(0, 7) : geserBulan(tglLokal().slice(0, 7), -1);
   const bulan = daftarBulan(bulanAkhir, n);
@@ -52,16 +56,23 @@ export default function LaporanKur() {
     if (!user) return;
     setData(null);
     const awal = rentangBulan(daftarBulan(bulanAkhir, n)[0]).awal, akhir = rentangBulan(bulanAkhir).akhir;
-    db().then(async (sb) => {
-      const [j, k] = await Promise.all([
-        sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").limit(20000),
-        sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).limit(20000),
-      ]);
-      setData({ jual: (j.data as Penjualan[]) ?? [], keluar: (k.data as Pengeluaran[]) ?? [] });
-    });
-  }, [user, n, bulanAkhir]);
+    setGalat("");
+    let batal = false;
+    // Ambil semua baris (Supabase membatasi 1.000 baris per permintaan) supaya angka laporan ke bank tidak terpotong
+    Promise.all([
+      ambilSemua<Penjualan>((sb) => sb.from("penjualan").select("*").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id")),
+      ambilSemua<Pengeluaran>((sb) => sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id"))
+        .catch((e) => {
+          if (tabelBelumAda(e)) return [] as Pengeluaran[];
+          throw e;
+        }),
+    ])
+      .then(([jual, keluar]) => { if (!batal) setData({ jual, keluar }); })
+      .catch((e) => { if (!batal) setGalat(pesanGalat(e, "Gagal memuat data laporan")); });
+    return () => { batal = true; };
+  }, [user, n, bulanAkhir, ulang]);
 
-  if (siap && !user) return <main><Header judul="Laporan untuk KUR" kembali="/jualan/laporan" /><PerluMasuk pesan="Daftar gratis untuk membuat laporan keuangan siap ajukan KUR" ikon={Landmark} /></main>;
+  if (siap && !user) return <main><Header judul="Laporan untuk KUR" kembali="/jualan/laporan" /><PerluMasuk pesan="Masuk untuk membuat laporan keuangan siap ajukan KUR" ikon={Landmark} /></main>;
 
   const b = data ? ringkasBulanan(data.jual, data.keluar, bulan) : [];
   const kb = kemampuanBayar(b, tenor);
@@ -108,7 +119,9 @@ export default function LaporanKur() {
         <h2 className="mt-6 flex items-center gap-2 text-lg font-extrabold"><FileText size={20} className="text-brand-700" />Pratinjau laporan</h2>
       </div>
 
-      {!data ? (
+      {galat ? (
+        <div className="mt-4 print:hidden"><GagalMuat pesan={galat} onUlang={() => setUlang((x) => x + 1)} /></div>
+      ) : !data ? (
         <Memuat />
       ) : (
         <article className="laporan-cetak mt-2 rounded-2xl bg-white p-5 text-[13px] leading-relaxed text-tinta shadow-lembut print:mt-0 print:rounded-none print:p-0 print:shadow-none">
@@ -157,17 +170,17 @@ export default function LaporanKur() {
                   <div className="w-1/2 rounded-t bg-brand-600 print:bg-[#C94A0A]" style={{ height: `${(x.omzet / maks) * 100}%`, printColorAdjust: "exact" }} />
                   <div className="w-1/2 rounded-t bg-untung print:bg-[#1F7A4D]" style={{ height: `${(Math.max(0, x.laba) / maks) * 100}%`, printColorAdjust: "exact" }} />
                 </div>
-                <span className="text-[10px] text-tinta/60">{labelBulan(x.bulan).slice(0, 3)}</span>
+                <span className="text-[10px] text-tinta/65">{labelBulan(x.bulan).slice(0, 3)}</span>
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-tinta/60">■ Omzet (oranye) ■ Laba bersih (hijau)</p>
+          <p className="text-[10px] text-tinta/65">■ Omzet (oranye) ■ Laba bersih (hijau)</p>
 
           {rekap.length > 0 && (
             <>
               <h3 className="mt-4 font-extrabold">D. Rincian pengeluaran</h3>
               <table className="mt-1 w-full"><tbody>
-                {rekap.map((x) => <tr key={x.k}><td className="py-0.5 text-tinta/70">{x.t}</td><td className="text-right tabular-nums">{rupiah(x.jumlah)}</td><td className="w-14 text-right text-tinta/60">{angka((x.jumlah / Math.max(1, total.keluar)) * 100)}%</td></tr>)}
+                {rekap.map((x) => <tr key={x.k}><td className="py-0.5 text-tinta/70">{x.t}</td><td className="text-right tabular-nums">{rupiah(x.jumlah)}</td><td className="w-14 text-right text-tinta/65">{angka((x.jumlah / Math.max(1, total.keluar)) * 100)}%</td></tr>)}
               </tbody></table>
             </>
           )}
@@ -189,7 +202,7 @@ export default function LaporanKur() {
           ) : (
             <p className="mt-1">Laba bersih belum cukup untuk menanggung cicilan. Perbaiki laba dulu sebelum mengajukan pinjaman.</p>
           )}
-          <p className="mt-1 text-[11px] text-tinta/60">Perkiraan pribadi, bukan keputusan bank. Bank menilai sendiri kelayakan dan plafon.</p>
+          <p className="mt-1 text-[11px] text-tinta/65">Perkiraan pribadi, bukan keputusan bank. Bank menilai sendiri kelayakan dan plafon.</p>
 
           <div className="mt-6 grid grid-cols-2 gap-4 text-center">
             <div />
@@ -200,7 +213,7 @@ export default function LaporanKur() {
               <p className="font-bold underline">{p.pemilik || "(....................)"}</p>
             </div>
           </div>
-          <p className="mt-4 border-t border-tinta/20 pt-1 text-[10px] text-tinta/55">Disusun dari catatan penjualan & pengeluaran harian di aplikasi WarungSkill. {kb.bulanAktif < n ? `Ada ${n - kb.bulanAktif} bulan tanpa catatan.` : ""}</p>
+          <p className="mt-4 border-t border-tinta/20 pt-1 text-[10px] text-tinta/70">Disusun dari catatan penjualan & pengeluaran harian di aplikasi WarungSkill. {kb.bulanAktif < n ? `Ada ${n - kb.bulanAktif} bulan tanpa catatan.` : ""}</p>
         </article>
       )}
 

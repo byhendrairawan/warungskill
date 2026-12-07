@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { db } from "@/lib/db";
+import { ambil } from "@/lib/db";
+import { laporGalat } from "@/lib/lapor";
 import type { DataHpp } from "@/lib/hpp";
 import { cekResep, normal, pecahDaftar, teksDaftarBahan, LABEL_TINGKAT, LANGKAH_SIHALAL, SYARAT_SELF_DECLARE, type HasilBahan } from "@/lib/halal";
 import { BadgeCheck, ShieldAlert, ShieldCheck, ClipboardCopy, Check, ExternalLink, Info, ChevronDown } from "lucide-react";
@@ -55,13 +56,13 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
 
   useEffect(() => {
     if (!user) return;
-    db()
-      .then((sb) => sb.from("hpp").select("id,nama,items").order("updated_at", { ascending: false }))
-      .then(({ data }) => {
+    ambil((sb) => sb.from("hpp").select("id,nama,items").order("updated_at", { ascending: false }))
+      .then((data) => {
         const list = (data as HppRingkas[]) ?? [];
         setHppList(list);
         setHppId((id) => id || list[0]?.id || "");
-      });
+      })
+      .catch((e) => laporGalat(e, "halal:muat-hpp"));
   }, [user]);
 
   const pilihan = useMemo((): { nama: string; bahan: string[] } => {
@@ -195,7 +196,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
                     <span className="flex-1 font-semibold">{b.nama}</span>
                     {perlu && catatan[kunci(b)]?.trim() && <Check size={16} className="text-untung" aria-label="Bukti sudah dicatat" />}
                     <span className={`shrink-0 rounded-lg px-2 py-0.5 text-[11px] font-bold ring-1 ${lbl.kelas}`}>{lbl.teks}</span>
-                    {b.tingkat !== "tidak-boleh" && <ChevronDown size={16} className={`shrink-0 text-tinta/50 transition ${terbuka ? "rotate-180" : ""}`} />}
+                    {b.tingkat !== "tidak-boleh" && <ChevronDown size={16} className={`shrink-0 text-tinta/65 transition ${terbuka ? "rotate-180" : ""}`} />}
                   </button>
                   {terbuka && (
                     <div className="mt-2 space-y-2 text-sm">
@@ -241,7 +242,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
                   <label className="flex cursor-pointer gap-3 px-4 py-3">
                     <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-brand-600" checked={!!syarat[s.id]} onChange={() => centang(s.id)} />
                     <span>
-                      <span className={`block text-sm font-semibold ${syarat[s.id] ? "text-tinta/60 line-through" : ""}`}>{s.t}</span>
+                      <span className={`block text-sm font-semibold ${syarat[s.id] ? "text-tinta/65 line-through" : ""}`}>{s.t}</span>
                       {s.d && <span className="block text-xs text-tinta/65">{s.d}</span>}
                     </span>
                   </label>
