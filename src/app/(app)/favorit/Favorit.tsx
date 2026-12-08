@@ -27,7 +27,7 @@ function Favorit({ resep }: { resep: ResepKartu[] }) {
     <main>
       <Header judul="Favoritku" kembali="/akun" />
       {galat ? <GagalMuat pesan={galat} onUlang={() => setUlang((n) => n + 1)} /> : slugs === null ? <Memuat /> : slugs.length === 0 ? <p className="kartu p-4 text-sm text-tinta/70">Belum ada favorit. Tekan ikon hati di halaman resep.</p> : (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-5">{slugs.map((s) => RESEP_MAP[s] && <KartuResep key={s} r={RESEP_MAP[s]} harga={harga} />)}</div>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 xl:grid-cols-4">{slugs.map((s) => RESEP_MAP[s] && <KartuResep key={s} r={RESEP_MAP[s]} harga={harga} />)}</div>
       )}
     </main>
   );

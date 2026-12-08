@@ -41,14 +41,14 @@ export default function Alat() {
           </span>
           <ChevronRight size={20} className="relative text-white/70" />
         </Link>
-        <ul className="mt-2.5 grid grid-cols-2 gap-2.5">
+        <ul className="mt-2.5 grid grid-cols-2 gap-2.5 md:grid-cols-3">
           {lainAi.map((x, i) => <Ubin key={x.href} {...x} lebar={i === lainAi.length - 1 && lainAi.length % 2 === 1} />)}
         </ul>
       </section>
       <section aria-labelledby="judul-hitung" className="mb-6">
         <h2 id="judul-hitung" className="text-lg font-extrabold">Hitung, rencana & belajar</h2>
         <p className="mb-3 text-xs text-tinta/70">Pastikan setiap porsi tetap untung dan siap dijual</p>
-        <ul className="grid grid-cols-2 gap-2.5">
+        <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
           {ALAT.filter((x) => !x.ai).map((x, i, a) => <Ubin key={x.href} {...x} lebar={i === a.length - 1 && a.length % 2 === 1} />)}
         </ul>
       </section>

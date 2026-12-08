@@ -192,9 +192,9 @@ export function LembarBawah({ buka, tutup, judul, children, kaki }: { buka: bool
       onClose={tutup}
       onClick={(e) => e.target === e.currentTarget && tutup()}
       aria-label={judul}
-      className="lembar m-0 mt-auto w-full max-w-none bg-transparent p-0 backdrop:bg-brand-900/45 backdrop:backdrop-blur-[2px]"
+      className="lembar m-0 mt-auto w-full max-w-none bg-transparent p-0 lg:m-auto lg:w-[min(36rem,92vw)] backdrop:bg-brand-900/45 backdrop:backdrop-blur-[2px]"
     >
-      <div className="mx-auto max-h-[85dvh] max-w-xl overflow-y-auto rounded-t-[28px] bg-krem px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] text-tinta">
+      <div className="mx-auto max-h-[85dvh] max-w-xl overflow-y-auto rounded-t-[28px] bg-krem lg:rounded-[28px] px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] text-tinta">
         <span aria-hidden className="mx-auto mb-2 block h-1.5 w-10 rounded-full bg-tinta/15" />
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold">{judul}</h2>

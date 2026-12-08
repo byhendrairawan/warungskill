@@ -218,7 +218,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
                 </button>
               )}
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-5">
+            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4">
               {isi.slice(0, PER_KELOMPOK).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={gi === 0 && i < 4} />)}
             </div>
           </section>
@@ -226,10 +226,10 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
       ) : (
         <>
           <h2 className="sr-only">Daftar resep</h2>
-          <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5">
+          <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 xl:grid-cols-4">
             {hasil.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 4} />)}
             {hasil.length === 0 && (
-              <div className="col-span-2 py-10 text-center">
+              <div className="col-span-full py-10 text-center">
                 <p className="font-semibold">Belum ada resep yang cocok</p>
                 <p className="mt-1 text-sm text-tinta/70">Coba kata lain atau kurangi filternya.</p>
                 <button onClick={reset} className="tombol-2 mt-4">Lihat semua resep</button>

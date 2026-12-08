@@ -131,7 +131,7 @@ export function GerbangLisensi({ children, nav }: { children: React.ReactNode; n
   const boleh = status === "aktif" || status === "belum_disiapkan";
 
   let isi: React.ReactNode;
-  if (boleh) isi = <>{children}{nav}</>;
+  if (boleh) isi = <><div className="lg:pl-64">{children}</div>{nav}</>;
   else if (bebas) isi = children; // halaman Masuk untuk tamu: tanpa menu bawah (menu lain terkunci)
   else if (status === "memuat") isi = <LayarMemuat />;
   else isi = <div className="mx-auto max-w-xl px-4"><LayarTerkunci status={status} hasil={hasil} email={user?.email} cekUlang={cekUlang} /></div>;

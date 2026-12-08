@@ -248,7 +248,7 @@ export default function CatatJualan() {
           </section>
 
           <p className="mt-4 text-sm text-tinta/70">Ketuk menu yang dibeli pelanggan, lalu tekan Selesai.</p>
-          <ul className="mt-2 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3">
+          <ul className="mt-2 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 lg:grid-cols-4">
             {menu.map((m) => {
               const n = keranjang[m.id] ?? 0;
               return (
