@@ -1,13 +1,12 @@
 "use client";
 import { laporGalat } from "@/lib/lapor";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { toPng } from "html-to-image";
 import { renderSVG } from "uqr";
 import { Header } from "@/components/Nav";
 import { LembarBawah } from "@/components/ui";
 import { fotoResep } from "@/data/foto-resep";
 import { useAuth } from "@/components/AuthProvider";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/db";
 import { tanyaAI } from "@/lib/ai";
 import type { Menu } from "@/lib/menu";
 import {
@@ -133,12 +132,21 @@ export default function Desain() {
     }));
   }, [profil, siap]);
 
+  // Unduh pustaka pembuat gambar di belakang layar setelah halaman tampil, jadi tombol simpan tetap cepat
+  useEffect(() => {
+    const t = setTimeout(() => void import("html-to-image").catch(() => {}), 2500);
+    return () => clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     if (!user) return;
-    supabase().from("menu").select("*").order("urutan").order("created_at").then(({ data, error }) => {
-      if (error) return void laporGalat(error, "desain:muat-menu");
-      setMenuList((data as Menu[]) ?? []);
-    });
+    db()
+      .then((sb) => sb.from("menu").select("*").order("urutan").order("created_at"))
+      .then(({ data, error }) => {
+        if (error) return void laporGalat(error, "desain:muat-menu");
+        setMenuList((data as Menu[]) ?? []);
+      })
+      .catch((e) => laporGalat(e, "desain:muat-menu"));
   }, [user]);
 
   // Simpan draf otomatis (tanpa foto bila memori penuh)
@@ -262,6 +270,8 @@ export default function Desain() {
   const namaFile = (k: FormatK) => `${(d.usaha || "promo").replace(/[^\w-]+/g, "-").toLowerCase()}-${d.tujuan}-${k}.png`;
   const keFile = async (el: HTMLElement, k: FormatK) => {
     const ff = FORMAT.find((x) => x.k === k)!;
+    // Pustaka pembuat gambar baru diunduh saat tombol simpan/bagikan ditekan
+    const { toPng } = await import("html-to-image");
     const url = await toPng(el, { width: ff.w, height: ff.h, pixelRatio: 1, cacheBust: true });
     return new File([await (await fetch(url)).blob()], namaFile(k), { type: "image/png" });
   };

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Home, BookOpen, Calculator, Wallet, Sparkles, GraduationCap, Store, Heart, Tags, UserRound, ShieldCheck } from "lucide-react";
 import { useLisensi } from "@/components/GerbangLisensi";
+import { Logo } from "@/components/Logo";
 
 const ITEMS = [
   { href: "/", label: "Beranda", icon: Home },
@@ -80,7 +81,7 @@ export function SideNav() {
   };
   return (
     <nav aria-label="Menu utama" className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col gap-6 overflow-y-auto bg-brand-900 px-4 py-6 print:hidden lg:flex">
-      <Link href="/" className="px-3 text-xl font-extrabold text-white">WarungSkill</Link>
+      <Link href="/" aria-label="WarungSkill, ke Beranda" className="px-3"><Logo terang /></Link>
       <ul className="flex flex-col gap-1">{ITEMS.map(({ href, label, icon }) => tautan(href, label, icon))}</ul>
       <div>
         <p className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-[#E6D6CB]/80">Lainnya</p>

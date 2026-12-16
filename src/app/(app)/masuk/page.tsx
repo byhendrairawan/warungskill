@@ -6,6 +6,7 @@ import { Header } from "@/components/Nav";
 import { tujuanAman } from "@/lib/aman";
 import { Eye, EyeOff, BookOpen, Calculator, Store, ShoppingBag } from "lucide-react";
 import { LINK_BELI, WA_ADMIN } from "@/lib/lisensi";
+import { Logo } from "@/components/Logo";
 
 export default function Masuk() {
   const router = useRouter();
@@ -57,6 +58,7 @@ export default function Masuk() {
   return (
     <main>
       <Header judul={mode === "lupa" ? "Buat / atur ulang kata sandi" : "Masuk"} />
+      <div className="mb-3 flex justify-center"><Logo size={44} /></div>
       <div className="mb-4 flex justify-between gap-2 text-center text-xs font-semibold text-tinta/80">
         {[
           { i: BookOpen, t: "1.100+ resep siap jual" },

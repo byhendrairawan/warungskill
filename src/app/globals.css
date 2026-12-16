@@ -44,12 +44,17 @@ h1, h2, .judul { font-family: var(--font-display); letter-spacing: -0.02em; font
 p { text-wrap-style: pretty; }
 ::selection { background: var(--color-brand-200); color: var(--color-tinta); }
 html { overflow-x: clip; touch-action: manipulation; }
+/* Sebelum app siap: isi halaman langsung tampil untuk pembeli yang statusnya tersimpan (data-lisensi
+   dipasang skrip di <head>), pengunjung lain melihat layar memuat. Lihat components/GerbangLisensi. */
+.gerbang-pra { display: none; }
+html[data-lisensi="aktif"] .gerbang-pra { display: block; }
+html[data-lisensi="aktif"] .gerbang-tunggu { display: none; }
 button, a, [role="tab"] { -webkit-user-select: none; user-select: none; }
 
 /* Gerak halus: halaman muncul lembut, kerangka memuat berkilau. Dimatikan otomatis bila pengguna memilih "kurangi gerak". */
-@keyframes muncul { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes muncul { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes kilau { from { background-position: 150% 0; } to { background-position: -50% 0; } }
-.halaman-muncul { animation: muncul .32s cubic-bezier(.2, .8, .2, 1) both; }
+.halaman-muncul { animation: muncul .22s cubic-bezier(.2, .8, .2, 1) both; }
 .kilau { background: linear-gradient(100deg, var(--color-kertas) 30%, #fff 50%, var(--color-kertas) 70%) 0 0 / 200% 100%; animation: kilau 1.3s ease-in-out infinite; }
 .gerak-pegas { transition-timing-function: cubic-bezier(.34, 1.4, .5, 1); }
 
