@@ -141,19 +141,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       lepas = () => sub.subscription.unsubscribe();
     };
     if (adaSesi()) {
+      // Sesi tersimpan di perangkat dibaca dulu (tanpa internet) supaya data akun langsung dimuat,
+      // sambil server memastikan sesinya masih sah. Data tetap dilindungi aturan akses di server.
+      let awal: User | null = null;
       db()
-        .then((sb) => {
-          if (batal) return null;
+        .then(async (sb) => {
+          if (batal) return;
           pasang(sb);
-          return sb.auth.getUser();
-        })
-        .then((r) => {
-          if (batal || !r) return;
-          setUser(r.data.user);
-          muat(r.data.user);
+          try {
+            awal = (await sb.auth.getSession()).data.session?.user ?? null;
+          } catch {}
+          if (batal) return;
+          if (awal) {
+            setUser(awal);
+            muat(awal);
+          }
+          const u = (await sb.auth.getUser()).data.user;
+          if (batal) return;
+          if (u?.id !== awal?.id) {
+            setUser(u);
+            muat(u);
+          }
         })
         .catch(() => {
-          if (!batal) muat(null);
+          if (!batal && !awal) muat(null);
         });
     } else {
       // Tamu: tidak perlu memuat Supabase. Bila nanti dimuat (mis. di halaman Masuk), langsung pantau sesinya.

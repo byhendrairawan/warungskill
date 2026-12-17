@@ -1,11 +1,11 @@
 // Service worker WarungSkill: app tetap bisa dibuka saat sinyal hilang.
-// - Halaman: ambil dari jaringan dulu, pakai salinan terakhir bila offline.
+// - Halaman: ambil dari jaringan dulu; bila sinyal lambat (lebih dari 3 detik) atau offline, pakai salinan terakhir.
 // - Berkas statis (JS/CSS/font/foto): ambil dari cache dulu, karena namanya berubah tiap rilis.
 // Tidak pernah menyimpan /api atau data akun (Supabase ada di domain lain dan tidak disentuh).
-const VERSI = "ws-v6";
+const VERSI = "ws-v7";
 const HALAMAN = `${VERSI}-halaman`;
 const STATIS = `${VERSI}-statis`;
-const AWAL = ["/", "/resep", "/hpp", "/jualan", "/jualan/pesanan", "/harga-bahan", "/manifest.webmanifest", "/icon.svg"];
+const AWAL = ["/", "/resep", "/hpp", "/jualan", "/jualan/pesanan", "/harga-bahan", "/manifest.webmanifest", "/icon.svg", "/ikon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(HALAMAN).then((c) => c.addAll(AWAL)).catch(() => {}).then(() => self.skipWaiting()));
@@ -53,12 +53,25 @@ self.addEventListener("fetch", (e) => {
   }
 
   if (req.mode === "navigate" || req.headers.get("RSC") === "1") {
-    e.respondWith(
-      fetch(req).then((res) => {
-        if (res.ok && req.mode === "navigate") { const salin = res.clone(); caches.open(HALAMAN).then((c) => c.put(req, salin)); }
-        return res;
-      }).catch(() => caches.match(req).then((ada) => ada || (req.mode === "navigate" ? caches.match("/") : Response.error()))),
-    );
+    const jaringan = fetch(req).then((res) => {
+      if (res.ok && req.mode === "navigate") { const salin = res.clone(); caches.open(HALAMAN).then((c) => c.put(req, salin)); }
+      return res;
+    });
+    const cadangan = () => caches.match(req).then((ada) => ada || (req.mode === "navigate" ? caches.match("/") : undefined));
+    if (req.mode !== "navigate") {
+      e.respondWith(jaringan.catch(() => cadangan().then((ada) => ada || Response.error())));
+      return;
+    }
+    // Sinyal lambat: setelah 3 detik tampilkan salinan terakhir halaman ini (bila ada), sambil
+    // jaringan tetap memperbarui salinannya untuk kunjungan berikutnya.
+    e.respondWith(new Promise((selesai) => {
+      let beres = false;
+      const pakai = (res) => { if (!beres && res) { beres = true; selesai(res); } };
+      const t = setTimeout(() => caches.match(req).then(pakai), 3000);
+      jaringan.then((res) => { clearTimeout(t); pakai(res); })
+        .catch(() => { clearTimeout(t); cadangan().then((ada) => pakai(ada || Response.error())); });
+    }));
+    e.waitUntil(jaringan.catch(() => {}));
   }
 });
 

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { KeyRound, LogOut, MessageCircle, MonitorSmartphone, ShoppingBag, WifiOff } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import { Logo, LogoIkon } from "@/components/Logo";
 import { adaSesi, db } from "@/lib/db";
 import { galatJaringan } from "@/lib/antrean";
 import { laporGalat } from "@/lib/lapor";
@@ -65,10 +66,15 @@ export function GerbangLisensi({ children, nav }: { children: React.ReactNode; n
   const [status, setStatus] = useState<CtxLisensi["status"]>("memuat");
   const [admin, setAdmin] = useState(false);
   const [putaran, setPutaran] = useState(0);
+  // true sampai tahap 1 selesai. Selama itu tampilan mengikuti tanda <html data-lisensi> yang dipasang
+  // skrip kecil di <head> SEBELUM JavaScript app dimuat, jadi pembeli langsung melihat isi halaman
+  // (bukan layar "Memeriksa akses…") begitu HTML tiba.
+  const [awal, setAwal] = useState(true);
   const cekUlang = useCallback(() => setPutaran((n) => n + 1), []);
 
   // Tahap 1 (instan, tanpa internet): tanpa cookie sesi = tamu; ada status aktif tersimpan = langsung buka.
   useEffect(() => {
+    setAwal(false);
     if (!adaSesi()) return setStatus("tamu");
     const c = bacaCache();
     if (cacheMasihBerlaku(c)) {
@@ -77,11 +83,14 @@ export function GerbangLisensi({ children, nav }: { children: React.ReactNode; n
     }
   }, []);
 
-  // Tahap 2: begitu akun termuat, cek ke server (di belakang layar bila sudah terbuka dari tahap 1).
+  // Tahap 2: begitu akun diketahui, cek ke server (di belakang layar bila sudah terbuka dari tahap 1).
+  // Tidak menunggu profil selesai dimuat: cek lisensi dan profil berjalan bersamaan.
+  const uid = user?.id ?? null;
+  const tanpaAkun = siap && !uid;
   useEffect(() => {
-    if (!siap) return;
+    if (!uid && !tanpaAkun) return;
     const c = bacaCache();
-    if (!user) {
+    if (!uid) {
       // Ada cookie tapi akun tak termuat: biasanya sinyal putus/lemah. Tetap buka bila status tersimpan
       // masih berlaku (data tetap dilindungi di server; halaman yang butuh akun menampilkan ajakan masuk).
       const offline = typeof navigator !== "undefined" && navigator.onLine === false;
@@ -90,7 +99,7 @@ export function GerbangLisensi({ children, nav }: { children: React.ReactNode; n
       return;
     }
     let batal = false;
-    const percaya = cacheMasihBerlaku(c) && c?.uid === user.id;
+    const percaya = cacheMasihBerlaku(c) && c?.uid === uid;
     if (!percaya) setStatus("memuat");
 
     const cek = async (ulang = false): Promise<void> => {
@@ -112,7 +121,7 @@ export function GerbangLisensi({ children, nav }: { children: React.ReactNode; n
         setStatus(h.status);
         setAdmin(!!h.admin);
         try {
-          if (h.status === "aktif") localStorage.setItem(LS_LISENSI, JSON.stringify({ uid: user.id, status: "aktif", admin: !!h.admin, waktu: Date.now() } satisfies Cache));
+          if (h.status === "aktif") localStorage.setItem(LS_LISENSI, JSON.stringify({ uid, status: "aktif", admin: !!h.admin, waktu: Date.now() } satisfies Cache));
           else hapusCacheLisensi();
         } catch {}
       } catch (e) {
@@ -125,25 +134,34 @@ export function GerbangLisensi({ children, nav }: { children: React.ReactNode; n
     return () => {
       batal = true;
     };
-  }, [user, siap, putaran]);
+  }, [uid, tanpaAkun, putaran]);
 
   const bebas = BEBAS.some((p) => path === p || path.startsWith(p + "/"));
   const boleh = status === "aktif" || status === "belum_disiapkan";
 
-  let isi: React.ReactNode;
-  if (boleh) isi = <><div className="lg:pl-64">{children}</div>{nav}</>;
-  else if (bebas) isi = children; // halaman Masuk untuk tamu: tanpa menu bawah (menu lain terkunci)
-  else if (status === "memuat") isi = <LayarMemuat />;
-  else isi = <div className="mx-auto max-w-xl px-4"><LayarTerkunci status={status} hasil={hasil} email={user?.email} cekUlang={cekUlang} /></div>;
+  // Isi halaman selalu di posisi yang sama di pohon komponen, supaya tidak dipasang ulang (dan memuat
+  // data dua kali) saat status berubah dari memuat ke aktif.
+  const tampilIsi = awal || boleh || bebas || status === "memuat";
+  const kelasIsi = boleh ? "lg:pl-64" : bebas ? undefined : awal ? "lg:pl-64 gerbang-pra" : "hidden";
+  let layar: React.ReactNode = null;
+  if (awal && !bebas) layar = <LayarMemuat pra />;
+  else if (!boleh && !bebas) layar = status === "memuat" ? <LayarMemuat /> : <div className="mx-auto max-w-xl px-4"><LayarTerkunci status={status} hasil={hasil} email={user?.email} cekUlang={cekUlang} /></div>;
+  const isi = (
+    <>
+      {layar}
+      {tampilIsi && <div className={kelasIsi}>{children}</div>}
+      {(awal || boleh) && <div className={awal ? "gerbang-pra" : undefined}>{nav}</div>}
+    </>
+  );
 
   return <Ctx.Provider value={{ status, admin, cekUlang }}>{isi}</Ctx.Provider>;
 }
 
-function LayarMemuat() {
+function LayarMemuat({ pra = false }: { pra?: boolean }) {
   return (
-    <div className="grid min-h-[70dvh] place-items-center" role="status" aria-live="polite">
+    <div className={`grid min-h-[70dvh] place-items-center${pra ? " gerbang-tunggu" : ""}`} role="status" aria-live="polite">
       <div className="flex flex-col items-center gap-3 text-sm font-semibold text-tinta/70">
-        <span className="size-10 animate-spin rounded-full border-4 border-brand-200 border-t-brand-600" aria-hidden />
+        <LogoIkon size={56} className="animate-pulse" />
         Memeriksa akses…
       </div>
     </div>
@@ -232,7 +250,8 @@ function TombolKeluar() {
 
 function Kartu({ ikon: Ikon, judul, teks, children }: { ikon: typeof KeyRound; judul: string; teks: string; children: React.ReactNode }) {
   return (
-    <main className="grid min-h-[85dvh] place-items-center py-8">
+    <main className="flex min-h-[85dvh] flex-col items-center justify-center py-8">
+      <Logo className="mb-5" />
       <div className="kartu flex w-full max-w-md flex-col items-center gap-3 p-6 text-center">
         <span className="grid size-14 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Ikon size={28} /></span>
         <h1 className="text-xl font-extrabold leading-snug">{judul}</h1>
