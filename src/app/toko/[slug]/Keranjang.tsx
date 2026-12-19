@@ -37,7 +37,12 @@ export default function Keranjang({ menu, wa, nama, warna, slug, qris }: { menu:
   const item = menu.filter((m) => (q[m.id] ?? 0) > 0);
   const total = item.reduce((s, m) => s + m.harga * q[m.id], 0);
   const jumlah = item.reduce((s, m) => s + q[m.id], 0);
-  const ubah = (id: string, d: number) => setQ({ ...q, [id]: Math.min(99, Math.max(0, (q[id] ?? 0) + d)) });
+  const ubah = (id: string, d: number) => {
+    setQ({ ...q, [id]: Math.min(99, Math.max(0, (q[id] ?? 0) + d)) });
+    // Isi keranjang berubah = pesanan baru: jangan pakai ulang nomor & QR pesanan sebelumnya
+    setNomor("");
+    setTampilQr(false);
+  };
 
   const svgQr = useMemo(() => {
     if (!qrisOk || !tampilQr || total <= 0) return "";

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { FotoResep } from "@/components/ui";
+import { FotoResep, NumInput } from "@/components/ui";
 import { KATEGORI, type Resep } from "@/data/kategori";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
 import { ambil, db } from "@/lib/db";
@@ -135,7 +135,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
             <button type="button" aria-label="Kurangi porsi" onClick={() => setTarget((t) => Math.max(1, t - Math.max(1, Math.round(r.hasil / 4))))} className="grid size-10 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={16} /></button>
             <label className="flex items-center gap-1 text-sm font-bold">
               <span className="sr-only">Jumlah {r.satuan}</span>
-              <input type="number" inputMode="numeric" min={1} value={target || ""} onFocus={(e) => e.currentTarget.select()} onChange={(e) => setTarget(Math.min(100000, Math.max(0, Math.round(Number(e.target.value)) || 0)))} onBlur={() => setTarget((t) => Math.max(1, t))} className="h-10 w-16 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500" />
+              <NumInput desimal={false} value={target} onFocus={(e) => e.currentTarget.select()} onChange={(n) => setTarget(Math.min(100000, Math.round(n)))} onBlur={() => setTarget((t) => Math.max(1, t))} className="h-10 w-16 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500" />
               {r.satuan}
             </label>
             <button type="button" aria-label="Tambah porsi" onClick={() => setTarget((t) => t + Math.max(1, Math.round(r.hasil / 4)))} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={16} /></button>

@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
@@ -19,14 +20,13 @@ function Angka({ label, nilai, ubah, akhiran, petunjuk }: { label: string; nilai
       <label className="label">{label}</label>
       <div className="flex">
         {!akhiran && <span className="grid place-items-center rounded-l-xl border border-r-0 border-garis bg-kertas px-2.5 text-sm text-tinta/70">Rp</span>}
-        <input
-          type="number"
-          inputMode="numeric"
-          min={0}
+        <NumInput
+          label={label}
+          desimal={!!akhiran}
           className={`input ${akhiran ? "rounded-r-none" : "rounded-l-none"}`}
-          value={nilai || ""}
+          value={nilai}
           placeholder="0"
-          onChange={(e) => ubah(Math.max(0, Number(e.target.value)))}
+          onChange={ubah}
         />
         {akhiran && <span className="grid place-items-center rounded-r-xl border border-l-0 border-garis bg-kertas px-2.5 text-sm text-tinta/70">{akhiran}</span>}
       </div>

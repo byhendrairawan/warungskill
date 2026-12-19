@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
-import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { GagalMuat, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
@@ -92,7 +92,7 @@ export default function HalamanPengeluaran() {
             <label className="label" htmlFor="jumlah-keluar">Jumlah</label>
             <div className="flex">
               <span className="grid place-items-center rounded-l-xl border border-r-0 border-garis bg-kertas px-2.5 text-sm text-tinta/70">Rp</span>
-              <input id="jumlah-keluar" type="number" inputMode="numeric" min={0} className="input rounded-l-none" placeholder="0" value={f.jumlah || ""} onChange={(e) => setF({ ...f, jumlah: Math.max(0, Number(e.target.value)) })} />
+              <NumInput id="jumlah-keluar" desimal={false} className="input rounded-l-none" placeholder="0" value={f.jumlah} onChange={(n) => setF({ ...f, jumlah: n })} />
             </div>
           </div>
           <div>

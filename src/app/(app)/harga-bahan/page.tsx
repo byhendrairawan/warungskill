@@ -10,6 +10,7 @@ import { laporGalat } from "@/lib/lapor";
 import type { ItemHpp } from "@/lib/hpp";
 import { Search, RotateCcw, Check, MapPin, ReceiptText, ChevronRight } from "lucide-react";
 import { LembarBawah } from "@/components/ui";
+import { bacaAngka } from "@/lib/satuan";
 import { WILAYAH, faktorWilayah, hargaWilayah, tebakWilayah } from "@/lib/wilayah";
 import { cocokkanStruk, type CocokStruk } from "@/lib/struk";
 
@@ -96,15 +97,16 @@ export default function HargaBahan() {
                 <span className="sr-only">Harga {b.nama} per {b.kemasanBeli}</span>
                 <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-tinta/65">Rp</span>
                 <input
-                  type="number"
+                  type="text"
                   inputMode="numeric"
+                  autoComplete="off"
                   enterKeyHint="done"
                   className="input w-28 py-2 pl-8 text-right"
                   defaultValue={nilai}
                   key={nilai}
                   onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
                   onBlur={async (e) => {
-                    const v = Number(e.target.value);
+                    const v = bacaAngka(e.target.value);
                     if (v > 0 && v !== nilai) {
                       const g = await setHarga(b.key, b.isiBeli, v);
                       setGalat(g ?? "");

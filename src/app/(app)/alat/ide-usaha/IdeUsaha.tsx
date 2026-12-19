@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { FotoResep } from "@/components/ui";
+import { FotoResep, NumInput } from "@/components/ui";
 import type { ResepKartu } from "@/data/kategori";
 import { ALAT } from "@/data/bahan";
 import { rupiah, angka } from "@/lib/hitung";
@@ -35,7 +35,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
         <label htmlFor="iu-modal" className="label">Modal yang kamu punya</label>
         <div className="relative">
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-bold text-tinta/65">Rp</span>
-          <input id="iu-modal" type="number" inputMode="numeric" className="input pl-11 text-xl font-extrabold" value={modal || ""} onChange={(e) => setModal(Number(e.target.value))} />
+          <NumInput id="iu-modal" desimal={false} className="input pl-11 text-xl font-extrabold" value={modal} onChange={setModal} />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {MODAL.map((m) => <button key={m} type="button" aria-pressed={modal === m} onClick={() => setModal(m)} className={`chip min-h-10 text-xs ${modal === m ? "chip-aktif" : "bg-kertas shadow-none"}`}>{rupiah(m)}</button>)}

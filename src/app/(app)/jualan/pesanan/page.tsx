@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
-import { GagalMuat, LembarBawah, Memuat, PerluMasuk } from "@/components/ui";
+import { GagalMuat, LembarBawah, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
@@ -339,7 +339,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
               <li key={m.id} className={`flex items-center gap-2 rounded-2xl px-3 py-1.5 ${n ? "bg-brand-50" : "bg-white"}`}>
                 <span className="min-w-0 flex-1 text-sm"><span className="block truncate font-semibold">{m.nama}</span><span className="text-xs text-tinta/65">{rupiah(m.harga)}</span></span>
                 <button type="button" aria-label={`Kurangi ${m.nama}`} onClick={() => aturMenu(m, n - 1)} className="grid size-10 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
-                <input aria-label={`Jumlah ${m.nama}`} type="number" inputMode="numeric" className="h-10 w-14 rounded-xl border border-garis bg-white text-center font-extrabold" value={n || ""} placeholder="0" onChange={(e) => aturMenu(m, Math.round(Number(e.target.value)) || 0)} />
+                <NumInput label={`Jumlah ${m.nama}`} desimal={false} className="h-10 w-14 rounded-xl border border-garis bg-white text-center font-extrabold" value={n} placeholder="0" onChange={(x) => aturMenu(m, Math.round(x))} />
                 <button type="button" aria-label={`Tambah ${m.nama}`} onClick={() => aturMenu(m, n + 1)} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
               </li>
             );
@@ -353,7 +353,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
         </ul>
         <div className="mt-2 grid grid-cols-[1fr_6.5rem_auto] gap-2">
           <input aria-label="Item lain" className="input py-2 text-sm" placeholder="Item lain / ongkir" value={lain.nama} onChange={(e) => setLain({ ...lain, nama: e.target.value })} />
-          <input aria-label="Harga item lain" type="number" inputMode="numeric" className="input py-2 text-sm" placeholder="Harga" value={lain.harga || ""} onChange={(e) => setLain({ ...lain, harga: Number(e.target.value) })} />
+          <NumInput label="Harga item lain" desimal={false} className="input py-2 text-sm" placeholder="Harga" value={lain.harga} onChange={(n) => setLain({ ...lain, harga: n })} />
           <button type="button" aria-label="Tambah item lain" disabled={!lain.nama.trim() || lain.harga <= 0} onClick={() => { setF({ ...f, items: [...f.items, { menu_id: null, nama: lain.nama.trim().slice(0, 80), jumlah: 1, harga: lain.harga, modal: /ongkir|antar|kirim/i.test(lain.nama) ? lain.harga : 0 }] }); setLain({ nama: "", harga: 0 }); }} className="grid size-11 place-items-center rounded-full bg-white shadow-lembut disabled:opacity-40"><Plus size={18} /></button>
         </div>
       </div>
@@ -365,7 +365,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
           {[["Belum", 0], ["DP 50%", Math.round(total / 2 / 500) * 500], ["Lunas", total]].map(([t, v]) => (
             <button key={t as string} type="button" aria-pressed={f.dibayar === v} onClick={() => setF({ ...f, dibayar: v as number })} className={`chip min-h-10 text-xs ${f.dibayar === v ? "chip-aktif" : "bg-kertas shadow-none"}`}>{t}</button>
           ))}
-          <input aria-label="Jumlah dibayar" type="number" inputMode="numeric" className="input w-32 py-2 text-sm" value={f.dibayar || ""} placeholder="Rp lain" onChange={(e) => setF({ ...f, dibayar: Number(e.target.value) })} />
+          <NumInput label="Jumlah dibayar" desimal={false} className="input w-32 py-2 text-sm" value={f.dibayar} placeholder="Rp lain" onChange={(n) => setF({ ...f, dibayar: n })} />
         </div>
         {f.dibayar > 0 && f.dibayar < total && <p className="mt-1 text-xs text-tinta/70">Sisa ditagih saat ambil: <b>{rupiah(total - f.dibayar)}</b></p>}
       </div>

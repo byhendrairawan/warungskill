@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui";
 import { pesanGalat } from "@/lib/galat";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -70,7 +71,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
         </div>
         <div className="border-t border-dashed border-tinta/25 pt-3 pb-1">
           <label className="label">Harga jual per {r.satuan}</label>
-          <input aria-label={`Harga jual per ${r.satuan}`} type="number" inputMode="numeric" className="input" value={hargaJual || ""} onChange={(e) => setHargaJual(Number(e.target.value))} />
+          <NumInput label={`Harga jual per ${r.satuan}`} desimal={false} value={hargaJual} onChange={setHargaJual} />
           <p className="mt-1 text-xs text-tinta/70">Harga pasaran {rupiah(r.hargaPasar[0])} sampai {rupiah(r.hargaPasar[1])}. HPP {rupiah(h.hppPerPorsi)}.</p>
         </div>
       </section>

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { bacaAngka } from "@/lib/satuan";
 import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
+import { LINK_BELI } from "@/lib/lisensi";
 
 const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
   "makanan-berat": Soup,
@@ -65,7 +66,7 @@ export function Stat({ label, nilai, warna = "text-tinta", kecil }: { label: str
 
 export function PerluMasuk({
   pesan,
-  manfaat = ["Data tersimpan aman di akunmu", "Bisa dibuka dari HP mana saja", "Gratis, cukup pakai email"],
+  manfaat = ["Data tersimpan aman di akunmu", "Bisa dibuka dari HP dan laptop", "Masuk dengan email & kata sandi akun pembelianmu"],
   ikon: Ikon = LockKeyhole,
 }: {
   pesan: string;
@@ -86,11 +87,13 @@ export function PerluMasuk({
           </li>
         ))}
       </ul>
-      <Link href={`/masuk?lanjut=${lanjut}`} className="tombol mt-5 w-full">Masuk</Link>
-      <p className="mt-3 text-center text-sm text-tinta/70">
-        Sudah punya akun?{" "}
-        <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="inline-flex min-h-11 items-center px-1 font-bold text-brand-700 underline-offset-2 hover:underline">Masuk</Link>
-      </p>
+      <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="tombol mt-5 w-full">Masuk</Link>
+      {LINK_BELI && (
+        <p className="mt-3 text-center text-sm text-tinta/70">
+          Belum punya akses?{" "}
+          <a href={LINK_BELI} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center px-1 font-bold text-brand-700 underline-offset-2 hover:underline">Beli di sini</a>
+        </p>
+      )}
     </div>
   );
 }
@@ -144,14 +147,16 @@ export function NumInput({
   placeholder,
   label,
   desimal = true,
+  ...lain
 }: {
   value: number;
   onChange: (n: number) => void;
   className?: string;
   placeholder?: string;
-  label: string;
+  /** Nama kolom untuk pembaca layar. Boleh dikosongkan bila kolom sudah punya <label htmlFor>. */
+  label?: string;
   desimal?: boolean;
-}) {
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "inputMode" | "className" | "placeholder">) {
   const tampil = (n: number) => (Number.isFinite(n) && n !== 0 ? String(n).replace(".", ",") : "");
   const [teks, setTeks] = useState(() => tampil(value));
   // Nilai berubah dari luar (mis. pilih bahan katalog): ikuti, kecuali sedang mengetik angka yang sama
@@ -160,10 +165,11 @@ export function NumInput({
   }, [value]);
   return (
     <input
+      autoComplete="off"
+      {...lain}
       type="text"
       inputMode={desimal ? "decimal" : "numeric"}
-      autoComplete="off"
-      aria-label={label}
+      aria-label={label ?? lain["aria-label"]}
       className={className}
       placeholder={placeholder}
       value={teks}

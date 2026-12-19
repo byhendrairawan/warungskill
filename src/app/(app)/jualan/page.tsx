@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan } from "@/components/TabJualan";
-import { FotoMenu, GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { FotoMenu, GagalMuat, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { ambil, db } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { rupiah } from "@/lib/hitung";
@@ -270,7 +270,7 @@ export default function CatatJualan() {
             })}
           </ul>
 
-          <section aria-label="Transaksi" className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-lg">
+          <section aria-label="Transaksi" className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-lg lg:bottom-4">
             {isiKeranjang.length === 0 ? (
               <p className="text-center text-sm text-white/75">{status || "Belum ada menu di transaksi ini"}</p>
             ) : (
@@ -350,14 +350,14 @@ export default function CatatJualan() {
                 <p className="text-xs text-tinta/70">{rupiah(m.harga)} · untung {rupiah(m.harga - m.modal)}{tertunda?.tambah[m.id] ? ` · +${tertunda.tambah[m.id]} di HP` : ""}</p>
               </div>
               <div className="flex items-center gap-1">
-                <button aria-label={`Kurangi ${m.nama}`} className="grid size-11 place-items-center rounded-full bg-kertas text-tinta transition active:scale-90" onClick={() => ubahQty(m.id, (qty[m.id] ?? 0) - 1)}><Minus size={16} /></button>
-                <input aria-label={`Jumlah ${m.nama} terjual`} type="number" inputMode="numeric" onFocus={(e) => e.currentTarget.select()} className="h-11 w-14 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" value={qty[m.id] ?? 0} disabled={!siapSimpan} onChange={(e) => ubahQty(m.id, Number(e.target.value))} />
-                <button aria-label={`Tambah ${m.nama}`} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white shadow-[0_4px_12px_rgb(201_74_10/.3)] transition active:scale-90" onClick={() => ubahQty(m.id, (qty[m.id] ?? 0) + 1)}><Plus size={16} /></button>
+                <button aria-label={`Kurangi ${m.nama}`} disabled={!siapSimpan} className="grid size-11 place-items-center rounded-full bg-kertas text-tinta transition active:scale-90 disabled:opacity-40" onClick={() => ubahQty(m.id, (qty[m.id] ?? 0) - 1)}><Minus size={16} /></button>
+                <NumInput label={`Jumlah ${m.nama} terjual`} desimal={false} onFocus={(e) => e.currentTarget.select()} className="h-11 w-14 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="0" value={qty[m.id] ?? 0} disabled={!siapSimpan} onChange={(n) => ubahQty(m.id, n)} />
+                <button aria-label={`Tambah ${m.nama}`} disabled={!siapSimpan} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white shadow-[0_4px_12px_rgb(201_74_10/.3)] transition active:scale-90 disabled:opacity-40" onClick={() => ubahQty(m.id, (qty[m.id] ?? 0) + 1)}><Plus size={16} /></button>
               </div>
             </li>
           ))}
         </ul>
-        <section className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-lg">
+        <section className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-lg lg:bottom-4">
           <div className="grid grid-cols-3 gap-2 text-center">
             <div><p className="text-[11px] text-white/60">Uang masuk</p><p className="font-extrabold">{rupiah(omzet)}</p></div>
             <div><p className="text-[11px] text-white/60">Modal</p><p className="font-extrabold">{rupiah(modal)}</p></div>

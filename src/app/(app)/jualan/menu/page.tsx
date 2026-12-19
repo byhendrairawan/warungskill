@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { FotoMenu, GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { FotoMenu, GagalMuat, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
@@ -84,8 +84,8 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div><label className="label">Harga jual</label><input aria-label="Harga jual" type="number" inputMode="numeric" className="input" value={f.harga || ""} onChange={(e) => setF({ ...f, harga: Number(e.target.value) })} required /></div>
-        <div><label className="label">Modal (HPP)</label><input aria-label="Modal (HPP)" type="number" inputMode="numeric" className="input" value={f.modal || ""} onChange={(e) => setF({ ...f, modal: Number(e.target.value) })} /></div>
+        <div><label className="label">Harga jual</label><NumInput label="Harga jual" desimal={false} value={f.harga} onChange={(n) => setF({ ...f, harga: n })} required /></div>
+        <div><label className="label">Modal (HPP)</label><NumInput label="Modal (HPP)" desimal={false} value={f.modal} onChange={(n) => setF({ ...f, modal: n })} /></div>
       </div>
       <textarea className="input" rows={2} placeholder="Deskripsi singkat untuk toko online" maxLength={BATAS.menu.deskripsi} value={f.deskripsi ?? ""} onChange={(e) => setF({ ...f, deskripsi: e.target.value })} />
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-5 accent-brand-600" checked={f.tampil_toko} onChange={(e) => setF({ ...f, tampil_toko: e.target.checked })} />Tampilkan di toko online</label>

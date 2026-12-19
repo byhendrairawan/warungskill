@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { toPng } from "html-to-image";
@@ -313,7 +314,7 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
         </div>
         <div>
           <label className="label" htmlFor="lbl-hari">Tahan berapa hari?</label>
-          <input id="lbl-hari" type="number" inputMode="numeric" min={0} max={730} className="input" value={d.hari} onChange={(e) => set({ hari: Math.min(730, Math.max(0, Math.round(Number(e.target.value)))) })} />
+          <NumInput id="lbl-hari" desimal={false} className="input" value={d.hari} onChange={(n) => set({ hari: Math.min(730, Math.round(n)) })} />
           <p className={`mt-1 text-xs ${batasHari === 0 || d.hari > batasHari ? "font-semibold text-cabai-600" : "text-tinta/65"}`}>
             {batasHari === 0
               ? `Jenis produk ini tidak disarankan disimpan di ${NAMA_SIMPAN[d.simpan].toLowerCase()}.`
