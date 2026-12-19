@@ -1,15 +1,16 @@
 "use client";
-import { useKonfirmasi } from "@/components/Umpan";
+import { useKonfirmasi, useToast } from "@/components/Umpan";
+import { AksiJudul, Kolom, Kosong, Kotak, RupiahInput, Tombol } from "@/components/dasar";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { FotoMenu, GagalMuat, Memuat, NumInput, PerluMasuk } from "@/components/ui";
+import { FotoMenu, GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
 import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
 import type { Menu } from "@/lib/menu";
-import { Plus, Trash2, ImagePlus, Pencil, Wallet } from "lucide-react";
+import { Plus, Trash2, ImagePlus, Pencil, Wallet, UtensilsCrossed } from "lucide-react";
 
 /** Perkecil foto ke maks 1080px & JPEG agar hemat kuota dan cepat dibuka pembeli */
 async function kecilkanFoto(file: File): Promise<Blob> {
@@ -29,6 +30,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
   const [f, setF] = useState({ ...KOSONG, ...awal });
   const [proses, setProses] = useState(false);
   const [err, setErr] = useState("");
+  const toast = useToast();
 
   const unggah = async (file: File) => {
     if (!user) return;
@@ -58,12 +60,14 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
     setProses(true);
-    if (f.harga < 0 || f.modal < 0) { setProses(false); return setErr("Harga tidak boleh minus."); }
+    if (!(f.harga > 0)) { setProses(false); return setErr("Isi harga jual dulu."); }
+    if (f.modal < 0) { setProses(false); return setErr("Modal tidak boleh minus."); }
     const row = { nama: f.nama.trim().slice(0, BATAS.menu.nama), harga: f.harga, modal: f.modal, deskripsi: (f.deskripsi ?? "").slice(0, BATAS.menu.deskripsi), emoji: (f.emoji ?? "").slice(0, 8), foto_url: f.foto_url, tampil_toko: f.tampil_toko };
     try {
       const sb = await db();
       const { error } = awal.id ? await sb.from("menu").update(row).eq("id", awal.id) : await sb.from("menu").insert(row);
       if (error) throw error;
+      toast(awal.id ? `${row.nama} diperbarui` : `${row.nama} ditambahkan ke menu`, { jenis: "sukses" });
       onSelesai();
     } catch (e) {
       setErr(pesanGalat(e));
@@ -72,28 +76,35 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
     }
   };
 
+  const untung = f.harga - f.modal;
   return (
     <form onSubmit={simpan} className="kartu space-y-3 p-4 ring-2 ring-brand-200">
+      <p className="text-base font-extrabold">{awal.id ? `Ubah ${awal.nama}` : "Menu baru"}</p>
       <div className="flex gap-3">
-        <label className="grid size-20 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-2xl bg-black/5 text-teks-3">
-          {f.foto_url ? <img src={f.foto_url} alt="" className="size-full object-cover" /> : <ImagePlus />}
-          <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
+        <label className="flex size-20 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 overflow-hidden rounded-2xl bg-kertas text-teks-3 ring-1 ring-garis">
+          {f.foto_url ? <img src={f.foto_url} alt="Foto menu, ketuk untuk ganti" className="size-full object-cover" /> : <><ImagePlus size={22} aria-hidden /><span className="text-caption font-semibold">{proses ? "Mengunggah" : "Foto"}</span></>}
+          <input type="file" accept="image/*" className="sr-only" aria-label="Pilih foto menu" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
         </label>
         <div className="flex-1 space-y-2">
-          <input className="input" placeholder="Nama menu" maxLength={BATAS.menu.nama} value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} required />
-          <input className="input" placeholder="Emoji (opsional)" value={f.emoji ?? ""} onChange={(e) => setF({ ...f, emoji: e.target.value })} maxLength={4} />
+          <Kolom label="Nama menu"><input className="input" placeholder="mis. Risol Mayo" maxLength={BATAS.menu.nama} value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} required /></Kolom>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <div><label className="label">Harga jual</label><NumInput label="Harga jual" desimal={false} value={f.harga} onChange={(n) => setF({ ...f, harga: n })} required /></div>
-        <div><label className="label">Modal (HPP)</label><NumInput label="Modal (HPP)" desimal={false} value={f.modal} onChange={(n) => setF({ ...f, modal: n })} /></div>
+        <Kolom label="Harga jual"><RupiahInput value={f.harga} onChange={(n) => setF({ ...f, harga: n })} /></Kolom>
+        <Kolom label="Modal per porsi"><RupiahInput value={f.modal} onChange={(n) => setF({ ...f, modal: n })} /></Kolom>
       </div>
-      <textarea className="input" rows={2} placeholder="Deskripsi singkat untuk toko online" maxLength={BATAS.menu.deskripsi} value={f.deskripsi ?? ""} onChange={(e) => setF({ ...f, deskripsi: e.target.value })} />
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-5 accent-brand-600" checked={f.tampil_toko} onChange={(e) => setF({ ...f, tampil_toko: e.target.checked })} />Tampilkan di toko online</label>
-      {err && <p className="text-sm text-cabai-500">{err}</p>}
+      {f.harga > 0 && (
+        <p className={`rounded-2xl px-3 py-2 text-sm font-semibold ${untung < 0 ? "bg-bahaya-50 text-bahaya" : "bg-untung-50 text-untung"}`}>
+          {untung < 0 ? `Rugi ${rupiah(-untung)} per porsi. Harga jual di bawah modal.` : `Untung ${rupiah(untung)} per porsi (${Math.round((untung / f.harga) * 100)}% dari harga jual)`}
+        </p>
+      )}
+      <Kolom label="Deskripsi untuk toko online (opsional)"><textarea className="input" rows={2} placeholder="mis. Isi mayo, sosis, telur. Digoreng saat dipesan." maxLength={BATAS.menu.deskripsi} value={f.deskripsi ?? ""} onChange={(e) => setF({ ...f, deskripsi: e.target.value })} /></Kolom>
+      <Kolom label="Emoji (opsional, tampil bila belum ada foto)"><input className="input" placeholder="🍢" value={f.emoji ?? ""} onChange={(e) => setF({ ...f, emoji: e.target.value })} maxLength={4} /></Kolom>
+      <label className="flex min-h-11 items-center gap-2.5 text-sm"><input type="checkbox" className="size-5 accent-brand-600" checked={f.tampil_toko} onChange={(e) => setF({ ...f, tampil_toko: e.target.checked })} />Tampilkan di toko online</label>
+      {err && <Kotak nada="bahaya">{err}</Kotak>}
       <div className="grid grid-cols-2 gap-3">
-        <button type="button" className="tombol-2" onClick={onBatal}>Batal</button>
-        <button className="tombol" disabled={proses}>{proses ? "Sebentar..." : "Simpan"}</button>
+        <Tombol varian="kedua" onClick={onBatal}>Batal</Tombol>
+        <Tombol type="submit" memuat={proses}>Simpan</Tombol>
       </div>
     </form>
   );
@@ -129,9 +140,9 @@ export default function KelolaMenu() {
 
   return (
     <main>
-      <Header judul="Menu Jualan" kembali="/jualan" kanan={edit === null && <button className="flex min-h-11 items-center gap-1 rounded-full bg-brand-600 px-4 text-sm font-bold text-white active:scale-95" onClick={() => setEdit("baru")}><Plus size={16} />Tambah</button>} />
+      <Header judul="Menu Jualan" kembali="/jualan" kanan={edit === null && <AksiJudul utama ikon={Plus} onClick={() => setEdit("baru")}>Tambah</AksiJudul>} />
       {edit === "baru" && <div className="mb-3"><Form awal={{}} onBatal={() => setEdit(null)} onSelesai={() => { setEdit(null); muat(); }} /></div>}
-      {galat && <p role="alert" className="mb-3 rounded-xl bg-bahaya-50 px-3 py-2 text-sm text-bahaya ring-1 ring-bahaya/20">{galat}</p>}
+      {galat && <div className="mb-3"><Kotak nada="bahaya">{galat}</Kotak></div>}
       <ul className="space-y-2">
         {menu.map((m) =>
           edit === m.id ? (
@@ -141,15 +152,16 @@ export default function KelolaMenu() {
               <FotoMenu m={m} />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{m.nama}</p>
-                <p className="text-xs text-teks-2">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}{m.tampil_toko ? "" : " · disembunyikan dari toko"}</p>
+                <p className="text-caption text-teks-2">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}</p>
+                <p className={`text-caption font-semibold ${m.harga - m.modal < 0 ? "text-bahaya" : "text-untung"}`}>{m.harga - m.modal < 0 ? "Rugi" : "Untung"} {rupiah(Math.abs(m.harga - m.modal))}/porsi{m.tampil_toko ? "" : <span className="font-normal text-teks-3"> · tidak tampil di toko</span>}</p>
               </div>
               <button aria-label={`Ubah ${m.nama}`} className="grid size-11 place-items-center rounded-full text-teks-2 active:bg-kertas" onClick={() => setEdit(m.id)}><Pencil size={18} /></button>
-              <button aria-label={`Hapus ${m.nama}`} className="grid size-11 place-items-center rounded-full text-teks-3 hover:text-cabai-600 active:bg-kertas" onClick={() => hapus(m)}><Trash2 size={18} /></button>
+              <button aria-label={`Hapus ${m.nama}`} className="grid size-11 place-items-center rounded-full text-teks-3 hover:text-bahaya active:bg-kertas" onClick={() => hapus(m)}><Trash2 size={18} /></button>
             </li>
           ),
         )}
       </ul>
-      {menu.length === 0 && edit === null && <p className="kartu p-4 text-sm text-teks-2">Belum ada menu. Tekan Tambah, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</p>}
+      {menu.length === 0 && edit === null && <Kosong ikon={UtensilsCrossed} judul="Belum ada menu" teks={<>Tambahkan menu dan harganya, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</>} aksi={<Tombol ikon={Plus} onClick={() => setEdit("baru")}>Tambah menu</Tombol>} />}
     </main>
   );
 }
