@@ -8,9 +8,10 @@ import { FotoResep } from "@/components/ui";
 import { ambil } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { tglLokal } from "@/lib/menu";
-import { Store, Palette, Tags, UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, TrendingDown, GraduationCap, Bike, Sticker, ShoppingBasket, ShieldCheck, Plus, ClipboardList, Package, Lightbulb, FileBadge } from "lucide-react";
+import { Store, Palette, Tags, UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, GraduationCap, Bike, Sticker, ShoppingBasket, ShieldCheck, Plus, ClipboardList, Package, Lightbulb, FileBadge } from "lucide-react";
 import { bacaTarget } from "@/lib/target";
 import { PasangApp } from "@/components/PasangApp";
+import { Tombol } from "@/components/dasar";
 
 const LANGKAH = [
   { k: "pilih-menu", t: "Pilih menu andalan", href: "/resep" },
@@ -71,16 +72,18 @@ function HariIni() {
   }, []);
 
   const tglTeks = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" });
-  const selisih = r && r.untungKemarin > 0 ? Math.round(((r.untung - r.untungKemarin) / r.untungKemarin) * 100) : null;
+  // Hari ini belum selesai, jadi "-96% dari kemarin" di pagi hari menyesatkan. Tampilkan angka kemarin apa adanya,
+  // dan beri tanda hijau begitu untung hari ini sudah melewatinya.
+  const lewatKemarin = !!r && r.untungKemarin > 0 && r.untung > r.untungKemarin;
   return (
-    <section aria-label="Jualan hari ini" className="relative mt-5 overflow-hidden rounded-3xl bg-brand-900 p-4 text-white shadow-angkat">
+    <section aria-label="Jualan hari ini" className="relative mt-2 overflow-hidden rounded-3xl bg-brand-900 p-4 text-white shadow-angkat">
       <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-brand-600/35 blur-2xl" />
       <div className="relative flex items-center justify-between">
         <div>
           <p className="text-sm font-bold">Jualan hari ini</p>
-          <p className="text-xs text-white/65 first-letter:uppercase">{tglTeks}</p>
+          <p className="text-caption text-white/70 first-letter:uppercase">{tglTeks}</p>
         </div>
-        <Link href="/jualan/laporan" className="-mr-1 inline-flex min-h-10 items-center gap-0.5 rounded-full px-2 text-xs font-bold text-white/80 active:bg-white/10">
+        <Link href="/jualan/laporan" className="-mr-1 inline-flex min-h-10 items-center gap-0.5 rounded-full px-2 text-caption font-bold text-white/85 active:bg-white/10">
           Laporan<ChevronRight size={14} />
         </Link>
       </div>
@@ -89,18 +92,21 @@ function HariIni() {
       ) : (
         <div className="relative mt-3 grid grid-cols-[1.25fr_1fr] items-end gap-3">
           <div>
-            <p className="text-xs text-white/65">Untung bersih</p>
+            <p className="text-caption text-white/70">Untung bersih</p>
             {r ? <p className="text-angka font-extrabold leading-none tracking-tight text-kunyit-400">{rupiah(r.untung)}</p> : <p className="mt-1 h-7 w-32 animate-pulse rounded-lg bg-white/15" />}
-            {selisih !== null && r!.porsi > 0 && (
-              <p className={`mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption font-bold ${selisih >= 0 ? "bg-untung/30 text-[#9BE3B0]" : "bg-cabai-500/25 text-[#FFB3B5]"}`}>
-                {selisih >= 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
-                {selisih >= 0 ? "+" : ""}{selisih}% dari kemarin
-              </p>
+            {r && r.untungKemarin > 0 && (
+              lewatKemarin ? (
+                <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-untung/30 px-2 py-0.5 text-caption font-bold text-[#9BE3B0]">
+                  <TrendingUp size={12} aria-hidden />Sudah melewati kemarin ({rupiah(r.untungKemarin)})
+                </p>
+              ) : (
+                <p className="mt-1.5 text-caption text-white/70">Kemarin {rupiah(r.untungKemarin)}</p>
+              )
             )}
           </div>
-          <dl className="space-y-1 text-right text-xs">
-            <div><dt className="text-white/65">Uang masuk</dt><dd className="text-sm font-bold">{r ? rupiah(r.omzet) : "…"}</dd></div>
-            <div><dt className="text-white/65">Terjual</dt><dd className="text-sm font-bold">{r ? `${r.porsi} porsi` : "…"}</dd></div>
+          <dl className="space-y-1 text-right text-caption">
+            <div><dt className="text-white/70">Uang masuk</dt><dd className="text-sm font-bold">{r ? rupiah(r.omzet) : "…"}</dd></div>
+            <div><dt className="text-white/70">Terjual</dt><dd className="text-sm font-bold">{r ? `${r.porsi} porsi` : "…"}</dd></div>
           </dl>
         </div>
       )}
@@ -140,55 +146,55 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           {(profil?.nama_usaha || profil?.nama || "W").trim()[0]?.toUpperCase()}
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-xs font-semibold text-teks-3">{user ? (profil?.nama ? `Halo, ${profil.nama}` : "Halo") : "Selamat datang di"}</p>
+          <p className="text-caption font-semibold text-teks-3">{user ? (profil?.nama ? `Halo, ${profil.nama}` : "Halo") : "Selamat datang di"}</p>
           <p className="truncate text-lg font-extrabold">
             {profil?.nama_usaha || (
               <>Warung<span className="text-brand-600">Skill</span></>
             )}
           </p>
         </div>
-        <Link href={user ? "/akun" : "/masuk"} aria-label={user ? "Akun" : undefined} className={`flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-white text-sm font-bold shadow-lembut active:bg-kertas ${user ? "size-11" : "px-4"}`}>
+        <Link href={user ? "/akun" : "/masuk"} aria-label={user ? "Akun" : undefined} className={`flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-white text-sm font-bold ring-1 ring-garis active:bg-kertas ${user ? "size-11" : "px-4"}`}>
           <UserRound size={20} aria-hidden />{!user && "Masuk"}
         </Link>
       </header>
 
-      <section className="relative h-[232px] overflow-hidden rounded-3xl bg-brand-900 text-white shadow-angkat">
-        <FotoResep r={CONTOH} besar className="absolute inset-0 size-full" />
-        <div className="foto-redup" />
-        <div className="absolute inset-x-5 bottom-11">
-          {user ? (
-            <h1 className="text-2xl leading-[1.12]">Mau jualan apa hari ini?</h1>
-          ) : (
-            <>
+      {user ? (
+        <>
+          {/* Pemilik usaha membuka app untuk mencatat & melihat jualan: ringkasan hari ini paling atas */}
+          <h1 className="sr-only">Beranda {profil?.nama_usaha || "WarungSkill"}</h1>
+          <HariIni />
+          <Link href="/resep" className="mt-4 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-teks-2 ring-1 ring-garis active:bg-kertas">
+            <Search size={20} aria-hidden />
+            <span className="flex-1 text-base font-medium">Cari {jumlah} resep siap jual…</span>
+          </Link>
+        </>
+      ) : (
+        <>
+          <section className="relative h-[232px] overflow-hidden rounded-3xl bg-brand-900 text-white shadow-angkat">
+            <FotoResep r={CONTOH} besar className="absolute inset-0 size-full" />
+            <div className="foto-redup" />
+            <div className="absolute inset-x-5 bottom-11">
               <h1 className="text-2xl leading-[1.12]">Jualan dari dapur rumah, dengan hitungan yang jelas.</h1>
               <p className="mt-2 text-sm font-semibold text-white/90">
                 Contoh {CONTOH.nama}: modal {rupiah(hc.hppPerPorsi)}, jual {rupiah(CONTOH.hargaJual)}, <span className="text-kunyit-400">untung {rupiah(hc.untungPerPorsi)}</span>
               </p>
-            </>
-          )}
-        </div>
-      </section>
-
-      <Link href="/resep" className="relative mx-4 -mt-7 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-teks-2 shadow-angkat active:bg-kertas">
-        <Search size={20} />
-        <span className="flex-1 text-base font-medium">Cari {jumlah} resep siap jual…</span>
-      </Link>
-
-      {user ? (
-        <HariIni />
-      ) : (
-        <>
+            </div>
+          </section>
+          <Link href="/resep" className="relative mx-4 -mt-7 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-teks-2 shadow-angkat active:bg-kertas">
+            <Search size={20} aria-hidden />
+            <span className="flex-1 text-base font-medium">Cari {jumlah} resep siap jual…</span>
+          </Link>
           <div className="mt-4 flex gap-2">
-            <Link href="/masuk" className="tombol flex-1">Masuk</Link>
-            <Link href="/resep" className="tombol-2 flex-1">Lihat resep</Link>
+            <Tombol href="/masuk?mode=masuk" className="flex-1">Masuk</Tombol>
+            <Tombol href="/resep" varian="kedua" className="flex-1">Lihat resep</Tombol>
           </div>
           <Link href="/hpp" className="mt-4 flex items-center gap-3.5 rounded-2xl bg-brand-100 p-4 active:bg-brand-200">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><TrendingUp size={22} /></span>
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><TrendingUp size={22} aria-hidden /></span>
             <span className="flex-1">
               <span className="block text-base font-extrabold">Hitung modal resepmu sendiri</span>
-              <span className="block text-xs text-teks-2">Tahu harga jual yang pas sebelum mulai jualan</span>
+              <span className="block text-caption text-teks-2">Tahu harga jual yang pas sebelum mulai jualan</span>
             </span>
-            <ChevronRight size={20} className="text-brand-700" />
+            <ChevronRight size={20} className="text-brand-700" aria-hidden />
           </Link>
         </>
       )}
@@ -199,7 +205,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         <h2 id="judul-kategori" className="text-lg font-extrabold">Jelajahi menu</h2>
         <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
           {wakil.map(({ k, t, r }) => (
-            <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[72px] shrink-0 flex-col items-center gap-1.5 text-center text-xs font-bold leading-tight">
+            <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[72px] shrink-0 flex-col items-center gap-1.5 text-center text-caption font-bold leading-tight">
               <FotoResep r={r!} className="size-[68px] rounded-3xl shadow-lembut" />
               {t}
             </Link>
@@ -266,11 +272,11 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         <div className="flex items-end justify-between">
           <div>
             <h2 className="text-lg font-extrabold">Modal paling kecil</h2>
-            <p className="text-xs text-teks-2">Cocok untuk coba jualan pertama</p>
+            <p className="text-caption text-teks-2">Cocok untuk coba jualan pertama</p>
           </div>
           <Link href="/resep" className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">Semua resep</Link>
         </div>
-        <div className="gulir-x -mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+        <div className="gulir-x -mx-4 mt-3 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2">
           {modalKecil.map(({ r, h }) => {
             return (
               <Link key={r.slug} href={`/resep/${r.slug}`} className="w-52 shrink-0 snap-start">
@@ -279,14 +285,14 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
                   <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung">+{rupiah(h.untungPerPorsi)}/{r.satuan}</span>
                 </span>
                 <p className="mt-2 line-clamp-2 text-base font-bold leading-tight">{r.nama}</p>
-                <p className="mt-0.5 text-xs text-teks-2">Modal awal {rupiah(h.totalBelanja)}</p>
+                <p className="mt-0.5 text-caption text-teks-2">Modal awal {rupiah(h.totalBelanja)}</p>
               </Link>
             );
           })}
         </div>
       </section>
 
-      <p className="mt-6 text-center text-xs text-teks-3">
+      <p className="mt-6 text-center text-caption text-teks-3">
         Angka adalah perkiraan dari harga bahan rata-rata. Sesuaikan dengan harga di daerahmu.
       </p>
     </main>

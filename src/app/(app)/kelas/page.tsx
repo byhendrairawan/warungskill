@@ -47,7 +47,7 @@ export default function HalamanKelas() {
           </div>
           <Link href="/kelas/video" className="flex min-h-11 shrink-0 items-center text-sm font-bold text-brand-700">Semua <ChevronRight size={16} /></Link>
         </div>
-        <ul className="gulir-x -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
+        <ul className="gulir-x -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1">
           {TOPIK_VIDEO.map((t, i) => (
             <li key={t.k} className="w-40 shrink-0 snap-start">
               <Link href={`/kelas/video#${t.k}`} prefetch={false} className="kartu kartu-tekan block overflow-hidden">
