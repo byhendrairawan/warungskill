@@ -77,21 +77,21 @@ export default function AjakTeman() {
           <a href={linkWa("", teks)} target="_blank" rel="noreferrer" className="flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-[#15803D] font-bold text-white"><MessageCircle size={18} />Kirim WA</a>
           <button type="button" onClick={bagikan} className="flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-white font-bold text-tinta"><Share2 size={18} />Bagikan</button>
         </div>
-        <p className="relative mt-3 text-center text-xs text-white/60">Kode kamu: <b className="tracking-wider">{kode}</b></p>
+        <p className="relative mt-3 text-center text-caption text-white/60">Kode kamu: <b className="tracking-wider">{kode}</b></p>
       </section>
 
       <section className="mt-4 grid grid-cols-3 gap-2">
         <div className="kartu p-3"><UserPlus size={18} className="text-brand-700" aria-hidden /><p className="mt-1 text-lg font-extrabold">{r.daftar}</p><p className="text-caption text-teks-2">teman daftar</p></div>
         <div className="kartu p-3"><ShoppingBag size={18} className="text-brand-700" aria-hidden /><p className="mt-1 text-lg font-extrabold">{r.beli}</p><p className="text-caption text-teks-2">sudah membeli</p></div>
-        <div className="kartu p-3"><Banknote size={18} className="text-untung" aria-hidden /><p className="mt-1 text-lg font-extrabold text-untung">{rupiah(r.komisi)}</p><p className="text-caption text-teks-2">komisi{r.dibayar ? `, ${rupiah(r.dibayar)} cair` : ""}</p></div>
+        <div className="kartu p-3"><Banknote size={18} className="text-sukses" aria-hidden /><p className="mt-1 text-lg font-extrabold text-sukses">{rupiah(r.komisi)}</p><p className="text-caption text-teks-2">komisi{r.dibayar ? `, ${rupiah(r.dibayar)} cair` : ""}</p></div>
       </section>
 
       <section className="kartu mt-4 p-4">
         <h2 className="font-extrabold">Cara kerjanya</h2>
         <ol className="mt-2 space-y-2 text-sm">
-          <li className="flex gap-2"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">1</span>Bagikan link ke teman, grup WA, atau status.</li>
-          <li className="flex gap-2"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">2</span>Teman membuka link lalu daftar akun baru di HP yang sama. Akun lama tidak bisa diklaim.</li>
-          <li className="flex gap-2"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">3</span>Saat teman membeli paket WarungSkill, komisi tercatat di sini dan dibayarkan oleh tim WarungSkill.</li>
+          <li className="flex gap-2"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-100 text-caption font-bold text-brand-700">1</span>Bagikan link ke teman, grup WA, atau status.</li>
+          <li className="flex gap-2"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-100 text-caption font-bold text-brand-700">2</span>Teman membuka link lalu daftar akun baru di HP yang sama. Akun lama tidak bisa diklaim.</li>
+          <li className="flex gap-2"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-100 text-caption font-bold text-brand-700">3</span>Saat teman membeli paket WarungSkill, komisi tercatat di sini dan dibayarkan oleh tim WarungSkill.</li>
         </ol>
       </section>
 
@@ -102,7 +102,7 @@ export default function AjakTeman() {
             {daftar.map((x, i) => (
               <li key={i} className="flex justify-between py-2">
                 <span>Teman #{daftar.length - i} · {new Date(x.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}</span>
-                <span className={`font-bold ${x.status === "daftar" ? "text-teks-3" : "text-untung"}`}>{x.status === "daftar" ? "Daftar" : x.status === "beli" ? "Membeli" : "Komisi cair"}</span>
+                <span className={`font-bold ${x.status === "daftar" ? "text-teks-3" : "text-sukses"}`}>{x.status === "daftar" ? "Daftar" : x.status === "beli" ? "Membeli" : "Komisi cair"}</span>
               </li>
             ))}
           </ul>

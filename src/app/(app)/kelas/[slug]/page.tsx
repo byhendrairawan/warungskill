@@ -32,7 +32,7 @@ export default async function HalamanSatuKelas({ params }: Props) {
     <main>
       <Header judul={k.judul} kembali="/kelas" />
       <p className="text-sm text-teks-2">{k.ringkas}</p>
-      {ringkas && <p className="mt-1 mb-4 text-xs font-semibold text-teks-3">{ringkas}</p>}
+      {ringkas && <p className="mt-1 mb-4 text-caption font-semibold text-teks-3">{ringkas}</p>}
       <ProgresKelas ids={semua.map((m) => m.id)} />
       {k.kelompok === "resep" && (
         <Link href={`/resep?ebook=${k.slug}`} className="mb-5 flex items-center gap-3 rounded-2xl bg-brand-100 p-4 active:bg-brand-200">
@@ -78,7 +78,7 @@ export default async function HalamanSatuKelas({ params }: Props) {
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="line-clamp-2 text-base font-semibold leading-snug">{bersihkan(m.judul)}</p>
-                          <p className="text-xs text-teks-3">{LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
+                          <p className="text-caption text-teks-3">{LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
                         </div>
                         <ChevronRight size={16} className="shrink-0 text-teks-3" />
                       </Link>

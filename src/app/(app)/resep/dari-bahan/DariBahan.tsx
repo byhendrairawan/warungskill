@@ -57,7 +57,7 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
       {saranCari.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {saranCari.map((b) => (
-            <button key={b.key} type="button" onClick={() => { toggle(b.key); setCari(""); }} className="chip text-xs"><Plus size={14} />{b.nama}</button>
+            <button key={b.key} type="button" onClick={() => { toggle(b.key); setCari(""); }} className="chip text-caption"><Plus size={14} />{b.nama}</button>
           ))}
         </div>
       )}
@@ -70,7 +70,7 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
           </div>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {[...punya].map((k) => (
-              <button key={k} type="button" onClick={() => toggle(k)} aria-label={`Hapus ${nama(k)}`} className="chip chip-aktif text-xs">{nama(k)}<X size={14} /></button>
+              <button key={k} type="button" onClick={() => toggle(k)} aria-label={`Hapus ${nama(k)}`} className="chip chip-aktif text-caption">{nama(k)}<X size={14} /></button>
             ))}
           </div>
         </section>
@@ -82,7 +82,7 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
           {populer.map((k) => {
             const aktif = punya.has(k);
             return (
-              <button key={k} type="button" aria-pressed={aktif} onClick={() => toggle(k)} className={`chip min-h-10 text-xs ${aktif ? "chip-aktif" : "bg-kertas shadow-none"}`}>
+              <button key={k} type="button" aria-pressed={aktif} onClick={() => toggle(k)} className={`chip min-h-10 text-caption ${aktif ? "chip-aktif" : "bg-kertas shadow-none"}`}>
                 {aktif && <Check size={14} />}{nama(k)}
               </button>
             );
@@ -110,8 +110,8 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
                       <FotoResep r={r} className="size-20 shrink-0 rounded-2xl" />
                       <span className="min-w-0 flex-1 py-0.5">
                         <span className="line-clamp-2 font-bold leading-snug">{r.nama}</span>
-                        <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-caption font-bold ${skor === 1 ? "bg-untung-50 text-untung" : "bg-kunyit-100 text-tinta"}`}>{skor === 1 ? "Semua bahan ada" : `Kurang ${kurang.length}: ${kurang.slice(0, 3).map(nama).join(", ")}${kurang.length > 3 ? "…" : ""}`}</span>
-                        <span className="mt-0.5 block text-xs text-teks-2">Untung {rupiah(h.untungPerPorsi)}/{r.satuan} · {r.durasiMenit} mnt</span>
+                        <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-caption font-bold ${skor === 1 ? "bg-sukses-50 text-sukses" : "bg-peringatan-50 text-tinta"}`}>{skor === 1 ? "Semua bahan ada" : `Kurang ${kurang.length}: ${kurang.slice(0, 3).map(nama).join(", ")}${kurang.length > 3 ? "…" : ""}`}</span>
+                        <span className="mt-0.5 block text-caption text-teks-2">Untung {rupiah(h.untungPerPorsi)}/{r.satuan} · {r.durasiMenit} mnt</span>
                       </span>
                     </Link>
                   </li>

@@ -81,7 +81,7 @@ export default function TokoSaya() {
             <a className="flex items-center justify-center gap-1 min-h-11 rounded-full bg-[#9E3A08] py-2 font-semibold" href={`https://wa.me/?text=${encodeURIComponent(`Yuk pesan di ${t.nama}! Lihat menu & order langsung lewat link ini: ${url}`)}`} target="_blank" rel="noreferrer"><Share2 size={16} />Sebar</a>
             <a className="flex items-center justify-center gap-1 rounded-2xl bg-white py-2 font-semibold" style={{ color: t.warna }} href={`/toko/${t.slug}`} target="_blank"><ExternalLink size={16} />Lihat</a>
           </div>
-          <p className="mt-2 text-xs text-white">Taruh link ini di bio Instagram, TikTok, dan status WhatsApp.</p>
+          <p className="mt-2 text-caption text-white">Taruh link ini di bio Instagram, TikTok, dan status WhatsApp.</p>
         </section>
       )}
 
