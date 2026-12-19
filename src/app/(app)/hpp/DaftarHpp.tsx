@@ -8,15 +8,18 @@ import { Memuat, FotoResep, GagalMuat } from "@/components/ui";
 import { pesanGalat } from "@/lib/galat";
 import { ambil } from "@/lib/db";
 import { hitungHpp, type DataHpp } from "@/lib/hpp";
-import { rupiah } from "@/lib/hitung";
+import { angka, rupiah } from "@/lib/hitung";
 import type { ResepKartu } from "@/data/kategori";
-import { Plus, ChevronRight, ChevronDown, Calculator, TrendingUp } from "lucide-react";
+import { Plus, ChevronRight, ChevronDown, Calculator, TrendingUp, Search } from "lucide-react";
+import { Kosong, Kotak, Tombol } from "@/components/dasar";
 import { cekHargaBerubah, perluPerhatian } from "@/lib/peringatan-hpp";
 
 
 function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
   const { user, siap, harga } = useAuth();
-  const [semua, setSemua] = useState(false);
+  // Resep bawaan ada >1.000: tampilkan bertahap + bisa dicari, bukan dibuka semuanya sekaligus
+  const [cari, setCari] = useState("");
+  const [tampil, setTampil] = useState(6);
   const [list, setList] = useState<(DataHpp & { id: string; updated_at: string })[] | null>(null);
   const [galat, setGalat] = useState("");
   const [ulang, setUlang] = useState(0);
@@ -44,9 +47,9 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
 
       <h2 className="mt-7 text-lg font-extrabold">Hitungan tersimpan</h2>
       {list && list.some((d) => perluPerhatian(cekHargaBerubah(d, harga))) && (
-        <p role="alert" className="mt-1 rounded-xl bg-peringatan-50 px-3 py-2 text-sm text-peringatan ring-1 ring-peringatan/20">
-          Harga bahan naik di {list.filter((d) => perluPerhatian(cekHargaBerubah(d, harga))).length} hitungan. Buka hitungannya untuk melihat modal baru & saran harga jual.
-        </p>
+        <div className="mt-2">
+          <Kotak nada="peringatan" role="status">Harga bahan naik di {list.filter((d) => perluPerhatian(cekHargaBerubah(d, harga))).length} hitungan. Buka hitungannya untuk melihat modal baru & saran harga jual.</Kotak>
+        </div>
       )}
       <div className="mt-2 space-y-2">
         {galat ? (
@@ -54,9 +57,7 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
         ) : list === null ? (
           <Memuat />
         ) : list.length === 0 ? (
-          <p className="rounded-2xl border-2 border-dashed border-garis p-4 text-sm text-teks-2">
-            {user ? "Belum ada hitungan. Mulai dari resep baru atau dari resep bawaan di bawah." : "Masuk supaya hitunganmu tersimpan di akun."}
-          </p>
+          <Kosong ikon={Calculator} judul={user ? "Belum ada hitungan" : "Hitunganmu belum tersimpan"} teks={user ? "Mulai dari resep baru, atau salin resep bawaan di bawah lalu ubah harganya." : "Masuk supaya hitunganmu tersimpan di akun dan bisa dibuka lagi."} aksi={user ? undefined : <Tombol href="/masuk?mode=masuk&lanjut=/hpp" varian="kedua">Masuk</Tombol>} />
         ) : (
           list.map((d) => {
             const h = hitungHpp(d);
@@ -64,12 +65,12 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
             const jual = d.harga_jual ?? 0;
             return (
               <Link key={d.id} href={`/hpp/${d.id}`} className="kartu kartu-tekan flex items-center gap-3 p-4">
-                <div className="flex-1">
-                  <p className="font-bold">{d.nama || "Tanpa nama"}</p>
-                  <p className="text-xs text-teks-2">HPP {rupiah(h.hpp)}/{d.satuan} · Jual {rupiah(jual)}</p>
-                  <p className={`mt-0.5 text-sm font-extrabold ${jual - h.hpp > 0 ? "text-untung" : "text-cabai-600"}`}>{jual - h.hpp > 0 ? "+" : ""}{rupiah(jual - h.hpp)}/{d.satuan}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-bold">{d.nama || "Tanpa nama"}</p>
+                  <p className="text-caption text-teks-2">Modal {rupiah(h.hpp)} · Jual {rupiah(jual)} per {d.satuan}</p>
+                  <p className={`mt-0.5 text-sm font-extrabold ${jual - h.hpp > 0 ? "text-untung" : "text-bahaya"}`}>{jual - h.hpp > 0 ? `Untung ${rupiah(jual - h.hpp)}` : `Rugi ${rupiah(h.hpp - jual)}`}/{d.satuan}{jual > 0 && jual - h.hpp > 0 ? <span className="font-semibold text-teks-3"> · {Math.round(((jual - h.hpp) / jual) * 100)}%</span> : null}</p>
                   {perluPerhatian(c) && (
-                    <p className="mt-1 inline-flex items-center gap-1 rounded-lg bg-peringatan-50 px-2 py-0.5 text-xs font-bold text-peringatan ring-1 ring-peringatan/20">
+                    <p className="mt-1 inline-flex items-center gap-1 rounded-lg bg-peringatan-50 px-2 py-0.5 text-caption font-bold text-peringatan">
                       <TrendingUp size={12} aria-hidden />Harga bahan naik: modal +{rupiah(c.selisih)} ({c.berubah.length} bahan)
                     </p>
                   )}
@@ -82,21 +83,34 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
       </div>
 
       <h2 className="mt-7 text-lg font-extrabold">Mulai dari resep bawaan</h2>
-      <p className="text-xs text-teks-2">Salin takaran resep lalu ubah bahan, porsi, atau harganya.</p>
-      <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
-        {(semua ? RESEP : RESEP.slice(0, 6)).map((r) => {
-          return (
-            <Link key={r.slug} href={`/hpp/baru?dari=${r.slug}`} className="kartu kartu-tekan flex items-center gap-2.5 p-2">
-              <FotoResep r={r} className="size-12 shrink-0 rounded-2xl" />
-              <span className="line-clamp-2 text-sm font-bold leading-tight">{r.nama}</span>
-            </Link>
-          );
-        })}
-      </div>
-      <button onClick={() => setSemua(!semua)} aria-expanded={semua} className="tombol-2 mt-3 w-full">
-        {semua ? "Tampilkan lebih sedikit" : `Lihat semua ${RESEP.length} resep`}
-        <ChevronDown size={18} className={`transition ${semua ? "rotate-180" : ""}`} />
-      </button>
+      <p className="text-caption text-teks-2">Salin takaran resep lalu ubah bahan, porsi, atau harganya.</p>
+      <label className="relative mt-3 block">
+        <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-teks-3" />
+        <input type="search" className="input pl-10" placeholder={`Cari dari ${RESEP.length} resep, mis. risol`} aria-label="Cari resep bawaan" value={cari} onChange={(e) => { setCari(e.target.value); setTampil(6); }} />
+      </label>
+      {(() => {
+        const kata = cari.trim().toLowerCase();
+        const cocok = kata ? RESEP.filter((r) => r.nama.toLowerCase().includes(kata)) : RESEP;
+        if (!cocok.length) return <p className="mt-3 text-sm text-teks-2">Tidak ada resep bernama &quot;{cari}&quot;. Coba kata lain, atau <Link href="/hpp/baru" className="font-bold text-brand-700 underline">hitung resep baru</Link>.</p>;
+        return (
+          <>
+            <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
+              {cocok.slice(0, tampil).map((r) => (
+                <Link key={r.slug} href={`/hpp/baru?dari=${r.slug}`} className="kartu kartu-tekan flex items-center gap-2.5 p-2">
+                  <FotoResep r={r} className="size-12 shrink-0 rounded-2xl" />
+                  <span className="line-clamp-2 text-sm font-bold leading-tight">{r.nama}</span>
+                </Link>
+              ))}
+            </div>
+            {cocok.length > tampil && (
+              <Tombol varian="kedua" penuh className="mt-3" onClick={() => setTampil((n) => n + 24)}>
+                Tampilkan lagi <span className="font-semibold text-teks-3">({angka(cocok.length - tampil)} lainnya)</span>
+                <ChevronDown size={18} aria-hidden />
+              </Tombol>
+            )}
+          </>
+        );
+      })()}
     </main>
   );
 }
