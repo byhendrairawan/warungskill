@@ -39,9 +39,11 @@ export function tambahHari(tgl: string, n: number) {
   return x.toISOString().slice(0, 10);
 }
 
-export type Kelompok = "terlambat" | "hari-ini" | "besok" | "nanti" | "selesai";
+export type Kelompok = "terlambat" | "hari-ini" | "besok" | "nanti" | "belum-lunas" | "selesai";
 
-export function kelompokPesanan(p: Pick<Pesanan, "ambil_tgl" | "status">, hariIni: string): Kelompok {
+export function kelompokPesanan(p: Pick<Pesanan, "ambil_tgl" | "status"> & Partial<Pick<Pesanan, "total" | "dibayar">>, hariIni: string): Kelompok {
+  // Sudah diambil tapi masih ada sisa tagihan: tetap tampil terpisah supaya tidak lupa ditagih
+  if (p.status === "selesai" && p.total != null && sisaBayar({ total: p.total, dibayar: p.dibayar ?? 0 }) > 0) return "belum-lunas";
   if (p.status !== "baru") return "selesai";
   if (p.ambil_tgl < hariIni) return "terlambat";
   if (p.ambil_tgl === hariIni) return "hari-ini";
@@ -49,11 +51,15 @@ export function kelompokPesanan(p: Pick<Pesanan, "ambil_tgl" | "status">, hariIn
   return "nanti";
 }
 
+/** Total yang belum dibayar pelanggan: pesanan aktif dan pesanan selesai yang belum lunas (yang batal tidak dihitung) */
+export const totalPiutang = (d: Pick<Pesanan, "status" | "total" | "dibayar">[]) => d.filter((p) => p.status !== "batal").reduce((s, p) => s + sisaBayar(p), 0);
+
 export const JUDUL_KELOMPOK: Record<Kelompok, string> = {
   terlambat: "Lewat jadwal, belum selesai",
   "hari-ini": "Diambil hari ini",
   besok: "Diambil besok",
   nanti: "Jadwal berikutnya",
+  "belum-lunas": "Sudah diambil, belum lunas",
   selesai: "Selesai & batal",
 };
 

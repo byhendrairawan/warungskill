@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { adaHalamanSebelumnya, catatHalaman } from "@/lib/riwayat";
 import { useEffect, useState } from "react";
 import { Home, BookOpen, Calculator, Wallet, Sparkles, GraduationCap, Store, Heart, Tags, UserRound, ShieldCheck } from "lucide-react";
 import { useLisensi } from "@/components/GerbangLisensi";
@@ -11,11 +12,14 @@ const ITEMS = [
   { href: "/resep", label: "Resep", icon: BookOpen },
   { href: "/hpp", label: "HPP", icon: Calculator },
   { href: "/jualan", label: "Jualan", icon: Wallet },
-  { href: "/alat", label: "Alat AI", icon: Sparkles },
+  { href: "/alat", label: "Alat", icon: Sparkles },
 ];
 
 export function BottomNav() {
   const path = usePathname();
+  useEffect(() => {
+    catatHalaman(path);
+  }, [path]);
   const iAktif = ITEMS.findIndex(({ href }) => (href === "/" ? path === "/" : path.startsWith(href)));
   return (
     <nav aria-label="Menu utama" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 print:hidden lg:hidden pb-[max(12px,env(safe-area-inset-bottom))]">
@@ -107,12 +111,22 @@ export function Header({ judul, kembali, kanan, diAtasFoto }: { judul: string; k
   const tergulir = useTergulir(diAtasFoto ? 220 : 4);
   // diAtasFoto: header transparan melayang di atas foto besar; judul baru muncul setelah foto lewat
   const transparan = diAtasFoto && !tergulir;
+  const router = useRouter();
   return (
     <header
       className={`sticky top-0 z-30 -mx-4 flex min-h-14 items-center gap-2 px-4 pt-[max(8px,env(safe-area-inset-top))] pb-2 transition-[background-color,box-shadow] duration-300 ${diAtasFoto ? "-mb-[64px]" : "mb-4"} ${transparan ? "bg-transparent" : "bg-krem/90 backdrop-blur-md"} ${tergulir ? "shadow-[0_1px_0_var(--color-garis),0_6px_16px_rgb(80_40_10/.06)]" : ""}`}
     >
       {kembali && (
-        <Link href={kembali} aria-label="Kembali" className="-ml-1 grid size-11 shrink-0 place-items-center rounded-full bg-white/95 shadow-lembut transition active:scale-90 active:bg-kertas">
+        <Link
+          href={kembali}
+          aria-label="Kembali"
+          onClick={(e) => {
+            // Kembali ke halaman asal bila datang dari dalam app; bila dibuka langsung, ke halaman induk
+            if (e.metaKey || e.ctrlKey || e.shiftKey || !adaHalamanSebelumnya()) return;
+            e.preventDefault();
+            router.back();
+          }}
+          className="-ml-1 grid size-11 shrink-0 place-items-center rounded-full bg-white/95 shadow-lembut transition active:scale-90 active:bg-kertas">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
         </Link>
       )}

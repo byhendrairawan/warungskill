@@ -1,35 +1,64 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useState } from "react";
+import { BarChart3, ChartScatter, ChevronDown, ChevronRight, Package, Receipt, Settings2, Target, Users } from "lucide-react";
+import { LembarBawah } from "@/components/ui";
 
+/** Tiga tab yang dipakai tiap hari; sisanya di lembar "Lainnya" supaya muat tanpa geser di HP kecil */
 const TAB = [
   { href: "/jualan", t: "Jualan" },
-  { href: "/jualan/pesanan", t: "Pesanan PO" },
-  { href: "/jualan/pelanggan", t: "Pelanggan" },
-  { href: "/jualan/stok", t: "Stok" },
-  { href: "/jualan/pengeluaran", t: "Pengeluaran" },
+  { href: "/jualan/pesanan", t: "Pesanan" },
   { href: "/jualan/laporan", t: "Laporan" },
 ];
+const LAIN: { href: string; t: string; pendek?: string; d: string; icon: typeof Users }[] = [
+  { href: "/jualan/pelanggan", t: "Pelanggan", d: "Nomor WA, pelanggan setia, kirim promo", icon: Users },
+  { href: "/jualan/stok", t: "Stok", d: "Bahan menipis & daftar belanja", icon: Package },
+  { href: "/jualan/pengeluaran", t: "Pengeluaran", pendek: "Keluar", d: "Belanja, gas, sewa, gaji", icon: Receipt },
+  { href: "/jualan/menu", t: "Menu jualan", pendek: "Menu", d: "Nama, harga jual & modal tiap menu", icon: Settings2 },
+  { href: "/jualan/target", t: "Target", d: "Mau untung segini, jual berapa porsi", icon: Target },
+  { href: "/jualan/analisis", t: "Analisis menu", pendek: "Analisis", d: "Menu laris vs menu paling untung", icon: ChartScatter },
+];
 
-/** Tab usaha harian: catat jualan, pesanan, pelanggan, stok, uang keluar, lalu laporannya */
+const cocok = (path: string, href: string) => path === href || path.startsWith(href + "/");
+
+/** Tab usaha harian: catat jualan, pesanan, laporan, dan menu lain (pelanggan, stok, pengeluaran, ...) */
 export function TabJualan() {
   const path = usePathname();
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    // Gulir tab aktif ke tengah supaya selalu terlihat di HP kecil
-    ref.current?.querySelector<HTMLElement>("[aria-current=page]")?.scrollIntoView({ inline: "center", block: "nearest" });
-  }, [path]);
+  const [buka, setBuka] = useState(false);
+  const lainAktif = LAIN.find((x) => cocok(path, x.href));
+  const kelas = (aktif: boolean) => `chip min-h-11 min-w-0 justify-center px-2 max-[359px]:px-1.5 max-[359px]:text-caption ${aktif ? "chip-aktif" : "text-teks-2 active:bg-kertas"}`;
   return (
-    <nav ref={ref} aria-label="Usaha harian" className="gulir-x -mx-4 -mt-1 mb-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
+    <nav aria-label="Usaha harian" className="-mt-1 mb-4 grid grid-cols-[repeat(3,minmax(0,1fr))_auto] gap-1.5">
       {TAB.map(({ href, t }) => {
-        const aktif = path === href || (href !== "/jualan" && path.startsWith(href + "/") && !TAB.some((x) => x.href !== href && x.href.length > href.length && path.startsWith(x.href)));
+        const aktif = !lainAktif && (href === "/jualan" ? path === "/jualan" : cocok(path, href));
         return (
-          <Link key={href} href={href} aria-current={aktif ? "page" : undefined} className={`chip min-h-10 shrink-0 justify-center ${aktif ? "chip-aktif" : "text-teks-2 active:bg-kertas"}`}>
-            {t}
+          <Link key={href} href={href} aria-current={aktif ? "page" : undefined} className={kelas(aktif)}>
+            <span className="truncate">{t}</span>
           </Link>
         );
       })}
+      <button type="button" onClick={() => setBuka(true)} aria-haspopup="dialog" aria-current={lainAktif ? "page" : undefined} className={`${kelas(!!lainAktif)} gap-0.5 px-3 max-[359px]:px-2`}>
+        <span className="truncate">{lainAktif ? (lainAktif.pendek ?? lainAktif.t) : "Lainnya"}</span>
+        <ChevronDown size={16} aria-hidden className="shrink-0" />
+      </button>
+      <LembarBawah buka={buka} tutup={() => setBuka(false)} judul="Menu usaha lainnya">
+        <ul className="mt-1 divide-y divide-garis">
+          {LAIN.map(({ href, t, d, icon: Ikon }) => {
+            const aktif = cocok(path, href);
+            return (
+              <li key={href}>
+                <Link href={href} onClick={() => setBuka(false)} aria-current={aktif ? "page" : undefined} className="flex min-h-14 items-center gap-3 py-2.5">
+                  <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${aktif ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-700"}`}><Ikon size={20} aria-hidden /></span>
+                  <span className="min-w-0 flex-1"><span className="block font-bold">{t}</span><span className="block text-caption text-teks-2">{d}</span></span>
+                  <ChevronRight size={18} aria-hidden className="text-teks-3" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <Link href="/jualan/laporan/kur" onClick={() => setBuka(false)} className="mt-2 flex min-h-11 items-center gap-2 text-sm font-bold text-brand-700"><BarChart3 size={16} aria-hidden />Laporan PDF untuk ajukan KUR</Link>
+      </LembarBawah>
     </nav>
   );
 }
