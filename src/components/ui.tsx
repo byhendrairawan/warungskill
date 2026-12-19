@@ -157,7 +157,8 @@ export function NumInput({
   label?: string;
   desimal?: boolean;
 } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "inputMode" | "className" | "placeholder">) {
-  const tampil = (n: number) => (Number.isFinite(n) && n !== 0 ? String(n).replace(".", ",") : "");
+  // Tampil dengan titik ribuan & koma desimal (200.000 / 0,5). bacaAngka membaca format yang sama.
+  const tampil = (n: number) => (Number.isFinite(n) && n !== 0 ? n.toLocaleString("id-ID", { maximumFractionDigits: 6 }) : "");
   const [teks, setTeks] = useState(() => tampil(value));
   // Nilai berubah dari luar (mis. pilih bahan katalog): ikuti, kecuali sedang mengetik angka yang sama
   useEffect(() => {
@@ -173,6 +174,12 @@ export function NumInput({
       className={className}
       placeholder={placeholder}
       value={teks}
+      onBlur={(e) => {
+        // Rapikan tampilan setelah selesai mengetik: "200000" jadi "200.000"
+        const n = bacaAngka(teks);
+        if (Number.isFinite(n)) setTeks(tampil(Math.max(0, n)));
+        lain.onBlur?.(e);
+      }}
       onChange={(e) => {
         const t = e.target.value.replace(desimal ? /[^\d.,]/g : /[^\d.]/g, "");
         setTeks(t);

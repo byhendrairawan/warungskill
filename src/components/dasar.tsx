@@ -133,9 +133,9 @@ export function Kosong({ ikon: Ikon, judul, teks, aksi }: { ikon?: LucideIcon; j
 }
 
 /** Tombol aksi di kanan judul halaman (Header kanan). Satu gaya untuk semua halaman. */
-export function AksiJudul({ ikon: Ikon, children, href, onClick, label }: { ikon?: LucideIcon; children: ReactNode; href?: string; onClick?: () => void; label?: string }) {
-  const kelas = "flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-bold text-tinta ring-1 ring-garis transition active:bg-kertas";
-  const isi = <>{Ikon && <Ikon size={16} aria-hidden className="text-brand-700" />}{children}</>;
+export function AksiJudul({ ikon: Ikon, children, href, onClick, label, utama }: { ikon?: LucideIcon; children: ReactNode; href?: string; onClick?: () => void; label?: string; /** Aksi membuat data baru (+ Tambah) di halaman daftar: oranye. Pindah halaman/atur: putih. */ utama?: boolean }) {
+  const kelas = `flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition active:scale-[.98] ${utama ? "bg-brand-600 text-white hover:bg-brand-700" : "bg-white text-tinta ring-1 ring-garis active:bg-kertas"}`;
+  const isi = <>{Ikon && <Ikon size={16} aria-hidden className={utama ? undefined : "text-brand-700"} />}{children}</>;
   return href ? <Link href={href} aria-label={label} className={kelas}>{isi}</Link> : <button type="button" onClick={onClick} aria-label={label} className={kelas}>{isi}</button>;
 }
 

@@ -1,5 +1,6 @@
 "use client";
 import { NumInput } from "@/components/ui";
+import { Chip, Tombol } from "@/components/dasar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -74,15 +75,15 @@ export default function HalamanTarget() {
           <NumInput id="tg-untung" desimal={false} className="input pl-11 text-xl font-extrabold" value={untung} onChange={(n) => { setUntung(n); setTersimpan(false); }} />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {PILIHAN.map((p) => <button key={p} type="button" aria-pressed={untung === p} onClick={() => { setUntung(p); setTersimpan(false); }} className={`chip min-h-10 text-xs ${untung === p ? "chip-aktif" : "bg-kertas shadow-none"}`}>{rupiah(p)}</button>)}
+          {PILIHAN.map((p) => <Chip key={p} aktif={untung === p} onClick={() => { setUntung(p); setTersimpan(false); }} className="min-h-10">{rupiah(p)}</Chip>)}
         </div>
         <details className="mt-3">
           <summary className="min-h-10 cursor-pointer py-2 text-sm font-bold text-brand-700">Ada biaya tetap bulanan? (sewa, gaji, listrik)</summary>
           <div className="grid grid-cols-2 gap-2">
-            <label className="text-xs text-teks-2">Biaya per bulan<NumInput label="Biaya per bulan" desimal={false} className="input mt-1" value={biaya} placeholder="0" onChange={(n) => { setBiaya(n); setTersimpan(false); }} /></label>
-            <label className="text-xs text-teks-2">Hari jualan / bulan<NumInput label="Hari jualan per bulan" desimal={false} className="input mt-1" value={hari} onChange={(n) => { setHari(Math.min(31, Math.max(1, Math.round(n) || 1))); setTersimpan(false); }} /></label>
+            <label className="text-caption text-teks-2">Biaya per bulan<NumInput label="Biaya per bulan" desimal={false} className="input mt-1" value={biaya} placeholder="0" onChange={(n) => { setBiaya(n); setTersimpan(false); }} /></label>
+            <label className="text-caption text-teks-2">Hari jualan / bulan<NumInput label="Hari jualan per bulan" desimal={false} className="input mt-1" value={hari} onChange={(n) => { setHari(Math.min(31, Math.max(1, Math.round(n) || 1))); setTersimpan(false); }} /></label>
           </div>
-          {h.biayaHarian > 0 && <p className="mt-1 text-xs text-teks-2">Biaya tetap per hari jualan: {rupiah(h.biayaHarian)}, ikut ditutup dari untung.</p>}
+          {h.biayaHarian > 0 && <p className="mt-1 text-caption text-teks-2">Biaya tetap per hari jualan: {rupiah(h.biayaHarian)}, ikut ditutup dari untung.</p>}
         </details>
       </section>
 
@@ -94,7 +95,7 @@ export default function HalamanTarget() {
             <p className="text-sm text-white/75">Kamu perlu menjual</p>
             <p className="text-angka-besar font-extrabold leading-tight text-kunyit-400">{angka(h.porsi)} porsi</p>
             <p className="text-sm text-white/75">per hari · uang masuk ±{rupiah(h.omzet)}</p>
-            <p className="mt-1 text-xs text-white/60">Rata-rata untung {rupiah(h.untungPerPorsi)} per porsi</p>
+            <p className="mt-1 text-caption text-white/60">Rata-rata untung {rupiah(h.untungPerPorsi)} per porsi</p>
           </>
         )}
       </section>
@@ -102,10 +103,10 @@ export default function HalamanTarget() {
       {h.perMenu.length > 1 && (
         <section className="kartu mt-4 p-4">
           <h2 className="font-extrabold">Pembagian per menu</h2>
-          <p className="text-xs text-teks-2">{dariMenu ? "Mengikuti menu yang paling laku 30 hari terakhir." : "Dibagi rata antar menu."}</p>
+          <p className="text-caption text-teks-2">{dariMenu ? "Mengikuti menu yang paling laku 30 hari terakhir." : "Dibagi rata antar menu."}</p>
           <ul className="mt-2 divide-y divide-garis">
             {h.perMenu.map((m) => (
-              <li key={m.nama} className="flex items-baseline justify-between py-2 text-sm"><span className="font-semibold">{m.nama}</span><span><b className="text-base">{m.porsi}</b> porsi <span className="text-xs text-untung">+{rupiah(m.untung)}</span></span></li>
+              <li key={m.nama} className="flex items-baseline justify-between py-2 text-sm"><span className="font-semibold">{m.nama}</span><span><b className="text-base">{m.porsi}</b> porsi <span className="text-caption text-untung">+{rupiah(m.untung)}</span></span></li>
             ))}
           </ul>
         </section>
@@ -113,7 +114,7 @@ export default function HalamanTarget() {
 
       <section className="kartu mt-4 p-4">
         <h2 className="font-extrabold">Menu yang dijual</h2>
-        {!user && <p className="text-xs text-teks-2">Isi harga & modal menumu. Masuk supaya menu jualan terisi otomatis.</p>}
+        {!user && <p className="text-caption text-teks-2">Isi harga & modal menumu. Masuk supaya menu jualan terisi otomatis.</p>}
         <ul className="mt-2 space-y-2">
           {menu.map((m, i) => (
             <li key={i} className="rounded-2xl bg-kertas/60 p-2">
@@ -122,8 +123,8 @@ export default function HalamanTarget() {
                 {menu.length > 1 && <button type="button" aria-label={`Hapus ${m.nama}`} onClick={() => setMenu(menu.filter((_, k) => k !== i))} className="grid size-10 place-items-center rounded-lg text-teks-3"><Trash2 size={16} /></button>}
               </div>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <label className="text-xs text-teks-2">Harga jual<NumInput label="Harga jual" desimal={false} className="input mt-0.5 py-2" value={m.harga} onChange={(n) => ubahMenu(i, { harga: n })} /></label>
-                <label className="text-xs text-teks-2">Modal / porsi<NumInput label="Modal per porsi" desimal={false} className="input mt-0.5 py-2" value={m.modal} onChange={(n) => ubahMenu(i, { modal: n })} /></label>
+                <label className="text-caption text-teks-2">Harga jual<NumInput label="Harga jual" desimal={false} className="input mt-0.5 py-2" value={m.harga} onChange={(n) => ubahMenu(i, { harga: n })} /></label>
+                <label className="text-caption text-teks-2">Modal / porsi<NumInput label="Modal per porsi" desimal={false} className="input mt-0.5 py-2" value={m.modal} onChange={(n) => ubahMenu(i, { modal: n })} /></label>
               </div>
             </li>
           ))}
@@ -131,8 +132,8 @@ export default function HalamanTarget() {
         <button type="button" onClick={() => setMenu([...menu, { nama: `Menu ${menu.length + 1}`, harga: 0, modal: 0 }])} className="mt-2 -ml-2 flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-bold text-brand-700"><Plus size={16} />Tambah menu</button>
       </section>
 
-      <button type="button" className="tombol mt-4 w-full" onClick={simpan}>{tersimpan ? <><Check size={18} />Target tersimpan</> : <><Target size={18} />Pasang sebagai target harian</>}</button>
-      <p className="mt-2 text-center text-xs text-teks-3">Kemajuan target tampil di Beranda dan di mode Kasir.</p>
+      <Tombol penuh className="mt-4" ikon={tersimpan ? Check : Target} onClick={simpan}>{tersimpan ? "Target tersimpan" : "Pasang sebagai target harian"}</Tombol>
+      <p className="mt-2 text-center text-caption text-teks-3">Kemajuan target tampil di Beranda dan di mode Kasir.</p>
     </main>
   );
 }
