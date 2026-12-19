@@ -25,7 +25,7 @@ export function TabJualan() {
       {TAB.map(({ href, t }) => {
         const aktif = path === href || (href !== "/jualan" && path.startsWith(href + "/") && !TAB.some((x) => x.href !== href && x.href.length > href.length && path.startsWith(x.href)));
         return (
-          <Link key={href} href={href} aria-current={aktif ? "page" : undefined} className={`flex min-h-10 shrink-0 items-center justify-center rounded-full px-4 text-sm font-bold whitespace-nowrap transition-colors ${aktif ? "bg-brand-900 text-white" : "bg-white text-tinta/75 shadow-lembut active:bg-kertas"}`}>
+          <Link key={href} href={href} aria-current={aktif ? "page" : undefined} className={`chip min-h-10 shrink-0 justify-center ${aktif ? "chip-aktif" : "text-teks-2 active:bg-kertas"}`}>
             {t}
           </Link>
         );

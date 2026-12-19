@@ -33,9 +33,9 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
   return (
     <main>
       <Header judul="Kalkulator HPP" />
-      <section className="relative overflow-hidden rounded-[28px] bg-brand-600 p-5 text-white shadow-angkat">
+      <section className="relative overflow-hidden rounded-3xl bg-brand-600 p-5 text-white shadow-angkat">
         <Calculator size={140} strokeWidth={1.25} className="absolute -bottom-6 -right-6 rotate-[-12deg] text-white/10" aria-hidden />
-        <p className="judul relative text-[22px] leading-tight">Hitung modal, harga jual & balik modal untuk resepmu sendiri</p>
+        <p className="judul relative text-xl leading-tight">Hitung modal, harga jual & balik modal untuk resepmu sendiri</p>
         <p className="relative mt-2 text-sm text-white">Masukkan bahan, harga beli, dan takaran. Semua dihitung otomatis.</p>
         <Link href="/hpp/baru" className="relative mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 py-3 font-extrabold text-brand-700 shadow-lembut transition active:scale-[.98] hover:bg-brand-50">
           <Plus size={18} /> Hitung resep baru
@@ -44,7 +44,7 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
 
       <h2 className="mt-7 text-lg font-extrabold">Hitungan tersimpan</h2>
       {list && list.some((d) => perluPerhatian(cekHargaBerubah(d, harga))) && (
-        <p role="alert" className="mt-1 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-amber-200">
+        <p role="alert" className="mt-1 rounded-xl bg-peringatan-50 px-3 py-2 text-sm text-peringatan ring-1 ring-peringatan/20">
           Harga bahan naik di {list.filter((d) => perluPerhatian(cekHargaBerubah(d, harga))).length} hitungan. Buka hitungannya untuk melihat modal baru & saran harga jual.
         </p>
       )}
@@ -54,7 +54,7 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
         ) : list === null ? (
           <Memuat />
         ) : list.length === 0 ? (
-          <p className="rounded-2xl border-2 border-dashed border-garis p-4 text-sm text-tinta/75">
+          <p className="rounded-2xl border-2 border-dashed border-garis p-4 text-sm text-teks-2">
             {user ? "Belum ada hitungan. Mulai dari resep baru atau dari resep bawaan di bawah." : "Masuk supaya hitunganmu tersimpan di akun."}
           </p>
         ) : (
@@ -66,15 +66,15 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
               <Link key={d.id} href={`/hpp/${d.id}`} className="kartu kartu-tekan flex items-center gap-3 p-4">
                 <div className="flex-1">
                   <p className="font-bold">{d.nama || "Tanpa nama"}</p>
-                  <p className="text-xs text-tinta/70">HPP {rupiah(h.hpp)}/{d.satuan} · Jual {rupiah(jual)}</p>
+                  <p className="text-xs text-teks-2">HPP {rupiah(h.hpp)}/{d.satuan} · Jual {rupiah(jual)}</p>
                   <p className={`mt-0.5 text-sm font-extrabold ${jual - h.hpp > 0 ? "text-untung" : "text-cabai-600"}`}>{jual - h.hpp > 0 ? "+" : ""}{rupiah(jual - h.hpp)}/{d.satuan}</p>
                   {perluPerhatian(c) && (
-                    <p className="mt-1 inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
+                    <p className="mt-1 inline-flex items-center gap-1 rounded-lg bg-peringatan-50 px-2 py-0.5 text-xs font-bold text-peringatan ring-1 ring-peringatan/20">
                       <TrendingUp size={12} aria-hidden />Harga bahan naik: modal +{rupiah(c.selisih)} ({c.berubah.length} bahan)
                     </p>
                   )}
                 </div>
-                <ChevronRight size={18} className="text-tinta/55" />
+                <ChevronRight size={18} className="text-teks-3" />
               </Link>
             );
           })
@@ -82,7 +82,7 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
       </div>
 
       <h2 className="mt-7 text-lg font-extrabold">Mulai dari resep bawaan</h2>
-      <p className="text-xs text-tinta/70">Salin takaran resep lalu ubah bahan, porsi, atau harganya.</p>
+      <p className="text-xs text-teks-2">Salin takaran resep lalu ubah bahan, porsi, atau harganya.</p>
       <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
         {(semua ? RESEP : RESEP.slice(0, 6)).map((r) => {
           return (

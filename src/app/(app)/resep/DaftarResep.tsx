@@ -129,10 +129,10 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         <div className="flex gap-2">
           <label className="relative block flex-1">
             <span className="sr-only">Cari resep</span>
-            <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-tinta/55" />
+            <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-teks-3" />
             <input type="search" enterKeyHint="search" className="input rounded-full border-0 pl-10 pr-10 shadow-lembut" placeholder="Cari resep, mis. cireng" value={q} onChange={(e) => setQ(e.target.value)} />
             {q && (
-              <button type="button" aria-label="Hapus pencarian" onClick={() => setQ("")} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-tinta/55 hover:bg-black/5">
+              <button type="button" aria-label="Hapus pencarian" onClick={() => setQ("")} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-teks-3 hover:bg-black/5">
                 <X size={18} />
               </button>
             )}
@@ -144,7 +144,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
             className={`relative grid size-12 shrink-0 place-items-center rounded-full shadow-lembut transition active:scale-95 ${jumlahFilter ? "bg-brand-900 text-white" : "bg-white text-tinta"}`}
           >
             <SlidersHorizontal size={20} />
-            {jumlahFilter > 0 && <span className="absolute -top-0.5 -right-0.5 grid size-5 place-items-center rounded-full bg-brand-600 text-[11px] font-extrabold text-white ring-2 ring-krem">{jumlahFilter}</span>}
+            {jumlahFilter > 0 && <span className="absolute -top-0.5 -right-0.5 grid size-5 place-items-center rounded-full bg-brand-600 text-caption font-extrabold text-white ring-2 ring-krem">{jumlahFilter}</span>}
           </button>
         </div>
         <div ref={barisKat} className="gulir-x relative -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -177,7 +177,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
           </div>
         }
       >
-        <h3 className="mt-3 text-sm font-bold text-tinta/80">Cocok untuk usahamu</h3>
+        <h3 className="mt-3 text-sm font-bold text-teks-2">Cocok untuk usahamu</h3>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {FILTER.map(({ k, t }) => (
             <button key={k} type="button" aria-pressed={f.has(k)} onClick={() => toggle(k)} className={`flex min-h-12 items-center gap-2 rounded-2xl px-3 text-left text-sm font-bold transition active:scale-[.98] ${f.has(k) ? "bg-brand-600 text-white" : "bg-white shadow-lembut"}`}>
@@ -186,7 +186,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
             </button>
           ))}
         </div>
-        <h3 className="mt-5 flex items-center gap-1.5 text-sm font-bold text-tinta/80"><Globe size={16} aria-hidden />Asal menu</h3>
+        <h3 className="mt-5 flex items-center gap-1.5 text-sm font-bold text-teks-2"><Globe size={16} aria-hidden />Asal menu</h3>
         <div className="mt-2 flex flex-wrap gap-2">
           {["semua", ...NEGARA].map((n) => (
             <button key={n} type="button" aria-pressed={asal === n} className={`chip ${asal === n ? "chip-aktif" : ""}`} onClick={() => setAsal(n)}>
@@ -199,11 +199,11 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         <div className="mt-2 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm ring-1 ring-brand-100">
           <BookOpen size={16} className="shrink-0 text-brand-700" aria-hidden />
           <p className="flex-1">Resep dari <b>{ebook[buku]}</b></p>
-          <button onClick={lepasBuku} aria-label="Tampilkan semua resep" className="grid size-9 place-items-center rounded-lg text-tinta/65 hover:bg-black/5"><X size={16} /></button>
+          <button onClick={lepasBuku} aria-label="Tampilkan semua resep" className="grid size-9 place-items-center rounded-lg text-teks-3 hover:bg-black/5"><X size={16} /></button>
         </div>
       )}
       <div className="mt-2 flex items-center justify-between text-sm">
-        <p className="text-tinta/70" aria-live="polite"><b className="text-tinta">{hasil.length}</b> resep</p>
+        <p className="text-teks-2" aria-live="polite"><b className="text-tinta">{hasil.length}</b> resep</p>
         {adaFilter && <button onClick={reset} className="min-h-11 rounded-full px-2 font-bold text-brand-700 active:bg-brand-50">Hapus filter</button>}
       </div>
       {kat !== "semua" && <h2 className="mt-1 text-xl">{KATEGORI[kat].nama}</h2>}
@@ -211,7 +211,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         kelompok.map(({ k, isi }, gi) => (
           <section key={k} aria-labelledby={`jenis-${k}`} className="mt-5 first:mt-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 id={`jenis-${k}`} className="text-lg leading-tight">{KATEGORI[k].nama} <span className="text-sm font-semibold text-tinta/70">({isi.length})</span></h2>
+              <h2 id={`jenis-${k}`} className="text-lg leading-tight">{KATEGORI[k].nama} <span className="text-sm font-semibold text-teks-2">({isi.length})</span></h2>
               {isi.length > PER_KELOMPOK && (
                 <button onClick={() => pilihKat(k)} className="flex min-h-11 shrink-0 items-center gap-0.5 rounded-full pl-2 text-sm font-bold text-brand-700 active:bg-brand-50">
                   Lihat semua<ChevronRight size={16} />
@@ -231,7 +231,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
             {hasil.length === 0 && (
               <div className="col-span-full py-10 text-center">
                 <p className="font-semibold">Belum ada resep yang cocok</p>
-                <p className="mt-1 text-sm text-tinta/70">Coba kata lain atau kurangi filternya.</p>
+                <p className="mt-1 text-sm text-teks-2">Coba kata lain atau kurangi filternya.</p>
                 <button onClick={reset} className="tombol-2 mt-4">Lihat semua resep</button>
               </div>
             )}

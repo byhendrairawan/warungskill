@@ -1,9 +1,11 @@
 "use client";
+import { useKonfirmasi, useToast } from "@/components/Umpan";
+import { Chip, Kolom, Kosong, RupiahInput, Tombol, Kotak } from "@/components/dasar";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
-import { GagalMuat, Memuat, NumInput, PerluMasuk } from "@/components/ui";
+import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
 import { db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
@@ -12,12 +14,15 @@ import { KATEGORI_KELUAR, geserBulan, labelBulan, namaKategori, rentangBulan, ty
 import { ChevronLeft, ChevronRight, Plus, Receipt, Trash2 } from "lucide-react";
 
 export default function HalamanPengeluaran() {
+  const konfirmasi = useKonfirmasi();
+  const toast = useToast();
   const { user, siap } = useAuth();
   const [bulan, setBulan] = useState(tglLokal().slice(0, 7));
   const [daftar, setDaftar] = useState<Pengeluaran[] | null>(null);
   const [belumAda, setBelumAda] = useState(false);
   const [f, setF] = useState({ tanggal: tglLokal(), kategori: "bahan" as KategoriKeluar, jumlah: 0, keterangan: "" });
-  const [status, setStatus] = useState("");
+  const [galatIsi, setGalatIsi] = useState(""); // galat isian: tampil di bawah kolom Jumlah
+  const [galatSimpan, setGalatSimpan] = useState("");
   const [proses, setProses] = useState(false);
   const [galat, setGalat] = useState("");
 
@@ -39,7 +44,7 @@ export default function HalamanPengeluaran() {
   }, [user, muat]);
 
   if (siap && !user) return <main><Header judul="Pengeluaran" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pengeluaran usaha" ikon={Receipt} manfaat={["Tahu ke mana saja uang usaha keluar", "Untung bersih bulanan dihitung otomatis", "Unduh laporan untuk Excel atau Google Sheets"]} /></main>;
-  if (belumAda) return <main><Header judul="Pengeluaran" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
+  if (belumAda) return <main><Header judul="Pengeluaran" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Pengeluaran" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pengeluaran" /><TabJualan /><Memuat /></main>;
 
@@ -48,27 +53,40 @@ export default function HalamanPengeluaran() {
 
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (f.jumlah <= 0) return setStatus("Isi jumlah uang yang keluar dulu");
+    if (f.jumlah <= 0) return setGalatIsi("Isi jumlah uang yang keluar dulu");
     setProses(true);
-    setStatus("");
+    setGalatIsi("");
+    setGalatSimpan("");
     const { error } = await db()
       .then((sb) => sb.from("pengeluaran").insert({ tanggal: f.tanggal, kategori: f.kategori, jumlah: Math.round(f.jumlah), keterangan: f.keterangan.trim().slice(0, 120) || null }))
       .catch((e: unknown) => ({ error: e }));
     setProses(false);
-    if (error) return setStatus(pesanGalat(error));
-    setStatus("Tersimpan");
+    if (error) return setGalatSimpan(pesanGalat(error));
+    toast(`Pengeluaran ${rupiah(Math.round(f.jumlah))} tercatat`);
     setF({ ...f, jumlah: 0, keterangan: "" });
     if (f.tanggal.slice(0, 7) !== bulan) setBulan(f.tanggal.slice(0, 7));
     else muat();
   };
 
-  const hapus = async (id: string) => {
-    if (!confirm("Hapus catatan pengeluaran ini?")) return;
+  const hapus = async (x: Pengeluaran) => {
+    if (!(await konfirmasi({ judul: "Hapus catatan pengeluaran ini?", isi: `${namaKategori(x.kategori)} ${rupiah(Number(x.jumlah))}`, aksi: "Hapus", bahaya: true }))) return;
     const { error } = await db()
-      .then((sb) => sb.from("pengeluaran").delete().eq("id", id))
+      .then((sb) => sb.from("pengeluaran").delete().eq("id", x.id))
       .catch((e: unknown) => ({ error: e }));
-    if (error) return setStatus(pesanGalat(error, "Gagal menghapus"));
+    if (error) return toast(pesanGalat(error, "Gagal menghapus"), { jenis: "galat" });
     muat();
+    toast("Pengeluaran dihapus", {
+      aksi: {
+        label: "Urungkan",
+        jalankan: async () => {
+          const { error: e } = await db()
+            .then((sb) => sb.from("pengeluaran").insert({ tanggal: x.tanggal, kategori: x.kategori, jumlah: Number(x.jumlah), keterangan: x.keterangan }))
+            .catch((e: unknown) => ({ error: e }));
+          if (e) return toast(pesanGalat(e, "Gagal mengembalikan"), { jenis: "galat" });
+          muat();
+        },
+      },
+    });
   };
 
   const perTanggal = daftar.reduce<Record<string, Pengeluaran[]>>((acc, x) => ((acc[x.tanggal] ??= []).push(x), acc), {});
@@ -79,33 +97,27 @@ export default function HalamanPengeluaran() {
       <TabJualan />
 
       <form onSubmit={simpan} className="kartu space-y-3 p-4">
-        <div>
-          <span className="label">Untuk apa?</span>
+        <fieldset>
+          <legend className="label">Untuk apa?</legend>
           <div className="flex flex-wrap gap-2">
             {KATEGORI_KELUAR.map(({ k, t }) => (
-              <button type="button" key={k} onClick={() => setF({ ...f, kategori: k })} aria-pressed={f.kategori === k} className={`chip ${f.kategori === k ? "chip-aktif" : ""}`}>{t}</button>
+              <Chip key={k} aktif={f.kategori === k} onClick={() => setF({ ...f, kategori: k })}>{t}</Chip>
             ))}
           </div>
-        </div>
+        </fieldset>
         <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="label" htmlFor="jumlah-keluar">Jumlah</label>
-            <div className="flex">
-              <span className="grid place-items-center rounded-l-xl border border-r-0 border-garis bg-kertas px-2.5 text-sm text-tinta/70">Rp</span>
-              <NumInput id="jumlah-keluar" desimal={false} className="input rounded-l-none" placeholder="0" value={f.jumlah} onChange={(n) => setF({ ...f, jumlah: n })} />
-            </div>
-          </div>
-          <div>
-            <label className="label" htmlFor="tgl-keluar">Tanggal</label>
+          <Kolom label="Jumlah" galat={galatIsi}>
+            <RupiahInput id="jumlah-keluar" value={f.jumlah} onChange={(n) => { setF({ ...f, jumlah: n }); if (n > 0) setGalatIsi(""); }} />
+          </Kolom>
+          <Kolom label="Tanggal">
             <input id="tgl-keluar" type="date" className="input" value={f.tanggal} max={tglLokal()} onChange={(e) => setF({ ...f, tanggal: e.target.value || tglLokal() })} />
-          </div>
+          </Kolom>
         </div>
-        <div>
-          <label className="label" htmlFor="ket-keluar">Keterangan (opsional)</label>
+        <Kolom label="Keterangan (opsional)">
           <input id="ket-keluar" className="input" maxLength={120} placeholder="mis. tepung 5 kg di pasar" value={f.keterangan} onChange={(e) => setF({ ...f, keterangan: e.target.value })} />
-        </div>
-        <button className="tombol w-full" disabled={proses}><Plus size={18} />{proses ? "Menyimpan..." : "Catat pengeluaran"}</button>
-        {status && <p role="status" className={`text-center text-sm font-semibold ${status === "Tersimpan" ? "text-untung" : "text-cabai-600"}`}>{status}</p>}
+        </Kolom>
+        {galatSimpan && <Kotak nada="bahaya">{galatSimpan}</Kotak>}
+        <Tombol type="submit" penuh ikon={Plus} memuat={proses}>{proses ? "Menyimpan..." : "Catat pengeluaran"}</Tombol>
       </form>
 
       <section className="mt-6">
@@ -113,26 +125,26 @@ export default function HalamanPengeluaran() {
           <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-10 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
           <div className="text-center">
             <h2 className="text-lg font-bold capitalize">{labelBulan(bulan)}</h2>
-            <p className="text-sm text-tinta/70">Total keluar <b className="text-tinta">{rupiah(total)}</b></p>
+            <p className="text-sm text-teks-2">Total keluar <b className="text-tinta">{rupiah(total)}</b></p>
           </div>
           <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-10 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
         </div>
 
         {daftar.length === 0 ? (
-          <p className="mt-4 rounded-2xl bg-kertas p-4 text-center text-sm text-tinta/70">Belum ada pengeluaran bulan ini. Catat setiap belanja bahan, gas, atau sewa supaya untung bersihmu kelihatan jelas.</p>
+          <div className="mt-4"><Kosong ikon={Receipt} judul="Belum ada pengeluaran bulan ini" teks="Catat setiap belanja bahan, gas, atau sewa supaya untung bersihmu kelihatan jelas." /></div>
         ) : (
           Object.entries(perTanggal).map(([tgl, isi]) => (
             <div key={tgl} className="mt-4">
-              <p className="text-xs font-semibold text-tinta/65">{new Date(`${tgl}T00:00:00`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short" })}</p>
+              <p className="text-xs font-semibold text-teks-3">{new Date(`${tgl}T00:00:00`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short" })}</p>
               <ul className="mt-1 divide-y divide-garis border-y border-garis">
                 {isi.map((x) => (
                   <li key={x.id} className="flex items-center gap-3 py-2.5">
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{namaKategori(x.kategori)}</p>
-                      {x.keterangan && <p className="truncate text-xs text-tinta/70">{x.keterangan}</p>}
+                      {x.keterangan && <p className="truncate text-xs text-teks-2">{x.keterangan}</p>}
                     </div>
                     <p className="font-bold tabular-nums">{rupiah(Number(x.jumlah))}</p>
-                    <button onClick={() => hapus(x.id)} aria-label={`Hapus ${namaKategori(x.kategori)} ${rupiah(Number(x.jumlah))}`} className="grid size-10 place-items-center rounded-lg text-tinta/55 hover:text-cabai-500"><Trash2 size={18} /></button>
+                    <button onClick={() => hapus(x)} aria-label={`Hapus ${namaKategori(x.kategori)} ${rupiah(Number(x.jumlah))}`} className="grid size-11 place-items-center rounded-full text-teks-3 hover:bg-bahaya-50 hover:text-bahaya"><Trash2 size={18} /></button>
                   </li>
                 ))}
               </ul>

@@ -1,4 +1,5 @@
 "use client";
+import { useKonfirmasi } from "@/components/Umpan";
 // Admin (khusus pemilik app): kelola pembeli & lisensi.
 import { useCallback, useEffect, useState } from "react";
 import { Copy, MessageCircle, Plus, RotateCcw, Search, ShieldOff, ShieldCheck, Users } from "lucide-react";
@@ -26,6 +27,7 @@ async function panggil(metode: "GET" | "POST", isi?: Record<string, unknown>, ca
 }
 
 export default function Admin() {
+  const konfirmasi = useKonfirmasi();
   const { admin, status } = useLisensi();
   const [daftar, setDaftar] = useState<Baris[] | null>(null);
   const [total, setTotal] = useState(0);
@@ -53,7 +55,7 @@ export default function Admin() {
   if (!admin) return <main><Header judul="Admin" kembali="/akun" /><p className="kartu p-5 text-sm">Halaman ini khusus admin.</p></main>;
 
   const aksi = async (b: Baris, jenis: "cabut" | "aktifkan" | "reset_perangkat") => {
-    if (jenis === "cabut" && !confirm(`Cabut akses ${b.email}? Pembeli tidak bisa membuka app lagi.`)) return;
+    if (jenis === "cabut" && !(await konfirmasi({ judul: `Cabut akses ${b.email}?`, isi: "Pembeli tidak bisa membuka app lagi.", aksi: "Cabut akses", bahaya: true }))) return;
     setProses(b.email + jenis);
     try {
       await panggil("POST", { aksi: jenis, email: b.email });
@@ -105,14 +107,14 @@ export default function Admin() {
   return (
     <main>
       <Header judul="Admin pembeli" kembali="/akun" />
-      <div className="mb-4 flex items-center gap-3 rounded-[20px] bg-brand-900 p-4 text-white">
+      <div className="mb-4 flex items-center gap-3 rounded-2xl bg-brand-900 p-4 text-white">
         <Users size={26} />
         <div><p className="text-2xl font-extrabold">{total}</p><p className="text-xs text-white/80">lisensi aktif</p></div>
       </div>
 
       <form onSubmit={tambah} className="kartu space-y-3 p-4">
         <h2 className="flex items-center gap-2 font-extrabold"><Plus size={18} /> Tambah pembeli manual</h2>
-        <p className="text-xs text-tinta/70">Untuk pembeli yang bayar lewat transfer/WA. Pembelian lewat checkout otomatis masuk sendiri.</p>
+        <p className="text-xs text-teks-2">Untuk pembeli yang bayar lewat transfer/WA. Pembelian lewat checkout otomatis masuk sendiri.</p>
         <div>
           <label htmlFor="adm-email" className="label">Email pembeli</label>
           <input id="adm-email" type="email" required className="input" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoCapitalize="none" />
@@ -144,19 +146,19 @@ export default function Admin() {
 
       {galat ? <div className="mt-3"><GagalMuat pesan={galat} onUlang={() => muat(cari)} /></div> : !daftar ? <Memuat /> : (
         <ul className="mt-3 space-y-2">
-          {daftar.length === 0 && <li className="kartu p-4 text-sm text-tinta/70">Belum ada pembeli.</li>}
+          {daftar.length === 0 && <li className="kartu p-4 text-sm text-teks-2">Belum ada pembeli.</li>}
           {daftar.map((b) => (
             <li key={b.id} className="kartu p-4">
               <div className="flex items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{b.nama || b.email}</p>
-                  {b.nama && <p className="truncate text-sm text-tinta/70">{b.email}</p>}
-                  <p className="mt-1 text-xs text-tinta/65">
+                  {b.nama && <p className="truncate text-sm text-teks-2">{b.email}</p>}
+                  <p className="mt-1 text-xs text-teks-3">
                     {b.sumber === "webhook" ? "Checkout" : b.sumber === "lama" ? "Akun lama" : "Manual"}
                     {b.order_id ? ` · ${b.order_id}` : ""} · {new Date(b.dibuat).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}
                     {" · "}{b.sudahMasuk ? `${b.perangkat} perangkat` : "belum pernah masuk"}
                   </p>
-                  {b.catatan && <p className="mt-1 text-xs text-tinta/70">{b.catatan}</p>}
+                  {b.catatan && <p className="mt-1 text-xs text-teks-2">{b.catatan}</p>}
                 </div>
                 <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${b.status === "aktif" ? "bg-untung-50 text-untung" : "bg-cabai-500/10 text-cabai-600"}`}>{b.status === "aktif" ? "Aktif" : "Dicabut"}</span>
               </div>

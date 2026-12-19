@@ -19,11 +19,11 @@ export function BottomNav() {
   const iAktif = ITEMS.findIndex(({ href }) => (href === "/" ? path === "/" : path.startsWith(href)));
   return (
     <nav aria-label="Menu utama" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 print:hidden lg:hidden pb-[max(12px,env(safe-area-inset-bottom))]">
-      <ul className="pointer-events-auto relative mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[28px] bg-brand-900 p-1.5 shadow-[0_10px_30px_rgb(43_26_18/.35)]">
+      <ul className="pointer-events-auto relative mx-auto grid max-w-md grid-cols-5 gap-1 rounded-full bg-brand-900 p-1.5 shadow-angkat">
         {/* Penanda menu aktif yang bergeser halus antar-menu */}
         <span
           aria-hidden
-          className="gerak-pegas absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-28px)/5)] rounded-[22px] bg-brand-600 shadow-[0_4px_14px_rgb(201_74_10/.45)] transition-[transform,opacity] duration-500"
+          className="gerak-pegas absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-28px)/5)] rounded-full bg-brand-600 transition-[transform,opacity] duration-300"
           style={{ transform: `translateX(calc(${Math.max(iAktif, 0)} * (100% + 4px)))`, opacity: iAktif < 0 ? 0 : 1 }}
         />
         {ITEMS.map(({ href, label, icon: Icon }, i) => {
@@ -33,9 +33,9 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={aktif ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[22px] text-[11px] font-bold transition-[color,transform] duration-200 active:scale-90 ${aktif ? "text-white" : "text-[#E6D6CB] hover:text-white"}`}
+                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-full text-caption font-bold transition-[color,transform] duration-200 active:scale-90 ${aktif ? "text-white" : "text-nav-redup hover:text-white"}`}
               >
-                <Icon size={22} strokeWidth={aktif ? 2.4 : 2} aria-hidden className={`transition-transform duration-300 ${aktif ? "-translate-y-px scale-110" : ""}`} />
+                <Icon size={22} strokeWidth={aktif ? 2.4 : 2} aria-hidden className={`transition-transform duration-300 ${aktif ? "-translate-y-px" : ""}`} />
                 {label}
               </Link>
             </li>
@@ -71,7 +71,7 @@ export function SideNav() {
         <Link
           href={href}
           aria-current={aktif ? "page" : undefined}
-          className={`flex min-h-11 items-center gap-3 rounded-2xl px-3 text-sm font-bold transition-colors ${aktif ? "bg-brand-600 text-white shadow-[0_4px_14px_rgb(201_74_10/.35)]" : "text-[#E6D6CB] hover:bg-white/10 hover:text-white"}`}
+          className={`flex min-h-11 items-center gap-3 rounded-2xl px-3 text-sm font-bold transition-colors ${aktif ? "bg-brand-600 text-white" : "text-nav-redup hover:bg-white/10 hover:text-white"}`}
         >
           <Icon size={20} strokeWidth={aktif ? 2.4 : 2} aria-hidden />
           {label}
@@ -84,7 +84,7 @@ export function SideNav() {
       <Link href="/" aria-label="WarungSkill, ke Beranda" className="px-3"><Logo terang /></Link>
       <ul className="flex flex-col gap-1">{ITEMS.map(({ href, label, icon }) => tautan(href, label, icon))}</ul>
       <div>
-        <p className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-[#E6D6CB]/80">Lainnya</p>
+        <p className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-nav-redup/80">Lainnya</p>
         <ul className="flex flex-col gap-1">{lainnya.map(({ href, label, icon }) => tautan(href, label, icon))}</ul>
       </div>
     </nav>

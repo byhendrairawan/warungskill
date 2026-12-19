@@ -214,7 +214,7 @@ export default function CatatJualan() {
 
       <div role="tablist" aria-label="Cara mencatat" className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-kertas p-1">
         {([["kasir", "Kasir cepat", Store], ["rekap", "Rekap harian", ListOrdered]] as const).map(([k, t, Ik]) => (
-          <button key={k} role="tab" aria-selected={mode === k} onClick={() => gantiMode(k)} className={`flex min-h-10 items-center justify-center gap-1.5 rounded-full text-sm font-bold transition-colors ${mode === k ? "bg-white text-tinta shadow-lembut" : "text-tinta/65"}`}>
+          <button key={k} role="tab" aria-selected={mode === k} onClick={() => gantiMode(k)} className={`flex min-h-10 items-center justify-center gap-1.5 rounded-full text-sm font-bold transition-colors ${mode === k ? "bg-white text-tinta shadow-lembut" : "text-teks-3"}`}>
             <Ik size={16} aria-hidden />{t}
           </button>
         ))}
@@ -223,20 +223,20 @@ export default function CatatJualan() {
       {menu.length === 0 ? (
         <div className="kartu mt-4 p-5 text-center">
           <p className="font-semibold">Belum ada menu jualan</p>
-          <p className="mt-1 text-sm text-tinta/70">Tambahkan menu dan harganya dulu, atau pilih dari resep lalu tekan &quot;Jadikan menu jualan&quot;.</p>
+          <p className="mt-1 text-sm text-teks-2">Tambahkan menu dan harganya dulu, atau pilih dari resep lalu tekan &quot;Jadikan menu jualan&quot;.</p>
           <Link href="/jualan/menu" className="tombol mt-3">Tambah menu</Link>
         </div>
       ) : mode === "kasir" ? (
         <>
           <section aria-label="Ringkasan hari ini" className="kartu flex items-center justify-between gap-3 p-4">
             <div>
-              <p className="text-xs text-tinta/70">Untung hari ini</p>
+              <p className="text-xs text-teks-2">Untung hari ini</p>
               <p className="text-2xl font-extrabold text-untung">{rupiah(untungHari)}</p>
-              <p className="text-xs text-tinta/70">Uang masuk {rupiah(omzet)}</p>
+              <p className="text-xs text-teks-2">Uang masuk {rupiah(omzet)}</p>
             </div>
             {targetUntung > 0 ? (
               <Link href="/jualan/target" className="w-32 text-right">
-                <p className="text-xs text-tinta/70">Target {rupiah(targetUntung)}</p>
+                <p className="text-xs text-teks-2">Target {rupiah(targetUntung)}</p>
                 <div className="mt-1 h-2 overflow-hidden rounded-full bg-kertas" role="progressbar" aria-label="Kemajuan target harian" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round((untungHari / targetUntung) * 100))}>
                   <div className="h-full rounded-full bg-untung transition-[width]" style={{ width: `${Math.min(100, Math.max(0, (untungHari / targetUntung) * 100))}%` }} />
                 </div>
@@ -247,7 +247,7 @@ export default function CatatJualan() {
             )}
           </section>
 
-          <p className="mt-4 text-sm text-tinta/70">Ketuk menu yang dibeli pelanggan, lalu tekan Selesai.</p>
+          <p className="mt-4 text-sm text-teks-2">Ketuk menu yang dibeli pelanggan, lalu tekan Selesai.</p>
           <ul className="mt-2 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 lg:grid-cols-4">
             {menu.map((m) => {
               const n = keranjang[m.id] ?? 0;
@@ -257,7 +257,7 @@ export default function CatatJualan() {
                     <FotoMenu m={m} />
                     <span className="line-clamp-2 min-h-10 text-sm font-bold leading-tight">{m.nama}</span>
                     <span className="text-sm font-extrabold text-brand-700">{rupiah(m.harga)}</span>
-                    <span className="text-[11px] text-tinta/65">Hari ini: {q(m.id)}</span>
+                    <span className="text-caption text-teks-3">Hari ini: {q(m.id)}</span>
                   </button>
                   {n > 0 && (
                     <span className="absolute top-2 right-2 flex items-center gap-1">
@@ -270,7 +270,7 @@ export default function CatatJualan() {
             })}
           </ul>
 
-          <section aria-label="Transaksi" className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-lg lg:bottom-4">
+          <section aria-label="Transaksi" className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-angkat lg:bottom-4">
             {isiKeranjang.length === 0 ? (
               <p className="text-center text-sm text-white/75">{status || "Belum ada menu di transaksi ini"}</p>
             ) : (
@@ -299,9 +299,9 @@ export default function CatatJualan() {
         <div className="flex items-end justify-between">
           <div>
             <p className="text-sm font-bold">7 hari terakhir</p>
-            <p className="text-xs text-tinta/70">Untung bersih {rupiah(totalU7)}</p>
+            <p className="text-xs text-teks-2">Untung bersih {rupiah(totalU7)}</p>
           </div>
-          <div className="flex gap-3 text-[11px] text-tinta/70">
+          <div className="flex gap-3 text-caption text-teks-2">
             <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-brand-200" />Uang masuk</span>
             <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-untung" />Untung</span>
           </div>
@@ -313,7 +313,7 @@ export default function CatatJualan() {
                 <div className={`absolute inset-x-0 bottom-0 rounded-t-md transition-colors ${h.k === tgl ? "bg-brand-500/45" : "bg-brand-200"}`} style={{ height: `${(h.o / maks) * 100}%` }} />
                 <div className="absolute inset-x-1 bottom-0 rounded-t-md bg-untung" style={{ height: `${(Math.max(0, h.u) / maks) * 100}%` }} />
               </div>
-              <span className={`text-[11px] ${h.k === tgl ? "font-bold text-brand-600" : "text-tinta/65"}`}>{h.label}</span>
+              <span className={`text-caption ${h.k === tgl ? "font-bold text-brand-600" : "text-teks-3"}`}>{h.label}</span>
             </button>
           ))}
         </div>
@@ -332,8 +332,8 @@ export default function CatatJualan() {
           {[...hari].reverse().map((h, i) => {
             const aktif = h.k === tgl;
             return (
-              <button key={h.k} type="button" aria-pressed={aktif} onClick={() => setTgl(h.k)} className={`flex min-h-[60px] w-[58px] shrink-0 flex-col items-center justify-center rounded-2xl text-xs font-bold transition active:scale-95 ${aktif ? "bg-brand-600 text-white shadow-[0_4px_12px_rgb(201_74_10/.3)]" : "bg-white shadow-lembut"}`}>
-                <span className={aktif ? "text-white/85" : "text-tinta/65"}>{i === 0 ? "Hari ini" : h.label}</span>
+              <button key={h.k} type="button" aria-pressed={aktif} onClick={() => setTgl(h.k)} className={`flex min-h-[60px] w-[58px] shrink-0 flex-col items-center justify-center rounded-2xl text-xs font-bold transition active:scale-95 ${aktif ? "bg-brand-600 text-white" : "bg-white shadow-lembut"}`}>
+                <span className={aktif ? "text-white/85" : "text-teks-3"}>{i === 0 ? "Hari ini" : h.label}</span>
                 <span className="text-lg leading-tight font-extrabold">{Number(h.k.slice(8))}</span>
               </button>
             );
@@ -347,21 +347,21 @@ export default function CatatJualan() {
               <FotoMenu m={m} />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{m.nama}</p>
-                <p className="text-xs text-tinta/70">{rupiah(m.harga)} · untung {rupiah(m.harga - m.modal)}{tertunda?.tambah[m.id] ? ` · +${tertunda.tambah[m.id]} di HP` : ""}</p>
+                <p className="text-xs text-teks-2">{rupiah(m.harga)} · untung {rupiah(m.harga - m.modal)}{tertunda?.tambah[m.id] ? ` · +${tertunda.tambah[m.id]} di HP` : ""}</p>
               </div>
               <div className="flex items-center gap-1">
                 <button aria-label={`Kurangi ${m.nama}`} disabled={!siapSimpan} className="grid size-11 place-items-center rounded-full bg-kertas text-tinta transition active:scale-90 disabled:opacity-40" onClick={() => ubahQty(m.id, (qty[m.id] ?? 0) - 1)}><Minus size={16} /></button>
                 <NumInput label={`Jumlah ${m.nama} terjual`} desimal={false} onFocus={(e) => e.currentTarget.select()} className="h-11 w-14 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" placeholder="0" value={qty[m.id] ?? 0} disabled={!siapSimpan} onChange={(n) => ubahQty(m.id, n)} />
-                <button aria-label={`Tambah ${m.nama}`} disabled={!siapSimpan} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white shadow-[0_4px_12px_rgb(201_74_10/.3)] transition active:scale-90 disabled:opacity-40" onClick={() => ubahQty(m.id, (qty[m.id] ?? 0) + 1)}><Plus size={16} /></button>
+                <button aria-label={`Tambah ${m.nama}`} disabled={!siapSimpan} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white transition active:scale-90 disabled:opacity-40" onClick={() => ubahQty(m.id, (qty[m.id] ?? 0) + 1)}><Plus size={16} /></button>
               </div>
             </li>
           ))}
         </ul>
-        <section className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-lg lg:bottom-4">
+        <section className="sticky bottom-[92px] mt-4 rounded-2xl bg-brand-900 p-4 text-white shadow-angkat lg:bottom-4">
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div><p className="text-[11px] text-white/60">Uang masuk</p><p className="font-extrabold">{rupiah(omzet)}</p></div>
-            <div><p className="text-[11px] text-white/60">Modal</p><p className="font-extrabold">{rupiah(modal)}</p></div>
-            <div><p className="text-[11px] text-white/60">Untung</p><p className="font-extrabold text-kunyit-400">{rupiah(omzet - modal)}</p></div>
+            <div><p className="text-caption text-white/60">Uang masuk</p><p className="font-extrabold">{rupiah(omzet)}</p></div>
+            <div><p className="text-caption text-white/60">Modal</p><p className="font-extrabold">{rupiah(modal)}</p></div>
+            <div><p className="text-caption text-white/60">Untung</p><p className="font-extrabold text-kunyit-400">{rupiah(omzet - modal)}</p></div>
           </div>
           <button className="tombol mt-3 w-full" onClick={simpan}><Save size={18} />{status || (siapSimpan ? "Simpan catatan" : "Memuat catatan...")}</button>
         </section>

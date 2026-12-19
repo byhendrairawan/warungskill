@@ -42,7 +42,7 @@ export default function AjakTeman() {
   }, [user, muat]);
 
   if (siap && !user) return <main><Header judul="Ajak Teman" kembali="/akun" /><PerluMasuk pesan="Masuk untuk mendapat link ajak teman" ikon={Gift} manfaat={["Dapat komisi tiap teman yang membeli", "Pantau teman yang sudah daftar", "Bagikan link sekali ketuk ke WA"]} /></main>;
-  if (belumAda) return <main><Header judul="Ajak Teman" kembali="/akun" /><div className="kartu p-5"><p className="font-semibold">Program ajak teman segera hadir</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
+  if (belumAda) return <main><Header judul="Ajak Teman" kembali="/akun" /><div className="kartu p-5"><p className="font-semibold">Program ajak teman segera hadir</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat) return <main><Header judul="Ajak Teman" kembali="/akun" /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!kode) return <main><Header judul="Ajak Teman" kembali="/akun" /><Memuat /></main>;
 
@@ -62,7 +62,7 @@ export default function AjakTeman() {
   return (
     <main>
       <Header judul="Ajak Teman" kembali="/akun" />
-      <section className="relative overflow-hidden rounded-[24px] bg-brand-900 p-5 text-white shadow-angkat">
+      <section className="relative overflow-hidden rounded-3xl bg-brand-900 p-5 text-white shadow-angkat">
         <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-brand-600/40 blur-2xl" />
         <Gift size={28} className="relative text-kunyit-400" aria-hidden />
         <h2 className="relative mt-2 text-xl leading-snug">Ajak teman pakai WarungSkill, dapat {rupiah(KOMISI_PER_TEMAN)} per teman yang membeli</h2>
@@ -81,9 +81,9 @@ export default function AjakTeman() {
       </section>
 
       <section className="mt-4 grid grid-cols-3 gap-2">
-        <div className="kartu p-3"><UserPlus size={18} className="text-brand-700" aria-hidden /><p className="mt-1 text-lg font-extrabold">{r.daftar}</p><p className="text-[11px] text-tinta/70">teman daftar</p></div>
-        <div className="kartu p-3"><ShoppingBag size={18} className="text-brand-700" aria-hidden /><p className="mt-1 text-lg font-extrabold">{r.beli}</p><p className="text-[11px] text-tinta/70">sudah membeli</p></div>
-        <div className="kartu p-3"><Banknote size={18} className="text-untung" aria-hidden /><p className="mt-1 text-lg font-extrabold text-untung">{rupiah(r.komisi)}</p><p className="text-[11px] text-tinta/70">komisi{r.dibayar ? `, ${rupiah(r.dibayar)} cair` : ""}</p></div>
+        <div className="kartu p-3"><UserPlus size={18} className="text-brand-700" aria-hidden /><p className="mt-1 text-lg font-extrabold">{r.daftar}</p><p className="text-caption text-teks-2">teman daftar</p></div>
+        <div className="kartu p-3"><ShoppingBag size={18} className="text-brand-700" aria-hidden /><p className="mt-1 text-lg font-extrabold">{r.beli}</p><p className="text-caption text-teks-2">sudah membeli</p></div>
+        <div className="kartu p-3"><Banknote size={18} className="text-untung" aria-hidden /><p className="mt-1 text-lg font-extrabold text-untung">{rupiah(r.komisi)}</p><p className="text-caption text-teks-2">komisi{r.dibayar ? `, ${rupiah(r.dibayar)} cair` : ""}</p></div>
       </section>
 
       <section className="kartu mt-4 p-4">
@@ -102,7 +102,7 @@ export default function AjakTeman() {
             {daftar.map((x, i) => (
               <li key={i} className="flex justify-between py-2">
                 <span>Teman #{daftar.length - i} · {new Date(x.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}</span>
-                <span className={`font-bold ${x.status === "daftar" ? "text-tinta/65" : "text-untung"}`}>{x.status === "daftar" ? "Daftar" : x.status === "beli" ? "Membeli" : "Komisi cair"}</span>
+                <span className={`font-bold ${x.status === "daftar" ? "text-teks-3" : "text-untung"}`}>{x.status === "daftar" ? "Daftar" : x.status === "beli" ? "Membeli" : "Komisi cair"}</span>
               </li>
             ))}
           </ul>

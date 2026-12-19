@@ -51,7 +51,7 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
         )}
         {pesan.map((p, i) => (
           <div key={i} className={`max-w-[88%] rounded-2xl p-3 text-sm ${p.role === "user" ? "ml-auto whitespace-pre-wrap rounded-tr-sm bg-brand-600 text-white" : "rounded-tl-sm bg-white ring-1 ring-garis"}`}>
-            {p.content ? (p.role === "assistant" ? <Markdown teks={p.content} /> : p.content) : <span className="animate-pulse text-tinta/65">Sedang mengetik...</span>}
+            {p.content ? (p.role === "assistant" ? <Markdown teks={p.content} /> : p.content) : <span className="animate-pulse text-teks-3">Sedang mengetik...</span>}
           </div>
         ))}
         {err && <p className="text-center text-sm text-cabai-500">{err}</p>}

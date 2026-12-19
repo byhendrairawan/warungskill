@@ -47,7 +47,7 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
   return (
     <main>
       <Header judul={kelas.judul} kembali={kembali} />
-      <p className="text-xs font-semibold text-tinta/65">Materi {ke} dari {dari} · {LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
+      <p className="text-xs font-semibold text-teks-3">Materi {ke} dari {dari} · {LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
       <h2 className="mb-3 text-xl font-extrabold leading-snug">{m.judul}</h2>
 
       {m.jenis === "gambar" ? (
@@ -64,13 +64,13 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
         >
           {m.jenis !== "audio" && <Sampul id={m.id} jenis={m.jenis} lebar={800} prioritas className="absolute inset-0 opacity-90" />}
           <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-          <span className="absolute inset-0 m-auto flex h-14 w-fit items-center gap-2 rounded-full bg-white px-5 font-extrabold text-tinta shadow-lg transition group-active:scale-95">
+          <span className="absolute inset-0 m-auto flex h-14 w-fit items-center gap-2 rounded-full bg-white px-5 font-extrabold text-tinta shadow-angkat transition group-active:scale-95">
             <ajakan.Ikon size={20} className="fill-brand-600 text-brand-600" aria-hidden /> {ajakan.teks}
           </span>
         </button>
       ) : (
         <div className={`relative -mx-1 overflow-hidden rounded-2xl bg-tinta/5 shadow-lembut ${tinggi}`}>
-          {muat && <Loader2 size={28} className="absolute inset-0 m-auto animate-spin text-tinta/40" aria-label="Memuat" />}
+          {muat && <Loader2 size={28} className="absolute inset-0 m-auto animate-spin text-teks-3" aria-label="Memuat" />}
           <iframe
             src={urlPratinjau(m.id)}
             title={m.judul}
@@ -88,24 +88,24 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
         </a>
       )}
       {(m.jenis === "pdf" || m.jenis === "video") && m.mb > 30 && (
-        <p className="text-center text-xs text-tinta/65">File cukup besar ({Math.round(m.mb)} MB). Pakai Wi-Fi supaya kuota hemat.</p>
+        <p className="text-center text-xs text-teks-3">File cukup besar ({Math.round(m.mb)} MB). Pakai Wi-Fi supaya kuota hemat.</p>
       )}
 
       <nav aria-label="Materi lain" className="mt-5 grid grid-cols-2 gap-2.5">
         {seb ? (
-          <Link href={`/kelas/${kelas.slug}/${seb.id}`} prefetch={false} className="kartu kartu-tekan flex min-h-16 items-center gap-1.5 px-3 py-2.5 text-left text-[13px]">
+          <Link href={`/kelas/${kelas.slug}/${seb.id}`} prefetch={false} className="kartu kartu-tekan flex min-h-16 items-center gap-1.5 px-3 py-2.5 text-left text-sm">
             <ChevronLeft size={18} className="shrink-0 text-brand-700" />
             <span className="line-clamp-2 font-semibold">{seb.judul}</span>
           </Link>
         ) : <span />}
         {ber && (
-          <Link href={`/kelas/${kelas.slug}/${ber.id}`} prefetch={false} className="kartu kartu-tekan flex min-h-16 items-center justify-end gap-1.5 px-3 py-2.5 text-right text-[13px]">
+          <Link href={`/kelas/${kelas.slug}/${ber.id}`} prefetch={false} className="kartu kartu-tekan flex min-h-16 items-center justify-end gap-1.5 px-3 py-2.5 text-right text-sm">
             <span className="line-clamp-2 font-semibold">{ber.judul}</span>
             <ChevronRight size={18} className="shrink-0 text-brand-700" />
           </Link>
         )}
       </nav>
-      <Link href={kembali} prefetch={false} className="mt-3 flex min-h-11 items-center justify-center gap-1.5 text-sm font-bold text-tinta/70">
+      <Link href={kembali} prefetch={false} className="mt-3 flex min-h-11 items-center justify-center gap-1.5 text-sm font-bold text-teks-2">
         <List size={16} /> Semua materi di kelas ini
       </Link>
     </main>

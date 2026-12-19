@@ -231,7 +231,7 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
     <div>
       <label className="label" htmlFor={`lbl-${k}`}>{label}</label>
       <input id={`lbl-${k}`} className="input" value={d[k] as string} placeholder={ph} onChange={(e) => set({ [k]: e.target.value.slice(0, 160) } as Partial<Isi>)} />
-      {petunjuk && <p className="mt-1 text-xs text-tinta/65">{petunjuk}</p>}
+      {petunjuk && <p className="mt-1 text-xs text-teks-3">{petunjuk}</p>}
     </div>
   );
 
@@ -240,7 +240,7 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
   return (
     <main>
       <Header judul="Label Kemasan" kembali="/alat" />
-      <p className="-mt-2 mb-4 text-sm text-tinta/70">Label siap cetak berisi komposisi, tanggal produksi, kedaluwarsa, dan nomor P-IRT/halal. Cetak di kertas stiker, lalu tempel di kemasan.</p>
+      <p className="-mt-2 mb-4 text-sm text-teks-2">Label siap cetak berisi komposisi, tanggal produksi, kedaluwarsa, dan nomor P-IRT/halal. Cetak di kertas stiker, lalu tempel di kemasan.</p>
 
       <div className="gulir-x -mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="tablist" aria-label="Sumber resep">
         {([["resep", "Resep WarungSkill"], ["hpp", "Resep HPP saya"], ["tulis", "Isi sendiri"]] as const).map(([k, n]) => (
@@ -258,7 +258,7 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
             {hppList.map((h) => <option key={h.id} value={h.id}>{h.nama || "Tanpa nama"}</option>)}
           </select>
         ) : (
-          <p className="mb-3 text-sm text-tinta/75">{user ? "Belum ada hitungan HPP tersimpan." : "Masuk dulu untuk memakai resep HPP-mu."} Kamu tetap bisa mengisi label sendiri di bawah.</p>
+          <p className="mb-3 text-sm text-teks-2">{user ? "Belum ada hitungan HPP tersimpan." : "Masuk dulu untuk memakai resep HPP-mu."} Kamu tetap bisa mengisi label sendiri di bawah.</p>
         )
       )}
 
@@ -284,7 +284,7 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
         <button className="tombol" onClick={() => unduh("satu")} disabled={!!proses}><Download size={18} />{proses === "satu" ? "Membuat..." : "Unduh 1 label"}</button>
         <button className="tombol-2" onClick={() => unduh("a4")} disabled={!!proses}><FileImage size={18} />{proses === "a4" ? "Membuat..." : `Lembar A4 (${a4.total})`}</button>
       </div>
-      <p className="mt-1 text-center text-xs text-tinta/65">Cetak lembar A4 di ukuran asli (100%, tanpa “sesuaikan halaman”) supaya stiker berukuran {uk.n.split(" ").pop()}.</p>
+      <p className="mt-1 text-center text-xs text-teks-3">Cetak lembar A4 di ukuran asli (100%, tanpa “sesuaikan halaman”) supaya stiker berukuran {uk.n.split(" ").pop()}.</p>
       {err && <p className="mt-2 text-center text-sm text-cabai-600">{err}</p>}
 
       <section className="kartu mt-4 space-y-3 p-4">
@@ -293,7 +293,7 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
         <div>
           <label className="label" htmlFor="lbl-komposisi">Komposisi</label>
           <textarea id="lbl-komposisi" className="input min-h-24" value={d.komposisi} placeholder="Urutkan dari bahan terbanyak" onChange={(e) => set({ komposisi: e.target.value.slice(0, 600) })} />
-          <p className="mt-1 text-xs text-tinta/65">Diurutkan otomatis dari bahan terbanyak. Boleh diubah, mis. menambahkan merek.</p>
+          <p className="mt-1 text-xs text-teks-3">Diurutkan otomatis dari bahan terbanyak. Boleh diubah, mis. menambahkan merek.</p>
         </div>
         {input("alergen", "Mengandung alergen", "mis. telur, susu, gluten (gandum)", "Terisi otomatis dari komposisi. Periksa lagi sebelum cetak.")}
         <div className="grid grid-cols-2 gap-3">
@@ -315,7 +315,7 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
         <div>
           <label className="label" htmlFor="lbl-hari">Tahan berapa hari?</label>
           <NumInput id="lbl-hari" desimal={false} className="input" value={d.hari} onChange={(n) => set({ hari: Math.min(730, Math.round(n)) })} />
-          <p className={`mt-1 text-xs ${batasHari === 0 || d.hari > batasHari ? "font-semibold text-cabai-600" : "text-tinta/65"}`}>
+          <p className={`mt-1 text-xs ${batasHari === 0 || d.hari > batasHari ? "font-semibold text-cabai-600" : "text-teks-3"}`}>
             {batasHari === 0
               ? `Jenis produk ini tidak disarankan disimpan di ${NAMA_SIMPAN[d.simpan].toLowerCase()}.`
               : d.hari > batasHari
@@ -328,13 +328,13 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
         {input("wa", "Nomor WhatsApp", "0812xxxx")}
         {input("pirt", "Nomor P-IRT", "15 digit, mis. 2063374010123-27", d.pirt && !pirtValid(d.pirt) ? "Nomor P-IRT biasanya 15 digit. Cek lagi di sertifikat SPP-IRT." : "Kosongkan bila belum punya. Daftar SPP-IRT lewat OSS (oss.go.id).")}
         {d.nonHalal ? (
-          <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800 ring-1 ring-red-200">Resep ini non-halal, jadi label wajib mencantumkan keterangan NON-HALAL.</p>
+          <p className="rounded-xl bg-bahaya-50 px-3 py-2 text-sm font-semibold text-bahaya ring-1 ring-bahaya/20">Resep ini non-halal, jadi label wajib mencantumkan keterangan NON-HALAL.</p>
         ) : (
           input("halal", "Nomor sertifikat halal", "mis. ID31110000123450125", "Isi setelah sertifikat terbit. Logo halal resmi bisa diunduh dari BPJPH dan ditempel terpisah.")
         )}
       </section>
 
-      <p className="mt-4 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-xs text-tinta/70">
+      <p className="mt-4 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-xs text-teks-2">
         <Info size={16} className="shrink-0" aria-hidden />
         Isi label mengikuti unsur wajib label pangan IRT (BPOM No. 22/2018). Tanggal kedaluwarsa adalah perkiraan; kamu yang paling tahu daya tahan produkmu.
       </p>

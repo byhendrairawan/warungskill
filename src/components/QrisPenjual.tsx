@@ -1,4 +1,5 @@
 "use client";
+import { useKonfirmasi } from "@/components/Umpan";
 import { useState } from "react";
 import { renderSVG } from "uqr";
 import { db } from "@/lib/db";
@@ -28,6 +29,7 @@ async function bacaQr(file: File): Promise<string | null> {
 const kolomBelumAda = (e: { code?: string; message?: string } | null) => !!e && (e.code === "42703" || e.code === "PGRST204" || /qris/i.test(e.message ?? ""));
 
 export function QrisPenjual({ userId, awal }: { userId: string; awal: string | null }) {
+  const konfirmasi = useKonfirmasi();
   const [qris, setQris] = useState<string | null>(awal);
   const [pesan, setPesan] = useState("");
   const [proses, setProses] = useState(false);
@@ -65,16 +67,16 @@ export function QrisPenjual({ userId, awal }: { userId: string; awal: string | n
   return (
     <section className="kartu mt-4 space-y-3 p-4">
       <h2 className="flex items-center gap-2 font-extrabold"><QrCode size={20} className="text-brand-700" />Terima bayar QRIS</h2>
-      <p className="text-sm text-tinta/70">Unggah QRIS statis dari aplikasi bank atau dompet digitalmu (GoPay Merchant, ShopeePay, DANA Bisnis, BRImo, dll.). Pembeli akan melihat QRIS yang nominalnya sudah terisi sesuai total belanja.</p>
+      <p className="text-sm text-teks-2">Unggah QRIS statis dari aplikasi bank atau dompet digitalmu (GoPay Merchant, ShopeePay, DANA Bisnis, BRImo, dll.). Pembeli akan melihat QRIS yang nominalnya sudah terisi sesuai total belanja.</p>
       {info?.valid && (
         <div className="flex items-center gap-3 rounded-2xl bg-kertas p-3">
           <div className="size-20 shrink-0 rounded-lg bg-white p-1" dangerouslySetInnerHTML={{ __html: renderSVG(qris!, { border: 1 }) }} />
           <div className="min-w-0 flex-1 text-sm">
             <p className="font-bold">{info.merchant}</p>
-            <p className="text-tinta/70">{info.kota}</p>
+            <p className="text-teks-2">{info.kota}</p>
             <p className="mt-0.5 text-xs font-semibold text-untung">QRIS aktif di tokomu</p>
           </div>
-          <button aria-label="Hapus QRIS" className="grid size-10 place-items-center rounded-full text-cabai-600 hover:bg-black/5" onClick={async () => { if (confirm("Hapus QRIS dari toko?") && (await simpan(null))) setPesan("QRIS dihapus dari toko."); }}><Trash2 size={18} /></button>
+          <button aria-label="Hapus QRIS" className="grid size-10 place-items-center rounded-full text-cabai-600 hover:bg-black/5" onClick={async () => { if ((await konfirmasi({ judul: "Hapus QRIS dari toko?", isi: "Pembeli tidak bisa lagi membayar lewat QRIS di tokomu.", aksi: "Hapus", bahaya: true })) && (await simpan(null))) setPesan("QRIS dihapus dari toko."); }}><Trash2 size={18} /></button>
         </div>
       )}
       <label className={`tombol-2 w-full cursor-pointer ${proses ? "opacity-60" : ""}`}>
@@ -82,7 +84,7 @@ export function QrisPenjual({ userId, awal }: { userId: string; awal: string | n
         <input type="file" accept="image/*" className="hidden" disabled={proses} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) pilih(f); }} />
       </label>
       {pesan && <p role="status" className="text-sm font-semibold text-brand-700">{pesan}</p>}
-      <p className="text-xs text-tinta/65">Uang langsung masuk ke rekening/dompet QRIS-mu. WarungSkill tidak memotong apa pun. Tetap cek mutasi sebelum pesanan diproses.</p>
+      <p className="text-xs text-teks-3">Uang langsung masuk ke rekening/dompet QRIS-mu. WarungSkill tidak memotong apa pun. Tetap cek mutasi sebelum pesanan diproses.</p>
     </section>
   );
 }

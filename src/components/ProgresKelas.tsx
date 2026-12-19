@@ -29,9 +29,9 @@ export function LanjutkanBelajar() {
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-bold text-untung">Lanjutkan belajar</span>
         <span className="block truncate font-extrabold">{terakhir.judul}</span>
-        <span className="block truncate text-xs text-tinta/70">{terakhir.judulKelas}</span>
+        <span className="block truncate text-xs text-teks-2">{terakhir.judulKelas}</span>
       </span>
-      <ChevronRight size={18} className="shrink-0 text-tinta/55" />
+      <ChevronRight size={18} className="shrink-0 text-teks-3" />
     </Link>
   );
 }

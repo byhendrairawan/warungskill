@@ -1,4 +1,5 @@
 "use client";
+import { useKonfirmasi } from "@/components/Umpan";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -74,7 +75,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
   return (
     <form onSubmit={simpan} className="kartu space-y-3 p-4 ring-2 ring-brand-200">
       <div className="flex gap-3">
-        <label className="grid size-20 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-2xl bg-black/5 text-tinta/65">
+        <label className="grid size-20 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-2xl bg-black/5 text-teks-3">
           {f.foto_url ? <img src={f.foto_url} alt="" className="size-full object-cover" /> : <ImagePlus />}
           <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
         </label>
@@ -99,6 +100,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
 }
 
 export default function KelolaMenu() {
+  const konfirmasi = useKonfirmasi();
   const { user, siap } = useAuth();
   const [menu, setMenu] = useState<Menu[] | null>(null);
   const [edit, setEdit] = useState<string | null>(null);
@@ -111,7 +113,7 @@ export default function KelolaMenu() {
   };
   useEffect(() => { if (user) muat(); }, [user]);
   const hapus = async (m: Menu) => {
-    if (!confirm(`Hapus ${m.nama}?`)) return;
+    if (!(await konfirmasi({ judul: `Hapus ${m.nama}?`, isi: "Catatan jualan yang sudah ada tetap tersimpan.", aksi: "Hapus", bahaya: true }))) return;
     try {
       const { error } = await (await db()).from("menu").delete().eq("id", m.id);
       if (error) throw error;
@@ -127,9 +129,9 @@ export default function KelolaMenu() {
 
   return (
     <main>
-      <Header judul="Menu Jualan" kembali="/jualan" kanan={edit === null && <button className="flex min-h-11 items-center gap-1 rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-[0_4px_12px_rgb(201_74_10/.3)] active:scale-95" onClick={() => setEdit("baru")}><Plus size={16} />Tambah</button>} />
+      <Header judul="Menu Jualan" kembali="/jualan" kanan={edit === null && <button className="flex min-h-11 items-center gap-1 rounded-full bg-brand-600 px-4 text-sm font-bold text-white active:scale-95" onClick={() => setEdit("baru")}><Plus size={16} />Tambah</button>} />
       {edit === "baru" && <div className="mb-3"><Form awal={{}} onBatal={() => setEdit(null)} onSelesai={() => { setEdit(null); muat(); }} /></div>}
-      {galat && <p role="alert" className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-900 ring-1 ring-red-200">{galat}</p>}
+      {galat && <p role="alert" className="mb-3 rounded-xl bg-bahaya-50 px-3 py-2 text-sm text-bahaya ring-1 ring-bahaya/20">{galat}</p>}
       <ul className="space-y-2">
         {menu.map((m) =>
           edit === m.id ? (
@@ -139,15 +141,15 @@ export default function KelolaMenu() {
               <FotoMenu m={m} />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{m.nama}</p>
-                <p className="text-xs text-tinta/70">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}{m.tampil_toko ? "" : " · disembunyikan dari toko"}</p>
+                <p className="text-xs text-teks-2">Jual {rupiah(m.harga)} · modal {rupiah(m.modal)}{m.tampil_toko ? "" : " · disembunyikan dari toko"}</p>
               </div>
-              <button aria-label={`Ubah ${m.nama}`} className="grid size-11 place-items-center rounded-full text-tinta/70 active:bg-kertas" onClick={() => setEdit(m.id)}><Pencil size={18} /></button>
-              <button aria-label={`Hapus ${m.nama}`} className="grid size-11 place-items-center rounded-full text-tinta/65 hover:text-cabai-600 active:bg-kertas" onClick={() => hapus(m)}><Trash2 size={18} /></button>
+              <button aria-label={`Ubah ${m.nama}`} className="grid size-11 place-items-center rounded-full text-teks-2 active:bg-kertas" onClick={() => setEdit(m.id)}><Pencil size={18} /></button>
+              <button aria-label={`Hapus ${m.nama}`} className="grid size-11 place-items-center rounded-full text-teks-3 hover:text-cabai-600 active:bg-kertas" onClick={() => hapus(m)}><Trash2 size={18} /></button>
             </li>
           ),
         )}
       </ul>
-      {menu.length === 0 && edit === null && <p className="kartu p-4 text-sm text-tinta/70">Belum ada menu. Tekan Tambah, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</p>}
+      {menu.length === 0 && edit === null && <p className="kartu p-4 text-sm text-teks-2">Belum ada menu. Tekan Tambah, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</p>}
     </main>
   );
 }

@@ -48,7 +48,7 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
   return (
     <main>
       <Header judul="Masak dari bahan di rumah" kembali="/resep" />
-      <p className="text-sm text-tinta/70">Centang bahan yang ada di dapurmu. Garam, gula, minyak, dan merica dianggap sudah ada.</p>
+      <p className="text-sm text-teks-2">Centang bahan yang ada di dapurmu. Garam, gula, minyak, dan merica dianggap sudah ada.</p>
 
       <label className="relative mt-3 block">
         <span className="sr-only">Cari bahan lain</span>
@@ -94,10 +94,10 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
         {punya.size === 0 ? (
           <div className="kartu flex flex-col items-center gap-2 p-6 text-center">
             <Refrigerator size={32} className="text-brand-700" aria-hidden />
-            <p className="text-sm text-tinta/75">Pilih minimal satu bahan untuk melihat resep yang bisa langsung dibuat.</p>
+            <p className="text-sm text-teks-2">Pilih minimal satu bahan untuk melihat resep yang bisa langsung dibuat.</p>
           </div>
         ) : hasil.length === 0 ? (
-          <p className="kartu p-4 text-sm text-tinta/75">Belum ada resep yang setengah bahannya cocok. Tambah beberapa bahan lagi.</p>
+          <p className="kartu p-4 text-sm text-teks-2">Belum ada resep yang setengah bahannya cocok. Tambah beberapa bahan lagi.</p>
         ) : (
           <>
             <h2 className="text-lg font-extrabold">{hasil.length} resep bisa dibuat</h2>
@@ -110,8 +110,8 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
                       <FotoResep r={r} className="size-20 shrink-0 rounded-2xl" />
                       <span className="min-w-0 flex-1 py-0.5">
                         <span className="line-clamp-2 font-bold leading-snug">{r.nama}</span>
-                        <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${skor === 1 ? "bg-untung-50 text-untung" : "bg-kunyit-100 text-tinta"}`}>{skor === 1 ? "Semua bahan ada" : `Kurang ${kurang.length}: ${kurang.slice(0, 3).map(nama).join(", ")}${kurang.length > 3 ? "…" : ""}`}</span>
-                        <span className="mt-0.5 block text-xs text-tinta/70">Untung {rupiah(h.untungPerPorsi)}/{r.satuan} · {r.durasiMenit} mnt</span>
+                        <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-caption font-bold ${skor === 1 ? "bg-untung-50 text-untung" : "bg-kunyit-100 text-tinta"}`}>{skor === 1 ? "Semua bahan ada" : `Kurang ${kurang.length}: ${kurang.slice(0, 3).map(nama).join(", ")}${kurang.length > 3 ? "…" : ""}`}</span>
+                        <span className="mt-0.5 block text-xs text-teks-2">Untung {rupiah(h.untungPerPorsi)}/{r.satuan} · {r.durasiMenit} mnt</span>
                       </span>
                     </Link>
                   </li>

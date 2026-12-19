@@ -389,10 +389,10 @@ export default function Desain() {
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2" role="radiogroup" aria-label="Tujuan promosi">
           {TUJUAN.map((x) => (
             <button key={x.k} type="button" role="radio" aria-checked={d.tujuan === x.k} onClick={() => pilihTujuan(x.k)}
-              className={`flex w-28 shrink-0 flex-col items-start gap-1 rounded-2xl p-3 text-left transition active:scale-95 ${d.tujuan === x.k ? "bg-brand-600 text-white shadow-[0_6px_16px_rgb(201_74_10/.3)]" : "bg-white shadow-lembut"}`}>
+              className={`flex w-28 shrink-0 flex-col items-start gap-1 rounded-2xl p-3 text-left transition active:scale-95 ${d.tujuan === x.k ? "bg-brand-600 text-white" : "bg-white shadow-lembut"}`}>
               <span className="text-2xl leading-none" aria-hidden>{x.emoji}</span>
               <span className="text-sm leading-tight font-extrabold">{x.n}</span>
-              <span className={`text-[11px] leading-tight ${d.tujuan === x.k ? "text-white" : "text-tinta/70"}`}>{x.d}</span>
+              <span className={`text-caption leading-tight ${d.tujuan === x.k ? "text-white" : "text-teks-2"}`}>{x.d}</span>
             </button>
           ))}
         </div>
@@ -404,7 +404,7 @@ export default function Desain() {
           <button key={x.k} type="button" aria-pressed={fmt === x.k} className={`chip ${fmt === x.k ? "chip-aktif" : ""}`} onClick={() => setFmt(x.k)}>{x.n}</button>
         ))}
       </div>
-      <p className="mb-2 text-xs text-tinta/70">{f.ket} · {f.w}×{f.h} px{f.cetak ? " · siap cetak" : ""}</p>
+      <p className="mb-2 text-xs text-teks-2">{f.ket} · {f.w}×{f.h} px{f.cetak ? " · siap cetak" : ""}</p>
 
       {/* 3. Pratinjau */}
       <div ref={wadah} className="w-full">
@@ -420,11 +420,11 @@ export default function Desain() {
         <section aria-label="Pilih template" className="mt-3">
           <div className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-2">
             {urutTpl.map((k, i) => (
-              <button key={k} type="button" aria-pressed={tpl === k} onClick={() => setTpl(k)} className="flex shrink-0 flex-col items-center gap-1 text-[11px] font-bold">
+              <button key={k} type="button" aria-pressed={tpl === k} onClick={() => setTpl(k)} className="flex shrink-0 flex-col items-center gap-1 text-caption font-bold">
                 <span className={`block overflow-hidden rounded-xl ring-offset-2 ${tpl === k ? "ring-2 ring-brand-600" : "ring-1 ring-black/10"}`}>
                   <Pratinjau fmt={fmt} lebar={thumbW}><Template tpl={k} fmt={fmt} d={d} t={t} qr={qr} daftar={daftar} /></Pratinjau>
                 </span>
-                <span className={i < tujuan.template.length ? "text-tinta" : "text-tinta/60"}>{NAMA_TEMPLATE[k]}{i === 0 ? " ★" : ""}</span>
+                <span className={i < tujuan.template.length ? "text-tinta" : "text-teks-3"}>{NAMA_TEMPLATE[k]}{i === 0 ? " ★" : ""}</span>
               </button>
             ))}
           </div>
@@ -442,7 +442,7 @@ export default function Desain() {
       {saran.length > 0 && (
         <details className="mt-3 rounded-2xl bg-kunyit-100 px-4 py-3 text-sm">
           <summary className="flex cursor-pointer list-none items-center gap-2 font-bold"><Lightbulb size={16} className="text-kunyit-500" />{saran.length} saran supaya promosimu lebih dilirik</summary>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-tinta/85">{saran.map((s) => <li key={s}>{s}</li>)}</ul>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-teks-2">{saran.map((s) => <li key={s}>{s}</li>)}</ul>
         </details>
       )}
 
@@ -481,7 +481,7 @@ export default function Desain() {
               {menuList.map((m) => {
                 const aktif = multi ? d.item.some((i) => i.nama === m.nama) : m0?.nama === m.nama;
                 return (
-                  <button key={m.id} type="button" aria-pressed={aktif} onClick={() => (multi ? toggleMenu(m) : pilihMenuUtama(m))} className={`relative flex w-20 shrink-0 flex-col items-center gap-1 rounded-2xl p-1.5 text-center text-[11px] leading-tight font-bold ${aktif ? "bg-brand-100 ring-2 ring-brand-600" : "bg-kertas"}`}>
+                  <button key={m.id} type="button" aria-pressed={aktif} onClick={() => (multi ? toggleMenu(m) : pilihMenuUtama(m))} className={`relative flex w-20 shrink-0 flex-col items-center gap-1 rounded-2xl p-1.5 text-center text-caption leading-tight font-bold ${aktif ? "bg-brand-100 ring-2 ring-brand-600" : "bg-kertas"}`}>
                     {m.foto_url ? <img src={m.foto_url} alt="" className="size-14 rounded-xl object-cover" loading="lazy" /> : <span className="grid size-14 place-items-center rounded-xl bg-white text-2xl">{m.emoji || m.nama[0]}</span>}
                     <span className="line-clamp-2">{m.nama}</span>
                     {aktif && multi && <span className="absolute top-1 right-1 grid size-5 place-items-center rounded-full bg-brand-600 text-white"><Check size={12} /></span>}
@@ -529,7 +529,7 @@ export default function Desain() {
         {d.tujuan === "paket" && (
           <div>
             {uang("Harga paket", d.hargaPaket, (n) => ubah({ hargaPaket: n }), "ds-paket")}
-            <p className="mt-1 text-xs text-tinta/70">Total harga satuan {rupiah(total)}{hemat ? ` · pembeli hemat ${rupiah(hemat)}` : " · harga paket sebaiknya di bawah total supaya terasa hemat"}</p>
+            <p className="mt-1 text-xs text-teks-2">Total harga satuan {rupiah(total)}{hemat ? ` · pembeli hemat ${rupiah(hemat)}` : " · harga paket sebaiknya di bawah total supaya terasa hemat"}</p>
           </div>
         )}
         {d.tujuan === "po" && (
@@ -544,7 +544,7 @@ export default function Desain() {
             <div>
               <label htmlFor="ds-testi" className="label">Ulasan pelanggan</label>
               <textarea id="ds-testi" className="input min-h-24" maxLength={220} value={d.testimoni} placeholder="Salin ulasan asli dari chat WA pembeli" onChange={(e) => ubah({ testimoni: e.target.value })} />
-              <p className="mt-1 text-xs text-tinta/70">Pakai ulasan asli dan minta izin pembeli dulu. Nama boleh disingkat, mis. “Bu R., Bekasi”.</p>
+              <p className="mt-1 text-xs text-teks-2">Pakai ulasan asli dan minta izin pembeli dulu. Nama boleh disingkat, mis. “Bu R., Bekasi”.</p>
             </div>
             {teks("pemberi", "Nama pemberi ulasan", "Bu Rina, Bekasi")}
           </>
@@ -594,7 +594,7 @@ export default function Desain() {
                 </div>
               </div>
               <label className="flex min-h-11 items-center justify-between gap-3 text-sm font-semibold">
-                <span>Cerahkan warna makanan<span className="block text-xs font-normal text-tinta/70">Lebih terang & segar, seperti difoto di dekat jendela</span></span>
+                <span>Cerahkan warna makanan<span className="block text-xs font-normal text-teks-2">Lebih terang & segar, seperti difoto di dekat jendela</span></span>
                 <input type="checkbox" className="size-5 accent-brand-600" checked={d.foto.cerah} onChange={(e) => ubah({ foto: { ...d.foto, cerah: e.target.checked } })} />
               </label>
               <button type="button" className="min-h-11 w-full text-sm font-semibold text-cabai-600" onClick={() => ubahItem(0, { foto: null })}>Hapus foto (pakai emoji)</button>
@@ -620,7 +620,7 @@ export default function Desain() {
           <span className="flex items-center gap-2"><QrCode size={18} />Tambah QR “Scan untuk pesan”<span className="sr-only">: pembeli scan lalu langsung chat WA dengan pesan terisi</span></span>
           <input type="checkbox" className="size-5 accent-brand-600" checked={d.qr} disabled={!nomorWA(d.wa)} onChange={(e) => ubah({ qr: e.target.checked })} />
         </label>
-        <p className="-mt-2 text-xs text-tinta/70">{nomorWA(d.wa) ? "Cocok untuk brosur, spanduk, dan papan menu: pembeli scan lalu chat WA dengan pesan sudah terisi." : "Isi nomor WhatsApp dulu untuk memakai QR."}</p>
+        <p className="-mt-2 text-xs text-teks-2">{nomorWA(d.wa) ? "Cocok untuk brosur, spanduk, dan papan menu: pembeli scan lalu chat WA dengan pesan sudah terisi." : "Isi nomor WhatsApp dulu untuk memakai QR."}</p>
       </section>
 
       {/* 10. Caption */}
@@ -630,7 +630,7 @@ export default function Desain() {
           <Salin teks={caption} />
         </div>
         <pre className="max-h-60 overflow-y-auto rounded-xl bg-kertas p-3 font-sans text-sm whitespace-pre-wrap">{caption}</pre>
-        <p className="text-xs text-tinta/70">Ikut berubah saat isi desain diubah. Tombol Bagikan juga menyalin caption ini otomatis.</p>
+        <p className="text-xs text-teks-2">Ikut berubah saat isi desain diubah. Tombol Bagikan juga menyalin caption ini otomatis.</p>
       </section>
 
       {/* Render tersembunyi untuk ekspor 3 ukuran sekaligus */}
@@ -643,10 +643,10 @@ export default function Desain() {
       )}
 
       <LembarBawah buka={bukaMerek} tutup={() => setBukaMerek(false)} judul="Profil usaha" kaki={<button type="button" className="tombol w-full" onClick={simpanMerek}>Simpan profil</button>}>
-        <p className="mb-3 text-sm text-tinta/75">Disimpan di HP ini dan otomatis muncul di semua desain.</p>
+        <p className="mb-3 text-sm text-teks-2">Disimpan di HP ini dan otomatis muncul di semua desain.</p>
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            {d.logo ? <img src={d.logo} alt="Logo" className="size-16 rounded-full bg-white object-cover shadow-lembut" /> : <span className="grid size-16 place-items-center rounded-full bg-white text-tinta/40 shadow-lembut"><Store size={26} /></span>}
+            {d.logo ? <img src={d.logo} alt="Logo" className="size-16 rounded-full bg-white object-cover shadow-lembut" /> : <span className="grid size-16 place-items-center rounded-full bg-white text-teks-3 shadow-lembut"><Store size={26} /></span>}
             <label className="tombol-2 min-h-11 cursor-pointer px-4 text-sm">{d.logo ? "Ganti logo" : "Unggah logo"}<input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && pilihLogo(e.target.files[0])} /></label>
             {d.logo && <button type="button" aria-label="Hapus logo" className="grid size-11 place-items-center rounded-full text-cabai-600" onClick={() => ubah({ logo: null })}><X size={18} /></button>}
           </div>

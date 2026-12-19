@@ -1,4 +1,5 @@
 "use client";
+import { useKonfirmasi } from "@/components/Umpan";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -49,7 +50,7 @@ export default function HalamanStok() {
   }, [user, muat]);
 
   if (siap && !user) return <main><Header judul="Stok Bahan" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat stok bahan" ikon={Package} manfaat={["Peringatan saat bahan hampir habis", "Stok berkurang otomatis setelah masak", "Daftar belanja langsung ke WA"]} /></main>;
-  if (belumAda) return <main><Header judul="Stok Bahan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
+  if (belumAda) return <main><Header judul="Stok Bahan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Stok Bahan" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Stok Bahan" /><TabJualan /><Memuat /></main>;
 
@@ -84,7 +85,7 @@ export default function HalamanStok() {
       {perlu.length > 0 && (
         <section role="alert" className="rounded-2xl bg-kunyit-100 p-4">
           <p className="flex items-center gap-2 font-extrabold"><AlertTriangle size={18} aria-hidden />{perlu.length} bahan perlu dibeli</p>
-          <p className="mt-0.5 text-sm text-tinta/80">{perlu.slice(0, 4).map((s) => s.nama).join(", ")}{perlu.length > 4 ? ", …" : ""}</p>
+          <p className="mt-0.5 text-sm text-teks-2">{perlu.slice(0, 4).map((s) => s.nama).join(", ")}{perlu.length > 4 ? ", …" : ""}</p>
           <a href={linkWa("", teksBelanjaStok(daftar))} target="_blank" rel="noreferrer" className="tombol-2 mt-3 min-h-11 w-full text-sm"><Share2 size={16} />Kirim daftar belanja ke WA</a>
         </section>
       )}
@@ -92,16 +93,16 @@ export default function HalamanStok() {
       {daftar.length > 0 && (
         <button type="button" onClick={() => setMasak(true)} className="kartu kartu-tekan mt-3 flex w-full items-center gap-3 p-3.5 text-left">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><ChefHat size={20} aria-hidden /></span>
-          <span className="flex-1"><span className="block font-bold">Habis masak? Kurangi stok</span><span className="block text-xs text-tinta/70">Pilih hitungan HPP & berapa kali masak</span></span>
+          <span className="flex-1"><span className="block font-bold">Habis masak? Kurangi stok</span><span className="block text-xs text-teks-2">Pilih hitungan HPP & berapa kali masak</span></span>
         </button>
       )}
 
-      {status && <p role="status" className="mt-3 text-center text-sm font-semibold text-tinta/80">{status}</p>}
+      {status && <p role="status" className="mt-3 text-center text-sm font-semibold text-teks-2">{status}</p>}
 
       {daftar.length === 0 ? (
         <div className="kartu mt-4 p-5 text-center">
           <p className="font-semibold">Belum ada stok tercatat</p>
-          <p className="mt-1 text-sm text-tinta/70">Catat bahan yang kamu simpan dan batas minimumnya. Begitu stok di bawah batas, app memberi peringatan.</p>
+          <p className="mt-1 text-sm text-teks-2">Catat bahan yang kamu simpan dan batas minimumnya. Begitu stok di bawah batas, app memberi peringatan.</p>
           <button className="tombol mt-3" onClick={() => setForm({ satuan: "gram" })}><Plus size={18} />Tambah bahan</button>
         </div>
       ) : (
@@ -113,14 +114,14 @@ export default function HalamanStok() {
               <li key={s.id} className="kartu flex items-center gap-3 p-3">
                 <button type="button" onClick={() => setForm(s)} className="min-w-0 flex-1 text-left" aria-label={`Ubah ${s.nama}`}>
                   <span className="block truncate font-semibold">{s.nama}</span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-xs text-tinta/70">
-                    <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${WARNA[lv]}`}>{LABEL[lv]}</span>
+                  <span className="mt-0.5 flex items-center gap-1.5 text-xs text-teks-2">
+                    <span className={`rounded-full px-1.5 py-0.5 text-caption font-bold ${WARNA[lv]}`}>{LABEL[lv]}</span>
                     {s.batas > 0 ? `batas ${angka(s.batas)} ${s.satuan}` : "tanpa batas"}
                   </span>
                 </button>
                 <div className="flex items-center gap-1">
                   <button type="button" aria-label={`Kurangi ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah - st)} className="grid size-10 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={15} /></button>
-                  <span className="w-20 text-center text-sm leading-tight"><b className="block text-base">{angka(s.jumlah, 2)}</b><span className="text-[11px] text-tinta/65">{s.satuan}</span></span>
+                  <span className="w-20 text-center text-sm leading-tight"><b className="block text-base">{angka(s.jumlah, 2)}</b><span className="text-caption text-teks-3">{s.satuan}</span></span>
                   <button type="button" aria-label={`Tambah ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah + st)} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={15} /></button>
                 </div>
               </li>
@@ -159,6 +160,7 @@ export default function HalamanStok() {
 }
 
 function FormStok({ awal, selesai }: { awal: Partial<Stok>; selesai: (s: Stok, hapus?: boolean) => void }) {
+  const konfirmasi = useKonfirmasi();
   const [f, setF] = useState({ nama: awal.nama ?? "", satuan: awal.satuan ?? "gram", jumlah: awal.jumlah ?? 0, batas: awal.batas ?? 0 });
   const [err, setErr] = useState("");
   const [proses, setProses] = useState(false);
@@ -187,18 +189,18 @@ function FormStok({ awal, selesai }: { awal: Partial<Stok>; selesai: (s: Stok, h
     <form onSubmit={simpan} className="mt-2 space-y-3">
       <datalist id="katalog-stok">{BAHAN.map((b) => <option key={b.key} value={b.nama} />)}</datalist>
       <div><label htmlFor="st-nama" className="label">Nama bahan</label><input id="st-nama" list="katalog-stok" className="input" maxLength={BATAS.stok.nama} value={f.nama} onChange={(e) => pilihNama(e.target.value)} autoComplete="off" /></div>
-      <p className="-mt-1 text-xs text-tinta/65">Pakai nama yang sama dengan di hitungan HPP supaya stok bisa berkurang otomatis setelah masak.</p>
+      <p className="-mt-1 text-xs text-teks-3">Pakai nama yang sama dengan di hitungan HPP supaya stok bisa berkurang otomatis setelah masak.</p>
       <div className="grid grid-cols-3 gap-2">
         <div><label className="label">Jumlah</label><NumInput label="Jumlah" className="input px-3" value={f.jumlah} onChange={(n) => setF({ ...f, jumlah: n })} /></div>
         <div><label htmlFor="st-sat" className="label">Satuan</label><select id="st-sat" className="input px-2" value={f.satuan} onChange={(e) => setF({ ...f, satuan: e.target.value })}>{SATUAN.map((s) => <option key={s}>{s}</option>)}</select></div>
         <div><label className="label">Batas min.</label><NumInput label="Batas minimum" className="input px-3" value={f.batas} onChange={(n) => setF({ ...f, batas: n })} /></div>
       </div>
-      <p className="text-xs text-tinta/65">Batas minimum: begitu stok sampai angka ini, bahan ditandai &quot;Menipis&quot;.</p>
+      <p className="text-xs text-teks-3">Batas minimum: begitu stok sampai angka ini, bahan ditandai &quot;Menipis&quot;.</p>
       {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}
       <button className="tombol w-full" disabled={proses}>{proses ? "Menyimpan..." : "Simpan"}</button>
       {awal.id && (
         <button type="button" className="flex min-h-11 w-full items-center justify-center gap-1 text-sm font-bold text-cabai-600" onClick={async () => {
-          if (!confirm(`Hapus ${awal.nama} dari stok?`)) return;
+          if (!(await konfirmasi({ judul: `Hapus ${awal.nama} dari stok?`, aksi: "Hapus", bahaya: true }))) return;
           const { error } = await (await db()).from("stok_bahan").delete().eq("id", awal.id!);
           if (error) return setErr(pesanGalat(error, "Gagal menghapus"));
           selesai(awal as Stok, true);
@@ -219,7 +221,7 @@ function KurangiMasak({ stok, selesai }: { stok: Stok[]; selesai: (baru: Stok[],
       .catch((e) => setErr(pesanGalat(e, "Gagal memuat hitungan HPP")));
   }, []);
   if (!hpp) return err ? <p className="mt-2 text-sm text-cabai-600">{err}</p> : <Memuat />;
-  if (!hpp.length) return <p className="mt-2 text-sm text-tinta/70">Belum ada hitungan HPP tersimpan. Simpan dulu hitungan menu di menu HPP.</p>;
+  if (!hpp.length) return <p className="mt-2 text-sm text-teks-2">Belum ada hitungan HPP tersimpan. Simpan dulu hitungan menu di menu HPP.</p>;
   const h = hpp.find((x) => x.id === pilih);
   const hasil = h ? kurangiSetelahMasak(stok, h.items, kali) : null;
   const terapkan = async () => {
@@ -251,8 +253,8 @@ function KurangiMasak({ stok, selesai }: { stok: Stok[]; selesai: (baru: Stok[],
             <ul className="divide-y divide-garis text-sm">
               {hasil.perubahan.map((p) => <li key={p.id} className="flex justify-between py-1.5"><span>{p.nama}</span><span>{angka(p.dari, 2)} → <b>{angka(p.jadi, 2)}</b> {p.satuan}</span></li>)}
             </ul>
-          ) : <p className="text-sm text-tinta/70">Tidak ada bahan di stok yang cocok dengan hitungan ini.</p>}
-          {hasil.tidakCocok.length > 0 && <p className="mt-2 text-xs text-tinta/65">Tidak dikurangi (nama/satuan beda atau belum ada di stok): {hasil.tidakCocok.join(", ")}</p>}
+          ) : <p className="text-sm text-teks-2">Tidak ada bahan di stok yang cocok dengan hitungan ini.</p>}
+          {hasil.tidakCocok.length > 0 && <p className="mt-2 text-xs text-teks-3">Tidak dikurangi (nama/satuan beda atau belum ada di stok): {hasil.tidakCocok.join(", ")}</p>}
         </div>
       )}
       {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}

@@ -29,10 +29,10 @@ export default function HalamanKelas() {
   return (
     <main>
       <Header judul="Kelas & Materi" kembali="/" />
-      <section className="mb-5 flex items-center gap-3.5 rounded-[20px] bg-brand-100 p-4">
+      <section className="mb-5 flex items-center gap-3.5 rounded-2xl bg-brand-100 p-4">
         <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><GraduationCap size={22} /></span>
         <p className="text-sm leading-snug">
-          <span className="block text-[15px] font-extrabold">{KELAS.length} kelas, {total} materi</span>
+          <span className="block text-base font-extrabold">{KELAS.length} kelas, {total} materi</span>
           Belajar dari video praktik, ebook resep, dan materi bisnis. Bisa dibuka dari HP kapan saja.
         </p>
       </section>
@@ -43,7 +43,7 @@ export default function HalamanKelas() {
         <div className="mb-2 flex items-end justify-between gap-2">
           <div>
             <h2 className="text-lg font-extrabold">Video singkat per topik</h2>
-            <p className="text-xs text-tinta/70">{totalVideo} video pilihan, ditonton sambil istirahat</p>
+            <p className="text-xs text-teks-2">{totalVideo} video pilihan, ditonton sambil istirahat</p>
           </div>
           <Link href="/kelas/video" className="flex min-h-11 shrink-0 items-center text-sm font-bold text-brand-700">Semua <ChevronRight size={16} /></Link>
         </div>
@@ -53,9 +53,9 @@ export default function HalamanKelas() {
               <Link href={`/kelas/video#${t.k}`} prefetch={false} className="kartu kartu-tekan block overflow-hidden">
                 <span className="relative block">
                   <Sampul id={t.video[0].id} jenis="video" lebar={320} prioritas={i < 2} className="aspect-video w-full" />
-                  <span className="absolute right-1.5 bottom-1.5 rounded-full bg-black/65 px-2 py-0.5 text-[11px] font-bold text-white">{t.video.length} video</span>
+                  <span className="absolute right-1.5 bottom-1.5 rounded-full bg-black/65 px-2 py-0.5 text-caption font-bold text-white">{t.video.length} video</span>
                 </span>
-                <span className="line-clamp-2 min-h-11 px-2.5 py-2 text-[13px] font-bold leading-snug">{t.judul.replace(/^Praktik: /, "")}</span>
+                <span className="line-clamp-2 min-h-11 px-2.5 py-2 text-sm font-bold leading-snug">{t.judul.replace(/^Praktik: /, "")}</span>
               </Link>
             </li>
           ))}
@@ -65,7 +65,7 @@ export default function HalamanKelas() {
       {(Object.keys(KELOMPOK) as KelompokKelas[]).map((g) => (
         <section key={g} className="mb-6">
           <h2 className="text-lg font-extrabold">{KELOMPOK[g].judul}</h2>
-          <p className="mb-2 text-xs text-tinta/70">{KELOMPOK[g].sub}</p>
+          <p className="mb-2 text-xs text-teks-2">{KELOMPOK[g].sub}</p>
           <ul className="kartu divide-y divide-garis overflow-hidden">
             {KELAS.filter((k) => k.kelompok === g).map((k) => {
               const s = sampulKelas(k);
@@ -80,9 +80,9 @@ export default function HalamanKelas() {
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="font-bold leading-snug">{k.judul}</p>
-                      <p className="text-xs text-tinta/70">{ringkas || "Resepnya ada di menu Resep"}</p>
+                      <p className="text-xs text-teks-2">{ringkas || "Resepnya ada di menu Resep"}</p>
                     </div>
-                    <ChevronRight size={18} className="shrink-0 text-tinta/55" />
+                    <ChevronRight size={18} className="shrink-0 text-teks-3" />
                   </Link>
                 </li>
               );
@@ -90,7 +90,7 @@ export default function HalamanKelas() {
           </ul>
         </section>
       ))}
-      <p className="flex items-center gap-1.5 text-xs text-tinta/65"><PlayCircle size={14} /> Video diputar dari Google Drive. Pakai Wi-Fi supaya kuota hemat.</p>
+      <p className="flex items-center gap-1.5 text-xs text-teks-3"><PlayCircle size={14} /> Video diputar dari Google Drive. Pakai Wi-Fi supaya kuota hemat.</p>
     </main>
   );
 }

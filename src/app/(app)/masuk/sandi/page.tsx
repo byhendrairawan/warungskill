@@ -67,11 +67,11 @@ export default function BuatSandi() {
     <main>
       <Header judul="Buat kata sandi" />
       <div className="kartu p-5">
-        {tahap === "memeriksa" && <p role="status" className="text-sm font-semibold text-tinta/70">Memeriksa link…</p>}
+        {tahap === "memeriksa" && <p role="status" className="text-sm font-semibold text-teks-2">Memeriksa link…</p>}
         {tahap === "gagal" && (
           <div className="space-y-3 text-center">
             <p className="font-bold">{pesan}</p>
-            <p className="text-sm text-tinta/75">Minta link baru dengan email yang kamu pakai saat membeli.</p>
+            <p className="text-sm text-teks-2">Minta link baru dengan email yang kamu pakai saat membeli.</p>
             <Link href="/masuk?mode=lupa" className="tombol w-full">Minta link baru</Link>
           </div>
         )}
@@ -79,22 +79,22 @@ export default function BuatSandi() {
           <div className="space-y-3 text-center">
             <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-untung-50 text-untung"><KeyRound size={28} /></span>
             <p className="text-lg font-extrabold">Kata sandi tersimpan</p>
-            <p className="text-sm text-tinta/75">Mulai sekarang masuk dengan <b>{email}</b> dan kata sandi ini, di HP maupun laptop.</p>
+            <p className="text-sm text-teks-2">Mulai sekarang masuk dengan <b>{email}</b> dan kata sandi ini, di HP maupun laptop.</p>
             <Link href="/" className="tombol w-full">Mulai pakai WarungSkill</Link>
           </div>
         )}
         {tahap === "isi" && (
           <form onSubmit={simpan} className="space-y-3">
-            <p className="text-sm text-tinta/75">Akun: <b>{email}</b></p>
+            <p className="text-sm text-teks-2">Akun: <b>{email}</b></p>
             <div>
               <label htmlFor="sandi-baru" className="label">Kata sandi baru</label>
               <div className="relative">
                 <input id="sandi-baru" type={lihat ? "text" : "password"} className="input pr-12" value={sandi} onChange={(e) => setSandi(e.target.value)} required minLength={8} autoComplete="new-password" aria-describedby="sandi-info" />
-                <button type="button" onClick={() => setLihat(!lihat)} aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-tinta/65 hover:bg-black/5">
+                <button type="button" onClick={() => setLihat(!lihat)} aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-teks-3 hover:bg-black/5">
                   {lihat ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-              <p id="sandi-info" className={`mt-1 text-xs ${sandi && kuat.galat ? "text-cabai-600" : "text-tinta/65"}`}>{sandi ? kuat.galat ?? "Kata sandi cukup kuat." : "Minimal 8 karakter, campur huruf dan angka."}</p>
+              <p id="sandi-info" className={`mt-1 text-xs ${sandi && kuat.galat ? "text-cabai-600" : "text-teks-3"}`}>{sandi ? kuat.galat ?? "Kata sandi cukup kuat." : "Minimal 8 karakter, campur huruf dan angka."}</p>
             </div>
             <div>
               <label htmlFor="sandi-ulang" className="label">Ulangi kata sandi</label>

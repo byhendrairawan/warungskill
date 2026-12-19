@@ -64,7 +64,7 @@ export default function AnalisisMenu() {
     <main>
       <Header judul="Analisis Menu" kembali="/jualan/laporan" />
       <TabJualan />
-      <p className="-mt-1 mb-3 text-sm text-tinta/70">Menu mana yang laris, mana yang benar-benar menghasilkan untung, dan apa yang sebaiknya dilakukan.</p>
+      <p className="-mt-1 mb-3 text-sm text-teks-2">Menu mana yang laris, mana yang benar-benar menghasilkan untung, dan apa yang sebaiknya dilakukan.</p>
 
       <div className="mb-3 flex gap-2" role="tablist" aria-label="Periode">
         {PERIODE.map((p) => (
@@ -77,43 +77,43 @@ export default function AnalisisMenu() {
       ) : !a ? (
         <Memuat />
       ) : a.menu.length === 0 ? (
-        <div className="rounded-2xl bg-kertas p-5 text-center text-sm text-tinta/70">
+        <div className="rounded-2xl bg-kertas p-5 text-center text-sm text-teks-2">
           <p>Belum ada jualan tercatat dalam {hari} hari terakhir.</p>
           <Link href="/jualan" className="tombol mt-3">Catat jualan</Link>
         </div>
       ) : (
         <>
           {!a.cukup && (
-            <p role="note" className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950 ring-1 ring-amber-200">
+            <p role="note" className="mb-3 rounded-xl bg-peringatan-50 px-3 py-2 text-sm text-peringatan ring-1 ring-peringatan/20">
               Datanya masih sedikit ({angka(a.totalQty)} porsi, {a.menu.length} menu). Hasil makin akurat setelah minimal 2 menu dan 20 porsi tercatat.
             </p>
           )}
           {a.modalKosong && (
-            <p role="note" className="mb-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-900 ring-1 ring-red-200">
+            <p role="note" className="mb-3 rounded-xl bg-bahaya-50 px-3 py-2 text-sm text-bahaya ring-1 ring-bahaya/20">
               Modal semua menu masih 0, jadi untungnya belum bisa dibandingkan. Isi modal tiap menu di <Link href="/jualan/menu" className="font-semibold underline">Menu</Link> (bisa dari Kalkulator HPP).
             </p>
           )}
 
           <section aria-label="Peta menu" className="relative">
             <div className="grid grid-cols-[1.25rem_1fr_1fr] grid-rows-[1fr_1fr_1.25rem] gap-1.5">
-              <span className="row-span-2 flex items-center justify-center text-[11px] font-semibold text-tinta/65 [writing-mode:vertical-rl] rotate-180">Untung per porsi →</span>
+              <span className="row-span-2 flex items-center justify-center text-caption font-semibold text-teks-3 [writing-mode:vertical-rl] rotate-180">Untung per porsi →</span>
               {KOTAK.map((k) => {
                 const isi = a.menu.filter((m) => m.kelompok === k);
                 const K = KELOMPOK[k];
                 return (
                   <div key={k} className="min-h-28 rounded-2xl bg-white p-2.5 shadow-lembut" style={{ borderTop: `4px solid ${K.warna}` }}>
                     <p className="text-sm font-extrabold" style={{ color: K.warna }}>{K.nama}</p>
-                    <p className="text-[11px] leading-tight text-tinta/65">{K.ringkas}</p>
+                    <p className="text-caption leading-tight text-teks-3">{K.ringkas}</p>
                     <ul className="mt-1.5 space-y-0.5 text-xs font-semibold">
                       {isi.slice(0, 4).map((m) => <li key={m.kunci} className="truncate">{m.nama}</li>)}
-                      {isi.length > 4 && <li className="text-tinta/65">+{isi.length - 4} lainnya</li>}
-                      {isi.length === 0 && <li className="font-normal text-tinta/45">—</li>}
+                      {isi.length > 4 && <li className="text-teks-3">+{isi.length - 4} lainnya</li>}
+                      {isi.length === 0 && <li className="font-normal text-teks-3">—</li>}
                     </ul>
                   </div>
                 );
               })}
               <span />
-              <span className="col-span-2 text-center text-[11px] font-semibold text-tinta/65">Laris (porsi terjual) →</span>
+              <span className="col-span-2 text-center text-caption font-semibold text-teks-3">Laris (porsi terjual) →</span>
             </div>
           </section>
 
@@ -128,16 +128,16 @@ export default function AnalisisMenu() {
                     <span className="size-3 shrink-0 rounded-full" style={{ background: K.warna }} aria-hidden />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-bold">{m.nama}</span>
-                      <span className="block text-xs text-tinta/70">{angka(m.qty)} porsi ({angka(m.porsiPersen)}%) · untung {rupiah(m.untungPerPorsi)}/porsi</span>
+                      <span className="block text-xs text-teks-2">{angka(m.qty)} porsi ({angka(m.porsiPersen)}%) · untung {rupiah(m.untungPerPorsi)}/porsi</span>
                     </span>
                     <span className="text-right">
                       <span className={`block font-extrabold tabular-nums ${m.untung >= 0 ? "text-untung" : "text-cabai-600"}`}>{rupiah(m.untung)}</span>
-                      <span className="block text-[11px] font-semibold" style={{ color: K.warna }}>{K.nama}</span>
+                      <span className="block text-caption font-semibold" style={{ color: K.warna }}>{K.nama}</span>
                     </span>
                   </button>
                   {terbuka && (
                     <div className="border-t border-garis px-4 py-3 text-sm">
-                      <p className="text-xs text-tinta/70">Harga rata-rata {rupiah(m.hargaRata)} · modal {rupiah(m.modalRata)} · margin {angka(m.margin)}%</p>
+                      <p className="text-xs text-teks-2">Harga rata-rata {rupiah(m.hargaRata)} · modal {rupiah(m.modalRata)} · margin {angka(m.margin)}%</p>
                       <ul className="mt-2 list-disc space-y-1 pl-5">
                         {m.saran.map((s) => <li key={s}>{s}</li>)}
                       </ul>
@@ -154,7 +154,7 @@ export default function AnalisisMenu() {
           {teks && (
             <a className="tombol-2 mt-5 w-full" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan ringkasan</a>
           )}
-          <p className="mt-4 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-xs text-tinta/70">
+          <p className="mt-4 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-xs text-teks-2">
             <Info size={16} className="shrink-0" aria-hidden />
             Laris = terjual minimal 70% dari rata-rata porsi per menu. Untung besar = untung per porsi di atas rata-rata ({rupiah(a.rataUntungPorsi)}). Untung dihitung dari harga & modal yang tercatat saat jualan.
           </p>
