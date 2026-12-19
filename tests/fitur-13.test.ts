@@ -6,7 +6,7 @@ import { KELAS } from "@/data/materi";
 import { TOPIK_VIDEO, videoUntukResep } from "@/data/video-singkat";
 import { IZIN, SEMUA_LANGKAH_IZIN } from "@/data/izin";
 import { isiTemplat, linkWa, nomorWa } from "@/lib/wa";
-import { kelompokPesanan, rekapMasak, sisaBayar, statusBayar, tambahHari, teksPengingat, totalItem, type Pesanan } from "@/lib/pesanan";
+import { kelompokPesanan, rekapMasak, totalPiutang, sisaBayar, statusBayar, tambahHari, teksPengingat, totalItem, type Pesanan } from "@/lib/pesanan";
 import { kurangiSetelahMasak, levelStok, urutStok, type Stok } from "@/lib/stok";
 import { hitungTarget } from "@/lib/target";
 import { bulatTakaran, cariDariBahan, faktorSkala } from "@/lib/resep-alat";
@@ -49,6 +49,17 @@ describe("pesanan", () => {
     expect(kelompokPesanan({ ambil_tgl: "2026-12-06", status: "baru" }, "2026-12-05")).toBe("besok");
     expect(kelompokPesanan({ ambil_tgl: "2026-12-09", status: "baru" }, "2026-12-05")).toBe("nanti");
     expect(kelompokPesanan({ ambil_tgl: "2026-12-09", status: "selesai" }, "2026-12-05")).toBe("selesai");
+    expect(kelompokPesanan({ ambil_tgl: "2026-12-05", status: "selesai", total: 150000, dibayar: 50000 }, "2026-12-05")).toBe("belum-lunas");
+    expect(kelompokPesanan({ ambil_tgl: "2026-12-05", status: "selesai", total: 150000, dibayar: 150000 }, "2026-12-05")).toBe("selesai");
+    expect(kelompokPesanan({ ambil_tgl: "2026-12-05", status: "batal", total: 150000, dibayar: 0 }, "2026-12-05")).toBe("selesai");
+  });
+  it("piutang menghitung pesanan aktif dan selesai yang belum lunas, bukan yang batal", () => {
+    expect(totalPiutang([
+      { status: "baru", total: 100000, dibayar: 50000 },
+      { status: "selesai", total: 150000, dibayar: 0 },
+      { status: "selesai", total: 80000, dibayar: 80000 },
+      { status: "batal", total: 90000, dibayar: 0 },
+    ])).toBe(200000);
   });
   it("rekap masak menjumlahkan menu sama dan mengabaikan pesanan batal / tanggal lain", () => {
     const d = [

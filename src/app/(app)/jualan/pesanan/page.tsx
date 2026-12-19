@@ -17,7 +17,7 @@ import { linkWa } from "@/lib/wa";
 import { aturJadwal } from "@/lib/pengingat";
 import { antriJualan } from "@/lib/antrean";
 import {
-  JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, rekapMasak, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksPengingat, teksRekap, tglPanjang, totalItem,
+  JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, totalPiutang, rekapMasak, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksPengingat, teksRekap, tglPanjang, totalItem,
   type ItemPesanan, type Kelompok, type Pesanan,
 } from "@/lib/pesanan";
 import { ClipboardList, Plus, Minus, MessageCircle, CheckCircle2, Pencil, ChefHat, Share2, Clock, Wallet, Trash2 } from "lucide-react";
@@ -25,6 +25,8 @@ import { ClipboardList, Plus, Minus, MessageCircle, CheckCircle2, Pencil, ChefHa
 type Pelanggan = { id: string; nama: string; wa: string | null };
 
 const KOSONG = (): Omit<Pesanan, "id"> => ({ pelanggan_id: null, nama: "", wa: "", ambil_tgl: tambahHari(tglLokal(), 1), ambil_jam: "", items: [], total: 0, dibayar: 0, status: "baru", catatan: "", dicatat: false });
+
+const teksTagih = (p: Pesanan, usaha: string) => `Halo Kak ${p.nama.split(" ")[0]}, terima kasih sudah pesan${usaha ? ` di ${usaha}` : ""} 🙏 Sisa pembayaran pesanan tanggal ${tglPanjang(p.ambil_tgl)}: ${rupiah(sisaBayar(p))}. Boleh ditransfer kapan sempat ya Kak.`;
 
 const NADA_BAYAR = { belum: "bahaya", dp: "peringatan", lunas: "sukses" } as const;
 
@@ -40,6 +42,7 @@ export default function HalamanPesanan() {
   const [form, setForm] = useState<(Omit<Pesanan, "id"> & { id?: string }) | null>(null);
   const hariIni = tglLokal();
   const [tglRekap, setTglRekap] = useState(hariIni);
+  const [tutupPesanan, setTutupPesanan] = useState<Pesanan | null>(null); // Selesai tapi masih ada sisa: tanya lunas/utang
   const sibuk = useRef(new Set<string>()); // pesanan yang sedang diproses (cegah ketuk dobel)
 
   const muat = useCallback(async () => {
@@ -52,7 +55,11 @@ export default function HalamanPesanan() {
       if (tabelBelumAda(error)) return setBelumAda(true);
       return setGalat(pesanGalat(error, "Gagal memuat pesanan"));
     }
-    setDaftar((data as Pesanan[]).map((p) => ({ ...p, total: Number(p.total), dibayar: Number(p.dibayar), items: Array.isArray(p.items) ? p.items : [] })));
+    // Pesanan selesai yang lebih lama dari 30 hari tapi belum lunas tetap dimuat supaya tagihannya tidak hilang
+    const { data: lama } = await sb.from("pesanan").select("*").eq("status", "selesai").lt("ambil_tgl", dari).order("ambil_tgl").limit(500);
+    const rapikan = (p: Pesanan) => ({ ...p, total: Number(p.total), dibayar: Number(p.dibayar), items: Array.isArray(p.items) ? p.items : [] });
+    const belumLunasLama = ((lama as Pesanan[] | null) ?? []).map(rapikan).filter((p) => p.ambil_tgl < dari && sisaBayar(p) > 0);
+    setDaftar([...belumLunasLama, ...(data as Pesanan[]).map(rapikan)]);
     ambil((s) => s.from("menu").select("*").order("urutan").order("created_at")).then((m) => setMenu((m as Menu[]) ?? [])).catch((e) => laporGalat(e, "pesanan:menu"));
     ambil((s) => s.from("pelanggan").select("id,nama,wa").order("nama").limit(1000))
       .then((p) => setPelanggan((p as Pelanggan[]) ?? []))
@@ -80,7 +87,7 @@ export default function HalamanPesanan() {
   }, [daftar, hariIni]);
 
   const kelompok = useMemo(() => {
-    const g: Record<Kelompok, Pesanan[]> = { terlambat: [], "hari-ini": [], besok: [], nanti: [], selesai: [] };
+    const g: Record<Kelompok, Pesanan[]> = { terlambat: [], "hari-ini": [], besok: [], "belum-lunas": [], nanti: [], selesai: [] };
     (daftar ?? []).forEach((p) => g[kelompokPesanan(p, hariIni)].push(p));
     g.selesai.reverse();
     return g;
@@ -103,14 +110,14 @@ export default function HalamanPesanan() {
   };
 
   /** Selesai: tandai selesai & masukkan ke catatan jualan hari ini (sekali saja) */
-  const selesai = async (p: Pesanan) => {
+  const selesai = async (p: Pesanan, lunasSekarang = false) => {
     if (sibuk.current.has(p.id)) return; // ketuk dobel tidak boleh mencatat jualan dua kali
     sibuk.current.add(p.id);
     try {
       const sb = await db();
       // Tandai "dicatat" dulu, dengan syarat belum pernah dicatat: kalau HP lain / ketukan lain sudah
       // mencatatnya, baris tidak berubah dan jualan tidak ditambahkan lagi.
-      const { data: kunci, error: eKunci } = await sb.from("pesanan").update({ status: "selesai", dicatat: true, updated_at: new Date().toISOString() }).eq("id", p.id).eq("dicatat", false).select("id");
+      const { data: kunci, error: eKunci } = await sb.from("pesanan").update({ status: "selesai", dicatat: true, ...(lunasSekarang ? { dibayar: p.total } : {}), updated_at: new Date().toISOString() }).eq("id", p.id).eq("dicatat", false).select("id");
       if (eKunci) throw eKunci;
       if (kunci?.length) {
         const rows = p.items.filter((i) => i.jumlah > 0).map((i) => ({ menu_id: i.menu_id && menu.some((m) => m.id === i.menu_id) ? i.menu_id : null, nama_menu: i.nama.slice(0, 80), tanggal: tglLokal(), jumlah: i.jumlah, harga: i.harga, modal: i.modal }));
@@ -118,16 +125,17 @@ export default function HalamanPesanan() {
           const { error } = await antriJualan(async () => await sb.from("penjualan").insert(rows));
           if (error) {
             // Gagal mencatat jualan: kembalikan tanda supaya bisa dicoba lagi
-            await sb.from("pesanan").update({ status: p.status, dicatat: false }).eq("id", p.id);
+            await sb.from("pesanan").update({ status: p.status, dicatat: false, dibayar: p.dibayar }).eq("id", p.id);
             throw error;
           }
         }
       } else {
-        const { error } = await sb.from("pesanan").update({ status: "selesai", updated_at: new Date().toISOString() }).eq("id", p.id);
+        const { error } = await sb.from("pesanan").update({ status: "selesai", ...(lunasSekarang ? { dibayar: p.total } : {}), updated_at: new Date().toISOString() }).eq("id", p.id);
         if (error) throw error;
       }
-      setDaftar((d) => d!.map((x) => (x.id === p.id ? { ...x, status: "selesai", dicatat: true } : x)));
-      toast(`Pesanan ${p.nama} selesai dan masuk catatan jualan hari ini`);
+      const sisa = lunasSekarang ? 0 : sisaBayar(p);
+      setDaftar((d) => d!.map((x) => (x.id === p.id ? { ...x, status: "selesai", dicatat: true, ...(lunasSekarang ? { dibayar: p.total } : {}) } : x)));
+      toast(sisa > 0 ? `Pesanan ${p.nama} selesai. Sisa ${rupiah(sisa)} dicatat sebagai belum lunas.` : `Pesanan ${p.nama} selesai dan masuk catatan jualan hari ini`);
     } catch (e) {
       toast(pesanGalat(e), { jenis: "galat" });
     } finally {
@@ -148,7 +156,7 @@ export default function HalamanPesanan() {
 
   const urutTgl = Array.from({ length: 7 }, (_, i) => tambahHari(hariIni, i));
   const aktif = daftar.filter((p) => p.status === "baru");
-  const piutang = aktif.reduce((s, p) => s + sisaBayar(p), 0);
+  const piutang = totalPiutang(daftar);
 
   return (
     <main>
@@ -194,11 +202,22 @@ export default function HalamanPesanan() {
           <section key={k} aria-label={JUDUL_KELOMPOK[k]} className="mt-5">
             <h2 className={`text-base font-extrabold ${k === "terlambat" ? "text-bahaya" : ""}`}>{JUDUL_KELOMPOK[k]} <span className="text-sm font-semibold text-teks-3">({kelompok[k].length})</span></h2>
             <ul className="mt-2 space-y-2">
-              {kelompok[k].map((p) => <KartuPesanan key={p.id} p={p} usaha={profil?.nama_usaha ?? ""} buka={() => setForm(p)} lunas={() => ubah(p, { dibayar: p.total }, `Pesanan ${p.nama} lunas.`)} selesai={() => selesai(p)} />)}
+              {kelompok[k].map((p) => <KartuPesanan key={p.id} p={p} usaha={profil?.nama_usaha ?? ""} buka={() => setForm(p)} lunas={() => ubah(p, { dibayar: p.total }, `Pesanan ${p.nama} lunas.`)} selesai={() => (sisaBayar(p) > 0 ? setTutupPesanan(p) : selesai(p))} />)}
             </ul>
           </section>
         ))
       )}
+
+      <LembarBawah buka={!!tutupPesanan} tutup={() => setTutupPesanan(null)} judul={`Pesanan ${tutupPesanan?.nama ?? ""} sudah lunas?`}>
+        {tutupPesanan && (
+          <div className="mt-1 space-y-3">
+            <p className="text-sm text-teks-2">Masih ada sisa <b className="text-tinta">{rupiah(sisaBayar(tutupPesanan))}</b> dari total {rupiah(tutupPesanan.total)}.</p>
+            <Tombol penuh ikon={Wallet} onClick={() => { const p = tutupPesanan; setTutupPesanan(null); selesai(p, true); }}>Sudah lunas, selesaikan</Tombol>
+            <Tombol penuh varian="kedua" onClick={() => { const p = tutupPesanan; setTutupPesanan(null); selesai(p); }}>Belum, catat sebagai belum lunas</Tombol>
+            <p className="text-caption text-teks-3">Pesanan yang belum lunas tetap muncul di &quot;Sudah diambil, belum lunas&quot; dan dihitung di Belum dibayar sampai pelunasan diterima.</p>
+          </div>
+        )}
+      </LembarBawah>
 
       <LembarBawah buka={!!form} tutup={() => setForm(null)} judul={form?.id ? "Ubah pesanan" : "Pesanan baru"}>
         {form && (
@@ -226,8 +245,9 @@ function KartuPesanan({ p, usaha, buka, lunas, selesai }: { p: Pesanan; usaha: s
   const sb = statusBayar(p);
   const sisa = sisaBayar(p);
   const aktif = p.status === "baru";
+  const belumLunas = p.status === "selesai" && sisa > 0;
   return (
-    <li className={`kartu p-3.5 ${aktif ? "" : "opacity-75"}`}>
+    <li className={`kartu p-3.5 ${aktif || belumLunas ? "" : "opacity-75"}`}>
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold">{p.nama}</p>
@@ -238,7 +258,13 @@ function KartuPesanan({ p, usaha, buka, lunas, selesai }: { p: Pesanan; usaha: s
       </div>
       <p className="mt-1.5 text-sm">{p.items.filter((i) => i.jumlah > 0).map((i) => `${i.nama} ×${i.jumlah}`).join(", ") || "-"}</p>
       {p.catatan && <p className="mt-1 text-caption text-teks-2">Catatan: {p.catatan}</p>}
-      <p className="mt-1.5 text-sm">Total <b>{rupiah(p.total)}</b>{sb !== "lunas" && sb !== "belum" ? ` · DP ${rupiah(p.dibayar)}` : ""}{sisa > 0 && aktif ? <span className="font-semibold text-bahaya"> · sisa {rupiah(sisa)}</span> : ""}</p>
+      <p className="mt-1.5 text-sm">Total <b>{rupiah(p.total)}</b>{sb !== "lunas" && sb !== "belum" ? ` · DP ${rupiah(p.dibayar)}` : ""}{sisa > 0 && (aktif || belumLunas) ? <span className="font-semibold text-bahaya"> · sisa {rupiah(sisa)}</span> : ""}</p>
+      {belumLunas && (
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {p.wa && <a href={linkWa(p.wa, teksTagih(p, usaha))} target="_blank" rel="noreferrer" className="chip min-h-10 text-caption"><MessageCircle size={15} />Ingatkan bayar</a>}
+          <button type="button" onClick={lunas} className="chip min-h-10 text-caption"><Wallet size={15} />Terima pelunasan</button>
+        </div>
+      )}
       {aktif && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {p.wa && <a href={linkWa(p.wa, p.ambil_tgl <= tambahHari(tglLokal(), 1) ? teksPengingat(p, usaha) : teksKonfirmasi(p, usaha))} target="_blank" rel="noreferrer" className="chip min-h-10 text-caption"><MessageCircle size={15} />{p.ambil_tgl <= tambahHari(tglLokal(), 1) ? "Ingatkan" : "Konfirmasi"}</a>}
