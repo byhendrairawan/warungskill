@@ -21,16 +21,16 @@ export default function KelasVideo() {
       <Header judul="Video Singkat" kembali="/kelas" />
       <p className="text-sm text-teks-2">Video pilihan dari materi kelas, dikelompokkan per topik supaya bisa ditonton sambil istirahat.</p>
       <nav aria-label="Topik" className="gulir-x sticky top-[60px] z-10 -mx-4 mt-3 flex gap-2 overflow-x-auto bg-krem/95 px-4 py-2 backdrop-blur">
-        {TOPIK_VIDEO.map((t) => <a key={t.k} href={`#${t.k}`} className="chip shrink-0 text-xs">{t.judul.replace(/^Praktik: /, "")}</a>)}
+        {TOPIK_VIDEO.map((t) => <a key={t.k} href={`#${t.k}`} className="chip shrink-0 text-caption">{t.judul.replace(/^Praktik: /, "")}</a>)}
       </nav>
       {GRUP.map((g) => (
         <section key={g.k} className="mt-5">
           <h2 className="text-lg font-extrabold">{g.judul}</h2>
-          <p className="text-xs text-teks-2">{g.sub}</p>
+          <p className="text-caption text-teks-2">{g.sub}</p>
           {TOPIK_VIDEO.filter((t) => t.grup === g.k).map((t) => (
             <section key={t.k} id={t.k} className="mt-4 scroll-mt-32">
               <h3 className="font-bold">{t.judul}</h3>
-              <p className="text-xs text-teks-2">{t.sub} · {t.video.length} video</p>
+              <p className="text-caption text-teks-2">{t.sub} · {t.video.length} video</p>
               <ul className="mt-2 grid grid-cols-2 gap-2.5 md:grid-cols-3">
                 {t.video.map((v) => (
                   <li key={v.id}>

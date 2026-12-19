@@ -52,7 +52,7 @@ export default function HalamanPengingat() {
       <section className="kartu p-4">
         <h2 className="flex items-center gap-2 font-extrabold"><Smartphone size={18} className="text-brand-700" />Pasang di HP</h2>
         {pasang.terpasang ? (
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-untung"><Check size={16} />Sudah terpasang dan dibuka sebagai app.</p>
+          <p className="mt-1 flex items-center gap-1.5 text-sm text-sukses"><Check size={16} />Sudah terpasang dan dibuka sebagai app.</p>
         ) : pasang.bisa ? (
           <>
             <p className="mt-1 text-sm text-teks-2">Muncul di layar utama seperti app biasa, terbuka lebih cepat, dan tetap jalan saat offline.</p>
@@ -86,12 +86,12 @@ export default function HalamanPengingat() {
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className="tombol-2" onClick={coba}>Coba notifikasi</button>
-              <button type="button" className="tombol-2 text-cabai-600" onClick={() => { simpan({ ...s, aktif: false }); setPesan("Pengingat dimatikan."); }}>Matikan</button>
+              <button type="button" className="tombol-2 text-bahaya" onClick={() => { simpan({ ...s, aktif: false }); setPesan("Pengingat dimatikan."); }}>Matikan</button>
             </div>
           </div>
         )}
         {pesan && <p role="status" className="mt-2 text-sm font-semibold text-teks-2">{pesan}</p>}
-        <p className="mt-3 text-xs text-teks-3">Pengingat muncul saat app dibuka atau berjalan di latar. Di Android dengan app terpasang, pengingat juga bisa muncul walau app tertutup (diatur otomatis oleh Chrome, waktunya bisa sedikit bergeser).</p>
+        <p className="mt-3 text-caption text-teks-3">Pengingat muncul saat app dibuka atau berjalan di latar. Di Android dengan app terpasang, pengingat juga bisa muncul walau app tertutup (diatur otomatis oleh Chrome, waktunya bisa sedikit bergeser).</p>
       </section>
     </main>
   );

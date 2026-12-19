@@ -38,7 +38,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
           <NumInput id="iu-modal" desimal={false} className="input pl-11 text-xl font-extrabold" value={modal} onChange={setModal} />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {MODAL.map((m) => <button key={m} type="button" aria-pressed={modal === m} onClick={() => setModal(m)} className={`chip min-h-10 text-xs ${modal === m ? "chip-aktif" : "bg-kertas shadow-none"}`}>{rupiah(m)}</button>)}
+          {MODAL.map((m) => <button key={m} type="button" aria-pressed={modal === m} onClick={() => setModal(m)} className={`chip min-h-10 text-caption ${modal === m ? "chip-aktif" : "bg-kertas shadow-none"}`}>{rupiah(m)}</button>)}
         </div>
         <div className="mt-4 flex items-center justify-between gap-2">
           <span className="text-sm font-semibold">Masak berapa kali sehari?</span>
@@ -48,9 +48,9 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
         <details className="mt-1">
           <summary className="min-h-10 cursor-pointer py-2 text-sm font-bold text-brand-700">Alat yang sudah kamu punya ({punya.size})</summary>
           <div className="flex flex-wrap gap-1.5">
-            {ALAT.map((a) => <button key={a.key} type="button" aria-pressed={punya.has(a.key)} onClick={() => toggle(a.key)} className={`chip min-h-10 text-xs ${punya.has(a.key) ? "chip-aktif" : "bg-kertas shadow-none"}`}>{a.nama}</button>)}
+            {ALAT.map((a) => <button key={a.key} type="button" aria-pressed={punya.has(a.key)} onClick={() => toggle(a.key)} className={`chip min-h-10 text-caption ${punya.has(a.key) ? "chip-aktif" : "bg-kertas shadow-none"}`}>{a.nama}</button>)}
           </div>
-          <p className="mt-1 text-xs text-teks-3">Alat yang belum dicentang ikut dihitung ke modal awal.</p>
+          <p className="mt-1 text-caption text-teks-3">Alat yang belum dicentang ikut dihitung ke modal awal.</p>
         </details>
       </section>
 
@@ -69,27 +69,27 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
                   <Link href={`/resep/${x.r.slug}`} className="kartu-tekan flex gap-3 p-3">
                     <span className="relative shrink-0">
                       <FotoResep r={x.r} className="size-20 rounded-2xl" />
-                      <span className="absolute -top-1.5 -left-1.5 grid size-7 place-items-center rounded-full bg-brand-900 text-xs font-extrabold text-white">{i + 1}</span>
+                      <span className="absolute -top-1.5 -left-1.5 grid size-7 place-items-center rounded-full bg-brand-900 text-caption font-extrabold text-white">{i + 1}</span>
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 font-bold leading-snug">{x.r.nama}</span>
-                      <span className="mt-0.5 block text-xs text-teks-2">Modal mulai {rupiah(x.modalMulai)} · {x.r.kesulitan}</span>
-                      <span className="mt-1 block text-sm"><b className="text-untung">±{rupiah(x.untungHarian)}/hari</b> <span className="text-xs text-teks-3">({angka(x.r.hasil * masak)} {x.r.satuan} laku)</span></span>
+                      <span className="mt-0.5 block text-caption text-teks-2">Modal mulai {rupiah(x.modalMulai)} · {x.r.kesulitan}</span>
+                      <span className="mt-1 block text-sm"><b className="text-sukses">±{rupiah(x.untungHarian)}/hari</b> <span className="text-caption text-teks-3">({angka(x.r.hasil * masak)} {x.r.satuan} laku)</span></span>
                     </span>
                   </Link>
-                  <div className="grid grid-cols-3 border-t border-garis text-center text-xs">
+                  <div className="grid grid-cols-3 border-t border-garis text-center text-caption">
                     <span className="py-2"><span className="block text-teks-3">Balik modal</span><b>{x.balikModalHari} hari</b></span>
                     <span className="border-x border-garis py-2"><span className="block text-teks-3">Untung/bulan</span><b>{rupiah(x.untungBulanan)}</b></span>
                     <span className="py-2"><span className="block text-teks-3">Margin</span><b>{angka(x.margin)}%</b></span>
                   </div>
-                  {x.alatBeli.length > 0 && <p className="border-t border-garis px-3 py-2 text-xs text-teks-2">Perlu beli: {x.alatBeli.map((a) => `${a.nama} (${rupiah(a.harga)})`).join(", ")}</p>}
+                  {x.alatBeli.length > 0 && <p className="border-t border-garis px-3 py-2 text-caption text-teks-2">Perlu beli: {x.alatBeli.map((a) => `${a.nama} (${rupiah(a.harga)})`).join(", ")}</p>}
                 </li>
               ))}
             </ol>
           </>
         )}
       </section>
-      <p className="mt-4 text-xs text-teks-3">Perkiraan bila semua porsi laku dan dijual 26 hari sebulan, memakai harga bahan di akunmu. Mulailah dari jumlah kecil, lalu naikkan setelah tahu berapa yang benar-benar laku.</p>
+      <p className="mt-4 text-caption text-teks-3">Perkiraan bila semua porsi laku dan dijual 26 hari sebulan, memakai harga bahan di akunmu. Mulailah dari jumlah kecil, lalu naikkan setelah tahu berapa yang benar-benar laku.</p>
       <Link href={`/alat/mentor`} className="tombol-2 mt-4 w-full"><Sparkles size={18} />Diskusikan pilihanmu dengan Mentor AI</Link>
     </main>
   );

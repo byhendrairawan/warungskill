@@ -154,7 +154,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
             <div>
               <label className="label" htmlFor="daftar-bahan">Daftar bahan</label>
               <textarea id="daftar-bahan" className="input min-h-32" value={teks} placeholder={"Satu bahan per baris, atau pisahkan dengan koma.\nmis. Susu cair 500 ml, gelatin 10 g, gula 80 g, vanili"} onChange={(e) => setTeks(e.target.value.slice(0, 3000))} />
-              <p className="mt-1 text-xs text-teks-3">Takaran boleh ikut ditempel, nanti dibuang otomatis.</p>
+              <p className="mt-1 text-caption text-teks-3">Takaran boleh ikut ditempel, nanti dibuang otomatis.</p>
             </div>
           </>
         )}
@@ -194,7 +194,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
                 <li key={b.nama} className="px-4 py-3">
                   <button className="flex w-full items-center gap-2 text-left" onClick={() => setBuka(buka === b.nama ? null : b.nama)} aria-expanded={terbuka}>
                     <span className="flex-1 font-semibold">{b.nama}</span>
-                    {perlu && catatan[kunci(b)]?.trim() && <Check size={16} className="text-untung" aria-label="Bukti sudah dicatat" />}
+                    {perlu && catatan[kunci(b)]?.trim() && <Check size={16} className="text-sukses" aria-label="Bukti sudah dicatat" />}
                     <span className={`shrink-0 rounded-lg px-2 py-0.5 text-caption font-bold ring-1 ${lbl.kelas}`}>{lbl.teks}</span>
                     {b.tingkat !== "tidak-boleh" && <ChevronDown size={16} className={`shrink-0 text-teks-3 transition ${terbuka ? "rotate-180" : ""}`} />}
                   </button>
@@ -217,7 +217,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
               );
             })}
           </ul>
-          <p className="mt-2 text-xs text-teks-3">Ketuk bahan untuk melihat alasan & mencatat mereknya. Nomor sertifikat bisa dicek di bpjph.halal.go.id/search.</p>
+          <p className="mt-2 text-caption text-teks-3">Ketuk bahan untuk melihat alasan & mencatat mereknya. Nomor sertifikat bisa dicek di bpjph.halal.go.id/search.</p>
 
           <button className="tombol-2 mt-3 w-full" onClick={salin}>
             {disalin ? <><Check size={18} />Daftar bahan disalin</> : <><ClipboardCopy size={18} />Salin daftar bahan untuk SIHALAL</>}
@@ -243,7 +243,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
                     <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-brand-600" checked={!!syarat[s.id]} onChange={() => centang(s.id)} />
                     <span>
                       <span className={`block text-sm font-semibold ${syarat[s.id] ? "text-teks-3 line-through" : ""}`}>{s.t}</span>
-                      {s.d && <span className="block text-xs text-teks-3">{s.d}</span>}
+                      {s.d && <span className="block text-caption text-teks-3">{s.d}</span>}
                     </span>
                   </label>
                 </li>
@@ -273,7 +273,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
         </ol>
       </section>
 
-      <p className="mt-6 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-xs text-teks-2">
+      <p className="mt-6 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-caption text-teks-2">
         <Info size={16} className="shrink-0" aria-hidden />
         Hasil cek ini panduan awal, bukan keputusan halal. Keputusan tetap lewat Pendamping PPH, Komite Fatwa, dan BPJPH. Syarat mengikuti Keputusan Kepala BPJPH No. 146/2025 (program SEHATI 2026); cek ulang di situs resmi BPJPH bila ada perubahan.
       </p>

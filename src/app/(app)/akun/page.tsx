@@ -1,4 +1,5 @@
 "use client";
+import { Kotak } from "@/components/dasar";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -42,7 +43,7 @@ export default function Akun() {
             <input id={`akun-${k}`} className="input" maxLength={BATAS.profil[k]} value={f[k]} onChange={(e) => { setF({ ...f, [k]: e.target.value }); setOk(false); }} inputMode={k === "whatsapp" ? "tel" : undefined} placeholder={k === "whatsapp" ? "08123456789" : undefined} autoComplete={k === "whatsapp" ? "tel" : k === "nama" ? "nickname" : k === "kota" ? "address-level2" : "organization"} />
           </div>
         ))}
-        {gagal && <p role="alert" className="text-sm font-semibold text-cabai-600">{gagal}</p>}
+        {gagal && <div className="mt-2"><Kotak nada="bahaya">{gagal}</Kotak></div>}
         <button className="tombol w-full">{ok ? "Tersimpan" : "Simpan"}</button>
       </form>
       <div className="kartu mt-4 divide-y divide-garis">
@@ -52,7 +53,7 @@ export default function Akun() {
         <Link href="/akun/ajak-teman" className="flex items-center gap-3 p-4"><Gift size={20} />Ajak teman, dapat komisi</Link>
         <Link href="/akun/pengingat" className="flex items-center gap-3 p-4"><BellRing size={20} />Pengingat & pasang app</Link>
         {admin && <Link href="/admin" className="flex items-center gap-3 p-4 font-bold text-brand-700"><ShieldCheck size={20} />Admin pembeli</Link>}
-        <button onClick={async () => { await keluarAkun(); router.push("/masuk"); }} className="flex w-full items-center gap-3 p-4 text-cabai-500"><LogOut size={20} />Keluar</button>
+        <button onClick={async () => { await keluarAkun(); router.push("/masuk"); }} className="flex w-full items-center gap-3 p-4 text-bahaya"><LogOut size={20} />Keluar</button>
       </div>
       <PerangkatSaya />
     </main>

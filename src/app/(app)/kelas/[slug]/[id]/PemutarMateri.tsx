@@ -47,7 +47,7 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
   return (
     <main>
       <Header judul={kelas.judul} kembali={kembali} />
-      <p className="text-xs font-semibold text-teks-3">Materi {ke} dari {dari} · {LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
+      <p className="text-caption font-semibold text-teks-3">Materi {ke} dari {dari} · {LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
       <h2 className="mb-3 text-xl font-extrabold leading-snug">{m.judul}</h2>
 
       {m.jenis === "gambar" ? (
@@ -88,7 +88,7 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
         </a>
       )}
       {(m.jenis === "pdf" || m.jenis === "video") && m.mb > 30 && (
-        <p className="text-center text-xs text-teks-3">File cukup besar ({Math.round(m.mb)} MB). Pakai Wi-Fi supaya kuota hemat.</p>
+        <p className="text-center text-caption text-teks-3">File cukup besar ({Math.round(m.mb)} MB). Pakai Wi-Fi supaya kuota hemat.</p>
       )}
 
       <nav aria-label="Materi lain" className="mt-5 grid grid-cols-2 gap-2.5">

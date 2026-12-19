@@ -1,4 +1,5 @@
 "use client";
+import { Kotak } from "@/components/dasar";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -17,7 +18,7 @@ function Salin({ teks }: { teks: string }) {
   const [ok, setOk] = useState(false);
   return (
     <button aria-label="Salin caption" className="grid size-10 shrink-0 place-items-center rounded-full text-teks-3 hover:bg-black/5" onClick={() => { navigator.clipboard.writeText(teks).then(() => { setOk(true); setTimeout(() => setOk(false), 1500); }).catch(() => {}); }}>
-      {ok ? <Check size={16} className="text-untung" /> : <Copy size={16} />}
+      {ok ? <Check size={16} className="text-sukses" /> : <Copy size={16} />}
     </button>
   );
 }
@@ -103,7 +104,7 @@ export default function Kalender() {
         <div>
           <label className="label" htmlFor="kal-menu">Menu yang mau dipromosikan</label>
           <input id="kal-menu" className="input" value={menuTeks} placeholder="mis. Risol mayo, Cireng isi, Es teh jumbo" onChange={(e) => setMenuTeks(e.target.value.slice(0, 300))} />
-          <p className="mt-1 text-xs text-teks-3">Pisahkan dengan koma. Menu bergiliran tiap hari.</p>
+          <p className="mt-1 text-caption text-teks-3">Pisahkan dengan koma. Menu bergiliran tiap hari.</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -125,8 +126,8 @@ export default function Kalender() {
             return (
               <li key={m.k} className="kartu w-56 shrink-0 p-3">
                 <p className="font-bold">{m.nama}</p>
-                <p className="text-xs text-teks-2">{tglPendek(m.tanggal)}{m.perkiraan ? " (perkiraan)" : ""} · {s === 0 ? "hari ini" : `${s} hari lagi`}</p>
-                <p className="mt-1 line-clamp-2 text-xs">{m.ide}</p>
+                <p className="text-caption text-teks-2">{tglPendek(m.tanggal)}{m.perkiraan ? " (perkiraan)" : ""} · {s === 0 ? "hari ini" : `${s} hari lagi`}</p>
+                <p className="mt-1 line-clamp-2 text-caption">{m.ide}</p>
                 <button className="mt-2 flex min-h-10 items-center gap-1 text-sm font-bold text-brand-700" onClick={() => buatPaket(m)} disabled={proses}>
                   <Sparkles size={15} />{proses && momen?.k === m.k ? "Menyusun paket..." : "Buat paket dengan AI"}
                 </button>
@@ -134,7 +135,7 @@ export default function Kalender() {
             );
           })}
         </ul>
-        {err && <p className="mt-2 text-sm text-cabai-600">{err}</p>}
+        {err && <div className="mt-2"><Kotak nada="bahaya">{err}</Kotak></div>}
         {musiman && momen && (
           <div className="mt-3 space-y-3" aria-live="polite">
             <h3 className="font-extrabold">Paket {momen.nama}</h3>
@@ -148,8 +149,8 @@ export default function Kalender() {
                     <p className="text-lg font-extrabold">{rupiah(p.harga)}</p>
                   </div>
                   <p className="text-sm text-teks-2">{h.isi.map((i) => `${i.menu} ×${i.jumlah}`).join(" + ")}</p>
-                  <p className="mt-1 text-xs text-teks-2">{p.alasan}</p>
-                  <p className={`mt-2 text-sm ${tipis ? "font-semibold text-cabai-600" : "text-teks-2"}`}>
+                  <p className="mt-1 text-caption text-teks-2">{p.alasan}</p>
+                  <p className={`mt-2 text-sm ${tipis ? "font-semibold text-bahaya" : "text-teks-2"}`}>
                     Pembeli hemat {rupiah(h.hemat)} · modal {rupiah(h.modal)} · untungmu <b>{rupiah(h.untung)}</b> ({angka(h.margin)}%)
                     {tipis && ". Untung terlalu tipis, naikkan harga paket."}
                   </p>
@@ -167,7 +168,7 @@ export default function Kalender() {
             {musiman.tips.length > 0 && (
               <ul className="list-disc space-y-1 rounded-2xl bg-kertas p-3 pl-8 text-sm">{musiman.tips.map((t) => <li key={t}>{t}</li>)}</ul>
             )}
-            <p className="text-xs text-teks-3">Modal & untung dihitung dari menu jualanmu, bukan tebakan AI.</p>
+            <p className="text-caption text-teks-3">Modal & untung dihitung dari menu jualanmu, bukan tebakan AI.</p>
           </div>
         )}
       </section>
@@ -189,7 +190,7 @@ export default function Kalender() {
                   <div className="flex items-start gap-2">
                     <label className="-mt-2 -ml-2 grid size-11 shrink-0 cursor-pointer place-items-center"><input type="checkbox" aria-label={`Sudah diposting ${h.tanggal}`} className="size-5 accent-brand-600" checked={!!selesai[h.tanggal]} onChange={() => centang(h.tanggal)} /></label>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs text-teks-3">{h.hari}, {tglPendek(h.tanggal)} · {h.format}</p>
+                      <p className="text-caption text-teks-3">{h.hari}, {tglPendek(h.tanggal)} · {h.format}</p>
                       <p className="font-bold leading-snug">{h.judul}</p>
                       <p className="mt-0.5 text-sm text-teks-2">{h.ide}</p>
                       <p className="mt-1.5 rounded-xl bg-kertas px-2.5 py-1.5 text-sm">{h.caption}</p>
@@ -202,7 +203,7 @@ export default function Kalender() {
           </div>
         ))}
         <button className="tombol-2 mt-5 w-full" onClick={unduh}><Download size={18} />Unduh untuk Google Sheets/Excel</button>
-        <p className="mt-2 text-xs text-teks-3">Tanggal awal Ramadan adalah perkiraan; ikuti penetapan Kemenag. Hari libur 2027 sesuai SKB 3 Menteri.</p>
+        <p className="mt-2 text-caption text-teks-3">Tanggal awal Ramadan adalah perkiraan; ikuti penetapan Kemenag. Hari libur 2027 sesuai SKB 3 Menteri.</p>
       </section>
     </main>
   );

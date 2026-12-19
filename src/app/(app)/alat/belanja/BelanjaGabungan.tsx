@@ -75,7 +75,7 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
               <li key={r.slug}>
                 <button className="flex w-full items-center gap-3 px-3 py-2.5 text-left" onClick={() => tambah(r.slug)}>
                   <span className="text-xl" aria-hidden>{r.emoji}</span>
-                  <span className="flex-1 text-sm font-semibold">{r.nama}<span className="block text-xs font-normal text-teks-3">{r.hasil} {r.satuan} sekali masak</span></span>
+                  <span className="flex-1 text-sm font-semibold">{r.nama}<span className="block text-caption font-normal text-teks-3">{r.hasil} {r.satuan} sekali masak</span></span>
                   <Plus size={18} className="text-brand-700" />
                 </button>
               </li>
@@ -91,7 +91,7 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
                 <span className="text-xl" aria-hidden>{r.emoji}</span>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-sm font-bold leading-tight">{r.nama}</p>
-                  <p className="text-xs text-teks-3">{r.batch}x masak · {r.porsi} {r.satuan}</p>
+                  <p className="text-caption text-teks-3">{r.batch}x masak · {r.porsi} {r.satuan}</p>
                 </div>
                 <button className="grid size-8 place-items-center rounded-full bg-white" onClick={() => ubah(r.slug, -1)} aria-label={`Kurangi ${r.nama}`}><Minus size={16} /></button>
                 <span className="w-5 text-center font-bold">{r.batch}</span>
@@ -112,8 +112,8 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
             <div className="nota-baris"><span className="text-teks-2">Gas</span><span className="font-semibold">{rupiah(h.gas)}</span></div>
             <div className="nota-garis" />
             <div className="nota-baris text-base"><span className="font-bold">Total belanja</span><span className="font-extrabold">{rupiah(h.total)}</span></div>
-            {h.hemat > 0 && <p className="pb-1 text-sm font-semibold text-untung">Hemat {rupiah(h.hemat)} dibanding belanja per resep</p>}
-            {sudah.length > 0 && <p className="pb-1 text-xs text-teks-2">Sudah dibeli {sudah.length} dari {h.baris.length} barang, sisa ±{rupiah(sisaBayar)}.</p>}
+            {h.hemat > 0 && <p className="pb-1 text-sm font-semibold text-sukses">Hemat {rupiah(h.hemat)} dibanding belanja per resep</p>}
+            {sudah.length > 0 && <p className="pb-1 text-caption text-teks-2">Sudah dibeli {sudah.length} dari {h.baris.length} barang, sisa ±{rupiah(sisaBayar)}.</p>}
           </section>
 
           {(["bahan", "kemasan"] as const).map((j) => {
@@ -129,11 +129,11 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
                       <li key={x.key}>
                         <label className="flex cursor-pointer items-start gap-3 py-2.5 text-sm">
                           <input type="checkbox" className="peer sr-only" checked={ok} onChange={() => toggle(x.key)} />
-                          <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 ${ok ? "border-untung bg-untung text-white" : "border-tinta/30"}`} aria-hidden>{ok && <Check size={14} strokeWidth={3} />}</span>
+                          <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 ${ok ? "border-sukses bg-sukses text-white" : "border-tinta/30"}`} aria-hidden>{ok && <Check size={14} strokeWidth={3} />}</span>
                           <span className={`flex-1 ${ok ? "text-teks-3 line-through" : ""}`}>
                             <b className="font-semibold">{x.nama}</b>
-                            <span className="block text-xs text-teks-3">Beli {x.beli} x {x.kemasanBeli} · pakai {formatJumlah(x.pakai, x.satuan)}{x.sisa > 0 ? ` · sisa ${formatJumlah(x.sisa, x.satuan)}` : ""}</span>
-                            {x.untuk.length > 1 && <span className="block text-xs text-brand-700">Untuk {x.untuk.join(", ")}</span>}
+                            <span className="block text-caption text-teks-3">Beli {x.beli} x {x.kemasanBeli} · pakai {formatJumlah(x.pakai, x.satuan)}{x.sisa > 0 ? ` · sisa ${formatJumlah(x.sisa, x.satuan)}` : ""}</span>
+                            {x.untuk.length > 1 && <span className="block text-caption text-brand-700">Untuk {x.untuk.join(", ")}</span>}
                           </span>
                           <b className={`whitespace-nowrap ${ok ? "text-teks-3" : ""}`}>{rupiah(x.harga)}</b>
                         </label>
@@ -149,7 +149,7 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
             <button className="tombol-2" onClick={() => setCentang([])} disabled={!centang.length}>Hapus centang</button>
             <a className="tombol" href={`https://wa.me/?text=${encodeURIComponent(teksBelanja(h))}`} target="_blank" rel="noreferrer"><Share2 size={18} />Kirim ke WA</a>
           </div>
-          <p className="mt-2 text-xs text-teks-3">Harga mengikuti daftar Harga Bahan. Ubah di menu Harga Bahan supaya sesuai pasar di kotamu.</p>
+          <p className="mt-2 text-caption text-teks-3">Harga mengikuti daftar Harga Bahan. Ubah di menu Harga Bahan supaya sesuai pasar di kotamu.</p>
         </>
       )}
     </main>

@@ -43,7 +43,7 @@ export default function HalamanKelas() {
         <div className="mb-2 flex items-end justify-between gap-2">
           <div>
             <h2 className="text-lg font-extrabold">Video singkat per topik</h2>
-            <p className="text-xs text-teks-2">{totalVideo} video pilihan, ditonton sambil istirahat</p>
+            <p className="text-caption text-teks-2">{totalVideo} video pilihan, ditonton sambil istirahat</p>
           </div>
           <Link href="/kelas/video" className="flex min-h-11 shrink-0 items-center text-sm font-bold text-brand-700">Semua <ChevronRight size={16} /></Link>
         </div>
@@ -65,7 +65,7 @@ export default function HalamanKelas() {
       {(Object.keys(KELOMPOK) as KelompokKelas[]).map((g) => (
         <section key={g} className="mb-6">
           <h2 className="text-lg font-extrabold">{KELOMPOK[g].judul}</h2>
-          <p className="mb-2 text-xs text-teks-2">{KELOMPOK[g].sub}</p>
+          <p className="mb-2 text-caption text-teks-2">{KELOMPOK[g].sub}</p>
           <ul className="kartu divide-y divide-garis overflow-hidden">
             {KELAS.filter((k) => k.kelompok === g).map((k) => {
               const s = sampulKelas(k);
@@ -80,7 +80,7 @@ export default function HalamanKelas() {
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="font-bold leading-snug">{k.judul}</p>
-                      <p className="text-xs text-teks-2">{ringkas || "Resepnya ada di menu Resep"}</p>
+                      <p className="text-caption text-teks-2">{ringkas || "Resepnya ada di menu Resep"}</p>
                     </div>
                     <ChevronRight size={18} className="shrink-0 text-teks-3" />
                   </Link>
@@ -90,7 +90,7 @@ export default function HalamanKelas() {
           </ul>
         </section>
       ))}
-      <p className="flex items-center gap-1.5 text-xs text-teks-3"><PlayCircle size={14} /> Video diputar dari Google Drive. Pakai Wi-Fi supaya kuota hemat.</p>
+      <p className="flex items-center gap-1.5 text-caption text-teks-3"><PlayCircle size={14} /> Video diputar dari Google Drive. Pakai Wi-Fi supaya kuota hemat.</p>
     </main>
   );
 }

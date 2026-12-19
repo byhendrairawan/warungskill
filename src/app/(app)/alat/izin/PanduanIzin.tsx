@@ -23,7 +23,7 @@ export default function PanduanIzin() {
       <div role="progressbar" aria-label="Kemajuan izin usaha" aria-valuemin={0} aria-valuemax={SEMUA_LANGKAH_IZIN.length} aria-valuenow={selesai} className="mt-3 flex gap-1">
         {SEMUA_LANGKAH_IZIN.map((k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${cek[k] ? "bg-brand-600" : "bg-garis"}`} />)}
       </div>
-      <p className="mt-1 text-right text-xs font-semibold text-teks-2">{selesai} dari {SEMUA_LANGKAH_IZIN.length} langkah</p>
+      <p className="mt-1 text-right text-caption font-semibold text-teks-2">{selesai} dari {SEMUA_LANGKAH_IZIN.length} langkah</p>
 
       <div className="mt-3 space-y-3">
         {IZIN.map((iz, n) => {
@@ -32,10 +32,10 @@ export default function PanduanIzin() {
           return (
             <section key={iz.k} className="kartu overflow-hidden">
               <button type="button" aria-expanded={terbuka} onClick={() => setBuka(terbuka ? null : iz.k)} className="flex w-full items-center gap-3 p-4 text-left">
-                <span className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold ${beres ? "bg-untung text-white" : "bg-brand-100 text-brand-700"}`}>{beres ? <Check size={18} /> : n + 1}</span>
+                <span className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold ${beres ? "bg-sukses text-white" : "bg-brand-100 text-brand-700"}`}>{beres ? <Check size={18} /> : n + 1}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-extrabold leading-snug">{iz.judul}</span>
-                  <span className="block text-xs text-teks-2">{iz.biaya.split(".")[0]} · {iz.untuk}</span>
+                  <span className="block text-caption text-teks-2">{iz.biaya.split(".")[0]} · {iz.untuk}</span>
                 </span>
                 <ChevronDown size={18} className={`shrink-0 transition ${terbuka ? "rotate-180" : ""}`} />
               </button>
@@ -58,8 +58,8 @@ export default function PanduanIzin() {
                       </li>
                     ))}
                   </ol>
-                  {iz.catatan?.map((c) => <p key={c} className="mt-2 rounded-xl bg-kunyit-100 px-3 py-2 text-xs">{c}</p>)}
-                  <p className="mt-2 text-xs text-teks-2">Biaya: {iz.biaya}</p>
+                  {iz.catatan?.map((c) => <p key={c} className="mt-2 rounded-xl bg-peringatan-50 px-3 py-2 text-caption">{c}</p>)}
+                  <p className="mt-2 text-caption text-teks-2">Biaya: {iz.biaya}</p>
                   <a href={iz.situs.url} target="_blank" rel="noreferrer" className="tombol-2 mt-3 w-full text-sm"><ExternalLink size={16} />Buka {iz.situs.label}</a>
                   {iz.k === "pirt" && <Link href="/alat/label" className="mt-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700"><Sticker size={16} />Buat rancangan label kemasan</Link>}
                   {iz.k === "halal" && <Link href="/alat/halal" className="mt-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700"><ShieldCheck size={16} />Cek bahan dengan Asisten Halal</Link>}
@@ -69,7 +69,7 @@ export default function PanduanIzin() {
           );
         })}
       </div>
-      <p className="mt-5 text-xs text-teks-3">Diperbarui Desember 2026 dari OSS, BPOM (PerBPOM 4/2024), dan BPJPH (SEHATI 2026). Aturan bisa berubah, selalu cek situs resmi sebelum mengajukan. Ini panduan umum, bukan nasihat hukum.</p>
+      <p className="mt-5 text-caption text-teks-3">Diperbarui Desember 2026 dari OSS, BPOM (PerBPOM 4/2024), dan BPJPH (SEHATI 2026). Aturan bisa berubah, selalu cek situs resmi sebelum mengajukan. Ini panduan umum, bukan nasihat hukum.</p>
     </main>
   );
 }

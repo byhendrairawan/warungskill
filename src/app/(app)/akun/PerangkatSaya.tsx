@@ -24,13 +24,13 @@ export function PerangkatSaya() {
   return (
     <section className="kartu mt-4 p-4">
       <h2 className="flex items-center gap-2 font-extrabold"><MonitorSmartphone size={18} /> Perangkat yang memakai akun ini</h2>
-      <p className="mt-1 text-xs text-teks-2">Satu akun bisa dipakai di 2 perangkat sekaligus, misalnya HP dan laptop.</p>
+      <p className="mt-1 text-caption text-teks-2">Satu akun bisa dipakai di 2 perangkat sekaligus, misalnya HP dan laptop.</p>
       <ul className="mt-3 divide-y divide-garis">
         {daftar.map((p) => (
           <li key={p.id} className="flex items-center gap-3 py-2">
             <span className="flex-1">
-              <span className="block text-sm font-bold">{p.nama}{p.id === ini && <span className="ml-2 rounded-full bg-untung-50 px-2 py-0.5 text-xs text-untung">Perangkat ini</span>}</span>
-              <span className="block text-xs text-teks-3">Terakhir dipakai {new Date(p.terakhir_aktif).toLocaleDateString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+              <span className="block text-sm font-bold">{p.nama}{p.id === ini && <span className="ml-2 rounded-full bg-sukses-50 px-2 py-0.5 text-caption text-sukses">Perangkat ini</span>}</span>
+              <span className="block text-caption text-teks-3">Terakhir dipakai {new Date(p.terakhir_aktif).toLocaleDateString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
             </span>
             {p.id !== ini && (
               <button onClick={async () => { await (await db()).from("perangkat").delete().eq("id", p.id); muat(); }} className="tombol-2 min-h-11 px-3 text-sm">Keluarkan</button>
