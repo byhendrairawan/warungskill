@@ -158,6 +158,9 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         </Link>
       </header>
 
+      {/* Layar lebar: 2 kolom. Kiri ringkasan & alat, kanan langkah usaha; urutan di HP tidak berubah */}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-x-6">
+      <div className="lg:col-start-1 lg:row-start-1">
       {user ? (
         <>
           {/* Pemilik usaha membuka app untuk mencatat & melihat jualan: ringkasan hari ini paling atas */}
@@ -200,8 +203,9 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
       )}
 
       <PasangApp />
+      </div>
 
-      <section aria-labelledby="judul-kategori" className="mt-6">
+      <section aria-labelledby="judul-kategori" className="mt-6 lg:col-span-2 lg:row-start-3">
         <h2 id="judul-kategori" className="text-lg font-extrabold">Jelajahi menu</h2>
         <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
           {wakil.map(({ k, t, r }) => (
@@ -213,7 +217,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         </nav>
       </section>
 
-      <section aria-labelledby="judul-pintasan" className="mt-6">
+      <section aria-labelledby="judul-pintasan" className="mt-6 lg:col-start-1 lg:row-start-2">
         <h2 id="judul-pintasan" className="text-lg font-extrabold">Alat cepat</h2>
         <nav aria-label="Alat cepat" className="kartu mt-2 grid grid-cols-4 gap-y-1 p-2">
           {PINTASAN.map(({ href, t, icon: Icon }) => (
@@ -225,7 +229,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         </nav>
       </section>
 
-      <section className="kartu mt-6 px-4 pt-4 pb-2">
+      <section className="kartu mt-6 px-4 pt-4 pb-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2">
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-extrabold">Langkah mulai usaha</h2>
           <p className="text-sm font-semibold text-teks-2">{selesai} dari {LANGKAH.length}</p>
@@ -236,7 +240,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           ))}
         </div>
         {selesai === LANGKAH.length && !semua ? (
-          <p className="mt-3 text-sm font-semibold text-untung">Semua langkah selesai. Usahamu sudah jalan, tinggal dijaga konsistensinya.</p>
+          <p className="mt-3 text-sm font-semibold text-sukses">Semua langkah selesai. Usahamu sudah jalan, tinggal dijaga konsistensinya.</p>
         ) : (
           <ol className="mt-2 divide-y divide-garis">
             {tampil.map((l) => {
@@ -267,6 +271,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           <ChevronDown size={16} className={`transition ${semua ? "rotate-180" : ""}`} />
         </button>
       </section>
+      </div>
 
       <section className="mt-6">
         <div className="flex items-end justify-between">
@@ -276,13 +281,13 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           </div>
           <Link href="/resep" className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">Semua resep</Link>
         </div>
-        <div className="gulir-x -mx-4 mt-3 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2">
+        <div className="gulir-x -mx-4 mt-3 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
           {modalKecil.map(({ r, h }) => {
             return (
-              <Link key={r.slug} href={`/resep/${r.slug}`} className="w-52 shrink-0 snap-start">
+              <Link key={r.slug} href={`/resep/${r.slug}`} className="w-52 shrink-0 snap-start lg:w-auto">
                 <span className="relative block h-36 overflow-hidden rounded-2xl shadow-lembut">
                   <FotoResep r={r} className="size-full" />
-                  <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung">+{rupiah(h.untungPerPorsi)}/{r.satuan}</span>
+                  <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-sukses">+{rupiah(h.untungPerPorsi)}/{r.satuan}</span>
                 </span>
                 <p className="mt-2 line-clamp-2 text-base font-bold leading-tight">{r.nama}</p>
                 <p className="mt-0.5 text-caption text-teks-2">Modal awal {rupiah(h.totalBelanja)}</p>

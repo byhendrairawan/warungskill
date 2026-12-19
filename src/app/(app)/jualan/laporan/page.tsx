@@ -91,6 +91,9 @@ export default function HalamanLaporan() {
         <div className="mt-4"><Kosong ikon={BarChart3} judul="Belum ada catatan di bulan ini" teks="Laporan terisi otomatis dari catatan jualan dan pengeluaran." aksi={<Tombol href="/jualan">Catat jualan hari ini</Tombol>} /></div>
       ) : (
         <>
+          {/* Layar lebar: ringkasan di kiri, tabel menu di kanan */}
+          <div className="lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-x-6">
+          <div className="lg:col-start-1 lg:row-start-1">
           <section className="nota mt-3" aria-label="Ringkasan untung rugi">
             <div className="nota-baris pt-2"><span className="text-teks-2">Uang masuk</span><span className="font-semibold tabular-nums">{rupiah(r.omzet)}</span></div>
             {adaKeluar ? (
@@ -117,11 +120,34 @@ export default function HalamanLaporan() {
             <Stat label="Hari jualan" nilai={String(r.hariJualan)} />
             <Stat label="Rata-rata/hari" nilai={rupiah(r.rataHarian)} />
           </div>
+          </div>
 
           {r.perMenu.length > 0 && (
-            <section className="mt-6">
+            <section className="mt-6 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-3">
               <h3 className="text-lg font-bold">Menu terlaris</h3>
-              <ol className="mt-1 divide-y divide-garis border-y border-garis">
+              <table className="mt-2 hidden w-full table-fixed text-sm md:table">
+                <thead>
+                  <tr className="border-b border-garis text-left text-caption text-teks-2">
+                    <th scope="col" className="w-6 py-2 font-semibold"><span className="sr-only">Peringkat</span></th>
+                    <th scope="col" className="py-2 font-semibold">Menu</th>
+                    <th scope="col" className="w-12 py-2 text-right font-semibold">Porsi</th>
+                    <th scope="col" className="w-24 py-2 text-right font-semibold">Uang masuk</th>
+                    <th scope="col" className="w-24 py-2 text-right font-semibold">Untung ±</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-garis">
+                  {r.perMenu.slice(0, 10).map((m, i) => (
+                    <tr key={m.nama}>
+                      <td className="py-2.5 font-bold text-teks-3">{i + 1}</td>
+                      <td className="truncate py-2.5 pr-2 font-semibold" title={m.nama}>{m.nama}</td>
+                      <td className="py-2.5 text-right tabular-nums">{angka(m.qty)}</td>
+                      <td className="py-2.5 text-right font-bold tabular-nums">{rupiah(m.omzet)}</td>
+                      <td className={`py-2.5 text-right tabular-nums ${m.untung < 0 ? "text-bahaya" : "text-sukses"}`}>{rupiah(m.untung)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <ol className="mt-1 divide-y divide-garis border-y border-garis md:hidden">
                 {r.perMenu.slice(0, 5).map((m, i) => (
                   <li key={m.nama} className="flex items-center gap-3 py-2.5">
                     <span className="w-5 text-center text-sm font-bold text-teks-3">{i + 1}</span>
@@ -141,7 +167,7 @@ export default function HalamanLaporan() {
           )}
 
           {r.perKategori.length > 0 && (
-            <section className="mt-6">
+            <section className="mt-6 lg:col-start-1">
               <h3 className="text-lg font-bold">Uang keluar untuk</h3>
               <ul className="mt-2 space-y-2.5">
                 {r.perKategori.map((x) => (
@@ -154,6 +180,7 @@ export default function HalamanLaporan() {
             </section>
           )}
 
+          <div className="lg:col-start-1">
           <Link href="/jualan/laporan/kur" className="kartu kartu-tekan mt-6 flex items-center gap-3 px-4 py-3">
             <Landmark size={22} className="shrink-0 text-brand-700" aria-hidden />
             <span className="flex-1 text-sm"><b className="block">Laporan PDF untuk ajukan KUR</b><span className="text-teks-2">Laba rugi beberapa bulan + perkiraan plafon pinjaman</span></span>
@@ -162,6 +189,8 @@ export default function HalamanLaporan() {
           <div className="mt-3 grid grid-cols-2 gap-3">
             <Tombol varian="kedua" ikon={Download} onClick={unduh}>Unduh CSV</Tombol>
             <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan</a>
+          </div>
+          </div>
           </div>
         </>
       )}
