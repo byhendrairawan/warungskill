@@ -9,7 +9,7 @@ export function PeringatanHpp({ c, satuan, pakai, pakaiDanHarga }: { c: CekHpp; 
   const naik = c.selisih > 0;
   const Ikon = naik ? TrendingUp : TrendingDown;
   return (
-    <section role="alert" className={`mb-4 rounded-2xl p-4 ring-1 ${naik ? "bg-amber-50 text-amber-950 ring-amber-200" : "bg-emerald-50 text-emerald-950 ring-emerald-200"}`}>
+    <section role="alert" className={`mb-4 rounded-2xl p-4 ring-1 ${naik ? "bg-peringatan-50 text-peringatan ring-peringatan/20" : "bg-sukses-50 text-sukses ring-sukses/20"}`}>
       <p className="flex items-center gap-2 font-extrabold">
         <Ikon size={20} aria-hidden />
         Harga {c.berubah.length} bahan {naik ? "naik" : "turun"}: modal {naik ? "+" : "−"}{rupiah(Math.abs(c.selisih))}/{satuan} ({naik ? "+" : ""}{angka(c.persen, 1)}%)

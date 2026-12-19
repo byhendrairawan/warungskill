@@ -56,9 +56,9 @@ export default function NamaUsaha() {
               <div className="flex-1">
                 <p className="text-lg font-extrabold">{i.nama}</p>
                 <p className="text-sm font-semibold text-brand-600">“{i.tagline}”</p>
-                <p className="mt-1 text-xs text-tinta/70">{i.alasan}</p>
+                <p className="mt-1 text-xs text-teks-2">{i.alasan}</p>
               </div>
-              <button aria-label="Salin" className="p-2 text-tinta/65" onClick={() => { navigator.clipboard.writeText(`${i.nama} - ${i.tagline}`); setDisalin(i.nama); }}>
+              <button aria-label="Salin" className="p-2 text-teks-3" onClick={() => { navigator.clipboard.writeText(`${i.nama} - ${i.tagline}`); setDisalin(i.nama); }}>
                 {disalin === i.nama ? <Check size={18} className="text-brand-600" /> : <Copy size={18} />}
               </button>
             </div>

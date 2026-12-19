@@ -59,7 +59,7 @@ export default function Masuk() {
     <main>
       <Header judul={mode === "lupa" ? "Buat / atur ulang kata sandi" : "Masuk"} />
       <div className="mb-3 flex justify-center"><Logo size={44} /></div>
-      <div className="mb-4 flex justify-between gap-2 text-center text-xs font-semibold text-tinta/80">
+      <div className="mb-4 flex justify-between gap-2 text-center text-xs font-semibold text-teks-2">
         {[
           { i: BookOpen, t: "1.100+ resep siap jual" },
           { i: Calculator, t: "Kalkulator HPP" },
@@ -73,7 +73,7 @@ export default function Masuk() {
       </div>
       <div className="kartu p-5">
         {mode === "lupa" && (
-          <p className="mb-3 text-sm text-tinta/75">
+          <p className="mb-3 text-sm text-teks-2">
             Sudah membeli tapi belum punya kata sandi, atau lupa kata sandi? Masukkan email yang kamu pakai saat membeli. Kami kirim link untuk membuat kata sandi.
           </p>
         )}
@@ -100,7 +100,7 @@ export default function Masuk() {
                   type="button"
                   onClick={() => setLihat(!lihat)}
                   aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                  className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-tinta/65 hover:bg-black/5"
+                  className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-teks-3 hover:bg-black/5"
                 >
                   {lihat ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -122,7 +122,7 @@ export default function Masuk() {
       {beli && (
         <a href={beli} target="_blank" rel="noopener" className="tombol-2 mt-4 w-full"><ShoppingBag size={18} /> Belum punya akses? Beli WarungSkill</a>
       )}
-      <p className="mt-4 text-center text-xs text-tinta/65">Data usahamu hanya bisa dilihat oleh kamu sendiri.</p>
+      <p className="mt-4 text-center text-xs text-teks-3">Data usahamu hanya bisa dilihat oleh kamu sendiri.</p>
     </main>
   );
 }

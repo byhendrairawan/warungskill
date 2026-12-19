@@ -13,17 +13,17 @@ export default function PanduanIzin() {
   return (
     <main>
       <Header judul="Panduan Izin Usaha" kembali="/alat" />
-      <section className="flex items-center gap-3.5 rounded-[20px] bg-brand-100 p-4">
+      <section className="flex items-center gap-3.5 rounded-2xl bg-brand-100 p-4">
         <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><FileBadge size={22} /></span>
         <div className="flex-1 text-sm leading-snug">
-          <p className="text-[15px] font-extrabold">Urutannya: NIB → PIRT → Halal</p>
+          <p className="text-base font-extrabold">Urutannya: NIB → PIRT → Halal</p>
           Ketiganya bisa diurus sendiri secara online & gratis. Tandai langkah yang sudah selesai.
         </div>
       </section>
       <div role="progressbar" aria-label="Kemajuan izin usaha" aria-valuemin={0} aria-valuemax={SEMUA_LANGKAH_IZIN.length} aria-valuenow={selesai} className="mt-3 flex gap-1">
         {SEMUA_LANGKAH_IZIN.map((k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${cek[k] ? "bg-brand-600" : "bg-garis"}`} />)}
       </div>
-      <p className="mt-1 text-right text-xs font-semibold text-tinta/70">{selesai} dari {SEMUA_LANGKAH_IZIN.length} langkah</p>
+      <p className="mt-1 text-right text-xs font-semibold text-teks-2">{selesai} dari {SEMUA_LANGKAH_IZIN.length} langkah</p>
 
       <div className="mt-3 space-y-3">
         {IZIN.map((iz, n) => {
@@ -35,13 +35,13 @@ export default function PanduanIzin() {
                 <span className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold ${beres ? "bg-untung text-white" : "bg-brand-100 text-brand-700"}`}>{beres ? <Check size={18} /> : n + 1}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-extrabold leading-snug">{iz.judul}</span>
-                  <span className="block text-xs text-tinta/70">{iz.biaya.split(".")[0]} · {iz.untuk}</span>
+                  <span className="block text-xs text-teks-2">{iz.biaya.split(".")[0]} · {iz.untuk}</span>
                 </span>
                 <ChevronDown size={18} className={`shrink-0 transition ${terbuka ? "rotate-180" : ""}`} />
               </button>
               {terbuka && (
                 <div className="border-t border-garis px-4 pt-3 pb-4">
-                  <p className="text-sm text-tinta/80">{iz.singkat}</p>
+                  <p className="text-sm text-teks-2">{iz.singkat}</p>
                   <h3 className="mt-3 text-sm font-bold">Siapkan</h3>
                   <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm">{iz.syarat.map((s) => <li key={s}>{s}</li>)}</ul>
                   <h3 className="mt-3 text-sm font-bold">Langkah</h3>
@@ -52,14 +52,14 @@ export default function PanduanIzin() {
                           <span className={`grid size-6 place-items-center rounded-full ${cek[l.k] ? "bg-brand-600 text-white" : "ring-[1.5px] ring-tinta/30"}`}>{cek[l.k] && <Check size={14} strokeWidth={3} />}</span>
                         </button>
                         <span className="pt-2.5 text-sm">
-                          <b className={cek[l.k] ? "text-tinta/65 line-through" : ""}>{l.t}</b>
-                          <span className="mt-0.5 block text-tinta/75">{l.d}</span>
+                          <b className={cek[l.k] ? "text-teks-3 line-through" : ""}>{l.t}</b>
+                          <span className="mt-0.5 block text-teks-2">{l.d}</span>
                         </span>
                       </li>
                     ))}
                   </ol>
                   {iz.catatan?.map((c) => <p key={c} className="mt-2 rounded-xl bg-kunyit-100 px-3 py-2 text-xs">{c}</p>)}
-                  <p className="mt-2 text-xs text-tinta/70">Biaya: {iz.biaya}</p>
+                  <p className="mt-2 text-xs text-teks-2">Biaya: {iz.biaya}</p>
                   <a href={iz.situs.url} target="_blank" rel="noreferrer" className="tombol-2 mt-3 w-full text-sm"><ExternalLink size={16} />Buka {iz.situs.label}</a>
                   {iz.k === "pirt" && <Link href="/alat/label" className="mt-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700"><Sticker size={16} />Buat rancangan label kemasan</Link>}
                   {iz.k === "halal" && <Link href="/alat/halal" className="mt-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700"><ShieldCheck size={16} />Cek bahan dengan Asisten Halal</Link>}
@@ -69,7 +69,7 @@ export default function PanduanIzin() {
           );
         })}
       </div>
-      <p className="mt-5 text-xs text-tinta/65">Diperbarui Desember 2026 dari OSS, BPOM (PerBPOM 4/2024), dan BPJPH (SEHATI 2026). Aturan bisa berubah, selalu cek situs resmi sebelum mengajukan. Ini panduan umum, bukan nasihat hukum.</p>
+      <p className="mt-5 text-xs text-teks-3">Diperbarui Desember 2026 dari OSS, BPOM (PerBPOM 4/2024), dan BPJPH (SEHATI 2026). Aturan bisa berubah, selalu cek situs resmi sebelum mengajukan. Ini panduan umum, bukan nasihat hukum.</p>
     </main>
   );
 }

@@ -14,7 +14,7 @@ export default function PembayaranBerhasil() {
       <div className="kartu flex w-full flex-col items-center gap-3 p-6 text-center">
         <span className="grid size-16 place-items-center rounded-full bg-untung-50 text-untung"><CheckCircle2 size={34} /></span>
         <h1 className="text-2xl font-extrabold">Terima kasih, pembayaran diterima!</h1>
-        <p className="text-sm text-tinta/75">
+        <p className="text-sm text-teks-2">
           Akses WarungSkill sedang disiapkan untuk email yang kamu isi saat checkout. Dalam beberapa menit kamu akan menerima
           <b> link untuk membuat kata sandi</b> lewat email atau WhatsApp.
         </p>
@@ -25,7 +25,7 @@ export default function PembayaranBerhasil() {
         </ol>
         <Link href="/masuk?mode=aktifkan" className="tombol w-full">Belum dapat link? Kirim ulang ke email</Link>
         {wa && <a href={wa} target="_blank" rel="noopener" className="tombol-2 w-full"><MessageCircle size={18} /> Hubungi admin lewat WA</a>}
-        <p className="text-xs text-tinta/65">Cek juga folder Spam/Promosi di email.</p>
+        <p className="text-xs text-teks-3">Cek juga folder Spam/Promosi di email.</p>
       </div>
     </main>
   );

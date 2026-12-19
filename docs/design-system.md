@@ -1,0 +1,48 @@
+# Design system WarungSkill
+
+Identitas: **desain B, versi tenang**. Hangat (oranye, krem, foto masakan), tapi sedikit variasi supaya rapi dan mudah dibaca sambil masak/jualan.
+Token ada di `src/app/globals.css` (`@theme`), komponen di `src/components/dasar.tsx` dan `src/components/Umpan.tsx`.
+
+## Aturan singkat
+
+1. **Satu aksi utama (oranye) per layar.** Aksi lain: `Tombol varian="kedua"` atau `"hantu"`.
+2. **Hijau hanya untuk untung/berhasil, merah hanya untuk rugi/bahaya.** Jangan pakai palet Tailwind mentah (`red-50`, `amber-900`, …).
+3. **Teks:** `text-tinta` (utama), `text-teks-2` (pendukung), `text-teks-3` (keterangan). Jangan `text-tinta/NN`.
+4. **Ukuran huruf minimal 12 px** (`text-caption`). Jangan `text-[11px]`.
+5. **Kedalaman dari garis, bukan cahaya.** Bayangan hanya `shadow-lembut` (kartu) dan `shadow-angkat` (lapisan melayang). Tanpa bayangan oranye.
+6. **Angka uang** selalu lewat `RupiahInput`/`NumInput` (menerima "15.000"), tidak pernah `<input type="number">`.
+7. **Konfirmasi & kabar**: `useKonfirmasi()` dan `useToast()`, tidak pernah `confirm()`/`alert()`.
+
+## Token
+
+| Kelompok | Token |
+| --- | --- |
+| Warna merek | `brand-50/100/200/500/600/700/900` (utama `brand-600` #C94A0A) |
+| Teks | `tinta` #2B1A12 · `teks-2` #60524B · `teks-3` #756861 |
+| Latar | `krem` (halaman) · `kertas` (blok lembut) · `garis` (garis tipis) · putih (kartu) |
+| Status | `sukses`/`sukses-50` · `peringatan`/`peringatan-50` · `bahaya`/`bahaya-50` (`untung`, `cabai-*` tetap ada untuk kode lama) |
+| Huruf | `text-caption` 12 · `sm` 14 · `base` 16 · `lg` 18 · `xl` 20 · `text-angka` 24 · `text-angka-besar` 36 |
+| Sudut | `rounded-xl` 12 · `rounded-2xl` 16 · `rounded-3xl` 24 · `rounded-full` |
+| Bayangan | `shadow-lembut` · `shadow-angkat` |
+| Jarak | kelipatan 4 px; tepi halaman 16 px; antar-kartu 12 px; antar-bagian 24 px |
+| Gerak | 150 ms tekan, 250 ms muncul; otomatis mati bila "kurangi gerak" |
+
+## Komponen
+
+| Komponen | Kapan dipakai |
+| --- | --- |
+| `Tombol` | Semua tombol. `varian`: utama, kedua, hantu, bahaya. `memuat` menampilkan putaran & mengunci tombol. `href` = tautan. |
+| `Kolom` | Label + isian + bantuan/galat (tersambung untuk pembaca layar). |
+| `RupiahInput`, `NumInput` | Isian uang/angka format Indonesia. |
+| `Segmen` | Ganti mode di dalam satu halaman (Kasir cepat / Rekap harian). |
+| `Chip` | Pilihan/filter. Terpilih = oranye solid (`.chip-aktif`), sama di seluruh app, termasuk tab Jualan. |
+| `Lencana` | Status kecil: Lunas, DP, NON-HALAL. |
+| `Kotak` | Pesan di dalam halaman: peringatan, galat simpan, info. |
+| `Kosong` | Belum ada data, dengan satu aksi. |
+| `AksiJudul` | Tombol di kanan judul halaman. |
+| `KartuStat` | Angka ringkasan kecil. |
+| `useKonfirmasi()` | Sebelum menghapus/mencabut sesuatu. |
+| `useToast()` | Kabar singkat setelah aksi ("Tersimpan", "Dihapus" + Urungkan). |
+| `LembarBawah` (ui.tsx) | Filter & pilihan tambahan. |
+
+Contoh halaman yang sudah memakai semuanya: `src/app/(app)/jualan/pengeluaran/page.tsx`.

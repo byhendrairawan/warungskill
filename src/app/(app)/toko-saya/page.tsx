@@ -89,7 +89,7 @@ export default function TokoSaya() {
         <div><label className="label">Nama toko</label><input aria-label="Nama toko" className="input" maxLength={BATAS.toko.nama} value={t.nama} required onChange={(e) => setT({ ...t, nama: e.target.value, slug: ada ? t.slug : keSlug(e.target.value) })} /></div>
         <div>
           <label className="label">Alamat link</label>
-          <div className="flex items-center rounded-2xl border border-black/10 bg-white pl-3 text-sm text-tinta/65">
+          <div className="flex items-center rounded-2xl border border-black/10 bg-white pl-3 text-sm text-teks-3">
             /toko/<input aria-label="Alamat link toko" className="w-full rounded-r-2xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function TokoSaya() {
         {pesan && <p className="text-center text-sm font-semibold text-brand-600">{pesan}</p>}
       </form>
       {ada && <QrisPenjual userId={user!.id} awal={t.qris ?? null} />}
-      <p className="mt-3 text-center text-sm text-tinta/70">
+      <p className="mt-3 text-center text-sm text-teks-2">
         {jumlahMenu} menu tampil di toko. <Link href="/jualan/menu" className="inline-flex min-h-11 items-center font-bold text-brand-700">Atur menu & foto</Link>
       </p>
     </main>

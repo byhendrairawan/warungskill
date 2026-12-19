@@ -35,7 +35,7 @@ export default function Akun() {
           else setOk(true);
         }}
       >
-        <p className="text-sm text-tinta/70">{user.email}</p>
+        <p className="text-sm text-teks-2">{user.email}</p>
         {([["nama", "Nama panggilan"], ["nama_usaha", "Nama usaha"], ["whatsapp", "Nomor WhatsApp"], ["kota", "Kota"]] as const).map(([k, l]) => (
           <div key={k}>
             <label htmlFor={`akun-${k}`} className="label">{l}</label>

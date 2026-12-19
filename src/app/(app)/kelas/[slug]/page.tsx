@@ -31,11 +31,11 @@ export default async function HalamanSatuKelas({ params }: Props) {
   return (
     <main>
       <Header judul={k.judul} kembali="/kelas" />
-      <p className="text-sm text-tinta/80">{k.ringkas}</p>
-      {ringkas && <p className="mt-1 mb-4 text-xs font-semibold text-tinta/65">{ringkas}</p>}
+      <p className="text-sm text-teks-2">{k.ringkas}</p>
+      {ringkas && <p className="mt-1 mb-4 text-xs font-semibold text-teks-3">{ringkas}</p>}
       <ProgresKelas ids={semua.map((m) => m.id)} />
       {k.kelompok === "resep" && (
-        <Link href={`/resep?ebook=${k.slug}`} className="mb-5 flex items-center gap-3 rounded-[20px] bg-brand-100 p-4 active:bg-brand-200">
+        <Link href={`/resep?ebook=${k.slug}`} className="mb-5 flex items-center gap-3 rounded-2xl bg-brand-100 p-4 active:bg-brand-200">
           <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><BookOpen size={20} /></span>
           <span className="flex-1 text-sm">
             <span className="block font-extrabold">Lihat resepnya + hitungan HPP</span>
@@ -45,14 +45,14 @@ export default async function HalamanSatuKelas({ params }: Props) {
         </Link>
       )}
       {!semua.length && (
-        <p className="kartu p-4 text-sm text-tinta/75">Materi kelas ini sudah dipindah ke menu Resep, lengkap dengan takaran, cara membuat, dan hitungan modal. Tekan tombol di atas untuk membukanya.</p>
+        <p className="kartu p-4 text-sm text-teks-2">Materi kelas ini sudah dipindah ke menu Resep, lengkap dengan takaran, cara membuat, dan hitungan modal. Tekan tombol di atas untuk membukanya.</p>
       )}
       {k.bagian.map((b, i) => {
         const semuaGambar = b.isi.length > 6 && b.isi.every((m) => m.jenis === "gambar");
         return (
           <section key={i} className="mb-6">
             {b.judul && (k.bagian.length > 1 || b.judul.toLowerCase() !== k.judul.toLowerCase()) && (
-              <h2 className="mb-2 text-lg font-extrabold">{b.judul} <span className="text-sm font-semibold text-tinta/65">· {b.isi.length}</span></h2>
+              <h2 className="mb-2 text-lg font-extrabold">{b.judul} <span className="text-sm font-semibold text-teks-3">· {b.isi.length}</span></h2>
             )}
             {semuaGambar ? (
               <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
@@ -60,7 +60,7 @@ export default async function HalamanSatuKelas({ params }: Props) {
                   <li key={m.id}>
                     <Link href={`/kelas/${k.slug}/${m.id}`} prefetch={false} className="block overflow-hidden rounded-2xl bg-white shadow-lembut active:scale-[.98]">
                       <img src={urlGambar(m.id, 360)} alt="" loading={j < 4 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" width={360} height={360} className="aspect-square w-full bg-kertas object-cover" />
-                      <p className="line-clamp-2 px-2.5 py-2 text-[13px] font-bold leading-snug">{m.judul}</p>
+                      <p className="line-clamp-2 px-2.5 py-2 text-sm font-bold leading-snug">{m.judul}</p>
                     </Link>
                   </li>
                 ))}
@@ -77,10 +77,10 @@ export default async function HalamanSatuKelas({ params }: Props) {
                           <LencanaTonton id={m.id} jenis={m.jenis} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="line-clamp-2 text-[15px] font-semibold leading-snug">{bersihkan(m.judul)}</p>
-                          <p className="text-xs text-tinta/65">{LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
+                          <p className="line-clamp-2 text-base font-semibold leading-snug">{bersihkan(m.judul)}</p>
+                          <p className="text-xs text-teks-3">{LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
                         </div>
-                        <ChevronRight size={16} className="shrink-0 text-tinta/40" />
+                        <ChevronRight size={16} className="shrink-0 text-teks-3" />
                       </Link>
                     </li>
                   );

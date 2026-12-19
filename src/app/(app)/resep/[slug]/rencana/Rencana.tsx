@@ -1,4 +1,6 @@
 "use client";
+import { NumInput } from "@/components/ui";
+import { useToast } from "@/components/Umpan";
 import { pesanGalat } from "@/lib/galat";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -11,6 +13,7 @@ import Link from "next/link";
 import { Share2, ShoppingBasket, Store } from "lucide-react";
 
 export default function RencanaJualan({ r }: { r: Resep }) {
+  const toast = useToast();
   const { harga, user } = useAuth();
   const router = useRouter();
   const [belumPunya, setBelumPunya] = useState<Set<string>>(new Set());
@@ -46,7 +49,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
     const { error } = await (await db()).from("menu").insert({ nama: r.nama, harga: hargaJual, modal: Math.round(h.hppPerPorsi), emoji: r.emoji, deskripsi: r.deskripsi });
     if (error) {
       setSimpan("");
-      return alert(pesanGalat(error, "Gagal menambah menu"));
+      return toast(pesanGalat(error, "Gagal menambah menu"), { jenis: "galat" });
     }
     setSimpan("ok");
   };
@@ -55,23 +58,23 @@ export default function RencanaJualan({ r }: { r: Resep }) {
     <main>
       <Header judul="Rencana Jualan" kembali={`/resep/${r.slug}`} />
       <section className="nota">
-        <p className="pt-1 text-sm text-tinta/65">Rencana jualan</p>
+        <p className="pt-1 text-sm text-teks-3">Rencana jualan</p>
         <h2 className="text-xl font-bold leading-tight">{r.nama}</h2>
         <div className="nota-garis mt-3" />
-        <div className="nota-baris"><span className="text-tinta/75">Modal mulai (belanja + alat)</span><span className="font-semibold">{rupiah(modalMulai)}</span></div>
-        <div className="nota-baris"><span className="text-tinta/75">Untung per {r.satuan}</span><span className="font-semibold text-untung">{rupiah(h.untungPerPorsi)}</span></div>
+        <div className="nota-baris"><span className="text-teks-2">Modal mulai (belanja + alat)</span><span className="font-semibold">{rupiah(modalMulai)}</span></div>
+        <div className="nota-baris"><span className="text-teks-2">Untung per {r.satuan}</span><span className="font-semibold text-untung">{rupiah(h.untungPerPorsi)}</span></div>
         <div className="nota-garis" />
         <div className="nota-baris text-base">
           <span className="font-bold">Balik modal</span>
           <span className={`text-right font-extrabold ${Number.isFinite(bep) ? "" : "text-cabai-600"}`}>
             {Number.isFinite(bep) ? `${angka(bep)} ${r.satuan}` : "Rugi"}
-            <span className="block text-xs font-medium text-tinta/65">{Number.isFinite(bep) ? `±${Math.ceil(bep / r.hasil)}x masak` : "Naikkan harga jual"}</span>
+            <span className="block text-xs font-medium text-teks-3">{Number.isFinite(bep) ? `±${Math.ceil(bep / r.hasil)}x masak` : "Naikkan harga jual"}</span>
           </span>
         </div>
         <div className="border-t border-dashed border-tinta/25 pt-3 pb-1">
           <label className="label">Harga jual per {r.satuan}</label>
-          <input aria-label={`Harga jual per ${r.satuan}`} type="number" inputMode="numeric" className="input" value={hargaJual || ""} onChange={(e) => setHargaJual(Number(e.target.value))} />
-          <p className="mt-1 text-xs text-tinta/70">Harga pasaran {rupiah(r.hargaPasar[0])} sampai {rupiah(r.hargaPasar[1])}. HPP {rupiah(h.hppPerPorsi)}.</p>
+          <NumInput label={`Harga jual per ${r.satuan}`} desimal={false} value={hargaJual} onChange={setHargaJual} />
+          <p className="mt-1 text-xs text-teks-2">Harga pasaran {rupiah(r.hargaPasar[0])} sampai {rupiah(r.hargaPasar[1])}. HPP {rupiah(h.hppPerPorsi)}.</p>
         </div>
       </section>
 
@@ -82,7 +85,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
             <li key={b.key} className="flex items-center justify-between gap-2 py-2">
               <span>
                 {b.nama}
-                <span className="block text-xs text-tinta/65">Beli {b.beli} x {b.kemasanBeli}{b.jenis === "kemasan" ? " · kemasan" : ""}</span>
+                <span className="block text-xs text-teks-3">Beli {b.beli} x {b.kemasanBeli}{b.jenis === "kemasan" ? " · kemasan" : ""}</span>
               </span>
               <b className="whitespace-nowrap">{rupiah(b.harga)}</b>
             </li>
@@ -93,12 +96,12 @@ export default function RencanaJualan({ r }: { r: Resep }) {
           <span>Total belanja</span><span>{rupiah(h.totalBelanja)}</span>
         </div>
         <Link href={`/alat/belanja?resep=${r.slug}`} className="mt-3 flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2.5 text-sm font-semibold text-brand-700"><ShoppingBasket size={18} aria-hidden />Masak beberapa menu sekaligus? Gabungkan daftar belanjanya</Link>
-        <p className="mt-1 text-xs text-tinta/65">Sisa bahan (mis. sisa tepung) bisa dipakai untuk masak berikutnya, jadi modal masak kedua lebih kecil: ±{rupiah(h.totalBatch)}.</p>
+        <p className="mt-1 text-xs text-teks-3">Sisa bahan (mis. sisa tepung) bisa dipakai untuk masak berikutnya, jadi modal masak kedua lebih kecil: ±{rupiah(h.totalBatch)}.</p>
       </section>
 
       <section className="kartu mt-4 p-4">
         <h3 className="judul text-lg font-bold">Alat yang dibutuhkan</h3>
-        <p className="text-xs text-tinta/70">Centang alat yang <b>belum</b> kamu punya, biayanya ikut dihitung ke modal mulai.</p>
+        <p className="text-xs text-teks-2">Centang alat yang <b>belum</b> kamu punya, biayanya ikut dihitung ke modal mulai.</p>
         <ul className="mt-2 space-y-1">
           {h.alat.map((a) => (
             <li key={a.key}>
@@ -115,7 +118,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
                   }}
                 />
                 <span className="flex-1">{a.nama}</span>
-                <span className="text-tinta/70">{rupiah(a.harga)}</span>
+                <span className="text-teks-2">{rupiah(a.harga)}</span>
               </label>
             </li>
           ))}

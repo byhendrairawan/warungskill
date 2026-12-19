@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { bacaAngka } from "@/lib/satuan";
 import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
+import { LINK_BELI } from "@/lib/lisensi";
 
 const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
   "makanan-berat": Soup,
@@ -41,14 +42,14 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
   const k = KATEGORI[r.kategori];
   return (
     <Link href={`/resep/${r.slug}`} className="group flex flex-col gap-1.5 [content-visibility:auto] [contain-intrinsic-size:auto_240px]">
-      <span className="relative block aspect-[11/10] overflow-hidden rounded-[22px] shadow-lembut">
+      <span className="relative block aspect-[11/10] overflow-hidden rounded-3xl shadow-lembut">
         <FotoResep r={r} prioritas={prioritas} className="size-full transition duration-300 group-active:scale-[1.03]" />
-        {r.nonHalal && <span className="absolute left-2 top-2 rounded-lg bg-red-700 px-1.5 py-0.5 text-[11px] font-bold text-white">NON-HALAL</span>}
-        <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-[13px] font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-tinta/65">/{r.satuan}</span></span>
+        {r.nonHalal && <span className="absolute left-2 top-2 rounded-lg bg-bahaya px-1.5 py-0.5 text-caption font-bold text-white">NON-HALAL</span>}
+        <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-teks-3">/{r.satuan}</span></span>
       </span>
-      <span className="line-clamp-2 text-[15px] font-bold leading-snug">{r.nama}</span>
-      <span className="text-xs text-tinta/70">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</span>
-      <span className="text-xs text-tinta/70">Modal {rupiah(h.hppPerPorsi)} · jual {rupiah(r.hargaJual)}</span>
+      <span className="line-clamp-2 text-base font-bold leading-snug">{r.nama}</span>
+      <span className="text-xs text-teks-2">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</span>
+      <span className="text-xs text-teks-2">Modal {rupiah(h.hppPerPorsi)} · jual {rupiah(r.hargaJual)}</span>
     </Link>
   );
 }
@@ -56,16 +57,16 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
 export function Stat({ label, nilai, warna = "text-tinta", kecil }: { label: string; nilai: string; warna?: string; kecil?: string }) {
   return (
     <div className="rounded-2xl bg-brand-50 p-3">
-      <p className="text-xs text-tinta/70">{label}</p>
+      <p className="text-xs text-teks-2">{label}</p>
       <p className={`text-lg font-extrabold leading-tight ${warna}`}>{nilai}</p>
-      {kecil && <p className="text-[11px] text-tinta/65">{kecil}</p>}
+      {kecil && <p className="text-caption text-teks-3">{kecil}</p>}
     </div>
   );
 }
 
 export function PerluMasuk({
   pesan,
-  manfaat = ["Data tersimpan aman di akunmu", "Bisa dibuka dari HP mana saja", "Gratis, cukup pakai email"],
+  manfaat = ["Data tersimpan aman di akunmu", "Bisa dibuka dari HP dan laptop", "Masuk dengan email & kata sandi akun pembelianmu"],
   ikon: Ikon = LockKeyhole,
 }: {
   pesan: string;
@@ -80,17 +81,19 @@ export function PerluMasuk({
       <h2 className="mt-3 text-xl font-bold leading-snug">{pesan}</h2>
       <ul className="mt-3 space-y-2">
         {manfaat.map((m) => (
-          <li key={m} className="flex items-start gap-2 text-sm text-tinta/80">
+          <li key={m} className="flex items-start gap-2 text-sm text-teks-2">
             <CheckCircle2 size={18} className="mt-px shrink-0 text-untung" />
             {m}
           </li>
         ))}
       </ul>
-      <Link href={`/masuk?lanjut=${lanjut}`} className="tombol mt-5 w-full">Masuk</Link>
-      <p className="mt-3 text-center text-sm text-tinta/70">
-        Sudah punya akun?{" "}
-        <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="inline-flex min-h-11 items-center px-1 font-bold text-brand-700 underline-offset-2 hover:underline">Masuk</Link>
-      </p>
+      <Link href={`/masuk?mode=masuk&lanjut=${lanjut}`} className="tombol mt-5 w-full">Masuk</Link>
+      {LINK_BELI && (
+        <p className="mt-3 text-center text-sm text-teks-2">
+          Belum punya akses?{" "}
+          <a href={LINK_BELI} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center px-1 font-bold text-brand-700 underline-offset-2 hover:underline">Beli di sini</a>
+        </p>
+      )}
     </div>
   );
 }
@@ -100,7 +103,7 @@ export function GagalMuat({ pesan, onUlang }: { pesan: string; onUlang?: () => v
   return (
     <div role="alert" className="kartu flex flex-col items-center gap-2 p-5 text-center">
       <CloudOff size={32} strokeWidth={1.75} className="text-brand-700" aria-hidden />
-      <p className="text-sm text-tinta/80">{pesan}</p>
+      <p className="text-sm text-teks-2">{pesan}</p>
       {onUlang && (
         <button type="button" onClick={onUlang} className="tombol-2 mt-1">
           <RotateCw size={16} /> Coba lagi
@@ -122,7 +125,7 @@ export function Memuat() {
 
 /** Foto menu jualan; bila belum ada foto, tampilkan emoji pilihan pemilik atau huruf depan nama menu */
 export function FotoMenu({ m, besar }: { m: { nama: string; foto_url: string | null; emoji: string | null }; besar?: boolean }) {
-  const uk = besar ? "size-16 rounded-[18px] text-2xl" : "size-12 rounded-2xl text-lg";
+  const uk = besar ? "size-16 rounded-2xl text-2xl" : "size-12 rounded-2xl text-lg";
   if (m.foto_url) return <img src={m.foto_url} alt="" loading="lazy" decoding="async" className={`${uk} shrink-0 bg-kertas object-cover`} />;
   const emoji = m.emoji && m.emoji !== "🍽️" ? m.emoji : null;
   return (
@@ -144,14 +147,16 @@ export function NumInput({
   placeholder,
   label,
   desimal = true,
+  ...lain
 }: {
   value: number;
   onChange: (n: number) => void;
   className?: string;
   placeholder?: string;
-  label: string;
+  /** Nama kolom untuk pembaca layar. Boleh dikosongkan bila kolom sudah punya <label htmlFor>. */
+  label?: string;
   desimal?: boolean;
-}) {
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "inputMode" | "className" | "placeholder">) {
   const tampil = (n: number) => (Number.isFinite(n) && n !== 0 ? String(n).replace(".", ",") : "");
   const [teks, setTeks] = useState(() => tampil(value));
   // Nilai berubah dari luar (mis. pilih bahan katalog): ikuti, kecuali sedang mengetik angka yang sama
@@ -160,10 +165,11 @@ export function NumInput({
   }, [value]);
   return (
     <input
+      autoComplete="off"
+      {...lain}
       type="text"
       inputMode={desimal ? "decimal" : "numeric"}
-      autoComplete="off"
-      aria-label={label}
+      aria-label={label ?? lain["aria-label"]}
       className={className}
       placeholder={placeholder}
       value={teks}
@@ -194,7 +200,7 @@ export function LembarBawah({ buka, tutup, judul, children, kaki }: { buka: bool
       aria-label={judul}
       className="lembar m-0 mt-auto w-full max-w-none bg-transparent p-0 lg:m-auto lg:w-[min(36rem,92vw)] backdrop:bg-brand-900/45 backdrop:backdrop-blur-[2px]"
     >
-      <div className="mx-auto max-h-[85dvh] max-w-xl overflow-y-auto rounded-t-[28px] bg-krem lg:rounded-[28px] px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] text-tinta">
+      <div className="mx-auto max-h-[85dvh] max-w-xl overflow-y-auto rounded-t-3xl bg-krem lg:rounded-3xl px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] text-tinta">
         <span aria-hidden className="mx-auto mb-2 block h-1.5 w-10 rounded-full bg-tinta/15" />
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold">{judul}</h2>

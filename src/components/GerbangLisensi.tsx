@@ -160,7 +160,7 @@ export function GerbangLisensi({ children, nav }: { children: React.ReactNode; n
 function LayarMemuat({ pra = false }: { pra?: boolean }) {
   return (
     <div className={`grid min-h-[70dvh] place-items-center${pra ? " gerbang-tunggu" : ""}`} role="status" aria-live="polite">
-      <div className="flex flex-col items-center gap-3 text-sm font-semibold text-tinta/70">
+      <div className="flex flex-col items-center gap-3 text-sm font-semibold text-teks-2">
         <LogoIkon size={56} className="animate-pulse" />
         Memeriksa akses…
       </div>
@@ -227,7 +227,7 @@ function PerangkatPenuh({ daftar, maks, cekUlang, wa }: { daftar: PerangkatAktif
           <li key={p.id} className="flex items-center gap-3 p-3 text-left">
             <span className="flex-1">
               <span className="block text-sm font-bold">{p.nama}</span>
-              <span className="block text-xs text-tinta/65">Terakhir dipakai {new Date(p.terakhir_aktif).toLocaleDateString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+              <span className="block text-xs text-teks-3">Terakhir dipakai {new Date(p.terakhir_aktif).toLocaleDateString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
             </span>
             <button onClick={() => keluarkan(p.id)} disabled={!!proses} className="tombol-2 min-h-11 px-3 text-sm">{proses === p.id ? "…" : "Keluarkan"}</button>
           </li>
@@ -242,7 +242,7 @@ function PerangkatPenuh({ daftar, maks, cekUlang, wa }: { daftar: PerangkatAktif
 
 function TombolKeluar() {
   return (
-    <button onClick={async () => { await keluarAkun(); window.location.href = "/masuk?mode=masuk"; }} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-tinta/70">
+    <button onClick={async () => { await keluarAkun(); window.location.href = "/masuk?mode=masuk"; }} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-teks-2">
       <LogOut size={16} /> Keluar & ganti akun
     </button>
   );
@@ -255,7 +255,7 @@ function Kartu({ ikon: Ikon, judul, teks, children }: { ikon: typeof KeyRound; j
       <div className="kartu flex w-full max-w-md flex-col items-center gap-3 p-6 text-center">
         <span className="grid size-14 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Ikon size={28} /></span>
         <h1 className="text-xl font-extrabold leading-snug">{judul}</h1>
-        <p className="text-sm text-tinta/75">{teks}</p>
+        <p className="text-sm text-teks-2">{teks}</p>
         <div className="mt-2 flex w-full flex-col items-center gap-2">{children}</div>
       </div>
     </main>

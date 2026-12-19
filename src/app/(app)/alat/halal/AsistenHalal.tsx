@@ -103,16 +103,16 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
 
   const selesai = SEMUA_SYARAT.filter((s) => syarat[s.id]).length;
   const STATUS = {
-    siap: { ikon: ShieldCheck, kelas: "bg-emerald-50 ring-emerald-200 text-emerald-900", judul: "Bahan aman untuk self-declare", isi: "Tidak ada bahan yang menghalangi. Lanjut cek syarat usaha di bawah." },
-    lengkapi: { ikon: BadgeCheck, kelas: "bg-amber-50 ring-amber-200 text-amber-950", judul: "Bisa self-declare, lengkapi bukti halal", isi: `${perluBukti.length} bahan perlu logo/nomor sertifikat halal. Catat mereknya di bawah (${sudahBukti}/${perluBukti.length} sudah).` },
-    tidak: { ikon: ShieldAlert, kelas: "bg-red-50 ring-red-200 text-red-900", judul: "Belum bisa self-declare", isi: "Ganti bahan atau nama produk yang ditandai merah dulu." },
+    siap: { ikon: ShieldCheck, kelas: "bg-sukses-50 ring-sukses/20 text-sukses", judul: "Bahan aman untuk self-declare", isi: "Tidak ada bahan yang menghalangi. Lanjut cek syarat usaha di bawah." },
+    lengkapi: { ikon: BadgeCheck, kelas: "bg-peringatan-50 ring-peringatan/20 text-peringatan", judul: "Bisa self-declare, lengkapi bukti halal", isi: `${perluBukti.length} bahan perlu logo/nomor sertifikat halal. Catat mereknya di bawah (${sudahBukti}/${perluBukti.length} sudah).` },
+    tidak: { ikon: ShieldAlert, kelas: "bg-bahaya-50 ring-bahaya/20 text-bahaya", judul: "Belum bisa self-declare", isi: "Ganti bahan atau nama produk yang ditandai merah dulu." },
   }[hasil.status];
   const IkonStatus = STATUS.ikon;
 
   return (
     <main>
       <Header judul="Asisten Halal" kembali="/alat" />
-      <p className="-mt-2 mb-4 text-sm text-tinta/70">
+      <p className="-mt-2 mb-4 text-sm text-teks-2">
         Produk makanan & minuman usaha mikro-kecil wajib bersertifikat halal mulai Oktober 2026. Cek bahan resepmu, lengkapi buktinya, lalu daftar gratis lewat jalur self-declare.
       </p>
 
@@ -133,9 +133,9 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
         )}
         {sumber === "hpp" && (
           !user ? (
-            <p className="text-sm text-tinta/75">Masuk dulu untuk memakai resep yang kamu simpan di Kalkulator HPP, atau pilih “Tulis sendiri”.</p>
+            <p className="text-sm text-teks-2">Masuk dulu untuk memakai resep yang kamu simpan di Kalkulator HPP, atau pilih “Tulis sendiri”.</p>
           ) : hppList.length === 0 ? (
-            <p className="text-sm text-tinta/75">Belum ada hitungan HPP tersimpan. Simpan resepmu di Kalkulator HPP, atau pilih “Tulis sendiri”.</p>
+            <p className="text-sm text-teks-2">Belum ada hitungan HPP tersimpan. Simpan resepmu di Kalkulator HPP, atau pilih “Tulis sendiri”.</p>
           ) : (
             <div>
               <label className="label" htmlFor="pilih-hpp">Pilih resep HPP</label>
@@ -154,7 +154,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
             <div>
               <label className="label" htmlFor="daftar-bahan">Daftar bahan</label>
               <textarea id="daftar-bahan" className="input min-h-32" value={teks} placeholder={"Satu bahan per baris, atau pisahkan dengan koma.\nmis. Susu cair 500 ml, gelatin 10 g, gula 80 g, vanili"} onChange={(e) => setTeks(e.target.value.slice(0, 3000))} />
-              <p className="mt-1 text-xs text-tinta/65">Takaran boleh ikut ditempel, nanti dibuang otomatis.</p>
+              <p className="mt-1 text-xs text-teks-3">Takaran boleh ikut ditempel, nanti dibuang otomatis.</p>
             </div>
           </>
         )}
@@ -171,7 +171,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
           </section>
 
           {!hasil.nama.boleh && (
-            <p role="note" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-900 ring-1 ring-red-200">
+            <p role="note" className="mt-3 rounded-xl bg-bahaya-50 px-3 py-2 text-sm text-bahaya ring-1 ring-bahaya/20">
               <b>Nama “{pilihan.nama}”:</b> {hasil.nama.alasan} {hasil.nama.saran}
             </p>
           )}
@@ -180,7 +180,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
             {(["tidak-boleh", "kritis", "periksa", "aman"] as const).map((t) => (
               <div key={t} className={`rounded-xl px-1 py-2 ring-1 ${LABEL_TINGKAT[t].kelas}`}>
                 <p className="text-lg font-extrabold leading-none">{hasil.jumlah[t]}</p>
-                <p className="mt-1 text-[11px] font-semibold leading-tight">{LABEL_TINGKAT[t].teks}</p>
+                <p className="mt-1 text-caption font-semibold leading-tight">{LABEL_TINGKAT[t].teks}</p>
               </div>
             ))}
           </div>
@@ -195,12 +195,12 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
                   <button className="flex w-full items-center gap-2 text-left" onClick={() => setBuka(buka === b.nama ? null : b.nama)} aria-expanded={terbuka}>
                     <span className="flex-1 font-semibold">{b.nama}</span>
                     {perlu && catatan[kunci(b)]?.trim() && <Check size={16} className="text-untung" aria-label="Bukti sudah dicatat" />}
-                    <span className={`shrink-0 rounded-lg px-2 py-0.5 text-[11px] font-bold ring-1 ${lbl.kelas}`}>{lbl.teks}</span>
-                    {b.tingkat !== "tidak-boleh" && <ChevronDown size={16} className={`shrink-0 text-tinta/65 transition ${terbuka ? "rotate-180" : ""}`} />}
+                    <span className={`shrink-0 rounded-lg px-2 py-0.5 text-caption font-bold ring-1 ${lbl.kelas}`}>{lbl.teks}</span>
+                    {b.tingkat !== "tidak-boleh" && <ChevronDown size={16} className={`shrink-0 text-teks-3 transition ${terbuka ? "rotate-180" : ""}`} />}
                   </button>
                   {terbuka && (
                     <div className="mt-2 space-y-2 text-sm">
-                      <p className="text-tinta/80">{b.alasan}</p>
+                      <p className="text-teks-2">{b.alasan}</p>
                       {b.saran && <p className="font-semibold text-tinta">Saran: {b.saran}</p>}
                       {perlu && (
                         <input
@@ -217,7 +217,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
               );
             })}
           </ul>
-          <p className="mt-2 text-xs text-tinta/65">Ketuk bahan untuk melihat alasan & mencatat mereknya. Nomor sertifikat bisa dicek di bpjph.halal.go.id/search.</p>
+          <p className="mt-2 text-xs text-teks-3">Ketuk bahan untuk melihat alasan & mencatat mereknya. Nomor sertifikat bisa dicek di bpjph.halal.go.id/search.</p>
 
           <button className="tombol-2 mt-3 w-full" onClick={salin}>
             {disalin ? <><Check size={18} />Daftar bahan disalin</> : <><ClipboardCopy size={18} />Salin daftar bahan untuk SIHALAL</>}
@@ -235,15 +235,15 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
         </div>
         {SYARAT_SELF_DECLARE.map((g) => (
           <div key={g.grup} className="mt-4">
-            <h3 className="mb-1 text-sm font-bold text-tinta/70">{g.grup}</h3>
+            <h3 className="mb-1 text-sm font-bold text-teks-2">{g.grup}</h3>
             <ul className="kartu divide-y divide-garis">
               {g.isi.map((s) => (
                 <li key={s.id}>
                   <label className="flex cursor-pointer gap-3 px-4 py-3">
                     <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-brand-600" checked={!!syarat[s.id]} onChange={() => centang(s.id)} />
                     <span>
-                      <span className={`block text-sm font-semibold ${syarat[s.id] ? "text-tinta/65 line-through" : ""}`}>{s.t}</span>
-                      {s.d && <span className="block text-xs text-tinta/65">{s.d}</span>}
+                      <span className={`block text-sm font-semibold ${syarat[s.id] ? "text-teks-3 line-through" : ""}`}>{s.t}</span>
+                      {s.d && <span className="block text-xs text-teks-3">{s.d}</span>}
                     </span>
                   </label>
                 </li>
@@ -261,7 +261,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
               <span className="judul grid size-7 shrink-0 place-items-center rounded-full bg-brand-100 text-sm leading-none text-brand-700">{i + 1}</span>
               <span className="text-sm">
                 <b className="block">{l.t}</b>
-                <span className="text-tinta/75">{l.d}</span>
+                <span className="text-teks-2">{l.d}</span>
                 {l.url && (
                   <a href={l.url} target="_blank" rel="noreferrer" className="mt-1 flex min-h-10 items-center gap-1 font-semibold text-brand-700">
                     Buka {l.url.replace("https://", "")}<ExternalLink size={14} />
@@ -273,7 +273,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
         </ol>
       </section>
 
-      <p className="mt-6 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-xs text-tinta/70">
+      <p className="mt-6 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-xs text-teks-2">
         <Info size={16} className="shrink-0" aria-hidden />
         Hasil cek ini panduan awal, bukan keputusan halal. Keputusan tetap lewat Pendamping PPH, Komite Fatwa, dan BPJPH. Syarat mengikuti Keputusan Kepala BPJPH No. 146/2025 (program SEHATI 2026); cek ulang di situs resmi BPJPH bila ada perubahan.
       </p>

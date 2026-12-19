@@ -55,23 +55,23 @@ export default function HalamanPengingat() {
           <p className="mt-1 flex items-center gap-1.5 text-sm text-untung"><Check size={16} />Sudah terpasang dan dibuka sebagai app.</p>
         ) : pasang.bisa ? (
           <>
-            <p className="mt-1 text-sm text-tinta/75">Muncul di layar utama seperti app biasa, terbuka lebih cepat, dan tetap jalan saat offline.</p>
+            <p className="mt-1 text-sm text-teks-2">Muncul di layar utama seperti app biasa, terbuka lebih cepat, dan tetap jalan saat offline.</p>
             <button type="button" className="tombol mt-3 w-full" onClick={() => pasangSekarang()}>Pasang sekarang</button>
           </>
         ) : pasang.ios ? (
-          <p className="mt-1 text-sm text-tinta/75">Di Safari, ketuk <Share size={14} className="inline align-[-2px]" aria-label="Bagikan" /> lalu <b>Tambah ke Layar Utama</b>.</p>
+          <p className="mt-1 text-sm text-teks-2">Di Safari, ketuk <Share size={14} className="inline align-[-2px]" aria-label="Bagikan" /> lalu <b>Tambah ke Layar Utama</b>.</p>
         ) : (
-          <p className="mt-1 text-sm text-tinta/75">Buka app ini di Chrome (Android) lalu pilih menu ⋮ → <b>Instal aplikasi</b> / <b>Tambahkan ke layar utama</b>.</p>
+          <p className="mt-1 text-sm text-teks-2">Buka app ini di Chrome (Android) lalu pilih menu ⋮ → <b>Instal aplikasi</b> / <b>Tambahkan ke layar utama</b>.</p>
         )}
       </section>
 
       <section className="kartu mt-4 p-4">
         <h2 className="flex items-center gap-2 font-extrabold"><BellRing size={18} className="text-brand-700" />Pengingat</h2>
         {izin === "tidak-didukung" ? (
-          <p className="mt-1 text-sm text-tinta/75">Browser ini belum mendukung notifikasi. Di iPhone, pasang app ke layar utama dulu (iOS 16.4 ke atas).</p>
+          <p className="mt-1 text-sm text-teks-2">Browser ini belum mendukung notifikasi. Di iPhone, pasang app ke layar utama dulu (iOS 16.4 ke atas).</p>
         ) : !s.aktif || izin !== "granted" ? (
           <>
-            <p className="mt-1 text-sm text-tinta/75">Diingatkan catat jualan tiap malam, dan pesanan PO sore sebelum hari ambil & pagi harinya.</p>
+            <p className="mt-1 text-sm text-teks-2">Diingatkan catat jualan tiap malam, dan pesanan PO sore sebelum hari ambil & pagi harinya.</p>
             <button type="button" className="tombol mt-3 w-full" onClick={nyalakan}><BellRing size={18} />Nyalakan pengingat</button>
           </>
         ) : (
@@ -90,8 +90,8 @@ export default function HalamanPengingat() {
             </div>
           </div>
         )}
-        {pesan && <p role="status" className="mt-2 text-sm font-semibold text-tinta/80">{pesan}</p>}
-        <p className="mt-3 text-xs text-tinta/65">Pengingat muncul saat app dibuka atau berjalan di latar. Di Android dengan app terpasang, pengingat juga bisa muncul walau app tertutup (diatur otomatis oleh Chrome, waktunya bisa sedikit bergeser).</p>
+        {pesan && <p role="status" className="mt-2 text-sm font-semibold text-teks-2">{pesan}</p>}
+        <p className="mt-3 text-xs text-teks-3">Pengingat muncul saat app dibuka atau berjalan di latar. Di Android dengan app terpasang, pengingat juga bisa muncul walau app tertutup (diatur otomatis oleh Chrome, waktunya bisa sedikit bergeser).</p>
       </section>
     </main>
   );

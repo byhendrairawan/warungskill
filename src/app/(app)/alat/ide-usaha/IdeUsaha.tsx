@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { FotoResep } from "@/components/ui";
+import { FotoResep, NumInput } from "@/components/ui";
 import type { ResepKartu } from "@/data/kategori";
 import { ALAT } from "@/data/bahan";
 import { rupiah, angka } from "@/lib/hitung";
@@ -34,8 +34,8 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
       <section className="kartu p-4">
         <label htmlFor="iu-modal" className="label">Modal yang kamu punya</label>
         <div className="relative">
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-bold text-tinta/65">Rp</span>
-          <input id="iu-modal" type="number" inputMode="numeric" className="input pl-11 text-xl font-extrabold" value={modal || ""} onChange={(e) => setModal(Number(e.target.value))} />
+          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-bold text-teks-3">Rp</span>
+          <NumInput id="iu-modal" desimal={false} className="input pl-11 text-xl font-extrabold" value={modal} onChange={setModal} />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {MODAL.map((m) => <button key={m} type="button" aria-pressed={modal === m} onClick={() => setModal(m)} className={`chip min-h-10 text-xs ${modal === m ? "chip-aktif" : "bg-kertas shadow-none"}`}>{rupiah(m)}</button>)}
@@ -50,7 +50,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
           <div className="flex flex-wrap gap-1.5">
             {ALAT.map((a) => <button key={a.key} type="button" aria-pressed={punya.has(a.key)} onClick={() => toggle(a.key)} className={`chip min-h-10 text-xs ${punya.has(a.key) ? "chip-aktif" : "bg-kertas shadow-none"}`}>{a.nama}</button>)}
           </div>
-          <p className="mt-1 text-xs text-tinta/65">Alat yang belum dicentang ikut dihitung ke modal awal.</p>
+          <p className="mt-1 text-xs text-teks-3">Alat yang belum dicentang ikut dihitung ke modal awal.</p>
         </details>
       </section>
 
@@ -58,7 +58,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
         {ide.length === 0 ? (
           <div className="kartu flex flex-col items-center gap-2 p-6 text-center">
             <Wallet size={30} className="text-brand-700" aria-hidden />
-            <p className="text-sm text-tinta/75">Belum ada menu yang muat di modal {rupiah(modal)}. Coba naikkan modal atau centang alat yang sudah kamu punya.</p>
+            <p className="text-sm text-teks-2">Belum ada menu yang muat di modal {rupiah(modal)}. Coba naikkan modal atau centang alat yang sudah kamu punya.</p>
           </div>
         ) : (
           <>
@@ -73,23 +73,23 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 font-bold leading-snug">{x.r.nama}</span>
-                      <span className="mt-0.5 block text-xs text-tinta/70">Modal mulai {rupiah(x.modalMulai)} · {x.r.kesulitan}</span>
-                      <span className="mt-1 block text-sm"><b className="text-untung">±{rupiah(x.untungHarian)}/hari</b> <span className="text-xs text-tinta/65">({angka(x.r.hasil * masak)} {x.r.satuan} laku)</span></span>
+                      <span className="mt-0.5 block text-xs text-teks-2">Modal mulai {rupiah(x.modalMulai)} · {x.r.kesulitan}</span>
+                      <span className="mt-1 block text-sm"><b className="text-untung">±{rupiah(x.untungHarian)}/hari</b> <span className="text-xs text-teks-3">({angka(x.r.hasil * masak)} {x.r.satuan} laku)</span></span>
                     </span>
                   </Link>
                   <div className="grid grid-cols-3 border-t border-garis text-center text-xs">
-                    <span className="py-2"><span className="block text-tinta/65">Balik modal</span><b>{x.balikModalHari} hari</b></span>
-                    <span className="border-x border-garis py-2"><span className="block text-tinta/65">Untung/bulan</span><b>{rupiah(x.untungBulanan)}</b></span>
-                    <span className="py-2"><span className="block text-tinta/65">Margin</span><b>{angka(x.margin)}%</b></span>
+                    <span className="py-2"><span className="block text-teks-3">Balik modal</span><b>{x.balikModalHari} hari</b></span>
+                    <span className="border-x border-garis py-2"><span className="block text-teks-3">Untung/bulan</span><b>{rupiah(x.untungBulanan)}</b></span>
+                    <span className="py-2"><span className="block text-teks-3">Margin</span><b>{angka(x.margin)}%</b></span>
                   </div>
-                  {x.alatBeli.length > 0 && <p className="border-t border-garis px-3 py-2 text-xs text-tinta/70">Perlu beli: {x.alatBeli.map((a) => `${a.nama} (${rupiah(a.harga)})`).join(", ")}</p>}
+                  {x.alatBeli.length > 0 && <p className="border-t border-garis px-3 py-2 text-xs text-teks-2">Perlu beli: {x.alatBeli.map((a) => `${a.nama} (${rupiah(a.harga)})`).join(", ")}</p>}
                 </li>
               ))}
             </ol>
           </>
         )}
       </section>
-      <p className="mt-4 text-xs text-tinta/65">Perkiraan bila semua porsi laku dan dijual 26 hari sebulan, memakai harga bahan di akunmu. Mulailah dari jumlah kecil, lalu naikkan setelah tahu berapa yang benar-benar laku.</p>
+      <p className="mt-4 text-xs text-teks-3">Perkiraan bila semua porsi laku dan dijual 26 hari sebulan, memakai harga bahan di akunmu. Mulailah dari jumlah kecil, lalu naikkan setelah tahu berapa yang benar-benar laku.</p>
       <Link href={`/alat/mentor`} className="tombol-2 mt-4 w-full"><Sparkles size={18} />Diskusikan pilihanmu dengan Mentor AI</Link>
     </main>
   );

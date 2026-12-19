@@ -1,4 +1,5 @@
 "use client";
+import { NumInput } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
@@ -18,19 +19,18 @@ function Angka({ label, nilai, ubah, akhiran, petunjuk }: { label: string; nilai
     <div>
       <label className="label">{label}</label>
       <div className="flex">
-        {!akhiran && <span className="grid place-items-center rounded-l-xl border border-r-0 border-garis bg-kertas px-2.5 text-sm text-tinta/70">Rp</span>}
-        <input
-          type="number"
-          inputMode="numeric"
-          min={0}
+        {!akhiran && <span className="grid place-items-center rounded-l-xl border border-r-0 border-garis bg-kertas px-2.5 text-sm text-teks-2">Rp</span>}
+        <NumInput
+          label={label}
+          desimal={!!akhiran}
           className={`input ${akhiran ? "rounded-r-none" : "rounded-l-none"}`}
-          value={nilai || ""}
+          value={nilai}
           placeholder="0"
-          onChange={(e) => ubah(Math.max(0, Number(e.target.value)))}
+          onChange={ubah}
         />
-        {akhiran && <span className="grid place-items-center rounded-r-xl border border-l-0 border-garis bg-kertas px-2.5 text-sm text-tinta/70">{akhiran}</span>}
+        {akhiran && <span className="grid place-items-center rounded-r-xl border border-l-0 border-garis bg-kertas px-2.5 text-sm text-teks-2">{akhiran}</span>}
       </div>
-      {petunjuk && <p className="mt-1 text-xs text-tinta/65">{petunjuk}</p>}
+      {petunjuk && <p className="mt-1 text-xs text-teks-3">{petunjuk}</p>}
     </div>
   );
 }
@@ -38,7 +38,7 @@ function Angka({ label, nilai, ubah, akhiran, petunjuk }: { label: string; nilai
 function Baris({ k, v, tebal, warna }: { k: string; v: string; tebal?: boolean; warna?: string }) {
   return (
     <div className={`nota-baris ${tebal ? "font-bold" : ""}`}>
-      <span className={tebal ? "" : "text-tinta/75"}>{k}</span>
+      <span className={tebal ? "" : "text-teks-2"}>{k}</span>
       <span className={`tabular-nums ${warna ?? ""}`}>{v}</span>
     </div>
   );
@@ -92,7 +92,7 @@ export default function HargaJual() {
   return (
     <main>
       <Header judul="Harga Ojol, Reseller & Paket" kembali="/alat" />
-      <p className="-mt-2 mb-4 text-sm text-tinta/70">Satu menu, beberapa harga. Pastikan untungmu tidak tergerus komisi aplikasi atau potongan reseller.</p>
+      <p className="-mt-2 mb-4 text-sm text-teks-2">Satu menu, beberapa harga. Pastikan untungmu tidak tergerus komisi aplikasi atau potongan reseller.</p>
 
       {menu.length > 0 && (
         <div className="gulir-x -mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -120,7 +120,7 @@ export default function HargaJual() {
         {siap ? (
           <p className="text-sm">Untung jualan langsung: <b className={warnaUntung(untung)}>{rupiah(untung)}</b> per porsi</p>
         ) : (
-          <p className="text-xs text-tinta/65">Belum tahu modalnya? Hitung dulu di Kalkulator HPP, atau pilih menu jualanmu di atas.</p>
+          <p className="text-xs text-teks-3">Belum tahu modalnya? Hitung dulu di Kalkulator HPP, atau pilih menu jualanmu di atas.</p>
         )}
       </section>
 
@@ -128,7 +128,7 @@ export default function HargaJual() {
         <>
           <section className="mt-6">
             <h2 className="flex items-center gap-2 text-lg font-bold"><Bike size={20} strokeWidth={1.75} className="text-brand-700" />Harga di aplikasi pesan-antar</h2>
-            <p className="mb-3 text-xs text-tinta/70">GoFood, GrabFood, ShopeeFood memotong komisi dari harga menu. Naikkan harga supaya untungmu tetap sama.</p>
+            <p className="mb-3 text-xs text-teks-2">GoFood, GrabFood, ShopeeFood memotong komisi dari harga menu. Naikkan harga supaya untungmu tetap sama.</p>
             <div className="grid grid-cols-2 gap-3">
               <Angka label="Komisi aplikasi" nilai={komisi} ubah={(n) => setKomisi(Math.min(n, 90))} akhiran="%" />
               <Angka label="Biaya ekstra/pesanan" nilai={tambahOjol} ubah={setTambahOjol} petunjuk="Kantong, sendok, stiker" />
@@ -140,15 +140,15 @@ export default function HargaJual() {
               <div className="nota-garis" />
               <Baris k="Untung per porsi" v={rupiah(oj.untungBersih)} tebal warna={warnaUntung(oj.untungBersih)} />
             </div>
-            <p className={`mt-2 text-sm ${ojPolos < untung ? "font-semibold text-cabai-600" : "text-tinta/75"}`}>
+            <p className={`mt-2 text-sm ${ojPolos < untung ? "font-semibold text-cabai-600" : "text-teks-2"}`}>
               Kalau tetap pakai harga {rupiah(jual)} di aplikasi, untungmu tinggal {rupiah(ojPolos)} per porsi{ojPolos <= 0 ? ", artinya rugi." : "."}
             </p>
-            <p className="mt-1 text-xs text-tinta/65">Besar komisi beda per aplikasi, kota, dan program promo. Cek angka pastinya di aplikasi mitra merchant masing-masing.</p>
+            <p className="mt-1 text-xs text-teks-3">Besar komisi beda per aplikasi, kota, dan program promo. Cek angka pastinya di aplikasi mitra merchant masing-masing.</p>
           </section>
 
           <section className="mt-7">
             <h2 className="flex items-center gap-2 text-lg font-bold"><Users size={20} strokeWidth={1.75} className="text-brand-700" />Harga reseller & titip jual</h2>
-            <p className="mb-3 text-xs text-tinta/70">Untuk warung, kantin, atau teman yang menjual ulang daganganmu dengan harga ecer.</p>
+            <p className="mb-3 text-xs text-teks-2">Untuk warung, kantin, atau teman yang menjual ulang daganganmu dengan harga ecer.</p>
             <Angka label="Potongan untuk reseller" nilai={diskonRes} ubah={(n) => setDiskonRes(Math.min(n, 90))} akhiran="%" petunjuk={`Paling besar ±${rs.diskonMaks}% supaya kamu masih untung wajar.`} />
             <div className="nota mt-3">
               <Baris k="Harga ke reseller" v={rupiah(rs.harga)} tebal />
@@ -160,7 +160,7 @@ export default function HargaJual() {
 
           <section className="mt-7">
             <h2 className="flex items-center gap-2 text-lg font-bold"><Package size={20} strokeWidth={1.75} className="text-brand-700" />Paket hemat</h2>
-            <p className="mb-3 text-xs text-tinta/70">Beli banyak lebih murah: menaikkan nilai belanja per pembeli.</p>
+            <p className="mb-3 text-xs text-teks-2">Beli banyak lebih murah: menaikkan nilai belanja per pembeli.</p>
             <div className="grid grid-cols-3 gap-3">
               <Angka label="Isi paket" nilai={isi} ubah={(n) => setIsi(Math.min(Math.round(n), 100))} akhiran="pcs" />
               <Angka label="Diskon" nilai={diskonPaket} ubah={(n) => setDiskonPaket(Math.min(n, 90))} akhiran="%" />

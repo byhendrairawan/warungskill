@@ -87,27 +87,27 @@ export default function HalamanLaporan() {
       {pemilih}
 
       {data.jual.length === 0 && !adaKeluar ? (
-        <div className="mt-4 rounded-2xl bg-kertas p-5 text-center text-sm text-tinta/70">
+        <div className="mt-4 rounded-2xl bg-kertas p-5 text-center text-sm text-teks-2">
           <p>Belum ada catatan di bulan ini.</p>
           <Link href="/jualan" className="tombol mt-3">Catat jualan hari ini</Link>
         </div>
       ) : (
         <>
           <section className="nota mt-3" aria-label="Ringkasan untung rugi">
-            <div className="nota-baris pt-2"><span className="text-tinta/75">Uang masuk</span><span className="font-semibold tabular-nums">{rupiah(r.omzet)}</span></div>
+            <div className="nota-baris pt-2"><span className="text-teks-2">Uang masuk</span><span className="font-semibold tabular-nums">{rupiah(r.omzet)}</span></div>
             {adaKeluar ? (
               <>
-                <div className="nota-baris"><span className="text-tinta/75">Uang keluar</span><span className="font-semibold tabular-nums">−{rupiah(r.totalKeluar)}</span></div>
+                <div className="nota-baris"><span className="text-teks-2">Uang keluar</span><span className="font-semibold tabular-nums">−{rupiah(r.totalKeluar)}</span></div>
                 <div className="nota-garis" />
                 <div className="nota-baris text-base"><span className="font-bold">Untung bersih</span><span className={`font-extrabold tabular-nums ${r.untungBersih >= 0 ? "text-untung" : "text-cabai-500"}`}>{rupiah(r.untungBersih)}</span></div>
-                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-xs text-tinta/70">Perkiraan dari HPP menu: {rupiah(r.untungHpp)}. Kalau untung bersih jauh lebih kecil, ada biaya yang belum masuk hitungan HPP atau bahan terbuang.</p>
+                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-xs text-teks-2">Perkiraan dari HPP menu: {rupiah(r.untungHpp)}. Kalau untung bersih jauh lebih kecil, ada biaya yang belum masuk hitungan HPP atau bahan terbuang.</p>
               </>
             ) : (
               <>
-                <div className="nota-baris"><span className="text-tinta/75">Modal bahan (dari HPP)</span><span className="font-semibold tabular-nums">−{rupiah(r.modalHpp)}</span></div>
+                <div className="nota-baris"><span className="text-teks-2">Modal bahan (dari HPP)</span><span className="font-semibold tabular-nums">−{rupiah(r.modalHpp)}</span></div>
                 <div className="nota-garis" />
                 <div className="nota-baris text-base"><span className="font-bold">Perkiraan untung</span><span className="font-extrabold tabular-nums text-untung">{rupiah(r.untungHpp)}</span></div>
-                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-xs text-tinta/70">
+                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-xs text-teks-2">
                   {data.keluarSiap ? <>Catat <Link href="/jualan/pengeluaran" className="font-semibold text-brand-700 underline">pengeluaran</Link> (bahan, gas, sewa) untuk melihat untung bersih yang sebenarnya.</> : "Hitungan dari HPP tiap menu, belum termasuk biaya lain."}
                 </p>
               </>
@@ -126,10 +126,10 @@ export default function HalamanLaporan() {
               <ol className="mt-1 divide-y divide-garis border-y border-garis">
                 {r.perMenu.slice(0, 5).map((m, i) => (
                   <li key={m.nama} className="flex items-center gap-3 py-2.5">
-                    <span className="w-5 text-center text-sm font-bold text-tinta/65">{i + 1}</span>
+                    <span className="w-5 text-center text-sm font-bold text-teks-3">{i + 1}</span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{m.nama}</p>
-                      <p className="text-xs text-tinta/70">{angka(m.qty)} porsi · untung ±{rupiah(m.untung)}</p>
+                      <p className="text-xs text-teks-2">{angka(m.qty)} porsi · untung ±{rupiah(m.untung)}</p>
                     </div>
                     <p className="font-bold tabular-nums">{rupiah(m.omzet)}</p>
                   </li>
@@ -137,7 +137,7 @@ export default function HalamanLaporan() {
               </ol>
               <Link href="/jualan/analisis" className="kartu kartu-tekan mt-3 flex items-center gap-3 px-4 py-3">
                 <ChartScatter size={22} className="shrink-0 text-brand-700" aria-hidden />
-                <span className="flex-1 text-sm"><b className="block">Analisis menu: laris vs untung</b><span className="text-tinta/70">Lihat menu andalan, yang perlu naik harga, dan saran tiap menu</span></span>
+                <span className="flex-1 text-sm"><b className="block">Analisis menu: laris vs untung</b><span className="text-teks-2">Lihat menu andalan, yang perlu naik harga, dan saran tiap menu</span></span>
               </Link>
             </section>
           )}
@@ -158,7 +158,7 @@ export default function HalamanLaporan() {
 
           <Link href="/jualan/laporan/kur" className="kartu kartu-tekan mt-6 flex items-center gap-3 px-4 py-3">
             <Landmark size={22} className="shrink-0 text-brand-700" aria-hidden />
-            <span className="flex-1 text-sm"><b className="block">Laporan PDF untuk ajukan KUR</b><span className="text-tinta/70">Laba rugi beberapa bulan + perkiraan plafon pinjaman</span></span>
+            <span className="flex-1 text-sm"><b className="block">Laporan PDF untuk ajukan KUR</b><span className="text-teks-2">Laba rugi beberapa bulan + perkiraan plafon pinjaman</span></span>
           </Link>
 
           <div className="mt-3 grid grid-cols-2 gap-3">

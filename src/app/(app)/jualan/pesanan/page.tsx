@@ -1,10 +1,11 @@
 "use client";
+import { useKonfirmasi } from "@/components/Umpan";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
-import { GagalMuat, LembarBawah, Memuat, PerluMasuk } from "@/components/ui";
+import { GagalMuat, LembarBawah, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
@@ -27,6 +28,7 @@ const KOSONG = (): Omit<Pesanan, "id"> => ({ pelanggan_id: null, nama: "", wa: "
 const WARNA_BAYAR = { belum: "bg-cabai-500/10 text-cabai-600", dp: "bg-kunyit-100 text-tinta", lunas: "bg-untung-50 text-untung" } as const;
 
 export default function HalamanPesanan() {
+  const konfirmasi = useKonfirmasi();
   const { user, siap, profil } = useAuth();
   const [daftar, setDaftar] = useState<Pesanan[] | null>(null);
   const [menu, setMenu] = useState<Menu[]>([]);
@@ -86,7 +88,7 @@ export default function HalamanPesanan() {
 
   const judul = <Header judul="Pesanan PO" kanan={<button onClick={() => setForm(KOSONG())} className="flex min-h-11 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-lembut active:scale-95"><Plus size={16} />Baru</button>} />;
   if (siap && !user) return <main><Header judul="Pesanan PO" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pesanan PO" ikon={ClipboardList} manfaat={["DP & pelunasan tercatat rapi", "Rekap masak otomatis per tanggal", "Kirim pengingat ambil ke pelanggan lewat WA"]} /></main>;
-  if (belumAda) return <main><Header judul="Pesanan PO" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-tinta/70">Coba lagi beberapa saat lagi.</p></div></main>;
+  if (belumAda) return <main><Header judul="Pesanan PO" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Pesanan PO" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pesanan PO" /><TabJualan /><Memuat /></main>;
 
@@ -133,7 +135,7 @@ export default function HalamanPesanan() {
   };
 
   const hapus = async (p: Pesanan) => {
-    if (!confirm(`Hapus pesanan ${p.nama}?`)) return;
+    if (!(await konfirmasi({ judul: `Hapus pesanan ${p.nama}?`, aksi: "Hapus", bahaya: true }))) return;
     const { error } = await (await db()).from("pesanan").delete().eq("id", p.id);
     if (error) return setStatus(pesanGalat(error, "Gagal menghapus"));
     setDaftar((d) => d!.filter((x) => x.id !== p.id));
@@ -150,9 +152,9 @@ export default function HalamanPesanan() {
       <TabJualan />
 
       <section className="grid grid-cols-3 gap-2">
-        <div className="kartu p-3"><p className="text-[11px] text-tinta/70">Aktif</p><p className="text-lg font-extrabold">{aktif.length}</p></div>
-        <div className="kartu p-3"><p className="text-[11px] text-tinta/70">Diambil hari ini</p><p className="text-lg font-extrabold">{kelompok["hari-ini"].length}</p></div>
-        <div className="kartu p-3"><p className="text-[11px] text-tinta/70">Belum dibayar</p><p className="text-lg font-extrabold text-cabai-600">{rupiah(piutang)}</p></div>
+        <div className="kartu p-3"><p className="text-caption text-teks-2">Aktif</p><p className="text-lg font-extrabold">{aktif.length}</p></div>
+        <div className="kartu p-3"><p className="text-caption text-teks-2">Diambil hari ini</p><p className="text-lg font-extrabold">{kelompok["hari-ini"].length}</p></div>
+        <div className="kartu p-3"><p className="text-caption text-teks-2">Belum dibayar</p><p className="text-lg font-extrabold text-cabai-600">{rupiah(piutang)}</p></div>
       </section>
 
       <section aria-labelledby="judul-rekap" className="kartu mt-4 p-4">
@@ -168,31 +170,31 @@ export default function HalamanPesanan() {
           ))}
         </div>
         {rekap.length === 0 ? (
-          <p className="mt-2 text-sm text-tinta/70">Tidak ada pesanan untuk {tglPanjang(tglRekap)}.</p>
+          <p className="mt-2 text-sm text-teks-2">Tidak ada pesanan untuk {tglPanjang(tglRekap)}.</p>
         ) : (
           <ul className="mt-2 divide-y divide-garis">
             {rekap.map((r) => (
               <li key={r.nama} className="flex items-baseline justify-between py-2 text-sm">
                 <span className="font-semibold">{r.nama}</span>
-                <span><b className="text-base">{r.jumlah}</b> <span className="text-xs text-tinta/65">dari {r.pesanan} pesanan</span></span>
+                <span><b className="text-base">{r.jumlah}</b> <span className="text-xs text-teks-3">dari {r.pesanan} pesanan</span></span>
               </li>
             ))}
           </ul>
         )}
       </section>
 
-      {status && <p role="status" className="mt-3 text-center text-sm font-semibold text-tinta/80">{status}</p>}
+      {status && <p role="status" className="mt-3 text-center text-sm font-semibold text-teks-2">{status}</p>}
 
       {daftar.length === 0 ? (
         <div className="kartu mt-4 p-5 text-center">
           <p className="font-semibold">Belum ada pesanan</p>
-          <p className="mt-1 text-sm text-tinta/70">Catat pesanan PO dari WhatsApp di sini: tanggal ambil, DP, dan isinya. Rekap masak dibuat otomatis.</p>
+          <p className="mt-1 text-sm text-teks-2">Catat pesanan PO dari WhatsApp di sini: tanggal ambil, DP, dan isinya. Rekap masak dibuat otomatis.</p>
           <button className="tombol mt-3" onClick={() => setForm(KOSONG())}><Plus size={18} />Catat pesanan pertama</button>
         </div>
       ) : (
         (Object.keys(kelompok) as Kelompok[]).filter((k) => kelompok[k].length).map((k) => (
           <section key={k} aria-label={JUDUL_KELOMPOK[k]} className="mt-5">
-            <h2 className={`text-base font-extrabold ${k === "terlambat" ? "text-cabai-600" : ""}`}>{JUDUL_KELOMPOK[k]} <span className="text-sm font-semibold text-tinta/65">({kelompok[k].length})</span></h2>
+            <h2 className={`text-base font-extrabold ${k === "terlambat" ? "text-cabai-600" : ""}`}>{JUDUL_KELOMPOK[k]} <span className="text-sm font-semibold text-teks-3">({kelompok[k].length})</span></h2>
             <ul className="mt-2 space-y-2">
               {kelompok[k].map((p) => <KartuPesanan key={p.id} p={p} usaha={profil?.nama_usaha ?? ""} buka={() => setForm(p)} lunas={() => ubah(p, { dibayar: p.total }, `Pesanan ${p.nama} lunas.`)} selesai={() => selesai(p)} />)}
             </ul>
@@ -218,7 +220,7 @@ export default function HalamanPesanan() {
           />
         )}
       </LembarBawah>
-      <p className="mt-6 text-center text-xs text-tinta/65">Pesanan selesai otomatis masuk <Link href="/jualan" className="font-bold underline">catatan jualan</Link> hari itu.</p>
+      <p className="mt-6 text-center text-xs text-teks-3">Pesanan selesai otomatis masuk <Link href="/jualan" className="font-bold underline">catatan jualan</Link> hari itu.</p>
     </main>
   );
 }
@@ -232,13 +234,13 @@ function KartuPesanan({ p, usaha, buka, lunas, selesai }: { p: Pesanan; usaha: s
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold">{p.nama}</p>
-          <p className="flex items-center gap-1 text-xs text-tinta/70"><Clock size={12} aria-hidden />{tglPanjang(p.ambil_tgl)}{p.ambil_jam ? `, ${p.ambil_jam}` : ""}{p.status === "batal" ? " · batal" : ""}</p>
+          <p className="flex items-center gap-1 text-xs text-teks-2"><Clock size={12} aria-hidden />{tglPanjang(p.ambil_tgl)}{p.ambil_jam ? `, ${p.ambil_jam}` : ""}{p.status === "batal" ? " · batal" : ""}</p>
         </div>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${WARNA_BAYAR[sb]}`}>{LABEL_BAYAR[sb]}</span>
-        <button type="button" onClick={buka} aria-label={`Ubah pesanan ${p.nama}`} className="-mt-1 -mr-1 grid size-10 place-items-center rounded-full text-tinta/65 active:bg-kertas"><Pencil size={16} /></button>
+        <span className={`rounded-full px-2 py-0.5 text-caption font-bold ${WARNA_BAYAR[sb]}`}>{LABEL_BAYAR[sb]}</span>
+        <button type="button" onClick={buka} aria-label={`Ubah pesanan ${p.nama}`} className="-mt-1 -mr-1 grid size-10 place-items-center rounded-full text-teks-3 active:bg-kertas"><Pencil size={16} /></button>
       </div>
       <p className="mt-1.5 text-sm">{p.items.filter((i) => i.jumlah > 0).map((i) => `${i.nama} ×${i.jumlah}`).join(", ") || "-"}</p>
-      {p.catatan && <p className="mt-1 text-xs text-tinta/70">Catatan: {p.catatan}</p>}
+      {p.catatan && <p className="mt-1 text-xs text-teks-2">Catatan: {p.catatan}</p>}
       <p className="mt-1.5 text-sm">Total <b>{rupiah(p.total)}</b>{sb !== "lunas" && sb !== "belum" ? ` · DP ${rupiah(p.dibayar)}` : ""}{sisa > 0 && aktif ? <span className="text-cabai-600"> · sisa {rupiah(sisa)}</span> : ""}</p>
       {aktif && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -331,15 +333,15 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
 
       <div>
         <p className="label">Isi pesanan</p>
-        {menu.length === 0 && <p className="text-xs text-tinta/70">Belum ada menu jualan. <Link href="/jualan/menu" className="font-bold underline">Tambah menu</Link> atau tulis item di bawah.</p>}
+        {menu.length === 0 && <p className="text-xs text-teks-2">Belum ada menu jualan. <Link href="/jualan/menu" className="font-bold underline">Tambah menu</Link> atau tulis item di bawah.</p>}
         <ul className="space-y-1.5">
           {menu.map((m) => {
             const n = jumlahDari(m.id);
             return (
               <li key={m.id} className={`flex items-center gap-2 rounded-2xl px-3 py-1.5 ${n ? "bg-brand-50" : "bg-white"}`}>
-                <span className="min-w-0 flex-1 text-sm"><span className="block truncate font-semibold">{m.nama}</span><span className="text-xs text-tinta/65">{rupiah(m.harga)}</span></span>
+                <span className="min-w-0 flex-1 text-sm"><span className="block truncate font-semibold">{m.nama}</span><span className="text-xs text-teks-3">{rupiah(m.harga)}</span></span>
                 <button type="button" aria-label={`Kurangi ${m.nama}`} onClick={() => aturMenu(m, n - 1)} className="grid size-10 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
-                <input aria-label={`Jumlah ${m.nama}`} type="number" inputMode="numeric" className="h-10 w-14 rounded-xl border border-garis bg-white text-center font-extrabold" value={n || ""} placeholder="0" onChange={(e) => aturMenu(m, Math.round(Number(e.target.value)) || 0)} />
+                <NumInput label={`Jumlah ${m.nama}`} desimal={false} className="h-10 w-14 rounded-xl border border-garis bg-white text-center font-extrabold" value={n} placeholder="0" onChange={(x) => aturMenu(m, Math.round(x))} />
                 <button type="button" aria-label={`Tambah ${m.nama}`} onClick={() => aturMenu(m, n + 1)} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
               </li>
             );
@@ -347,13 +349,13 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
           {f.items.filter((i) => !i.menu_id).map((i, k) => (
             <li key={`lain-${k}`} className="flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2 text-sm">
               <span className="flex-1 font-semibold">{i.nama} ×{i.jumlah}</span><span>{rupiah(i.harga * i.jumlah)}</span>
-              <button type="button" aria-label={`Hapus ${i.nama}`} onClick={() => setF({ ...f, items: f.items.filter((x) => x !== i) })} className="grid size-9 place-items-center rounded-full text-tinta/65"><Trash2 size={15} /></button>
+              <button type="button" aria-label={`Hapus ${i.nama}`} onClick={() => setF({ ...f, items: f.items.filter((x) => x !== i) })} className="grid size-9 place-items-center rounded-full text-teks-3"><Trash2 size={15} /></button>
             </li>
           ))}
         </ul>
         <div className="mt-2 grid grid-cols-[1fr_6.5rem_auto] gap-2">
           <input aria-label="Item lain" className="input py-2 text-sm" placeholder="Item lain / ongkir" value={lain.nama} onChange={(e) => setLain({ ...lain, nama: e.target.value })} />
-          <input aria-label="Harga item lain" type="number" inputMode="numeric" className="input py-2 text-sm" placeholder="Harga" value={lain.harga || ""} onChange={(e) => setLain({ ...lain, harga: Number(e.target.value) })} />
+          <NumInput label="Harga item lain" desimal={false} className="input py-2 text-sm" placeholder="Harga" value={lain.harga} onChange={(n) => setLain({ ...lain, harga: n })} />
           <button type="button" aria-label="Tambah item lain" disabled={!lain.nama.trim() || lain.harga <= 0} onClick={() => { setF({ ...f, items: [...f.items, { menu_id: null, nama: lain.nama.trim().slice(0, 80), jumlah: 1, harga: lain.harga, modal: /ongkir|antar|kirim/i.test(lain.nama) ? lain.harga : 0 }] }); setLain({ nama: "", harga: 0 }); }} className="grid size-11 place-items-center rounded-full bg-white shadow-lembut disabled:opacity-40"><Plus size={18} /></button>
         </div>
       </div>
@@ -365,16 +367,16 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
           {[["Belum", 0], ["DP 50%", Math.round(total / 2 / 500) * 500], ["Lunas", total]].map(([t, v]) => (
             <button key={t as string} type="button" aria-pressed={f.dibayar === v} onClick={() => setF({ ...f, dibayar: v as number })} className={`chip min-h-10 text-xs ${f.dibayar === v ? "chip-aktif" : "bg-kertas shadow-none"}`}>{t}</button>
           ))}
-          <input aria-label="Jumlah dibayar" type="number" inputMode="numeric" className="input w-32 py-2 text-sm" value={f.dibayar || ""} placeholder="Rp lain" onChange={(e) => setF({ ...f, dibayar: Number(e.target.value) })} />
+          <NumInput label="Jumlah dibayar" desimal={false} className="input w-32 py-2 text-sm" value={f.dibayar} placeholder="Rp lain" onChange={(n) => setF({ ...f, dibayar: n })} />
         </div>
-        {f.dibayar > 0 && f.dibayar < total && <p className="mt-1 text-xs text-tinta/70">Sisa ditagih saat ambil: <b>{rupiah(total - f.dibayar)}</b></p>}
+        {f.dibayar > 0 && f.dibayar < total && <p className="mt-1 text-xs text-teks-2">Sisa ditagih saat ambil: <b>{rupiah(total - f.dibayar)}</b></p>}
       </div>
       <div><label htmlFor="po-catatan" className="label">Catatan (opsional)</label><input id="po-catatan" className="input" maxLength={BATAS.pesanan.catatan} value={f.catatan} placeholder="mis. tidak pedas, diantar" onChange={(e) => setF({ ...f, catatan: e.target.value })} /></div>
       {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}
       <button className="tombol w-full" disabled={proses}>{proses ? "Menyimpan..." : f.id ? "Simpan perubahan" : "Simpan pesanan"}</button>
       {hapus && (
         <div className="flex justify-between">
-          {f.status === "baru" && <button type="button" onClick={async () => { const sb = await db(); const { error } = await sb.from("pesanan").update({ status: "batal", updated_at: new Date().toISOString() }).eq("id", f.id!); if (error) return setErr(pesanGalat(error)); selesai({ ...(f as Pesanan), status: "batal" }, false); }} className="min-h-11 text-sm font-bold text-tinta/70">Batalkan pesanan</button>}
+          {f.status === "baru" && <button type="button" onClick={async () => { const sb = await db(); const { error } = await sb.from("pesanan").update({ status: "batal", updated_at: new Date().toISOString() }).eq("id", f.id!); if (error) return setErr(pesanGalat(error)); selesai({ ...(f as Pesanan), status: "batal" }, false); }} className="min-h-11 text-sm font-bold text-teks-2">Batalkan pesanan</button>}
           <button type="button" onClick={hapus} className="ml-auto flex min-h-11 items-center gap-1 text-sm font-bold text-cabai-600"><Trash2 size={15} />Hapus</button>
         </div>
       )}

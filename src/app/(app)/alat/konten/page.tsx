@@ -13,7 +13,7 @@ const TUJUAN = ["Buka pre-order", "Kenalkan menu baru", "Promo diskon", "Testimo
 function Salin({ teks }: { teks: string }) {
   const [ok, setOk] = useState(false);
   return (
-    <button aria-label="Salin" className="shrink-0 p-1.5 text-tinta/65" onClick={() => { navigator.clipboard.writeText(teks); setOk(true); setTimeout(() => setOk(false), 1500); }}>
+    <button aria-label="Salin" className="shrink-0 p-1.5 text-teks-3" onClick={() => { navigator.clipboard.writeText(teks); setOk(true); setTimeout(() => setOk(false), 1500); }}>
       {ok ? <Check size={16} className="text-brand-600" /> : <Copy size={16} />}
     </button>
   );
@@ -60,7 +60,7 @@ export default function Konten() {
             {h.hook.map((x, i) => (
               <div key={i} className="kartu mt-2 p-3 text-sm">
                 <div className="flex gap-2"><p className="flex-1 font-bold">{x.hook}</p><Salin teks={`${x.hook}\n${x.alur}`} /></div>
-                <p className="mt-1 whitespace-pre-wrap text-tinta/70">{x.alur}</p>
+                <p className="mt-1 whitespace-pre-wrap text-teks-2">{x.alur}</p>
               </div>
             ))}
           </section>
