@@ -281,11 +281,14 @@ export default function CatatJualan() {
             )}
           </section>
 
-          <div className="mt-5 flex items-baseline justify-between gap-2">
+          {/* Layar lebar: menu di kiri, panel transaksi menempel di kanan */}
+          <div className="lg:mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-5">
+          <div>
+          <div className="mt-5 flex items-baseline justify-between gap-2 lg:mt-0">
             <h2 className="text-base font-extrabold">Pilih menu</h2>
             <p className="text-caption text-teks-3">Ketuk menu yang dibeli, lalu Selesai</p>
           </div>
-          <ul className="mt-2 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 lg:grid-cols-4">
+          <ul className="mt-2 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
             {menu.map((m) => {
               const n = keranjang[m.id] ?? 0;
               return (
@@ -306,14 +309,24 @@ export default function CatatJualan() {
               );
             })}
           </ul>
+          </div>
 
-          <section aria-label="Transaksi" className="sticky bottom-[92px] z-10 mt-4 rounded-3xl bg-brand-900 p-4 text-white shadow-angkat lg:bottom-4">
+          <section aria-label="Transaksi" className="sticky bottom-[92px] z-10 mt-4 rounded-3xl bg-brand-900 p-4 text-white shadow-angkat lg:top-20 lg:bottom-auto lg:mt-0">
+            <h2 className="mb-2 hidden text-base font-extrabold lg:block">Transaksi</h2>
             {isiKeranjang.length === 0 ? (
-              <p role="status" className="flex items-center justify-center gap-2 text-center text-sm text-white/80">{pesanStatus || "Belum ada menu di transaksi ini"}</p>
+              <p role="status" className="flex items-center justify-center gap-2 text-center text-sm text-white/80 lg:justify-start lg:text-left">{pesanStatus || "Belum ada menu di transaksi ini"}</p>
             ) : (
               <>
+                {/* Layar lebar: rincian per menu */}
+                <ul className="mb-3 hidden divide-y divide-white/10 text-sm lg:block">
+                  {isiKeranjang.map(([id, n]) => {
+                    const m = menu.find((x) => x.id === id);
+                    return <li key={id} className="flex justify-between gap-2 py-1.5"><span className="min-w-0 truncate">{n}× {m?.nama ?? ""}</span><span className="shrink-0 tabular-nums">{rupiah(n * Number(m?.harga ?? 0))}</span></li>;
+                  })}
+                </ul>
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 truncate text-sm text-white/75">{isiKeranjang.map(([id, n]) => `${n}× ${menu.find((m) => m.id === id)?.nama ?? ""}`).join(", ")}</span>
+                  <span className="min-w-0 truncate text-sm text-white/75 lg:hidden">{isiKeranjang.map(([id, n]) => `${n}× ${menu.find((m) => m.id === id)?.nama ?? ""}`).join(", ")}</span>
+                  <span className="hidden text-sm text-white/75 lg:inline">Total</span>
                   <span className="shrink-0 text-2xl font-extrabold">{rupiah(totalKeranjang)}</span>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Uang diterima">
@@ -329,6 +342,7 @@ export default function CatatJualan() {
               </>
             )}
           </section>
+          </div>
         </>
       ) : (
         <>
