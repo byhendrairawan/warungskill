@@ -48,8 +48,8 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
         <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-teks-3">/{r.satuan}</span></span>
       </span>
       <span className="line-clamp-2 text-base font-bold leading-snug">{r.nama}</span>
-      <span className="text-xs text-teks-2">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</span>
-      <span className="text-xs text-teks-2">Modal {rupiah(h.hppPerPorsi)} · jual {rupiah(r.hargaJual)}</span>
+      <span className="text-caption text-teks-2">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</span>
+      <span className="text-caption text-teks-2">Modal {rupiah(h.hppPerPorsi)} · jual {rupiah(r.hargaJual)}</span>
     </Link>
   );
 }
@@ -57,7 +57,7 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
 export function Stat({ label, nilai, warna = "text-tinta", kecil }: { label: string; nilai: string; warna?: string; kecil?: string }) {
   return (
     <div className="rounded-2xl bg-brand-50 p-3">
-      <p className="text-xs text-teks-2">{label}</p>
+      <p className="text-caption text-teks-2">{label}</p>
       <p className={`text-lg font-extrabold leading-tight ${warna}`}>{nilai}</p>
       {kecil && <p className="text-caption text-teks-3">{kecil}</p>}
     </div>

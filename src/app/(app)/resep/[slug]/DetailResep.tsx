@@ -54,7 +54,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         diAtasFoto
         kanan={
           <button onClick={toggleFav} aria-label={fav ? "Hapus dari favorit" : "Simpan ke favorit"} aria-pressed={fav} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/95 shadow-lembut transition active:scale-90">
-            <Heart size={22} className={`transition ${fav ? "scale-110 fill-cabai-500 text-cabai-500" : ""}`} />
+            <Heart size={22} className={`transition ${fav ? "scale-110 fill-bahaya text-bahaya" : ""}`} />
           </button>
         }
       />
@@ -74,7 +74,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
             { ik: Gauge, l: "Tingkat", v: r.kesulitan },
             { ik: Users, l: "Hasil", v: `${r.hasil} ${r.satuan}` },
           ].map(({ ik: Ik, l, v }) => (
-            <div key={l} className="flex flex-col items-center gap-0.5 rounded-2xl bg-white px-2 py-2.5 text-center shadow-lembut">
+            <div key={l} className="flex flex-col items-center gap-0.5 rounded-2xl bg-white px-2 py-2.5 text-center ring-1 ring-garis">
               <Ik size={18} className="text-brand-600" aria-hidden />
               <dt className="text-caption text-teks-3">{l}</dt>
               <dd className="text-sm font-bold leading-tight">{v}</dd>
@@ -89,13 +89,13 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       </div>
 
       <section className="nota mt-5" aria-label={`Hitungan per ${r.satuan}`}>
-        <p className="pt-1 text-center text-xs font-semibold tracking-wide text-teks-3">HITUNGAN PER {r.satuan.toUpperCase()}</p>
+        <p className="pt-1 text-center text-caption font-semibold tracking-wide text-teks-3">HITUNGAN PER {r.satuan.toUpperCase()}</p>
         <div className="nota-garis mt-2" />
         <div className="nota-baris"><span className="text-teks-2">Modal</span><span className="font-semibold">{rupiah(h.hppPerPorsi)}</span></div>
         <div className="nota-baris"><span className="text-teks-2">Harga jual</span><span className="font-semibold">{rupiah(r.hargaJual)}</span></div>
         <div className="nota-garis" />
-        <div className="nota-baris text-base"><span className="font-bold">Untung</span><span className="font-extrabold text-untung">{rupiah(h.untungPerPorsi)} <span className="text-xs font-semibold text-teks-3">({angka(h.marginPersen)}%)</span></span></div>
-        <p className="mt-1 border-t border-dashed border-tinta/25 pt-2 text-xs text-teks-2">
+        <div className="nota-baris text-base"><span className="font-bold">Untung</span><span className="font-extrabold text-untung">{rupiah(h.untungPerPorsi)} <span className="text-caption font-semibold text-teks-3">({angka(h.marginPersen)}%)</span></span></div>
+        <p className="mt-1 border-t border-dashed border-tinta/25 pt-2 text-caption text-teks-2">
           Harga pasaran {rupiah(r.hargaPasar[0])}–{rupiah(r.hargaPasar[1])}. Sekali masak {r.hasil} {r.satuan}, untung ±{rupiah(h.untungPerPorsi * r.hasil)}.
         </p>
         <Link href={`/alat/harga-jual?nama=${encodeURIComponent(r.nama)}&hpp=${Math.round(h.hppPerPorsi)}&jual=${r.hargaJual}`} className="mt-1 flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-700">
@@ -141,13 +141,13 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
             <button type="button" aria-label="Tambah porsi" onClick={() => setTarget((t) => t + Math.max(1, Math.round(r.hasil / 4)))} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={16} /></button>
           </div>
         </div>
-        <div className="mt-2 flex gap-1.5" aria-label="Kelipatan resep">
+        <div className="mt-2 grid grid-cols-4 gap-1.5" aria-label="Kelipatan resep">
           {[0.5, 1, 2, 3].map((x) => {
             const n = Math.max(1, Math.round(r.hasil * x));
-            return <button key={x} type="button" aria-pressed={target === n} onClick={() => setTarget(n)} className={`chip min-h-9 px-3 text-xs ${target === n ? "chip-aktif" : ""}`}>{x === 0.5 ? "½" : x}× resep</button>;
+            return <button key={x} type="button" aria-pressed={target === n} onClick={() => setTarget(n)} className={`chip min-h-10 justify-center px-2 ${target === n ? "chip-aktif" : "text-teks-2"}`}>{x === 0.5 ? "½" : x}× resep</button>;
           })}
         </div>
-        {diskala && <p className="mt-2 rounded-xl bg-kunyit-100 px-3 py-2 text-xs">Takaran sudah diubah untuk {target} {r.satuan} (resep asli {r.hasil} {r.satuan}). Bumbu & pengembang sebaiknya ditambah sedikit-sedikit sambil dicicipi.</p>}
+        {diskala && <p className="mt-2 rounded-2xl bg-peringatan-50 px-3 py-2 text-caption text-peringatan">Takaran sudah diubah untuk {target} {r.satuan} (resep asli {r.hasil} {r.satuan}). Bumbu & pengembang sebaiknya ditambah sedikit-sedikit sambil dicicipi.</p>}
         <ul className="mt-1 divide-y divide-garis">
           {r.bahan.map(([key, q]) => {
             const b = bahanDenganHarga(key, harga);
@@ -157,7 +157,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
                 <span>{b.nama}</span>
                 <span className="text-right">
                   <b>{angka(diskala ? bulatTakaran(q * f) : q, 1)} {b.satuan}</b>
-                  <span className="block text-xs text-teks-3">{rupiah(biayaPakai(key, q * f, harga))}</span>
+                  <span className="block text-caption text-teks-3">{rupiah(biayaPakai(key, q * f, harga))}</span>
                 </span>
               </li>
             );
@@ -170,11 +170,11 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
             return (
               <li key={key} className="flex justify-between py-2 text-sm">
                 <span>{b.nama}</span>
-                <span><b>{angka(Math.ceil(q * f - 1e-9))} {b.satuan}</b> <span className="text-xs text-teks-3">{rupiah(biayaPakai(key, q * f, harga))}</span></span>
+                <span><b>{angka(Math.ceil(q * f - 1e-9))} {b.satuan}</b> <span className="text-caption text-teks-3">{rupiah(biayaPakai(key, q * f, harga))}</span></span>
               </li>
             );
           })}
-          <li className="flex justify-between py-2 text-sm"><span>Gas (perkiraan)</span><span className="text-xs text-teks-3">{rupiah(r.gasPerMasak * Math.max(1, Math.ceil(f - 1e-9)))}</span></li>
+          <li className="flex justify-between py-2 text-sm"><span>Gas (perkiraan)</span><span className="text-caption text-teks-3">{rupiah(r.gasPerMasak * Math.max(1, Math.ceil(f - 1e-9)))}</span></li>
         </ul>
         <div className="mt-2 flex justify-between border-t border-dashed border-tinta/25 pt-2 font-bold">
           <span>Total modal {diskala ? `${target} ${r.satuan}` : "sekali masak"}</span><span>{rupiah(diskala ? (h.biayaBahan + h.biayaKemasan) * f + r.gasPerMasak * Math.max(1, Math.ceil(f - 1e-9)) : h.totalBatch)}</span>
@@ -182,7 +182,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         {r.bahanAsli && r.bahanAsli.length > 0 && (
           <details className="mt-3 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-garis">
             <summary className="min-h-10 cursor-pointer py-2 text-sm font-semibold">Takaran asli dari materi</summary>
-            <p className="text-xs text-teks-3">Daftar di atas sudah diubah ke satuan belanja untuk hitung modal. Ini takaran seperti tertulis di materinya.</p>
+            <p className="text-caption text-teks-3">Daftar di atas sudah diubah ke satuan belanja untuk hitung modal. Ini takaran seperti tertulis di materinya.</p>
             <ul className="mt-2 list-disc space-y-0.5 pb-2 pl-5 text-sm">
               {r.bahanAsli.map((b, i) => <li key={i}>{b}</li>)}
             </ul>
@@ -199,7 +199,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
           {r.langkah.map((l, i) => (
             <li key={i} className="flex gap-3 text-base leading-relaxed">
               <span className="judul grid size-7 shrink-0 place-items-center rounded-full bg-brand-100 text-sm leading-none text-brand-700">{i + 1}</span>
-              <span>{l.t}{l.menit ? <span className="ml-1.5 inline-flex items-center gap-0.5 text-xs font-semibold text-teks-3"><Clock size={12} />{l.menit} mnt</span> : null}</span>
+              <span>{l.t}{l.menit ? <span className="ml-1.5 inline-flex items-center gap-0.5 text-caption font-semibold text-teks-3"><Clock size={12} />{l.menit} mnt</span> : null}</span>
             </li>
           ))}
         </ol>

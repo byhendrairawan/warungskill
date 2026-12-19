@@ -7,8 +7,10 @@ import { KartuResep, LembarBawah } from "@/components/ui";
 import { KATEGORI, KATEGORI_LAMA, type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep } from "@/lib/hitung";
 import { fotoResep } from "@/data/foto-resep";
+import { BAHAN_MAP } from "@/data/bahan";
 import { Search, X, SlidersHorizontal, Check, Globe, ChevronRight, BookOpen, Refrigerator, Heart } from "lucide-react";
 import Link from "next/link";
+import { Kosong, Tombol } from "@/components/dasar";
 
 /** "Malaysia, Singapura & Thailand" -> ["Malaysia", "Singapura", "Thailand"]; tanpa asal = Indonesia */
 const negaraDari = (a?: string) => (a ?? "Indonesia").split(/, | & /);
@@ -59,14 +61,15 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
   const urut = useMemo(() => [...RESEP].sort((a, b) => Number(!fotoResep(a.slug)) - Number(!fotoResep(b.slug))), [RESEP]);
 
   const hasil = useMemo(() => {
-    return urut.filter((r) => {
+    const cocok = urut.filter((r) => {
       const h = hitungResep(r, harga);
       if (buku && r.sumber !== buku) return false;
       if (kat !== "semua" && r.kategori !== kat) return false;
       if (asal !== "semua" && !negaraDari(r.asal).includes(asal)) return false;
       if (q) {
-        const kata = q.toLowerCase();
-        if (!r.nama.toLowerCase().includes(kata) && !(r.asal ?? "Indonesia").toLowerCase().includes(kata)) return false;
+        const kata = q.toLowerCase().trim();
+        // Cocok nama/asal, atau memakai bahan itu (mis. "keju" menemukan semua resep berkeju)
+        if (!r.nama.toLowerCase().includes(kata) && !(r.asal ?? "Indonesia").toLowerCase().includes(kata) && !(kata.length >= 3 && r.bahan.some(([k]) => (BAHAN_MAP[k]?.nama ?? k).toLowerCase().includes(kata)))) return false;
       }
       if (f.has("mudah") && r.kesulitan !== "Mudah") return false;
       if (f.has("murah") && r.hargaJual > 10000) return false;
@@ -74,6 +77,10 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
       if (f.has("untung") && h.marginPersen < 50) return false;
       return true;
     });
+    // Saat mencari: resep yang namanya cocok tampil lebih dulu, baru yang hanya bahannya cocok
+    if (!q.trim()) return cocok;
+    const kata = q.toLowerCase().trim();
+    return [...cocok].sort((a, b) => Number(!a.nama.toLowerCase().includes(kata)) - Number(!b.nama.toLowerCase().includes(kata)));
   }, [urut, q, kat, f, harga, asal, buku]);
 
   const toggle = (k: string) => {
@@ -120,8 +127,8 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         judul="Resep siap jual"
         kanan={
           <span className="flex gap-1.5">
-            <Link href="/resep/dari-bahan" aria-label="Cari resep dari bahan di rumah" className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-bold shadow-lembut active:bg-kertas"><Refrigerator size={18} aria-hidden /><span className="hidden min-[400px]:inline">Bahan di rumah</span></Link>
-            <Link href="/favorit" aria-label="Resep favorit" className="grid size-11 place-items-center rounded-full bg-white shadow-lembut active:bg-kertas"><Heart size={19} aria-hidden /></Link>
+            <Link href="/resep/dari-bahan" aria-label="Cari resep dari bahan di rumah" className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-bold ring-1 ring-garis active:bg-kertas"><Refrigerator size={18} aria-hidden /><span className="hidden min-[400px]:inline">Bahan di rumah</span></Link>
+            <Link href="/favorit" aria-label="Resep favorit" className="grid size-11 place-items-center rounded-full bg-white ring-1 ring-garis active:bg-kertas"><Heart size={19} aria-hidden /></Link>
           </span>
         }
       />
@@ -130,7 +137,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
           <label className="relative block flex-1">
             <span className="sr-only">Cari resep</span>
             <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-teks-3" />
-            <input type="search" enterKeyHint="search" className="input rounded-full border-0 pl-10 pr-10 shadow-lembut" placeholder="Cari resep, mis. cireng" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input type="search" enterKeyHint="search" className="input rounded-full pl-10 pr-10" placeholder="Cari resep atau bahan" value={q} onChange={(e) => setQ(e.target.value)} />
             {q && (
               <button type="button" aria-label="Hapus pencarian" onClick={() => setQ("")} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-teks-3 hover:bg-black/5">
                 <X size={18} />
@@ -141,7 +148,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
             type="button"
             onClick={() => setLembar(true)}
             aria-label={`Filter resep${jumlahFilter ? `, ${jumlahFilter} aktif` : ""}`}
-            className={`relative grid size-12 shrink-0 place-items-center rounded-full shadow-lembut transition active:scale-95 ${jumlahFilter ? "bg-brand-900 text-white" : "bg-white text-tinta"}`}
+            className={`relative grid size-12 shrink-0 place-items-center rounded-full transition active:scale-95 ${jumlahFilter ? "bg-brand-900 text-white" : "bg-white text-tinta ring-1 ring-garis"}`}
           >
             <SlidersHorizontal size={20} />
             {jumlahFilter > 0 && <span className="absolute -top-0.5 -right-0.5 grid size-5 place-items-center rounded-full bg-brand-600 text-caption font-extrabold text-white ring-2 ring-krem">{jumlahFilter}</span>}
@@ -159,10 +166,10 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
       {jumlahFilter > 0 && (
         <div className="gulir-x -mx-4 mt-1 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Filter aktif">
           {asal !== "semua" && (
-            <button onClick={() => setAsal("semua")} className="chip bg-brand-100 text-xs text-brand-700" aria-label={`Hapus filter ${asal}`}><Globe size={14} />{asal}<X size={14} /></button>
+            <button onClick={() => setAsal("semua")} className="chip bg-brand-50 text-brand-700 ring-brand-200" aria-label={`Hapus filter ${asal}`}><Globe size={14} />{asal}<X size={14} /></button>
           )}
           {FILTER.filter(({ k }) => f.has(k)).map(({ k, t }) => (
-            <button key={k} onClick={() => toggle(k)} className="chip bg-brand-100 text-xs text-brand-700" aria-label={`Hapus filter ${t}`}>{t}<X size={14} /></button>
+            <button key={k} onClick={() => toggle(k)} className="chip bg-brand-50 text-brand-700 ring-brand-200" aria-label={`Hapus filter ${t}`}>{t}<X size={14} /></button>
           ))}
         </div>
       )}
@@ -172,8 +179,8 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         judul="Filter resep"
         kaki={
           <div className="flex gap-2">
-            <button type="button" onClick={() => { setF(new Set()); setAsal("semua"); }} className="tombol-2 flex-1" disabled={!jumlahFilter}>Hapus</button>
-            <button type="button" onClick={() => setLembar(false)} className="tombol flex-[2]">Tampilkan {hasil.length} resep</button>
+            <Tombol varian="kedua" className="flex-1" onClick={() => { setF(new Set()); setAsal("semua"); }} disabled={!jumlahFilter}>Hapus</Tombol>
+            <Tombol className="flex-[2]" onClick={() => setLembar(false)} disabled={hasil.length === 0}>{hasil.length ? `Tampilkan ${hasil.length} resep` : "Tidak ada yang cocok"}</Tombol>
           </div>
         }
       >
@@ -196,7 +203,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         </div>
       </LembarBawah>
       {buku && (
-        <div className="mt-2 flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm ring-1 ring-brand-100">
+        <div className="mt-2 flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2 text-sm ring-1 ring-brand-100">
           <BookOpen size={16} className="shrink-0 text-brand-700" aria-hidden />
           <p className="flex-1">Resep dari <b>{ebook[buku]}</b></p>
           <button onClick={lepasBuku} aria-label="Tampilkan semua resep" className="grid size-9 place-items-center rounded-lg text-teks-3 hover:bg-black/5"><X size={16} /></button>
@@ -229,18 +236,16 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
           <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 xl:grid-cols-4">
             {hasil.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 4} />)}
             {hasil.length === 0 && (
-              <div className="col-span-full py-10 text-center">
-                <p className="font-semibold">Belum ada resep yang cocok</p>
-                <p className="mt-1 text-sm text-teks-2">Coba kata lain atau kurangi filternya.</p>
-                <button onClick={reset} className="tombol-2 mt-4">Lihat semua resep</button>
+              <div className="col-span-full">
+                <Kosong ikon={Search} judul={q ? `Belum ada resep "${q}"` : "Belum ada resep yang cocok"} teks={<>Coba kata lain atau kurangi filternya. Punya bahan di rumah? <Link href="/resep/dari-bahan" className="font-bold text-brand-700 underline">Cari dari bahan</Link>.</>} aksi={<Tombol varian="kedua" onClick={reset}>Lihat semua resep</Tombol>} />
               </div>
             )}
           </div>
           {batas < hasil.length && (
             <div ref={ujung} className="py-4 text-center">
-              <button onClick={() => setBatas((b) => b + PER_HALAMAN)} className="tombol-2 w-full">
+              <Tombol varian="kedua" penuh onClick={() => setBatas((b) => b + PER_HALAMAN)}>
                 Tampilkan lebih banyak ({hasil.length - batas} lagi)
-              </button>
+              </Tombol>
             </div>
           )}
         </>
