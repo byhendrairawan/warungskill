@@ -1,5 +1,6 @@
 "use client";
-import { useKonfirmasi } from "@/components/Umpan";
+import { useKonfirmasi, useToast } from "@/components/Umpan";
+import { AksiJudul, Kolom, Kosong, Kotak, Lencana, Tombol, kelasTombol } from "@/components/dasar";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -13,20 +14,20 @@ import { angka } from "@/lib/hitung";
 import type { ItemHpp } from "@/lib/hpp";
 import { kurangiSetelahMasak, levelStok, teksBelanjaStok, urutStok, type Level, type Stok } from "@/lib/stok";
 import { linkWa } from "@/lib/wa";
-import { Package, Plus, Minus, AlertTriangle, ChefHat, Share2, Trash2 } from "lucide-react";
+import { Package, Plus, Minus, ChefHat, Share2, Trash2 } from "lucide-react";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs", "pak", "kg", "liter"];
-const WARNA: Record<Level, string> = { habis: "bg-cabai-500 text-white", menipis: "bg-kunyit-400 text-tinta", aman: "bg-untung-50 text-untung" };
+const NADA: Record<Level, "bahaya" | "peringatan" | "sukses"> = { habis: "bahaya", menipis: "peringatan", aman: "sukses" };
 const LABEL: Record<Level, string> = { habis: "Habis", menipis: "Menipis", aman: "Aman" };
 /** Langkah tombol +/- menurut satuan */
 const langkah = (s: string) => (s === "gram" || s === "ml" ? 100 : 1);
 
 export default function HalamanStok() {
+  const toast = useToast();
   const { user, siap } = useAuth();
   const [daftar, setDaftar] = useState<Stok[] | null>(null);
   const [belumAda, setBelumAda] = useState(false);
   const [galat, setGalat] = useState("");
-  const [status, setStatus] = useState("");
   const [form, setForm] = useState<Partial<Stok> | null>(null);
   const [masak, setMasak] = useState(false);
   const tunda = useRef(new Map<string, { t: ReturnType<typeof setTimeout>; asal: Stok }>());
@@ -71,7 +72,7 @@ export default function HalamanStok() {
         .catch((e: unknown) => ({ error: e }));
       if (error) {
         setDaftar((d) => d!.map((x) => (x.id === s.id ? asal : x)));
-        setStatus(pesanGalat(error));
+        toast(pesanGalat(error), { jenis: "galat" });
       }
     }, 700);
     tunda.current.set(s.id, { t, asal });
@@ -79,32 +80,24 @@ export default function HalamanStok() {
 
   return (
     <main>
-      <Header judul="Stok Bahan" kanan={<button onClick={() => setForm({ satuan: "gram" })} className="flex min-h-11 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-lembut active:scale-95"><Plus size={16} />Tambah</button>} />
+      <Header judul="Stok Bahan" kanan={<AksiJudul utama ikon={Plus} onClick={() => setForm({ satuan: "gram" })}>Tambah</AksiJudul>} />
       <TabJualan />
 
       {perlu.length > 0 && (
-        <section role="alert" className="rounded-2xl bg-kunyit-100 p-4">
-          <p className="flex items-center gap-2 font-extrabold"><AlertTriangle size={18} aria-hidden />{perlu.length} bahan perlu dibeli</p>
-          <p className="mt-0.5 text-sm text-teks-2">{perlu.slice(0, 4).map((s) => s.nama).join(", ")}{perlu.length > 4 ? ", …" : ""}</p>
-          <a href={linkWa("", teksBelanjaStok(daftar))} target="_blank" rel="noreferrer" className="tombol-2 mt-3 min-h-11 w-full text-sm"><Share2 size={16} />Kirim daftar belanja ke WA</a>
-        </section>
+        <Kotak nada="peringatan" role="status" judul={`${perlu.length} bahan perlu dibeli`} aksi={<a href={linkWa("", teksBelanjaStok(daftar))} target="_blank" rel="noreferrer" className={kelasTombol({ varian: "kedua", ukuran: "sm", penuh: true })}><Share2 size={16} aria-hidden />Kirim daftar belanja ke WA</a>}>
+          {perlu.slice(0, 4).map((s) => s.nama).join(", ")}{perlu.length > 4 ? ", …" : ""}
+        </Kotak>
       )}
 
       {daftar.length > 0 && (
         <button type="button" onClick={() => setMasak(true)} className="kartu kartu-tekan mt-3 flex w-full items-center gap-3 p-3.5 text-left">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><ChefHat size={20} aria-hidden /></span>
-          <span className="flex-1"><span className="block font-bold">Habis masak? Kurangi stok</span><span className="block text-xs text-teks-2">Pilih hitungan HPP & berapa kali masak</span></span>
+          <span className="flex-1"><span className="block font-bold">Habis masak? Kurangi stok</span><span className="block text-caption text-teks-2">Pilih hitungan HPP & berapa kali masak</span></span>
         </button>
       )}
 
-      {status && <p role="status" className="mt-3 text-center text-sm font-semibold text-teks-2">{status}</p>}
-
       {daftar.length === 0 ? (
-        <div className="kartu mt-4 p-5 text-center">
-          <p className="font-semibold">Belum ada stok tercatat</p>
-          <p className="mt-1 text-sm text-teks-2">Catat bahan yang kamu simpan dan batas minimumnya. Begitu stok di bawah batas, app memberi peringatan.</p>
-          <button className="tombol mt-3" onClick={() => setForm({ satuan: "gram" })}><Plus size={18} />Tambah bahan</button>
-        </div>
+        <div className="mt-4"><Kosong ikon={Package} judul="Belum ada stok tercatat" teks="Catat bahan yang kamu simpan dan batas minimumnya. Begitu stok di bawah batas, app memberi peringatan." aksi={<Tombol ikon={Plus} onClick={() => setForm({ satuan: "gram" })}>Tambah bahan</Tombol>} /></div>
       ) : (
         <ul className="mt-4 space-y-2">
           {urut.map((s) => {
@@ -114,8 +107,8 @@ export default function HalamanStok() {
               <li key={s.id} className="kartu flex items-center gap-3 p-3">
                 <button type="button" onClick={() => setForm(s)} className="min-w-0 flex-1 text-left" aria-label={`Ubah ${s.nama}`}>
                   <span className="block truncate font-semibold">{s.nama}</span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-xs text-teks-2">
-                    <span className={`rounded-full px-1.5 py-0.5 text-caption font-bold ${WARNA[lv]}`}>{LABEL[lv]}</span>
+                  <span className="mt-0.5 flex items-center gap-1.5 text-caption text-teks-2">
+                    <Lencana nada={NADA[lv]}>{LABEL[lv]}</Lencana>
                     {s.batas > 0 ? `batas ${angka(s.batas)} ${s.satuan}` : "tanpa batas"}
                   </span>
                 </button>
@@ -138,6 +131,7 @@ export default function HalamanStok() {
             selesai={(s, hapus) => {
               setDaftar((d) => (hapus ? d!.filter((x) => x.id !== s.id) : d!.some((x) => x.id === s.id) ? d!.map((x) => (x.id === s.id ? s : x)) : [...d!, s]));
               setForm(null);
+              toast(hapus ? `${s.nama} dihapus dari stok` : `${s.nama} tersimpan`);
             }}
           />
         )}
@@ -149,7 +143,7 @@ export default function HalamanStok() {
             stok={daftar}
             selesai={(baru, pesan) => {
               setDaftar((d) => d!.map((x) => baru.find((b) => b.id === x.id) ?? x));
-              setStatus(pesan);
+              toast(pesan);
               setMasak(false);
             }}
           />
@@ -189,22 +183,22 @@ function FormStok({ awal, selesai }: { awal: Partial<Stok>; selesai: (s: Stok, h
     <form onSubmit={simpan} className="mt-2 space-y-3">
       <datalist id="katalog-stok">{BAHAN.map((b) => <option key={b.key} value={b.nama} />)}</datalist>
       <div><label htmlFor="st-nama" className="label">Nama bahan</label><input id="st-nama" list="katalog-stok" className="input" maxLength={BATAS.stok.nama} value={f.nama} onChange={(e) => pilihNama(e.target.value)} autoComplete="off" /></div>
-      <p className="-mt-1 text-xs text-teks-3">Pakai nama yang sama dengan di hitungan HPP supaya stok bisa berkurang otomatis setelah masak.</p>
+      <p className="-mt-1 text-caption text-teks-3">Pakai nama yang sama dengan di hitungan HPP supaya stok bisa berkurang otomatis setelah masak.</p>
       <div className="grid grid-cols-3 gap-2">
-        <div><label className="label">Jumlah</label><NumInput label="Jumlah" className="input px-3" value={f.jumlah} onChange={(n) => setF({ ...f, jumlah: n })} /></div>
+        <Kolom label="Jumlah"><NumInput className="input px-3" value={f.jumlah} onChange={(n) => setF({ ...f, jumlah: n })} /></Kolom>
         <div><label htmlFor="st-sat" className="label">Satuan</label><select id="st-sat" className="input px-2" value={f.satuan} onChange={(e) => setF({ ...f, satuan: e.target.value })}>{SATUAN.map((s) => <option key={s}>{s}</option>)}</select></div>
-        <div><label className="label">Batas min.</label><NumInput label="Batas minimum" className="input px-3" value={f.batas} onChange={(n) => setF({ ...f, batas: n })} /></div>
+        <Kolom label="Batas min."><NumInput className="input px-3" value={f.batas} onChange={(n) => setF({ ...f, batas: n })} /></Kolom>
       </div>
-      <p className="text-xs text-teks-3">Batas minimum: begitu stok sampai angka ini, bahan ditandai &quot;Menipis&quot;.</p>
-      {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}
-      <button className="tombol w-full" disabled={proses}>{proses ? "Menyimpan..." : "Simpan"}</button>
+      <p className="text-caption text-teks-3">Batas minimum: begitu stok sampai angka ini, bahan ditandai &quot;Menipis&quot;.</p>
+      {err && <Kotak nada="bahaya">{err}</Kotak>}
+      <Tombol type="submit" penuh memuat={proses}>{proses ? "Menyimpan..." : "Simpan"}</Tombol>
       {awal.id && (
-        <button type="button" className="flex min-h-11 w-full items-center justify-center gap-1 text-sm font-bold text-cabai-600" onClick={async () => {
+        <Tombol varian="bahaya" ukuran="sm" penuh ikon={Trash2} onClick={async () => {
           if (!(await konfirmasi({ judul: `Hapus ${awal.nama} dari stok?`, aksi: "Hapus", bahaya: true }))) return;
-          const { error } = await (await db()).from("stok_bahan").delete().eq("id", awal.id!);
+          const { error } = await db().then((sb) => sb.from("stok_bahan").delete().eq("id", awal.id!)).catch((e: unknown) => ({ error: e }));
           if (error) return setErr(pesanGalat(error, "Gagal menghapus"));
           selesai(awal as Stok, true);
-        }}><Trash2 size={15} />Hapus</button>
+        }}>Hapus dari stok</Tombol>
       )}
     </form>
   );
@@ -215,21 +209,29 @@ function KurangiMasak({ stok, selesai }: { stok: Stok[]; selesai: (baru: Stok[],
   const [pilih, setPilih] = useState("");
   const [kali, setKali] = useState(1);
   const [err, setErr] = useState("");
+  const [proses, setProses] = useState(false);
   useEffect(() => {
     ambil((sb) => sb.from("hpp").select("id,nama,items").order("updated_at", { ascending: false }))
       .then((d) => setHpp((d as typeof hpp) ?? []))
       .catch((e) => setErr(pesanGalat(e, "Gagal memuat hitungan HPP")));
   }, []);
-  if (!hpp) return err ? <p className="mt-2 text-sm text-cabai-600">{err}</p> : <Memuat />;
+  if (!hpp) return err ? <div className="mt-2"><Kotak nada="bahaya">{err}</Kotak></div> : <Memuat />;
   if (!hpp.length) return <p className="mt-2 text-sm text-teks-2">Belum ada hitungan HPP tersimpan. Simpan dulu hitungan menu di menu HPP.</p>;
   const h = hpp.find((x) => x.id === pilih);
   const hasil = h ? kurangiSetelahMasak(stok, h.items, kali) : null;
   const terapkan = async () => {
-    if (!hasil?.perubahan.length) return;
-    const sb = await db();
-    for (const p of hasil.perubahan) {
-      const { error } = await sb.from("stok_bahan").update({ jumlah: p.jadi, updated_at: new Date().toISOString() }).eq("id", p.id);
-      if (error) return setErr(pesanGalat(error));
+    if (!hasil?.perubahan.length || proses) return;
+    setErr("");
+    setProses(true);
+    try {
+      const sb = await db();
+      for (const p of hasil.perubahan) {
+        const { error } = await sb.from("stok_bahan").update({ jumlah: p.jadi, updated_at: new Date().toISOString() }).eq("id", p.id);
+        if (error) throw error;
+      }
+    } catch (e) {
+      setProses(false);
+      return setErr(pesanGalat(e));
     }
     selesai(hasil.perubahan.map((p) => ({ ...stok.find((s) => s.id === p.id)!, jumlah: p.jadi })), `Stok ${hasil.perubahan.length} bahan dikurangi untuk ${kali}x masak ${h!.nama}.`);
   };
@@ -248,17 +250,17 @@ function KurangiMasak({ stok, selesai }: { stok: Stok[]; selesai: (baru: Stok[],
         <button type="button" aria-label="Tambah" onClick={() => setKali((k) => k + 1)} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
       </div>
       {hasil && (
-        <div className="rounded-2xl bg-white p-3 shadow-lembut">
+        <div className="rounded-2xl bg-white p-3 ring-1 ring-garis">
           {hasil.perubahan.length ? (
             <ul className="divide-y divide-garis text-sm">
               {hasil.perubahan.map((p) => <li key={p.id} className="flex justify-between py-1.5"><span>{p.nama}</span><span>{angka(p.dari, 2)} → <b>{angka(p.jadi, 2)}</b> {p.satuan}</span></li>)}
             </ul>
           ) : <p className="text-sm text-teks-2">Tidak ada bahan di stok yang cocok dengan hitungan ini.</p>}
-          {hasil.tidakCocok.length > 0 && <p className="mt-2 text-xs text-teks-3">Tidak dikurangi (nama/satuan beda atau belum ada di stok): {hasil.tidakCocok.join(", ")}</p>}
+          {hasil.tidakCocok.length > 0 && <p className="mt-2 text-caption text-teks-3">Tidak dikurangi (nama/satuan beda atau belum ada di stok): {hasil.tidakCocok.join(", ")}</p>}
         </div>
       )}
-      {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}
-      <button type="button" className="tombol w-full" disabled={!hasil?.perubahan.length} onClick={terapkan}>Kurangi stok</button>
+      {err && <Kotak nada="bahaya">{err}</Kotak>}
+      <Tombol penuh disabled={!hasil?.perubahan.length} memuat={proses} onClick={terapkan}>Kurangi stok</Tombol>
     </div>
   );
 }

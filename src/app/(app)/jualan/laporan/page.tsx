@@ -5,6 +5,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { GagalMuat, Memuat, PerluMasuk, Stat } from "@/components/ui";
+import { Kosong, Tombol } from "@/components/dasar";
 import { ambilSemua } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah, angka } from "@/lib/hitung";
@@ -50,9 +51,9 @@ export default function HalamanLaporan() {
   const bulanIni = tglLokal().slice(0, 7);
   const pemilih = (
     <div className="flex items-center justify-between">
-      <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-10 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
+      <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-11 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
       <h2 className="text-lg font-bold capitalize">{labelBulan(bulan)}</h2>
-      <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-10 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
+      <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-11 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
     </div>
   );
   if (galat) return <main><Header judul="Laporan" /><TabJualan />{pemilih}<div className="mt-3"><GagalMuat pesan={galat} onUlang={muat} /></div></main>;
@@ -87,10 +88,7 @@ export default function HalamanLaporan() {
       {pemilih}
 
       {data.jual.length === 0 && !adaKeluar ? (
-        <div className="mt-4 rounded-2xl bg-kertas p-5 text-center text-sm text-teks-2">
-          <p>Belum ada catatan di bulan ini.</p>
-          <Link href="/jualan" className="tombol mt-3">Catat jualan hari ini</Link>
-        </div>
+        <div className="mt-4"><Kosong ikon={BarChart3} judul="Belum ada catatan di bulan ini" teks="Laporan terisi otomatis dari catatan jualan dan pengeluaran." aksi={<Tombol href="/jualan">Catat jualan hari ini</Tombol>} /></div>
       ) : (
         <>
           <section className="nota mt-3" aria-label="Ringkasan untung rugi">
@@ -99,15 +97,15 @@ export default function HalamanLaporan() {
               <>
                 <div className="nota-baris"><span className="text-teks-2">Uang keluar</span><span className="font-semibold tabular-nums">−{rupiah(r.totalKeluar)}</span></div>
                 <div className="nota-garis" />
-                <div className="nota-baris text-base"><span className="font-bold">Untung bersih</span><span className={`font-extrabold tabular-nums ${r.untungBersih >= 0 ? "text-untung" : "text-cabai-500"}`}>{rupiah(r.untungBersih)}</span></div>
-                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-xs text-teks-2">Perkiraan dari HPP menu: {rupiah(r.untungHpp)}. Kalau untung bersih jauh lebih kecil, ada biaya yang belum masuk hitungan HPP atau bahan terbuang.</p>
+                <div className="nota-baris text-base"><span className="font-bold">Untung bersih</span><span className={`font-extrabold tabular-nums ${r.untungBersih >= 0 ? "text-sukses" : "text-bahaya"}`}>{rupiah(r.untungBersih)}</span></div>
+                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-caption text-teks-2">Perkiraan dari HPP menu: {rupiah(r.untungHpp)}. Kalau untung bersih jauh lebih kecil, ada biaya yang belum masuk hitungan HPP atau bahan terbuang.</p>
               </>
             ) : (
               <>
                 <div className="nota-baris"><span className="text-teks-2">Modal bahan (dari HPP)</span><span className="font-semibold tabular-nums">−{rupiah(r.modalHpp)}</span></div>
                 <div className="nota-garis" />
-                <div className="nota-baris text-base"><span className="font-bold">Perkiraan untung</span><span className="font-extrabold tabular-nums text-untung">{rupiah(r.untungHpp)}</span></div>
-                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-xs text-teks-2">
+                <div className="nota-baris text-base"><span className="font-bold">Perkiraan untung</span><span className="font-extrabold tabular-nums text-sukses">{rupiah(r.untungHpp)}</span></div>
+                <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-caption text-teks-2">
                   {data.keluarSiap ? <>Catat <Link href="/jualan/pengeluaran" className="font-semibold text-brand-700 underline">pengeluaran</Link> (bahan, gas, sewa) untuk melihat untung bersih yang sebenarnya.</> : "Hitungan dari HPP tiap menu, belum termasuk biaya lain."}
                 </p>
               </>
@@ -129,7 +127,7 @@ export default function HalamanLaporan() {
                     <span className="w-5 text-center text-sm font-bold text-teks-3">{i + 1}</span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{m.nama}</p>
-                      <p className="text-xs text-teks-2">{angka(m.qty)} porsi · untung ±{rupiah(m.untung)}</p>
+                      <p className="text-caption text-teks-2">{angka(m.qty)} porsi · untung ±{rupiah(m.untung)}</p>
                     </div>
                     <p className="font-bold tabular-nums">{rupiah(m.omzet)}</p>
                   </li>
@@ -162,7 +160,7 @@ export default function HalamanLaporan() {
           </Link>
 
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <button className="tombol-2" onClick={unduh}><Download size={18} />Unduh CSV</button>
+            <Tombol varian="kedua" ikon={Download} onClick={unduh}>Unduh CSV</Tombol>
             <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} />Bagikan</a>
           </div>
         </>

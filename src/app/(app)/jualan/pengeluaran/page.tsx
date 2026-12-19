@@ -122,12 +122,12 @@ export default function HalamanPengeluaran() {
 
       <section className="mt-6">
         <div className="flex items-center justify-between">
-          <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-10 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
+          <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-11 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
           <div className="text-center">
             <h2 className="text-lg font-bold capitalize">{labelBulan(bulan)}</h2>
             <p className="text-sm text-teks-2">Total keluar <b className="text-tinta">{rupiah(total)}</b></p>
           </div>
-          <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-10 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
+          <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-11 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
         </div>
 
         {daftar.length === 0 ? (
@@ -135,13 +135,13 @@ export default function HalamanPengeluaran() {
         ) : (
           Object.entries(perTanggal).map(([tgl, isi]) => (
             <div key={tgl} className="mt-4">
-              <p className="text-xs font-semibold text-teks-3">{new Date(`${tgl}T00:00:00`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short" })}</p>
+              <p className="text-caption font-semibold text-teks-3">{new Date(`${tgl}T00:00:00`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short" })}</p>
               <ul className="mt-1 divide-y divide-garis border-y border-garis">
                 {isi.map((x) => (
                   <li key={x.id} className="flex items-center gap-3 py-2.5">
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{namaKategori(x.kategori)}</p>
-                      {x.keterangan && <p className="truncate text-xs text-teks-2">{x.keterangan}</p>}
+                      {x.keterangan && <p className="truncate text-caption text-teks-2">{x.keterangan}</p>}
                     </div>
                     <p className="font-bold tabular-nums">{rupiah(Number(x.jumlah))}</p>
                     <button onClick={() => hapus(x)} aria-label={`Hapus ${namaKategori(x.kategori)} ${rupiah(Number(x.jumlah))}`} className="grid size-11 place-items-center rounded-full text-teks-3 hover:bg-bahaya-50 hover:text-bahaya"><Trash2 size={18} /></button>

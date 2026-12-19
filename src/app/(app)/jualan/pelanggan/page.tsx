@@ -1,5 +1,6 @@
 "use client";
-import { useKonfirmasi } from "@/components/Umpan";
+import { useKonfirmasi, useToast } from "@/components/Umpan";
+import { AksiJudul, Kosong, Kotak, Lencana, Tombol } from "@/components/dasar";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -23,6 +24,7 @@ const TEMPLAT = [
 ];
 
 export default function HalamanPelanggan() {
+  const toast = useToast();
   const { user, siap } = useAuth();
   const [daftar, setDaftar] = useState<Pelanggan[] | null>(null);
   const [stat, setStat] = useState<Record<string, Statistik>>({});
@@ -74,13 +76,13 @@ export default function HalamanPelanggan() {
 
   return (
     <main>
-      <Header judul="Pelanggan" kanan={<button onClick={() => setForm({})} className="flex min-h-11 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-lembut active:scale-95"><Plus size={16} />Tambah</button>} />
+      <Header judul="Pelanggan" kanan={<AksiJudul utama ikon={Plus} onClick={() => setForm({})}>Tambah</AksiJudul>} />
       <TabJualan />
 
       {daftar.length > 0 && (
-        <button type="button" onClick={() => setPromo(true)} className="flex w-full items-center gap-3 rounded-2xl bg-brand-900 p-4 text-left text-white shadow-angkat active:scale-[.99]">
+        <button type="button" onClick={() => setPromo(true)} className="flex w-full items-center gap-3 rounded-2xl bg-brand-900 p-4 text-left text-white active:scale-[.99]">
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600"><Megaphone size={22} aria-hidden /></span>
-          <span className="flex-1"><span className="block font-extrabold">Kirim promo lewat WA</span><span className="block text-xs text-white/70">Pesan personal ke {adaWa.length} pelanggan{tag ? ` bertanda "${tag}"` : ""}</span></span>
+          <span className="flex-1"><span className="block font-extrabold">Kirim promo lewat WA</span><span className="block text-caption text-white/80">Pesan personal ke {adaWa.length} pelanggan{tag ? ` bertanda "${tag}"` : ""}</span></span>
         </button>
       )}
 
@@ -91,7 +93,7 @@ export default function HalamanPelanggan() {
             {setia.map((p) => (
               <div key={p.id} className="kartu w-44 shrink-0 p-3">
                 <p className="truncate font-bold">{p.nama}</p>
-                <p className="text-xs text-teks-2">{stat[p.id].n} pesanan · {rupiah(stat[p.id].total)}</p>
+                <p className="text-caption text-teks-2">{stat[p.id].n} pesanan · {rupiah(stat[p.id].total)}</p>
               </div>
             ))}
           </div>
@@ -105,36 +107,32 @@ export default function HalamanPelanggan() {
       </label>
       {semuaTag.length > 0 && (
         <div className="gulir-x -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 pb-1">
-          <button type="button" aria-pressed={!tag} onClick={() => setTag(null)} className={`chip min-h-10 text-xs ${!tag ? "chip-aktif" : ""}`}>Semua ({daftar.length})</button>
-          {semuaTag.map((t) => <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={`chip min-h-10 text-xs ${tag === t ? "chip-aktif" : ""}`}>{t}</button>)}
+          <button type="button" aria-pressed={!tag} onClick={() => setTag(null)} className={`chip min-h-10 shrink-0 text-caption ${!tag ? "chip-aktif" : "text-teks-2"}`}>Semua ({daftar.length})</button>
+          {semuaTag.map((t) => <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={`chip min-h-10 shrink-0 text-caption ${tag === t ? "chip-aktif" : "text-teks-2"}`}>{t}</button>)}
         </div>
       )}
 
       {daftar.length === 0 ? (
-        <div className="kartu mt-4 p-5 text-center">
-          <p className="font-semibold">Belum ada pelanggan</p>
-          <p className="mt-1 text-sm text-teks-2">Pemesan dari menu Pesanan PO otomatis masuk ke sini. Kamu juga bisa menambah sendiri.</p>
-          <button className="tombol mt-3" onClick={() => setForm({})}><Plus size={18} />Tambah pelanggan</button>
-        </div>
+        <div className="mt-4"><Kosong ikon={Users} judul="Belum ada pelanggan" teks="Pemesan dari menu Pesanan PO otomatis masuk ke sini. Kamu juga bisa menambah sendiri." aksi={<Tombol ikon={Plus} onClick={() => setForm({})}>Tambah pelanggan</Tombol>} /></div>
       ) : (
         <ul className="kartu mt-3 divide-y divide-garis overflow-hidden">
           {tampil.map((p) => (
             <li key={p.id} className="flex items-center gap-3 px-4 py-3">
               <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 font-extrabold text-brand-700">{p.nama.trim()[0]?.toUpperCase()}</span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{p.nama}{p.tag && <span className="ml-1.5 rounded-full bg-kertas px-1.5 py-0.5 text-caption font-bold text-teks-2">{p.tag}</span>}</p>
-                <p className="truncate text-xs text-teks-2">{stat[p.id] ? `${stat[p.id].n} pesanan · terakhir ${new Date(stat[p.id].terakhir + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" })}` : p.wa || "Tanpa nomor"}{p.catatan ? ` · ${p.catatan}` : ""}</p>
+                <p className="truncate font-semibold">{p.nama}{p.tag && <span className="ml-1.5"><Lencana>{p.tag}</Lencana></span>}</p>
+                <p className="truncate text-caption text-teks-2">{stat[p.id] ? `${stat[p.id].n} pesanan · terakhir ${new Date(stat[p.id].terakhir + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" })}` : p.wa || "Tanpa nomor"}{p.catatan ? ` · ${p.catatan}` : ""}</p>
               </div>
-              {nomorWa(p.wa) && <a href={linkWa(p.wa, `Halo Kak ${p.nama.split(" ")[0]} 👋`)} target="_blank" rel="noreferrer" aria-label={`Chat ${p.nama} di WhatsApp`} className="grid size-10 place-items-center rounded-full bg-untung-50 text-untung"><MessageCircle size={18} /></a>}
-              <button type="button" onClick={() => setForm(p)} aria-label={`Ubah ${p.nama}`} className="grid size-10 place-items-center rounded-full text-teks-3 active:bg-kertas"><Pencil size={16} /></button>
+              {nomorWa(p.wa) && <a href={linkWa(p.wa, `Halo Kak ${p.nama.split(" ")[0]} 👋`)} target="_blank" rel="noreferrer" aria-label={`Chat ${p.nama} di WhatsApp`} className="grid size-11 place-items-center rounded-full bg-sukses-50 text-sukses"><MessageCircle size={18} /></a>}
+              <button type="button" onClick={() => setForm(p)} aria-label={`Ubah ${p.nama}`} className="grid size-11 place-items-center rounded-full text-teks-3 active:bg-kertas"><Pencil size={16} /></button>
             </li>
           ))}
-          {tampil.length === 0 && <li className="p-4 text-center text-sm text-teks-2">Tidak ada yang cocok.</li>}
+          {tampil.length === 0 && <li className="p-4 text-center text-sm text-teks-2">Tidak ada pelanggan yang cocok. <button type="button" className="min-h-11 font-bold text-brand-700 underline" onClick={() => { setQ(""); setTag(null); }}>Tampilkan semua</button></li>}
         </ul>
       )}
 
       <LembarBawah buka={!!form} tutup={() => setForm(null)} judul={form?.id ? "Ubah pelanggan" : "Tambah pelanggan"}>
-        {form && <FormPelanggan key={form.id ?? "baru"} awal={form} semuaTag={semuaTag} selesai={(p, hapus) => { setDaftar((d) => (hapus ? d!.filter((x) => x.id !== p.id) : d!.some((x) => x.id === p.id) ? d!.map((x) => (x.id === p.id ? p : x)) : [...d!, p].sort((a, b) => a.nama.localeCompare(b.nama)))); setForm(null); }} />}
+        {form && <FormPelanggan key={form.id ?? "baru"} awal={form} semuaTag={semuaTag} selesai={(p, hapus) => { toast(hapus ? `${p.nama} dihapus` : `${p.nama} tersimpan`); setDaftar((d) => (hapus ? d!.filter((x) => x.id !== p.id) : d!.some((x) => x.id === p.id) ? d!.map((x) => (x.id === p.id ? p : x)) : [...d!, p].sort((a, b) => a.nama.localeCompare(b.nama)))); setForm(null); }} />}
       </LembarBawah>
 
       <LembarBawah buka={promo} tutup={() => setPromo(false)} judul="Kirim promo lewat WA">
@@ -176,15 +174,15 @@ function FormPelanggan({ awal, semuaTag, selesai }: { awal: Partial<Pelanggan>; 
         <datalist id="daftar-tag">{["Langganan", "Reseller", "Kantor", "Tetangga", ...semuaTag].filter((v, i, a) => a.indexOf(v) === i).map((t) => <option key={t} value={t} />)}</datalist>
       </div>
       <div><label htmlFor="pl-catatan" className="label">Catatan (opsional)</label><input id="pl-catatan" className="input" maxLength={BATAS.pelanggan.catatan} placeholder="mis. suka pedas, alamat" value={f.catatan} onChange={(e) => setF({ ...f, catatan: e.target.value })} /></div>
-      {err && <p role="alert" className="text-sm font-semibold text-cabai-600">{err}</p>}
-      <button className="tombol w-full" disabled={proses}>{proses ? "Menyimpan..." : "Simpan"}</button>
+      {err && <Kotak nada="bahaya">{err}</Kotak>}
+      <Tombol type="submit" penuh memuat={proses}>{proses ? "Menyimpan..." : "Simpan"}</Tombol>
       {awal.id && (
-        <button type="button" className="flex min-h-11 w-full items-center justify-center gap-1 text-sm font-bold text-cabai-600" onClick={async () => {
+        <Tombol varian="bahaya" ukuran="sm" penuh ikon={Trash2} onClick={async () => {
           if (!(await konfirmasi({ judul: `Hapus ${awal.nama}?`, isi: "Riwayat pesanannya tetap tersimpan.", aksi: "Hapus", bahaya: true }))) return;
-          const { error } = await (await db()).from("pelanggan").delete().eq("id", awal.id!);
+          const { error } = await db().then((sb) => sb.from("pelanggan").delete().eq("id", awal.id!)).catch((e: unknown) => ({ error: e }));
           if (error) return setErr(pesanGalat(error, "Gagal menghapus"));
           selesai(awal as Pelanggan, true);
-        }}><Trash2 size={15} />Hapus pelanggan</button>
+        }}>Hapus pelanggan</Tombol>
       )}
     </form>
   );
@@ -203,27 +201,27 @@ function KirimPromo({ penerima }: { penerima: Pelanggan[] }) {
   return (
     <div className="mt-2 space-y-3">
       <div className="gulir-x -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
-        {TEMPLAT.map((t) => <button key={t.t} type="button" aria-pressed={teks === t.isi} onClick={() => setTeks(t.isi)} className={`chip min-h-10 shrink-0 text-xs ${teks === t.isi ? "chip-aktif" : ""}`}>{t.t}</button>)}
+        {TEMPLAT.map((t) => <button key={t.t} type="button" aria-pressed={teks === t.isi} onClick={() => setTeks(t.isi)} className={`chip min-h-10 shrink-0 text-caption ${teks === t.isi ? "chip-aktif" : "text-teks-2"}`}>{t.t}</button>)}
       </div>
       <div>
         <label htmlFor="promo-teks" className="label">Pesan ({"{nama}"} diganti nama pelanggan)</label>
         <textarea id="promo-teks" className="input min-h-28 text-sm" value={teks} onChange={(e) => setTeks(e.target.value)} maxLength={1000} />
       </div>
-      <p className="rounded-xl bg-kertas px-3 py-2 text-xs text-teks-2">Contoh: {isiTemplat(teks, penerima[0].nama)}</p>
+      <p className="rounded-xl bg-kertas px-3 py-2 text-caption text-teks-2">Contoh: {isiTemplat(teks, penerima[0].nama)}</p>
       {berikut ? (
-        <button type="button" className="tombol w-full" onClick={() => kirim(berikut)}><MessageCircle size={18} />Kirim ke {berikut.nama} ({terkirim.size + 1}/{penerima.length})</button>
+        <Tombol penuh ikon={MessageCircle} onClick={() => kirim(berikut)}>Kirim ke {berikut.nama} ({terkirim.size + 1}/{penerima.length})</Tombol>
       ) : (
-        <p className="flex items-center justify-center gap-1.5 rounded-full bg-untung-50 py-3 text-sm font-bold text-untung"><Check size={16} />Semua {penerima.length} pesan sudah dibuka di WA</p>
+        <p className="flex items-center justify-center gap-1.5 rounded-full bg-sukses-50 py-3 text-sm font-bold text-sukses"><Check size={16} />Semua {penerima.length} pesan sudah dibuka di WA</p>
       )}
-      <ul className="divide-y divide-garis rounded-2xl bg-white px-3 shadow-lembut">
+      <ul className="divide-y divide-garis rounded-2xl bg-white px-3 ring-1 ring-garis">
         {penerima.map((p) => (
           <li key={p.id} className="flex items-center gap-2 py-2 text-sm">
             <span className="min-w-0 flex-1 truncate">{p.nama}</span>
-            {terkirim.has(p.id) ? <span className="flex items-center gap-1 text-xs font-bold text-untung"><Check size={14} />Dibuka</span> : <button type="button" onClick={() => kirim(p)} className="min-h-10 rounded-full px-3 text-xs font-bold text-brand-700 active:bg-brand-50">Kirim</button>}
+            {terkirim.has(p.id) ? <span className="flex items-center gap-1 text-caption font-bold text-sukses"><Check size={14} />Dibuka</span> : <button type="button" onClick={() => kirim(p)} className="min-h-10 rounded-full px-3 text-caption font-bold text-brand-700 active:bg-brand-50">Kirim</button>}
           </li>
         ))}
       </ul>
-      <p className="text-xs text-teks-3">Kirim ke pelanggan yang pernah membeli atau setuju dihubungi, dan jangan terlalu sering supaya nomormu tidak dilaporkan spam.</p>
+      <p className="text-caption text-teks-3">Kirim ke pelanggan yang pernah membeli atau setuju dihubungi, dan jangan terlalu sering supaya nomormu tidak dilaporkan spam.</p>
     </div>
   );
 }
