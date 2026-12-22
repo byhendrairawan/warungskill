@@ -38,17 +38,17 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
           <NumInput id="iu-modal" desimal={false} className="input pl-11 text-xl font-extrabold" value={modal} onChange={setModal} />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {MODAL.map((m) => <button key={m} type="button" aria-pressed={modal === m} onClick={() => setModal(m)} className={`chip min-h-10 text-caption ${modal === m ? "chip-aktif" : "bg-kertas shadow-none"}`}>{rupiah(m)}</button>)}
+          {MODAL.map((m) => <button key={m} type="button" aria-pressed={modal === m} onClick={() => setModal(m)} className={`chip text-caption ${modal === m ? "chip-aktif" : "bg-kertas shadow-none"}`}>{rupiah(m)}</button>)}
         </div>
         <div className="mt-4 flex items-center justify-between gap-2">
           <span className="text-sm font-semibold">Masak berapa kali sehari?</span>
-          <div className="flex gap-1">{[1, 2, 3].map((n) => <button key={n} type="button" aria-pressed={masak === n} onClick={() => setMasak(n)} className={`grid size-10 place-items-center rounded-full text-sm font-bold ${masak === n ? "bg-brand-600 text-white" : "bg-kertas"}`}>{n}x</button>)}</div>
+          <div className="flex gap-1">{[1, 2, 3].map((n) => <button key={n} type="button" aria-pressed={masak === n} onClick={() => setMasak(n)} className={`grid size-11 place-items-center rounded-full text-sm font-bold ${masak === n ? "bg-brand-600 text-white" : "bg-kertas"}`}>{n}x</button>)}</div>
         </div>
         <label className="mt-2 flex min-h-11 items-center justify-between gap-2 text-sm font-semibold">Hanya menu halal<input type="checkbox" className="size-5 accent-brand-600" checked={halal} onChange={(e) => setHalal(e.target.checked)} /></label>
         <details className="mt-1">
-          <summary className="min-h-10 cursor-pointer py-2 text-sm font-bold text-brand-700">Alat yang sudah kamu punya ({punya.size})</summary>
+          <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-brand-700">Alat yang sudah kamu punya ({punya.size})</summary>
           <div className="flex flex-wrap gap-1.5">
-            {ALAT.map((a) => <button key={a.key} type="button" aria-pressed={punya.has(a.key)} onClick={() => toggle(a.key)} className={`chip min-h-10 text-caption ${punya.has(a.key) ? "chip-aktif" : "bg-kertas shadow-none"}`}>{a.nama}</button>)}
+            {ALAT.map((a) => <button key={a.key} type="button" aria-pressed={punya.has(a.key)} onClick={() => toggle(a.key)} className={`chip h-auto text-left text-caption whitespace-normal ${punya.has(a.key) ? "chip-aktif" : "bg-kertas shadow-none"}`}>{a.nama}</button>)}
           </div>
           <p className="mt-1 text-caption text-teks-3">Alat yang belum dicentang ikut dihitung ke modal awal.</p>
         </details>

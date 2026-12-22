@@ -127,7 +127,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         judul="Resep siap jual"
         kanan={
           <span className="flex gap-1.5">
-            <Link href="/resep/dari-bahan" aria-label="Cari resep dari bahan di rumah" className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3 text-sm font-bold ring-1 ring-garis active:bg-kertas"><Refrigerator size={18} aria-hidden /><span className="hidden min-[400px]:inline">Bahan di rumah</span></Link>
+            <Link href="/resep/dari-bahan" aria-label="Cari resep dari bahan di rumah" className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold ring-1 ring-garis active:bg-kertas"><Refrigerator size={18} aria-hidden /><span className="hidden min-[400px]:inline">Bahan di rumah</span></Link>
             <Link href="/favorit" aria-label="Resep favorit" className="grid size-11 place-items-center rounded-full bg-white ring-1 ring-garis active:bg-kertas"><Heart size={19} aria-hidden /></Link>
           </span>
         }
@@ -139,7 +139,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
             <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-teks-3" />
             <input type="search" enterKeyHint="search" className="input rounded-full pl-10 pr-10" placeholder="Cari resep atau bahan" value={q} onChange={(e) => setQ(e.target.value)} />
             {q && (
-              <button type="button" aria-label="Hapus pencarian" onClick={() => setQ("")} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-teks-3 hover:bg-black/5">
+              <button type="button" aria-label="Hapus pencarian" onClick={() => setQ("")} className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-teks-3 hover:bg-black/5">
                 <X size={18} />
               </button>
             )}
@@ -206,7 +206,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         <div className="mt-2 flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2 text-sm ring-1 ring-brand-100">
           <BookOpen size={16} className="shrink-0 text-brand-700" aria-hidden />
           <p className="flex-1">Resep dari <b>{ebook[buku]}</b></p>
-          <button onClick={lepasBuku} aria-label="Tampilkan semua resep" className="grid size-9 place-items-center rounded-lg text-teks-3 hover:bg-black/5"><X size={16} /></button>
+          <button onClick={lepasBuku} aria-label="Tampilkan semua resep" className="grid size-11 place-items-center rounded-lg text-teks-3 hover:bg-black/5"><X size={16} /></button>
         </div>
       )}
       <div className="mt-2 flex items-center justify-between text-sm">

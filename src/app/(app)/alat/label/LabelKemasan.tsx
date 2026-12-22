@@ -277,7 +277,7 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
 
       <div className="mt-3 flex items-center justify-center gap-2">
         {TEMA.map((x, i) => (
-          <button key={x.n} aria-label={`Warna ${x.n}`} onClick={() => setTema(i)} className={`size-9 rounded-full ring-offset-2 ${tema === i ? "ring-2 ring-tinta" : ""}`} style={{ background: x.bg }} />
+          <button key={x.n} aria-label={`Warna ${x.n}`} onClick={() => setTema(i)} className={`size-11 shrink-0 rounded-full ring-offset-2 ${tema === i ? "ring-2 ring-tinta" : ""}`} style={{ background: x.bg }} />
         ))}
       </div>
 

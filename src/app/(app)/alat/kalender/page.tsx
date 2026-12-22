@@ -17,7 +17,7 @@ const LS_SELESAI = "ws_kalender_selesai";
 function Salin({ teks }: { teks: string }) {
   const [ok, setOk] = useState(false);
   return (
-    <button aria-label="Salin caption" className="grid size-10 shrink-0 place-items-center rounded-full text-teks-3 hover:bg-black/5" onClick={() => { navigator.clipboard.writeText(teks).then(() => { setOk(true); setTimeout(() => setOk(false), 1500); }).catch(() => {}); }}>
+    <button aria-label="Salin caption" className="grid size-11 shrink-0 place-items-center rounded-full text-teks-3 hover:bg-black/5" onClick={() => { navigator.clipboard.writeText(teks).then(() => { setOk(true); setTimeout(() => setOk(false), 1500); }).catch(() => {}); }}>
       {ok ? <Check size={16} className="text-sukses" /> : <Copy size={16} />}
     </button>
   );
@@ -128,7 +128,7 @@ export default function Kalender() {
                 <p className="font-bold">{m.nama}</p>
                 <p className="text-caption text-teks-2">{tglPendek(m.tanggal)}{m.perkiraan ? " (perkiraan)" : ""} · {s === 0 ? "hari ini" : `${s} hari lagi`}</p>
                 <p className="mt-1 line-clamp-2 text-caption">{m.ide}</p>
-                <button className="mt-2 flex min-h-10 items-center gap-1 text-sm font-bold text-brand-700" onClick={() => buatPaket(m)} disabled={proses}>
+                <button className="mt-2 flex min-h-11 items-center gap-1 text-sm font-bold text-brand-700" onClick={() => buatPaket(m)} disabled={proses}>
                   {proses && momen?.k === m.k ? "Menyusun paket..." : "Buat paket dengan AI"}
                 </button>
               </li>

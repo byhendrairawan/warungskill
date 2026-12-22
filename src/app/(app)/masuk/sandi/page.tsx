@@ -90,7 +90,7 @@ export default function BuatSandi() {
               <label htmlFor="sandi-baru" className="label">Kata sandi baru</label>
               <div className="relative">
                 <input id="sandi-baru" type={lihat ? "text" : "password"} className="input pr-12" value={sandi} onChange={(e) => setSandi(e.target.value)} required minLength={8} autoComplete="new-password" aria-describedby="sandi-info" />
-                <button type="button" onClick={() => setLihat(!lihat)} aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-teks-3 hover:bg-black/5">
+                <button type="button" onClick={() => setLihat(!lihat)} aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-teks-3 hover:bg-black/5">
                   {lihat ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>

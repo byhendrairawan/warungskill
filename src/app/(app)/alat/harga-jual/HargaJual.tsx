@@ -9,7 +9,8 @@ import { laporGalat } from "@/lib/lapor";
 import { rupiah } from "@/lib/hitung";
 import { hargaOjol, hargaPaket, hargaReseller, untungDiOjol } from "@/lib/harga";
 import type { Menu } from "@/lib/menu";
-import { Bike, Users, Package, Share2 } from "lucide-react";
+import { IkonOjol } from "@/components/ikon";
+import { Users, Package, Share2 } from "lucide-react";
 
 // Komisi aplikasi berubah-ubah dan beda per kota & program; ini titik awal yang bisa diubah sendiri.
 const KOMISI_AWAL = 20;
@@ -102,7 +103,7 @@ export default function HargaJual() {
               onClick={() => { setNama(m.nama); setHpp(Math.round(Number(m.modal))); setJual(Math.round(Number(m.harga))); }}
               className={`chip ${nama === m.nama ? "chip-aktif" : ""}`}
             >
-              {m.nama}
+              <span className="max-w-56 truncate">{m.nama}</span>
             </button>
           ))}
         </div>
@@ -127,7 +128,7 @@ export default function HargaJual() {
       {siap && (
         <>
           <section className="mt-6">
-            <h2 className="flex items-center gap-2 text-lg font-bold"><Bike size={20} strokeWidth={1.75} className="text-brand-700" />Harga di aplikasi pesan-antar</h2>
+            <h2 className="flex items-center gap-2 text-lg font-bold"><IkonOjol size={20} strokeWidth={1.75} className="text-brand-700" />Harga di aplikasi pesan-antar</h2>
             <p className="mb-3 text-caption text-teks-2">GoFood, GrabFood, ShopeeFood memotong komisi dari harga menu. Naikkan harga supaya untungmu tetap sama.</p>
             <div className="grid grid-cols-2 gap-3">
               <Angka label="Komisi aplikasi" nilai={komisi} ubah={(n) => setKomisi(Math.min(n, 90))} akhiran="%" />

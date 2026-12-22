@@ -70,7 +70,7 @@ const bulat = (n: number, ke = 500) => Math.round(n / ke) * ke;
 function Salin({ teks, label = "Salin" }: { teks: string; label?: string }) {
   const [ok, setOk] = useState(false);
   return (
-    <button type="button" className="tombol-2 min-h-10 px-4 py-2 text-sm" onClick={() => { navigator.clipboard?.writeText(teks); setOk(true); setTimeout(() => setOk(false), 1500); }}>
+    <button type="button" className="tombol-2 min-h-11 px-4 py-2 text-sm" onClick={() => { navigator.clipboard?.writeText(teks); setOk(true); setTimeout(() => setOk(false), 1500); }}>
       {ok ? <Check size={16} className="text-sukses" /> : <Copy size={16} />}{ok ? "Tersalin" : label}
     </button>
   );
@@ -379,7 +379,7 @@ export default function Desain() {
     <main className={`${bricolage.variable} ${caveat.variable}`}>
       <Header judul="Studio Promosi" kembali="/alat" kanan={
         <button type="button" onClick={() => setBukaMerek(true)} className="flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pr-3 pl-1 text-sm font-bold shadow-lembut" aria-label="Profil usaha">
-          {d.logo ? <img src={d.logo} alt="" className="size-9 rounded-full object-cover" /> : <span className="grid size-9 place-items-center rounded-full bg-brand-100 text-brand-700"><Store size={18} /></span>}
+          {d.logo ? <img src={d.logo} alt="" className="size-9 rounded-full object-cover" /> : <span className="grid size-11 place-items-center rounded-full bg-brand-100 text-brand-700"><Store size={18} /></span>}
           <span className="max-w-24 truncate">{d.usaha && d.usaha !== "Nama Usahamu" ? d.usaha : "Profil usaha"}</span>
         </button>
       } />
@@ -434,7 +434,7 @@ export default function Desain() {
       {/* 5. Warna */}
       <div className="-mx-4 mt-1 flex items-center gap-2 overflow-x-auto px-4 py-1" role="radiogroup" aria-label="Warna">
         {TEMA.map((x, i) => (
-          <button key={x.n} type="button" role="radio" aria-checked={tema === i} aria-label={x.n} onClick={() => setTema(i)} className={`size-9 shrink-0 rounded-full ring-offset-2 ${tema === i ? "ring-2 ring-tinta" : ""}`} style={{ background: `linear-gradient(135deg, ${x.bg} 58%, ${x.aksen} 58%)` }} />
+          <button key={x.n} type="button" role="radio" aria-checked={tema === i} aria-label={x.n} onClick={() => setTema(i)} className={`size-11 shrink-0 rounded-full ring-offset-2 ${tema === i ? "ring-2 ring-tinta" : ""}`} style={{ background: `linear-gradient(135deg, ${x.bg} 58%, ${x.aksen} 58%)` }} />
         ))}
       </div>
 
@@ -466,8 +466,8 @@ export default function Desain() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="judul-isi" className="font-extrabold">Isi desain</h2>
           <div className="flex gap-2">
-            <button type="button" className="flex min-h-10 items-center gap-1 rounded-full bg-kertas px-3 text-sm font-bold" onClick={gantiKalimat}><RefreshCw size={15} />Ganti kalimat</button>
-            <button type="button" className="flex min-h-10 items-center gap-1 rounded-full bg-kertas px-3 text-sm font-bold disabled:opacity-50" onClick={isiAI} disabled={!!proses || !user} title={user ? undefined : "Masuk untuk memakai AI"}>
+            <button type="button" className="flex min-h-11 items-center gap-1 rounded-full bg-kertas px-3 text-sm font-bold" onClick={gantiKalimat}><RefreshCw size={15} />Ganti kalimat</button>
+            <button type="button" className="flex min-h-11 items-center gap-1 rounded-full bg-kertas px-3 text-sm font-bold disabled:opacity-50" onClick={isiAI} disabled={!!proses || !user} title={user ? undefined : "Masuk untuk memakai AI"}>
               {proses === "ai" ? "Menulis..." : "Tulis pakai AI"}
             </button>
           </div>
@@ -553,7 +553,7 @@ export default function Desain() {
           <>
             <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Jenis info">
               {INFO_JENIS.map((x, i) => (
-                <button key={x.k} type="button" role="radio" aria-checked={d.infoJenis === x.k} className={`chip min-h-10 ${d.infoJenis === x.k ? "chip-aktif" : "bg-kertas shadow-none"}`}
+                <button key={x.k} type="button" role="radio" aria-checked={d.infoJenis === x.k} className={`chip ${d.infoJenis === x.k ? "chip-aktif" : "bg-kertas shadow-none"}`}
                   onClick={() => { setKalimatKe(i); ubah({ infoJenis: x.k, ...kalimat("info", i, m0?.nama ?? "", d.usaha) }); }}>{x.n}</button>
               ))}
             </div>
@@ -581,21 +581,21 @@ export default function Desain() {
             <>
               <div>
                 <label htmlFor="ds-zoom" className="label">Perbesar</label>
-                <input id="ds-zoom" type="range" min={1} max={2.5} step={0.05} value={d.foto.zoom} onChange={(e) => ubah({ foto: { ...d.foto, zoom: Number(e.target.value) } })} className="w-full accent-brand-600" />
+                <input id="ds-zoom" type="range" min={1} max={2.5} step={0.05} value={d.foto.zoom} onChange={(e) => ubah({ foto: { ...d.foto, zoom: Number(e.target.value) } })} className="min-h-11 w-full accent-brand-600" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="ds-x" className="label">Geser kiri–kanan</label>
-                  <input id="ds-x" type="range" min={0} max={100} value={d.foto.x} onChange={(e) => ubah({ foto: { ...d.foto, x: Number(e.target.value) } })} className="w-full accent-brand-600" />
+                  <input id="ds-x" type="range" min={0} max={100} value={d.foto.x} onChange={(e) => ubah({ foto: { ...d.foto, x: Number(e.target.value) } })} className="min-h-11 w-full accent-brand-600" />
                 </div>
                 <div>
                   <label htmlFor="ds-y" className="label">Geser atas–bawah</label>
-                  <input id="ds-y" type="range" min={0} max={100} value={d.foto.y} onChange={(e) => ubah({ foto: { ...d.foto, y: Number(e.target.value) } })} className="w-full accent-brand-600" />
+                  <input id="ds-y" type="range" min={0} max={100} value={d.foto.y} onChange={(e) => ubah({ foto: { ...d.foto, y: Number(e.target.value) } })} className="min-h-11 w-full accent-brand-600" />
                 </div>
               </div>
               <label className="flex min-h-11 items-center justify-between gap-3 text-sm font-semibold">
                 <span>Cerahkan warna makanan<span className="block text-caption font-normal text-teks-2">Lebih terang & segar, seperti difoto di dekat jendela</span></span>
-                <input type="checkbox" className="size-5 accent-brand-600" checked={d.foto.cerah} onChange={(e) => ubah({ foto: { ...d.foto, cerah: e.target.checked } })} />
+                <input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={d.foto.cerah} onChange={(e) => ubah({ foto: { ...d.foto, cerah: e.target.checked } })} />
               </label>
               <button type="button" className="min-h-11 w-full text-sm font-semibold text-bahaya" onClick={() => ubahItem(0, { foto: null })}>Hapus foto (pakai emoji)</button>
             </>
@@ -617,8 +617,8 @@ export default function Desain() {
           {teks("ig", "Instagram", "@dapurmu")}
         </div>
         <label className="flex min-h-11 items-center justify-between gap-3 text-sm font-semibold">
-          <span className="flex items-center gap-2"><QrCode size={18} />Tambah QR “Scan untuk pesan”<span className="sr-only">: pembeli scan lalu langsung chat WA dengan pesan terisi</span></span>
-          <input type="checkbox" className="size-5 accent-brand-600" checked={d.qr} disabled={!nomorWA(d.wa)} onChange={(e) => ubah({ qr: e.target.checked })} />
+          <span className="relative flex min-w-0 items-center gap-2"><QrCode size={18} className="shrink-0" />Tambah QR “Scan untuk pesan”<span className="sr-only">: pembeli scan lalu langsung chat WA dengan pesan terisi</span></span>
+          <input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={d.qr} disabled={!nomorWA(d.wa)} onChange={(e) => ubah({ qr: e.target.checked })} />
         </label>
         <p className="-mt-2 text-caption text-teks-2">{nomorWA(d.wa) ? "Cocok untuk brosur, spanduk, dan papan menu: pembeli scan lalu chat WA dengan pesan sudah terisi." : "Isi nomor WhatsApp dulu untuk memakai QR."}</p>
       </section>
@@ -629,7 +629,7 @@ export default function Desain() {
           <h2 id="judul-caption" className="font-extrabold">Caption siap posting</h2>
           <Salin teks={caption} />
         </div>
-        <pre className="max-h-60 overflow-y-auto rounded-xl bg-kertas p-3 font-sans text-sm whitespace-pre-wrap">{caption}</pre>
+        <pre tabIndex={0} aria-label="Caption" className="max-h-60 overflow-y-auto rounded-xl bg-kertas p-3 font-sans text-sm whitespace-pre-wrap">{caption}</pre>
         <p className="text-caption text-teks-2">Ikut berubah saat isi desain diubah. Tombol Bagikan juga menyalin caption ini otomatis.</p>
       </section>
 
@@ -660,7 +660,7 @@ export default function Desain() {
             <p className="label">Warna khas usahamu</p>
             <div className="flex flex-wrap gap-2">
               {TEMA.map((x, i) => (
-                <button key={x.n} type="button" aria-label={x.n} aria-pressed={tema === i} onClick={() => setTema(i)} className={`size-9 rounded-full ring-offset-2 ${tema === i ? "ring-2 ring-tinta" : ""}`} style={{ background: `linear-gradient(135deg, ${x.bg} 58%, ${x.aksen} 58%)` }} />
+                <button key={x.n} type="button" aria-label={x.n} aria-pressed={tema === i} onClick={() => setTema(i)} className={`size-11 rounded-full ring-offset-2 ${tema === i ? "ring-2 ring-tinta" : ""}`} style={{ background: `linear-gradient(135deg, ${x.bg} 58%, ${x.aksen} 58%)` }} />
               ))}
             </div>
           </div>

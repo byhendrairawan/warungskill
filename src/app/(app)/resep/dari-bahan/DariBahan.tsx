@@ -66,7 +66,7 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
         <section aria-label="Bahan yang kamu punya" className="mt-3">
           <div className="flex items-center justify-between">
             <p className="text-sm font-bold">Punyaku ({punya.size})</p>
-            <button type="button" onClick={() => ubah(new Set())} className="min-h-10 px-1 text-sm font-bold text-brand-700">Kosongkan</button>
+            <button type="button" onClick={() => ubah(new Set())} className="min-h-11 px-1 text-sm font-bold text-brand-700">Kosongkan</button>
           </div>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {[...punya].map((k) => (
@@ -77,12 +77,12 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
       )}
 
       <details className="kartu mt-3 p-3" open={punya.size < 3}>
-        <summary className="min-h-10 cursor-pointer py-2 text-sm font-bold">Bahan yang sering dipakai</summary>
+        <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold">Bahan yang sering dipakai</summary>
         <div className="flex flex-wrap gap-1.5 pb-1">
           {populer.map((k) => {
             const aktif = punya.has(k);
             return (
-              <button key={k} type="button" aria-pressed={aktif} onClick={() => toggle(k)} className={`chip min-h-10 text-caption ${aktif ? "chip-aktif" : "bg-kertas shadow-none"}`}>
+              <button key={k} type="button" aria-pressed={aktif} onClick={() => toggle(k)} className={`chip text-caption ${aktif ? "chip-aktif" : "bg-kertas shadow-none"}`}>
                 {aktif && <Check size={14} />}{nama(k)}
               </button>
             );

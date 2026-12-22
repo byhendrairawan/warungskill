@@ -192,7 +192,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
               const terbuka = buka === b.nama || b.tingkat === "tidak-boleh";
               return (
                 <li key={b.nama} className="px-4 py-3">
-                  <button className="flex w-full items-center gap-2 text-left" onClick={() => setBuka(buka === b.nama ? null : b.nama)} aria-expanded={terbuka}>
+                  <button className="flex min-h-11 w-full items-center gap-2 text-left" onClick={() => setBuka(buka === b.nama ? null : b.nama)} aria-expanded={terbuka}>
                     <span className="flex-1 font-semibold">{b.nama}</span>
                     {perlu && catatan[kunci(b)]?.trim() && <Check size={16} className="text-sukses" aria-label="Bukti sudah dicatat" />}
                     <span className={`shrink-0 rounded-lg px-2 py-0.5 text-caption font-bold ring-1 ${lbl.kelas}`}>{lbl.teks}</span>
@@ -263,7 +263,7 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
                 <b className="block">{l.t}</b>
                 <span className="text-teks-2">{l.d}</span>
                 {l.url && (
-                  <a href={l.url} target="_blank" rel="noreferrer" className="mt-1 flex min-h-10 items-center gap-1 font-semibold text-brand-700">
+                  <a href={l.url} target="_blank" rel="noreferrer" className="mt-1 flex min-h-11 items-center gap-1 font-semibold text-brand-700">
                     Buka {l.url.replace("https://", "")}<ExternalLink size={14} />
                   </a>
                 )}
