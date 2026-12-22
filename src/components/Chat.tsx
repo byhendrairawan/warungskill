@@ -46,7 +46,7 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
         <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white p-3 text-sm ring-1 ring-garis">{sapaan}</div>
         {pesan.length === 0 && (
           <div className="flex flex-wrap gap-2">
-            {saran.map((s) => <button key={s} className="chip text-left text-xs" onClick={() => kirim(s)}>{s}</button>)}
+            {saran.map((s) => <button key={s} className="chip h-auto text-left text-caption whitespace-normal" onClick={() => kirim(s)}>{s}</button>)}
           </div>
         )}
         {pesan.map((p, i) => (

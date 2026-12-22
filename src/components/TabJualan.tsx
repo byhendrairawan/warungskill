@@ -27,9 +27,10 @@ export function TabJualan() {
   const path = usePathname();
   const [buka, setBuka] = useState(false);
   const lainAktif = LAIN.find((x) => cocok(path, x.href));
-  const kelas = (aktif: boolean) => `chip min-h-11 min-w-0 justify-center px-2 max-[359px]:px-1.5 max-[359px]:text-caption ${aktif ? "chip-aktif" : "text-teks-2 active:bg-kertas"}`;
+  // Ukuran huruf mengikuti lebar layar, supaya nama tab tetap utuh saat huruf HP diperbesar
+  const kelas = (aktif: boolean) => `chip min-h-11 min-w-0 flex-auto justify-center px-[8px] text-[length:clamp(12px,3.6vw,.875rem)] max-[359px]:px-[5px] ${aktif ? "chip-aktif" : "text-teks-2 active:bg-kertas"}`;
   return (
-    <nav aria-label="Usaha harian" className="-mt-1 mb-4 grid grid-cols-[repeat(3,minmax(0,1fr))_auto] gap-1.5">
+    <nav aria-label="Usaha harian" className="-mt-1 mb-4 flex gap-[6px] max-[359px]:gap-[4px]">
       {TAB.map(({ href, t }) => {
         const aktif = !lainAktif && (href === "/jualan" ? path === "/jualan" : cocok(path, href));
         return (
@@ -38,7 +39,7 @@ export function TabJualan() {
           </Link>
         );
       })}
-      <button type="button" onClick={() => setBuka(true)} aria-haspopup="dialog" aria-current={lainAktif ? "page" : undefined} className={`${kelas(!!lainAktif)} gap-0.5 px-3 max-[359px]:px-2`}>
+      <button type="button" onClick={() => setBuka(true)} aria-haspopup="dialog" aria-current={lainAktif ? "page" : undefined} className={`${kelas(!!lainAktif)} gap-0.5`}>
         <span className="truncate">{lainAktif ? (lainAktif.pendek ?? lainAktif.t) : "Lainnya"}</span>
         <ChevronDown size={16} aria-hidden className="shrink-0" />
       </button>

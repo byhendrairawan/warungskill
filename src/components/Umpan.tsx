@@ -62,7 +62,7 @@ export function PenyediaUmpan({ children }: { children: React.ReactNode }) {
                 <Ikon size={18} aria-hidden className={t.jenis === "galat" ? "text-[#FFB3B5]" : t.jenis === "info" ? "text-kunyit-400" : "text-[#9BE3B0]"} />
                 <span className="flex-1 py-1">{t.pesan}</span>
                 {t.aksi && (
-                  <button type="button" onClick={() => { t.aksi!.jalankan(); setDaftar((d) => d.filter((x) => x.id !== t.id)); }} className="min-h-10 rounded-full px-3 font-bold text-kunyit-400 hover:bg-white/10">
+                  <button type="button" onClick={() => { t.aksi!.jalankan(); setDaftar((d) => d.filter((x) => x.id !== t.id)); }} className="min-h-11 rounded-full px-3 font-bold text-kunyit-400 hover:bg-white/10">
                     {t.aksi.label}
                   </button>
                 )}

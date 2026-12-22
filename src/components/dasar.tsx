@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { cloneElement, isValidElement, useId, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, Info, Loader2, XCircle, type LucideIcon } from "lucide-react";
+import { AngkaMuat } from "@/components/AngkaMuat";
 import { NumInput } from "@/components/ui";
 
 type Varian = "utama" | "kedua" | "hantu" | "bahaya";
@@ -71,7 +72,7 @@ export function Segmen<T extends string>({ label, pilihan, nilai, ubah }: { labe
   return (
     <div role="tablist" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-full bg-kertas p-1">
       {pilihan.map(({ k, t, ikon: Ikon }) => (
-        <button key={k} type="button" role="tab" aria-selected={nilai === k} onClick={() => ubah(k)} className={`flex min-h-10 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold transition-colors ${nilai === k ? "bg-white text-tinta shadow-lembut" : "text-teks-2 hover:text-tinta"}`}>
+        <button key={k} type="button" role="tab" aria-selected={nilai === k} onClick={() => ubah(k)} className={`flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold transition-colors ${nilai === k ? "bg-white text-tinta shadow-lembut" : "text-teks-2 hover:text-tinta"}`}>
           {Ikon && <Ikon size={16} aria-hidden />}
           {t}
         </button>
@@ -100,7 +101,7 @@ const KELAS_NADA: Record<Nada, string> = {
 
 /** Label status kecil: Lunas, DP, Belum bayar, NON-HALAL, dll. */
 export function Lencana({ nada = "netral", children }: { nada?: Nada; children: ReactNode }) {
-  return <span className={`inline-flex items-center gap-1 rounded-xl px-2 py-0.5 text-caption font-bold ${KELAS_NADA[nada]}`}>{children}</span>;
+  return <span className={`inline-flex max-w-full shrink-0 items-center gap-1 rounded-xl px-2 py-0.5 text-caption font-bold ${KELAS_NADA[nada]}`}>{children}</span>;
 }
 
 const IKON_NADA: Record<Nada, LucideIcon> = { sukses: CheckCircle2, peringatan: AlertTriangle, bahaya: XCircle, netral: Info, info: Info };
@@ -144,7 +145,7 @@ export function KartuStat({ label, nilai, nada, kecil }: { label: string; nilai:
   return (
     <div className="kartu p-3">
       <p className="text-caption text-teks-2">{label}</p>
-      <p className={`text-lg font-extrabold leading-tight ${nada === "sukses" ? "text-sukses" : nada === "bahaya" ? "text-bahaya" : ""}`}>{nilai}</p>
+      <p className={`text-lg font-extrabold leading-tight ${nada === "sukses" ? "text-sukses" : nada === "bahaya" ? "text-bahaya" : ""}`}>{typeof nilai === "string" ? <AngkaMuat teks={nilai} /> : nilai}</p>
       {kecil && <p className="text-caption text-teks-3">{kecil}</p>}
     </div>
   );

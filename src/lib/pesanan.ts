@@ -1,5 +1,6 @@
 // Pesanan pre-order (PO): status bayar DP/lunas, rekap masak per tanggal, pesan WA pengingat.
 import { rupiah } from "@/lib/hitung";
+import { sapaan } from "@/lib/nama";
 
 export type ItemPesanan = { menu_id: string | null; nama: string; jumlah: number; harga: number; modal: number };
 
@@ -87,7 +88,7 @@ const daftarItem = (p: Pesanan) => p.items.filter((i) => i.jumlah > 0).map((i) =
 export function teksKonfirmasi(p: Pesanan, usaha = "") {
   const sisa = sisaBayar(p);
   return [
-    `Halo Kak ${p.nama.split(" ")[0]}, terima kasih sudah pesan${usaha ? ` di *${usaha}*` : ""} 🙏`,
+    `Halo ${sapaan(p.nama)}, terima kasih sudah pesan${usaha ? ` di *${usaha}*` : ""} 🙏`,
     "",
     daftarItem(p),
     `Total: *${rupiah(p.total)}*`,
@@ -99,7 +100,7 @@ export function teksKonfirmasi(p: Pesanan, usaha = "") {
 export function teksPengingat(p: Pesanan, usaha = "") {
   const sisa = sisaBayar(p);
   return [
-    `Halo Kak ${p.nama.split(" ")[0]} 👋 mengingatkan pesanan${usaha ? ` di *${usaha}*` : ""}:`,
+    `Halo ${sapaan(p.nama)} 👋 mengingatkan pesanan${usaha ? ` di *${usaha}*` : ""}:`,
     daftarItem(p),
     `Siap diambil ${tglPanjang(p.ambil_tgl)}${p.ambil_jam ? ` jam ${p.ambil_jam}` : ""}.`,
     sisa > 0 ? `Sisa pembayaran ${rupiah(sisa)} ya Kak. Terima kasih 🙏` : "Terima kasih 🙏",

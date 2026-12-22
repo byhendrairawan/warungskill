@@ -29,9 +29,9 @@ export function PeringatanHpp({ c, satuan, pakai, pakaiDanHarga }: { c: CekHpp; 
         </p>
       )}
       <div className="mt-3 flex flex-wrap gap-2">
-        <button className="tombol-2 min-h-10 py-2 text-sm" onClick={pakai}>Pakai harga terbaru</button>
+        <button className="tombol-2 min-h-11 py-2 text-sm" onClick={pakai}>Pakai harga terbaru</button>
         {naik && pakaiDanHarga && c.jualTetapUntung > 0 && (
-          <button className="tombol min-h-10 py-2 text-sm" onClick={pakaiDanHarga}>Pakai & jual {rupiah(c.jualTetapUntung)}</button>
+          <button className="tombol min-h-11 py-2 text-sm" onClick={pakaiDanHarga}>Pakai & jual {rupiah(c.jualTetapUntung)}</button>
         )}
       </div>
     </section>

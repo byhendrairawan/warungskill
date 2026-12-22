@@ -27,7 +27,7 @@ export function BottomNav() {
         {/* Penanda menu aktif yang bergeser halus antar-menu */}
         <span
           aria-hidden
-          className="gerak-pegas absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-28px)/5)] rounded-full bg-brand-600 transition-[transform,opacity] duration-300"
+          className="gerak-halus absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-28px)/5)] rounded-full bg-brand-600 transition-[transform,opacity] duration-300"
           style={{ transform: `translateX(calc(${Math.max(iAktif, 0)} * (100% + 4px)))`, opacity: iAktif < 0 ? 0 : 1 }}
         />
         {ITEMS.map(({ href, label, icon: Icon }, i) => {
@@ -37,7 +37,7 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={aktif ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-full text-caption font-bold transition-[color,transform] duration-200 active:scale-90 ${aktif ? "text-white" : "text-nav-redup hover:text-white"}`}
+                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[length:min(var(--text-caption),15px)] font-bold transition-[color,transform] duration-200 active:scale-90 ${aktif ? "text-white" : "text-nav-redup hover:text-white"}`}
               >
                 <Icon size={22} strokeWidth={aktif ? 2.4 : 2} aria-hidden className={`transition-transform duration-300 ${aktif ? "-translate-y-px" : ""}`} />
                 {label}
@@ -85,7 +85,7 @@ export function SideNav() {
   };
   return (
     <nav aria-label="Menu utama" className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col gap-6 overflow-y-auto bg-brand-900 px-4 py-6 print:hidden lg:flex">
-      <Link href="/" aria-label="WarungSkill, ke Beranda" className="px-3"><Logo terang /></Link>
+      <Link href="/" aria-label="WarungSkill, ke Beranda" className="flex min-h-11 items-center px-3"><Logo terang /></Link>
       <ul className="flex flex-col gap-1">{ITEMS.map(({ href, label, icon }) => tautan(href, label, icon))}</ul>
       <div>
         <p className="mb-2 px-3 text-sm font-semibold text-nav-redup/80">Lainnya</p>
