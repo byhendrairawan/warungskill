@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { obrolanAI } from "@/lib/ai";
 import { useAuth } from "@/components/AuthProvider";
 import { PerluMasuk } from "@/components/ui";
-import { Send, Sparkles } from "lucide-react";
+import { MessagesSquare, Send } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
 
 type Pesan = { role: "user" | "assistant"; content: string };
@@ -21,7 +21,7 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
     bawah.current?.scrollIntoView({ behavior: "smooth" });
   }, [pesan]);
 
-  if (siap && !user) return <PerluMasuk pesan="Masuk untuk ngobrol dengan asisten AI" ikon={Sparkles} manfaat={["Jawaban khusus usaha kuliner rumahan", "Tanya kapan saja, dalam Bahasa Indonesia", "Riwayat obrolan tersimpan di akunmu"]} />;
+  if (siap && !user) return <PerluMasuk pesan="Masuk dulu untuk bertanya" ikon={MessagesSquare} manfaat={["Dijawab AI, khusus soal usaha kuliner rumahan", "Bisa 40 pertanyaan sehari"]} />;
 
   const kirim = async (isi: string) => {
     if (!isi.trim() || proses) return;

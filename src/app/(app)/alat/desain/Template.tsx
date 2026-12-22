@@ -145,8 +145,8 @@ const H1 = (teks: string, ukuran: number, muat: number, extra: CSSProperties = {
 function InfoTujuan({ d, s, warna }: { d: Desain; s: number; warna: string }) {
   const baris: string[] = [];
   if (d.tujuan === "po") {
-    if (tanggalPendek(d.poTutup)) baris.push(`🗓️ PO tutup ${tanggalPendek(d.poTutup)}`);
-    if (tanggalPendek(d.poAmbil)) baris.push(`🛵 Ambil ${tanggalPendek(d.poAmbil)}`);
+    if (tanggalPendek(d.poTutup)) baris.push(`PO tutup ${tanggalPendek(d.poTutup)}`);
+    if (tanggalPendek(d.poAmbil)) baris.push(`Ambil ${tanggalPendek(d.poAmbil)}`);
   }
   if (d.tujuan === "paket") {
     const { hemat } = hitungPaket(d.item, d.hargaPaket);
@@ -253,7 +253,7 @@ function Polaroid({ d, t, w, h, qr }: P) {
       </div>
       {testi ? (
         <>
-          <p style={{ margin: 0, fontFamily: SKRIP, fontWeight: 700, fontSize: ukuranMuat(d.testimoni, (r > 1.15 ? 66 : 56) * s, 70), lineHeight: 1.15, color: "#2a211c" }}>“{d.testimoni || "Enak banget, pasti pesan lagi!"}”</p>
+          <p style={{ margin: 0, fontFamily: SKRIP, fontWeight: 700, fontSize: ukuranMuat(d.testimoni, (r > 1.15 ? 66 : 56) * s, 70), lineHeight: 1.15, color: "#2a211c" }}>“{d.testimoni || "Tempel ulasan asli dari pembelimu di sini"}”</p>
           <span style={{ fontSize: 34 * s, fontWeight: 700, color: t.tegas }}>★★★★★ · {d.pemberi || "Pelanggan"}</span>
         </>
       ) : (
@@ -529,7 +529,7 @@ function Chat({ d, t, w, h, qr }: P) {
   const s = w / 1080;
   const r = h / w;
   const m = utama(d);
-  const teks = d.testimoni || "Kak, risolnya enak banget! Anak-anak sampai rebutan. Minggu depan pesan lagi ya 😍";
+  const teks = d.testimoni || "Tempel ulasan asli dari pembelimu di sini";
   return (
     <div style={{ ...dasar(w, h, "#EFE7DD", "#111"), ...pola("rgba(120,90,60,.10)", s), padding: `${(r > 1.5 ? 110 : 56) * s}px ${60 * s}px`, display: "flex", flexDirection: "column", gap: 28 * s }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -544,7 +544,7 @@ function Chat({ d, t, w, h, qr }: P) {
           <div style={{ textAlign: "right", fontSize: 24 * s, opacity: 0.5, marginTop: 6 * s }}>12.30</div>
         </div>
         <div style={{ alignSelf: "flex-end", maxWidth: "70%", background: "#D9FDD3", borderRadius: `${36 * s}px ${8 * s}px ${36 * s}px ${36 * s}px`, padding: `${22 * s}px ${30 * s}px ${14 * s}px`, boxShadow: "0 2px 6px rgba(0,0,0,.08)" }}>
-          <div style={{ fontSize: 40 * s, lineHeight: 1.3 }}>Makasih banyak kak, ditunggu orderan berikutnya 🙏</div>
+          <div style={{ fontSize: 40 * s, lineHeight: 1.3 }}>Makasih, Kak. Ditunggu pesanan berikutnya 🙏</div>
           <div style={{ textAlign: "right", fontSize: 24 * s, color: "#3A8DDE", marginTop: 4 * s }}>12.32 ✓✓</div>
         </div>
       </div>
@@ -565,7 +565,7 @@ function Kutipan({ d, t, w, h, qr }: P) {
   const s = w / 1080;
   const r = h / w;
   const m = utama(d);
-  const teks = d.testimoni || "Enak banget, anak-anak sampai minta tambah. Pasti order lagi!";
+  const teks = d.testimoni || "Tempel ulasan asli dari pembelimu di sini";
   return (
     <div style={{ ...dasar(w, h, t.bg, t.fg), padding: `${(r > 1.5 ? 120 : 70) * s}px ${76 * s}px`, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -575,7 +575,7 @@ function Kutipan({ d, t, w, h, qr }: P) {
       <div style={{ display: "flex", flexDirection: "column", gap: 26 * s }}>
         <span style={{ fontFamily: JUDUL, fontSize: 300 * s, lineHeight: 0.5, fontWeight: 800, color: t.aksen, height: 130 * s }}>“</span>
         <p style={{ margin: 0, fontFamily: JUDUL, fontSize: ukuranMuat(teks, (r > 1.5 ? 84 : 70) * s, 60), fontWeight: 700, lineHeight: 1.18, letterSpacing: "-0.01em" }}>{teks}</p>
-        <p style={{ margin: 0, fontSize: 38 * s, fontWeight: 600, opacity: 0.85 }}>— {d.pemberi || "Pelanggan setia"}</p>
+        <p style={{ margin: 0, fontSize: 38 * s, fontWeight: 600, opacity: 0.85 }}>{d.pemberi || "Pelanggan setia"}</p>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 28 * s }}>
         <Foto src={fotoPertama(d)} d={d} emoji={m.emoji} latar={t.lembut} style={{ width: 170 * s, height: 170 * s, borderRadius: "50%", border: `${6 * s}px solid ${t.aksen}`, flexShrink: 0 }} />
@@ -608,7 +608,7 @@ function Pengumuman({ d, t, w, h, qr }: P) {
         {(tgl || d.jam) && (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 * s, alignItems: "center" }}>
             {tgl && <span style={{ background: t.fg, color: t.bg, fontWeight: 800, fontSize: 50 * s, padding: `${12 * s}px ${40 * s}px`, borderRadius: 999 }}>{tgl}</span>}
-            {d.jam && <span style={{ fontSize: 52 * s, fontWeight: 800 }}>🕘 {d.jam}</span>}
+            {d.jam && <span style={{ fontSize: 52 * s, fontWeight: 800 }}>{d.jam}</span>}
           </div>
         )}
         {d.sub && <p style={{ margin: 0, fontSize: 40 * s, fontWeight: 600, opacity: 0.92, maxWidth: "92%" }}>{d.sub}</p>}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useChecklist } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { IZIN, SEMUA_LANGKAH_IZIN } from "@/data/izin";
-import { Check, ChevronDown, ExternalLink, FileBadge, Sticker, ShieldCheck } from "lucide-react";
+import { Check, ChevronDown, ExternalLink, Sticker, ShieldCheck } from "lucide-react";
 
 export default function PanduanIzin() {
   const { data: cek, toggle } = useChecklist();
@@ -13,13 +13,8 @@ export default function PanduanIzin() {
   return (
     <main>
       <Header judul="Panduan Izin Usaha" kembali="/alat" />
-      <section className="flex items-center gap-3.5 rounded-2xl bg-brand-100 p-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><FileBadge size={22} /></span>
-        <div className="flex-1 text-sm leading-snug">
-          <p className="text-base font-extrabold">Urutannya: NIB → PIRT → Halal</p>
-          Ketiganya bisa diurus sendiri secara online & gratis. Tandai langkah yang sudah selesai.
-        </div>
-      </section>
+      <h2 className="text-lg font-extrabold">Urus NIB dulu, lalu PIRT, lalu halal</h2>
+      <p className="mt-1 text-sm text-teks-2">Ketiganya diurus online dan bisa dikerjakan sendiri. Tandai langkah yang sudah selesai.</p>
       <div role="progressbar" aria-label="Kemajuan izin usaha" aria-valuemin={0} aria-valuemax={SEMUA_LANGKAH_IZIN.length} aria-valuenow={selesai} className="mt-3 flex gap-1">
         {SEMUA_LANGKAH_IZIN.map((k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${cek[k] ? "bg-brand-600" : "bg-garis"}`} />)}
       </div>

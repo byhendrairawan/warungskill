@@ -11,7 +11,11 @@ const MODEL = process.env.AI_MODEL || "anthropic/claude-haiku-5.5";
 const DASAR = `Kamu adalah asisten WarungSkill, aplikasi untuk pemula usaha kuliner rumahan di Indonesia.
 Jawab dalam bahasa Indonesia yang santai, hangat, dan mudah dipahami (seperti teman yang paham bisnis makanan).
 Berikan saran yang praktis dan realistis untuk modal kecil. Jangan menjanjikan penghasilan tertentu.
-Gunakan Rupiah untuk harga. Jawab ringkas, pakai poin bila perlu.`;
+Gunakan Rupiah untuk harga. Jawab ringkas, pakai poin bila perlu.
+Gaya tulisan: seperti orang Indonesia yang benar-benar berjualan, kalimat pendek dan langsung ke isinya.
+Jangan membuka dengan basa-basi ("Tentu!", "Pertanyaan bagus"), jangan menutup dengan rangkuman, jangan pakai tanda pisah panjang (—).
+Hindari kata klise iklan seperti "bikin nagih", "kekinian", "sepenuh hati", "solusi", "sensasi rasa", "manjakan lidah".
+Jangan mengarang fakta tentang usaha atau produknya (tanpa pengawet, best seller, resep turun-temurun, favorit pelanggan) bila tidak disebutkan pengguna.`;
 
 type Pesan = { role: "user" | "assistant"; content: string };
 
@@ -107,8 +111,8 @@ Untuk tiap ide beri tagline pendek (maks 8 kata) dan alasan singkat 1 kalimat. H
 Menu: ${menu}
 Harga: ${harga || "-"}
 Tujuan: ${tujuan || "menarik pesanan pre-order"}
-Gaya bahasa: ${gaya || "santai dan menggugah selera"}
-Berikan: 3 caption siap posting (dengan emoji secukupnya dan ajakan pesan via WhatsApp), 3 ide video pendek (hook 3 detik pertama + alur singkat scene demi scene), dan maksimal 15 hashtag relevan. Jangan memakai klaim penghasilan.`,
+Gaya bahasa: ${gaya || "santai, seperti chat ke langganan"}
+Berikan: 3 caption siap posting (paling banyak 1 emoji per caption, boleh tanpa emoji, dengan ajakan pesan via WhatsApp; ketiganya dibuka dengan cara berbeda), 3 ide video pendek (hook 3 detik pertama + alur singkat scene demi scene), dan maksimal 15 hashtag relevan. Jangan memakai klaim penghasilan.`,
       });
       return Response.json(r.output);
     }
@@ -124,7 +128,7 @@ Berikan: 3 caption siap posting (dengan emoji secukupnya dan ajakan pesan via Wh
         }),
         prompt: `Tulis teks pendek untuk desain promosi makanan.
 Menu: ${menu}. Harga: ${harga || "-"}. Info promo: ${promo || "-"}.
-judul: maks 4 kata, menggoda. subjudul: maks 10 kata. ajakan: maks 5 kata (mis. "Pesan sekarang via WA"). badge: maks 3 kata (mis. "Fresh tiap hari").`,
+judul: maks 4 kata, sebut menunya. subjudul: maks 10 kata. ajakan: maks 5 kata (mis. "Pesan sekarang via WA"). badge: maks 3 kata (mis. "Menu andalan").`,
       });
       return Response.json(r.output);
     }
@@ -153,8 +157,8 @@ ${menu.map((m) => `- ${m.nama}: Rp${m.harga}`).join("\n")}
 Aturan:
 - Paket HANYA boleh berisi menu dari daftar di atas, tulis nama menu persis sama.
 - Harga paket sedikit lebih murah dari total harga satuan (hemat 5-15%), dibulatkan ke kelipatan Rp1.000.
-- Beri nama paket yang menarik dan sesuai momen (maks 4 kata) dan alasan singkat 1 kalimat.
-- ide: 3 ide konten (judul pendek + caption siap posting dengan ajakan pesan via WhatsApp/PO, emoji secukupnya).
+- Beri nama paket yang jelas isinya dan sesuai momen (maks 4 kata) dan alasan singkat 1 kalimat.
+- ide: 3 ide konten (judul pendek + caption siap posting dengan ajakan pesan via WhatsApp/PO, paling banyak 1 emoji).
 - tips: maksimal 4 tips praktis (batas PO, kemasan, jadwal produksi) untuk momen ini.
 Jangan menjanjikan penghasilan.`,
       });

@@ -31,7 +31,7 @@ export function FotoResep({ r, className = "", besar, prioritas }: { r: ResepKar
   }
   const Ikon = IKON_KATEGORI[r.kategori];
   return (
-    <div className={`grid place-items-center bg-gradient-to-br from-brand-100 to-kertas text-brand-700/45 ${className}`} aria-hidden>
+    <div className={`grid place-items-center bg-kertas text-brand-700/45 ${className}`} aria-hidden>
       <Ikon size={besar ? 56 : 28} strokeWidth={1.5} />
     </div>
   );
@@ -77,7 +77,7 @@ export function PerluMasuk({
   const lanjut = encodeURIComponent(path || "/");
   return (
     <div className="kartu p-5">
-      <span className="grid size-12 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Ikon size={24} strokeWidth={2} /></span>
+      <Ikon size={28} strokeWidth={1.75} className="text-brand-700" aria-hidden />
       <h2 className="mt-3 text-xl font-bold leading-snug">{pesan}</h2>
       <ul className="mt-3 space-y-2">
         {manfaat.map((m) => (
@@ -129,7 +129,7 @@ export function FotoMenu({ m, besar }: { m: { nama: string; foto_url: string | n
   if (m.foto_url) return <img src={m.foto_url} alt="" loading="lazy" decoding="async" className={`${uk} shrink-0 bg-kertas object-cover`} />;
   const emoji = m.emoji && m.emoji !== "🍽️" ? m.emoji : null;
   return (
-    <span aria-hidden className={`${uk} grid shrink-0 place-items-center bg-gradient-to-br from-brand-100 to-brand-200 font-extrabold text-brand-700`}>
+    <span aria-hidden className={`${uk} grid shrink-0 place-items-center bg-brand-100 font-extrabold text-brand-700`}>
       {emoji ?? (m.nama.trim()[0] || "?").toUpperCase()}
     </span>
   );

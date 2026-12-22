@@ -9,7 +9,7 @@ import type { ResepKartu } from "@/data/kategori";
 import { ALAT } from "@/data/bahan";
 import { rupiah, angka } from "@/lib/hitung";
 import { ideDariModal } from "@/lib/ide-usaha";
-import { Lightbulb, Sparkles, Wallet } from "lucide-react";
+import { MessagesSquare, Wallet } from "lucide-react";
 
 const MODAL = [300000, 500000, 1000000, 2000000];
 const ALAT_UMUM = ["kompor", "tabung-gas", "wajan", "panci", "baskom", "spatula", "saringan", "teflon"];
@@ -62,7 +62,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
           </div>
         ) : (
           <>
-            <h2 className="flex items-center gap-2 text-lg font-extrabold"><Lightbulb size={20} className="text-brand-700" />{ide.length} ide paling cepat balik modal</h2>
+            <h2 className="text-lg font-extrabold">{ide.length} ide paling cepat balik modal</h2>
             <ol className="mt-2 space-y-3">
               {ide.map((x, i) => (
                 <li key={x.r.slug} className="kartu overflow-hidden">
@@ -90,7 +90,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
         )}
       </section>
       <p className="mt-4 text-caption text-teks-3">Perkiraan bila semua porsi laku dan dijual 26 hari sebulan, memakai harga bahan di akunmu. Mulailah dari jumlah kecil, lalu naikkan setelah tahu berapa yang benar-benar laku.</p>
-      <Link href={`/alat/mentor`} className="tombol-2 mt-4 w-full"><Sparkles size={18} />Diskusikan pilihanmu dengan Mentor AI</Link>
+      <Link href={`/alat/mentor`} className="tombol-2 mt-4 w-full"><MessagesSquare size={18} />Tanya Mentor AI soal pilihanmu</Link>
     </main>
   );
 }

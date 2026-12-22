@@ -5,7 +5,7 @@ import { Header } from "@/components/Nav";
 import { PerluMasuk } from "@/components/ui";
 import { useAuth } from "@/components/AuthProvider";
 import { tanyaAI } from "@/lib/ai";
-import { Copy, Sparkles, Check } from "lucide-react";
+import { Copy, Megaphone, Check } from "lucide-react";
 
 type Hasil = { caption: string[]; hook: { hook: string; alur: string }[]; hashtag: string[] };
 const PLATFORM = ["Instagram", "TikTok", "Status WhatsApp", "Facebook"];
@@ -26,7 +26,7 @@ export default function Konten() {
   const [h, setH] = useState<Hasil | null>(null);
   const [proses, setProses] = useState(false);
   const [err, setErr] = useState("");
-  if (siap && !user) return <main><Header judul="Caption & Ide Video" kembali="/alat" /><PerluMasuk pesan="Masuk untuk bikin caption & ide video" ikon={Sparkles} manfaat={["Caption IG & WA siap salin", "Ide hook video pendek yang bikin berhenti scroll", "Hashtag yang pas untuk jualan makanan"]} /></main>;
+  if (siap && !user) return <main><Header judul="Caption & Ide Video" kembali="/alat" /><PerluMasuk pesan="Masuk untuk bikin caption & ide video" ikon={Megaphone} manfaat={["3 caption siap salin", "3 ide video pendek beserta alurnya", "Hashtag untuk jualan makanan"]} /></main>;
 
   const buat = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,7 +44,7 @@ export default function Konten() {
         <div><label className="label">Harga (opsional)</label><input aria-label="Harga (opsional)" className="input" placeholder="mis. Rp35.000/box" value={f.harga} onChange={(e) => setF({ ...f, harga: e.target.value })} /></div>
         <div><label className="label">Platform</label><div className="flex flex-wrap gap-2">{PLATFORM.map((p) => <button type="button" key={p} className={`chip text-caption ${f.platform === p ? "chip-aktif" : ""}`} onClick={() => setF({ ...f, platform: p })}>{p}</button>)}</div></div>
         <div><label className="label">Tujuan</label><div className="flex flex-wrap gap-2">{TUJUAN.map((p) => <button type="button" key={p} className={`chip text-caption ${f.tujuan === p ? "chip-aktif" : ""}`} onClick={() => setF({ ...f, tujuan: p })}>{p}</button>)}</div></div>
-        <button className="tombol w-full" disabled={proses}><Sparkles size={18} />{proses ? "Sedang menulis..." : "Buat konten"}</button>
+        <button className="tombol w-full" disabled={proses}>{proses ? "Sedang menulis..." : "Buat konten"}</button>
         {err && <div className="mt-2"><Kotak nada="bahaya">{err}</Kotak></div>}
       </form>
 

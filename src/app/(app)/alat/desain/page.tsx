@@ -16,7 +16,7 @@ import {
 } from "@/lib/promosi";
 import { FORMAT, TEMA, Template, type FormatK } from "./Template";
 import { bricolage, caveat } from "./huruf";
-import { Check, Copy, Download, ImagePlus, Images, Lightbulb, Plus, QrCode, RefreshCw, Share2, Sparkles, Store, Trash2, X } from "lucide-react";
+import { Check, Copy, Download, ImagePlus, Images, Lightbulb, Plus, QrCode, RefreshCw, Share2, Store, Trash2, X } from "lucide-react";
 
 const KUNCI_DRAF = "ws_desain_draf";
 const KUNCI_MEREK = "ws_merek";
@@ -391,7 +391,6 @@ export default function Desain() {
           {TUJUAN.map((x) => (
             <button key={x.k} type="button" role="radio" aria-checked={d.tujuan === x.k} onClick={() => pilihTujuan(x.k)}
               className={`flex w-28 shrink-0 flex-col items-start gap-1 rounded-2xl p-3 text-left transition active:scale-95 ${d.tujuan === x.k ? "bg-brand-600 text-white" : "bg-white shadow-lembut"}`}>
-              <span className="text-2xl leading-none" aria-hidden>{x.emoji}</span>
               <span className="text-sm leading-tight font-extrabold">{x.n}</span>
               <span className={`text-caption leading-tight ${d.tujuan === x.k ? "text-white" : "text-teks-2"}`}>{x.d}</span>
             </button>
@@ -409,7 +408,7 @@ export default function Desain() {
 
       {/* 3. Pratinjau */}
       <div ref={wadah} className="w-full">
-        <div className="mx-auto overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/10" style={{ width: lebarPratinjau, background: fmt === "stiker" ? "repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0/20px 20px" : undefined }}>
+        <div className="mx-auto overflow-hidden rounded-2xl ring-1 ring-garis" style={{ width: lebarPratinjau, background: fmt === "stiker" ? "repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0/20px 20px" : undefined }}>
           <Pratinjau fmt={fmt} lebar={lebarPratinjau}>
             <div ref={ref}><Template tpl={tpl} fmt={fmt} d={d} t={t} qr={qr} daftar={daftar} /></div>
           </Pratinjau>
@@ -425,7 +424,7 @@ export default function Desain() {
                 <span className={`block overflow-hidden rounded-xl ring-offset-2 ${tpl === k ? "ring-2 ring-brand-600" : "ring-1 ring-black/10"}`}>
                   <Pratinjau fmt={fmt} lebar={thumbW}><Template tpl={k} fmt={fmt} d={d} t={t} qr={qr} daftar={daftar} /></Pratinjau>
                 </span>
-                <span className={i < tujuan.template.length ? "text-tinta" : "text-teks-3"}>{NAMA_TEMPLATE[k]}{i === 0 ? " ★" : ""}</span>
+                <span className={i < tujuan.template.length ? "text-tinta" : "text-teks-3"}>{NAMA_TEMPLATE[k]}</span>
               </button>
             ))}
           </div>
@@ -442,7 +441,7 @@ export default function Desain() {
       {/* Cek cepat */}
       {saran.length > 0 && (
         <details className="mt-3 rounded-2xl bg-peringatan-50 px-4 py-3 text-sm">
-          <summary className="flex cursor-pointer list-none items-center gap-2 font-bold"><Lightbulb size={16} className="text-peringatan" />{saran.length} saran supaya promosimu lebih dilirik</summary>
+          <summary className="flex cursor-pointer list-none items-center gap-2 font-bold"><Lightbulb size={16} className="text-peringatan" />{saran.length} hal yang perlu dicek</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-teks-2">{saran.map((s) => <li key={s}>{s}</li>)}</ul>
         </details>
       )}
@@ -468,8 +467,8 @@ export default function Desain() {
           <h2 id="judul-isi" className="font-extrabold">Isi desain</h2>
           <div className="flex gap-2">
             <button type="button" className="flex min-h-10 items-center gap-1 rounded-full bg-kertas px-3 text-sm font-bold" onClick={gantiKalimat}><RefreshCw size={15} />Ganti kalimat</button>
-            <button type="button" className="flex min-h-10 items-center gap-1 rounded-full bg-peringatan-50 px-3 text-sm font-bold disabled:opacity-50" onClick={isiAI} disabled={!!proses || !user} title={user ? undefined : "Masuk untuk memakai AI"}>
-              <Sparkles size={15} className="text-peringatan" />{proses === "ai" ? "Menulis..." : "AI"}
+            <button type="button" className="flex min-h-10 items-center gap-1 rounded-full bg-kertas px-3 text-sm font-bold disabled:opacity-50" onClick={isiAI} disabled={!!proses || !user} title={user ? undefined : "Masuk untuk memakai AI"}>
+              {proses === "ai" ? "Menulis..." : "Tulis pakai AI"}
             </button>
           </div>
         </div>

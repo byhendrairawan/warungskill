@@ -5,10 +5,10 @@ import { Header } from "@/components/Nav";
 import { PerluMasuk } from "@/components/ui";
 import { useAuth } from "@/components/AuthProvider";
 import { tanyaAI } from "@/lib/ai";
-import { Copy, Sparkles, Check } from "lucide-react";
+import { Copy, Store, Check } from "lucide-react";
 
 type Ide = { nama: string; tagline: string; alasan: string };
-const KESAN = ["Lucu & playful", "Rumahan & hangat", "Modern & kekinian", "Tradisional", "Premium"];
+const KESAN = ["Lucu", "Rumahan", "Modern", "Tradisional", "Premium"];
 
 export default function NamaUsaha() {
   const { user, siap, simpanProfil } = useAuth();
@@ -18,7 +18,7 @@ export default function NamaUsaha() {
   const [err, setErr] = useState("");
   const [disalin, setDisalin] = useState("");
 
-  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Masuk untuk mencari nama usaha" ikon={Sparkles} manfaat={["Puluhan ide nama + tagline dalam hitungan detik", "Sesuai menu dan target pembelimu", "Simpan nama favorit ke profil usaha"]} /></main>;
+  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Masuk untuk mencari nama usaha" ikon={Store} manfaat={["6 ide nama dan tagline sekali cari", "Disesuaikan dengan menu dan kotamu", "Nama pilihanmu bisa langsung dipakai di profil usaha"]} /></main>;
 
   const buat = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,7 +46,7 @@ export default function NamaUsaha() {
           <div><label className="label">Kata wajib (opsional)</label><input aria-label="Kata wajib (opsional)" className="input" placeholder="mis. Mak, Dapur" value={f.kata} onChange={(e) => setF({ ...f, kata: e.target.value })} /></div>
           <div><label className="label">Kota (opsional)</label><input aria-label="Kota (opsional)" className="input" value={f.kota} onChange={(e) => setF({ ...f, kota: e.target.value })} /></div>
         </div>
-        <button className="tombol w-full" disabled={proses}><Sparkles size={18} />{proses ? "Sedang mencari ide..." : "Cari nama"}</button>
+        <button className="tombol w-full" disabled={proses}>{proses ? "Sedang mencari ide..." : "Cari nama"}</button>
         {err && <div className="mt-2"><Kotak nada="bahaya">{err}</Kotak></div>}
       </form>
 

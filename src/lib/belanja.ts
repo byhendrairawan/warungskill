@@ -69,7 +69,7 @@ export function teksBelanja(h: ReturnType<typeof belanjaGabungan>) {
   const kemasan = grup("kemasan");
   return [
     "*Daftar belanja gabungan*",
-    ...h.resep.map((r) => `${r.emoji} ${r.nama}: ${r.batch}x masak (${r.porsi} ${r.satuan})`),
+    ...h.resep.map((r) => `${r.nama}: ${r.batch}x masak (${r.porsi} ${r.satuan})`),
     "",
     "*Bahan:*",
     ...grup("bahan"),

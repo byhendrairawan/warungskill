@@ -17,10 +17,10 @@ type Pelanggan = { id: string; nama: string; wa: string | null; catatan: string 
 type Statistik = { n: number; total: number; terakhir: string };
 
 const TEMPLAT = [
-  { t: "Menu baru", isi: "Halo Kak {nama} 👋 ada menu baru nih di dapur kami! Mau dicoba? Bisa PO untuk besok ya. Balas pesan ini untuk pesan 🙏" },
-  { t: "Promo", isi: "Halo Kak {nama}, khusus pelanggan setia: diskon 10% untuk pesanan minggu ini 🎉 Balas \"MAU\" untuk lihat menunya ya." },
-  { t: "Buka PO", isi: "Halo Kak {nama} 😊 PO untuk hari Sabtu sudah dibuka, kuota terbatas. Mau pesan apa Kak?" },
-  { t: "Terima kasih", isi: "Terima kasih Kak {nama} sudah langganan 🙏 Kalau berkenan, boleh kirim ulasan singkatnya ya, sangat membantu usaha kami." },
+  { t: "Menu baru", isi: "Halo Kak {nama}, ada menu baru nih di dapur kami. Mau coba? Bisa pesan untuk besok, balas di sini aja ya 🙏" },
+  { t: "Promo", isi: "Halo Kak {nama}, buat langganan ada diskon 10% untuk pesanan minggu ini. Balas \"MAU\" kalau mau lihat menunya ya." },
+  { t: "Buka PO", isi: "Halo Kak {nama}, PO untuk hari Sabtu sudah dibuka. Mau pesan apa, Kak?" },
+  { t: "Terima kasih", isi: "Terima kasih Kak {nama} sudah langganan 🙏 Kalau sempat, boleh kirim ulasan singkat ya, Kak." },
 ];
 
 export default function HalamanPelanggan() {
@@ -81,8 +81,8 @@ export default function HalamanPelanggan() {
 
       {daftar.length > 0 && (
         <button type="button" onClick={() => setPromo(true)} className="flex w-full items-center gap-3 rounded-2xl bg-brand-900 p-4 text-left text-white active:scale-[.99]">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600"><Megaphone size={22} aria-hidden /></span>
-          <span className="flex-1"><span className="block font-extrabold">Kirim promo lewat WA</span><span className="block text-caption text-white/80">Pesan personal ke {adaWa.length} pelanggan{tag ? ` bertanda "${tag}"` : ""}</span></span>
+          <Megaphone size={22} className="shrink-0 text-kunyit-400" aria-hidden />
+          <span className="flex-1"><span className="block font-extrabold">Kirim promo lewat WA</span><span className="block text-caption text-white/80">Ke {adaWa.length} pelanggan, nama terisi otomatis{tag ? ` bertanda "${tag}"` : ""}</span></span>
         </button>
       )}
 

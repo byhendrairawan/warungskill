@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { db } from "@/lib/db";
 import { Header } from "@/components/Nav";
 import { tujuanAman } from "@/lib/aman";
-import { Eye, EyeOff, BookOpen, Calculator, Store, ShoppingBag } from "lucide-react";
+import { Eye, EyeOff, ShoppingBag } from "lucide-react";
 import { LINK_BELI, WA_ADMIN } from "@/lib/lisensi";
 import { Logo } from "@/components/Logo";
 
@@ -59,18 +59,7 @@ export default function Masuk() {
     <main>
       <Header judul={mode === "lupa" ? "Buat / atur ulang kata sandi" : "Masuk"} />
       <div className="mb-3 flex justify-center"><Logo size={44} /></div>
-      <div className="mb-4 flex justify-between gap-2 text-center text-xs font-semibold text-teks-2">
-        {[
-          { i: BookOpen, t: "1.100+ resep siap jual" },
-          { i: Calculator, t: "Kalkulator HPP" },
-          { i: Store, t: "Kasir & laporan" },
-        ].map(({ i: I, t }) => (
-          <div key={t} className="flex flex-1 flex-col items-center gap-1 p-2">
-            <span className="grid size-11 place-items-center rounded-2xl bg-brand-100 text-brand-700"><I size={22} strokeWidth={2} /></span>
-            {t}
-          </div>
-        ))}
-      </div>
+      <p className="mb-5 text-center text-sm text-teks-2">1.100+ resep siap jual, kalkulator HPP, kasir, dan laporan.</p>
       <div className="kartu p-5">
         {mode === "lupa" && (
           <p className="mb-3 text-sm text-teks-2">

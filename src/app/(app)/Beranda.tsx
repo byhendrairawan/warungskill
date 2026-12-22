@@ -77,7 +77,6 @@ function HariIni() {
   const lewatKemarin = !!r && r.untungKemarin > 0 && r.untung > r.untungKemarin;
   return (
     <section aria-label="Jualan hari ini" className="relative mt-2 overflow-hidden rounded-3xl bg-brand-900 p-4 text-white shadow-angkat">
-      <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-brand-600/35 blur-2xl" />
       <div className="relative flex items-center justify-between">
         <div>
           <p className="text-sm font-bold">Jualan hari ini</p>
@@ -192,7 +191,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
             <Tombol href="/resep" varian="kedua" className="flex-1">Lihat resep</Tombol>
           </div>
           <Link href="/hpp" className="mt-4 flex items-center gap-3.5 rounded-2xl bg-brand-100 p-4 active:bg-brand-200">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><TrendingUp size={22} aria-hidden /></span>
+            <TrendingUp size={24} className="shrink-0 text-brand-700" aria-hidden />
             <span className="flex-1">
               <span className="block text-base font-extrabold">Hitung modal resepmu sendiri</span>
               <span className="block text-caption text-teks-2">Tahu harga jual yang pas sebelum mulai jualan</span>
@@ -206,7 +205,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
       </div>
 
       <section aria-labelledby="judul-kategori" className="mt-6 lg:col-span-2 lg:row-start-3">
-        <h2 id="judul-kategori" className="text-lg font-extrabold">Jelajahi menu</h2>
+        <h2 id="judul-kategori" className="text-lg font-extrabold">Resep per kategori</h2>
         <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
           {wakil.map(({ k, t, r }) => (
             <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[72px] shrink-0 flex-col items-center gap-1.5 text-center text-caption font-bold leading-tight">
@@ -218,11 +217,11 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
       </section>
 
       <section aria-labelledby="judul-pintasan" className="mt-6 lg:col-start-1 lg:row-start-2">
-        <h2 id="judul-pintasan" className="text-lg font-extrabold">Alat cepat</h2>
-        <nav aria-label="Alat cepat" className="kartu mt-2 grid grid-cols-4 gap-y-1 p-2">
+        <h2 id="judul-pintasan" className="text-lg font-extrabold">Alat</h2>
+        <nav aria-label="Alat" className="kartu mt-2 grid grid-cols-2 gap-x-2 px-2 py-1.5">
           {PINTASAN.map(({ href, t, icon: Icon }) => (
-            <Link key={href} href={href} className="flex min-h-[84px] flex-col items-center justify-center gap-1.5 rounded-2xl px-1 text-center text-caption font-bold leading-tight transition active:scale-95 active:bg-kertas">
-              <span className="grid size-11 place-items-center rounded-2xl bg-brand-50 text-brand-700"><Icon size={21} strokeWidth={2} aria-hidden /></span>
+            <Link key={href} href={href} className="flex min-h-11 items-center gap-3 rounded-xl px-2 text-sm font-semibold active:bg-kertas">
+              <Icon size={20} strokeWidth={1.9} className="shrink-0 text-brand-700" aria-hidden />
               {t}
             </Link>
           ))}
@@ -240,7 +239,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           ))}
         </div>
         {selesai === LANGKAH.length && !semua ? (
-          <p className="mt-3 text-sm font-semibold text-sukses">Semua langkah selesai. Usahamu sudah jalan, tinggal dijaga konsistensinya.</p>
+          <p className="mt-3 text-sm font-semibold text-sukses">Semua langkah selesai. Usahamu sudah jalan.</p>
         ) : (
           <ol className="mt-2 divide-y divide-garis">
             {tampil.map((l) => {
@@ -281,7 +280,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           </div>
           <Link href="/resep" className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">Semua resep</Link>
         </div>
-        <div className="gulir-x -mx-4 mt-3 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+        <div className="gulir-x -mx-4 mt-3 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:[-webkit-mask-image:none] lg:[mask-image:none]">
           {modalKecil.map(({ r, h }) => {
             return (
               <Link key={r.slug} href={`/resep/${r.slug}`} className="w-52 shrink-0 snap-start lg:w-auto">

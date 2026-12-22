@@ -6,7 +6,7 @@ import { LanjutkanBelajar } from "@/components/ProgresKelas";
 import { KELAS } from "@/data/materi";
 import { TOPIK_VIDEO } from "@/data/video-singkat";
 import { KELOMPOK, LABEL_JENIS, hitungJenis, type KelompokKelas, type JenisMateri, type Kelas } from "@/data/materi-tipe";
-import { ChevronRight, GraduationCap, PlayCircle } from "lucide-react";
+import { ChevronRight, PlayCircle } from "lucide-react";
 
 export const metadata: Metadata = { title: "Kelas & Materi", description: "Kursus bisnis kuliner, ebook resep, dan materi pemasaran WarungSkill." };
 
@@ -29,13 +29,7 @@ export default function HalamanKelas() {
   return (
     <main>
       <Header judul="Kelas & Materi" kembali="/" />
-      <section className="mb-5 flex items-center gap-3.5 rounded-2xl bg-brand-100 p-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><GraduationCap size={22} /></span>
-        <p className="text-sm leading-snug">
-          <span className="block text-base font-extrabold">{KELAS.length} kelas, {total} materi</span>
-          Belajar dari video praktik, ebook resep, dan materi bisnis. Bisa dibuka dari HP kapan saja.
-        </p>
-      </section>
+      <p className="-mt-2 mb-5 text-sm text-teks-2">{KELAS.length} kelas, {total} materi: video praktik, ebook resep, dan materi bisnis.</p>
 
       <LanjutkanBelajar />
 
@@ -43,7 +37,7 @@ export default function HalamanKelas() {
         <div className="mb-2 flex items-end justify-between gap-2">
           <div>
             <h2 className="text-lg font-extrabold">Video singkat per topik</h2>
-            <p className="text-caption text-teks-2">{totalVideo} video pilihan, ditonton sambil istirahat</p>
+            <p className="text-caption text-teks-2">{totalVideo} video</p>
           </div>
           <Link href="/kelas/video" className="flex min-h-11 shrink-0 items-center text-sm font-bold text-brand-700">Semua <ChevronRight size={16} /></Link>
         </div>

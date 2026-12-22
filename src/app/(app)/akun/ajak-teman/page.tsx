@@ -9,7 +9,7 @@ import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
 import { KOMISI_PER_TEMAN, linkAjak, ringkasReferral, teksAjak, type BarisReferral } from "@/lib/referral";
 import { linkWa } from "@/lib/wa";
-import { Gift, Copy, Check, MessageCircle, Share2, UserPlus, ShoppingBag, Banknote } from "lucide-react";
+import { Gift, Copy, Check, MessageCircle, Share2 } from "lucide-react";
 
 const fungsiBelumAda = (e: { code?: string; message?: string } | null) => !!e && (e.code === "PGRST202" || e.code === "42883" || /could not find the function|does not exist/i.test(e.message ?? "") || tabelBelumAda(e));
 
@@ -62,10 +62,8 @@ export default function AjakTeman() {
   return (
     <main>
       <Header judul="Ajak Teman" kembali="/akun" />
-      <section className="relative overflow-hidden rounded-3xl bg-brand-900 p-5 text-white shadow-angkat">
-        <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 size-44 rounded-full bg-brand-600/40 blur-2xl" />
-        <Gift size={28} className="relative text-kunyit-400" aria-hidden />
-        <h2 className="relative mt-2 text-xl leading-snug">Ajak teman pakai WarungSkill, dapat {rupiah(KOMISI_PER_TEMAN)} per teman yang membeli</h2>
+      <section className="rounded-3xl bg-brand-900 p-5 text-white">
+        <h2 className="text-xl leading-snug">Ajak teman pakai WarungSkill, dapat {rupiah(KOMISI_PER_TEMAN)} per teman yang membeli</h2>
         <p className="relative mt-1 text-sm text-white/75">Bagikan link-mu. Teman yang daftar lewat link ini otomatis tercatat sebagai ajakanmu.</p>
         <div className="relative mt-4 flex items-center gap-2 rounded-2xl bg-white/10 p-2 pl-3">
           <span className="min-w-0 flex-1 truncate text-sm font-semibold">{link.replace(/^https?:\/\//, "")}</span>
@@ -80,11 +78,11 @@ export default function AjakTeman() {
         <p className="relative mt-3 text-center text-caption text-white/60">Kode kamu: <b className="tracking-wider">{kode}</b></p>
       </section>
 
-      <section className="mt-4 grid grid-cols-3 gap-2">
-        <div className="kartu p-3"><UserPlus size={18} className="text-brand-700" aria-hidden /><p className="mt-1 text-lg font-extrabold">{r.daftar}</p><p className="text-caption text-teks-2">teman daftar</p></div>
-        <div className="kartu p-3"><ShoppingBag size={18} className="text-brand-700" aria-hidden /><p className="mt-1 text-lg font-extrabold">{r.beli}</p><p className="text-caption text-teks-2">sudah membeli</p></div>
-        <div className="kartu p-3"><Banknote size={18} className="text-sukses" aria-hidden /><p className="mt-1 text-lg font-extrabold text-sukses">{rupiah(r.komisi)}</p><p className="text-caption text-teks-2">komisi{r.dibayar ? `, ${rupiah(r.dibayar)} cair` : ""}</p></div>
-      </section>
+      <dl className="kartu mt-4 grid grid-cols-3 divide-x divide-garis py-3">
+        <div className="flex flex-col-reverse px-3"><dt className="text-caption text-teks-2">teman daftar</dt><dd className="text-lg font-extrabold">{r.daftar}</dd></div>
+        <div className="flex flex-col-reverse px-3"><dt className="text-caption text-teks-2">sudah membeli</dt><dd className="text-lg font-extrabold">{r.beli}</dd></div>
+        <div className="flex flex-col-reverse px-3"><dt className="text-caption text-teks-2">komisi{r.dibayar ? `, ${rupiah(r.dibayar)} cair` : ""}</dt><dd className="text-lg font-extrabold text-sukses">{rupiah(r.komisi)}</dd></div>
+      </dl>
 
       <section className="kartu mt-4 p-4">
         <h2 className="font-extrabold">Cara kerjanya</h2>

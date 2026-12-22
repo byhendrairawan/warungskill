@@ -11,7 +11,7 @@ import { laporGalat } from "@/lib/lapor";
 import { pesanGalat } from "@/lib/galat";
 import { bulatTakaran, faktorSkala } from "@/lib/resep-alat";
 import { videoUntukResep } from "@/data/video-singkat";
-import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clock, Gauge, Users, Lightbulb, Sparkles, Bike, Sticker, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
+import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clock, MessagesSquare, Bike, Sticker, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
 
 export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: string; judul: string } }) {
   const { harga, user } = useAuth();
@@ -68,16 +68,15 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
           </p>
         )}
         <p className="mt-1.5 text-teks-2">{r.deskripsi}</p>
-        <dl className="mt-4 grid grid-cols-3 gap-2">
+        <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {[
-            { ik: Clock, l: "Waktu", v: `${r.durasiMenit} menit` },
-            { ik: Gauge, l: "Tingkat", v: r.kesulitan },
-            { ik: Users, l: "Hasil", v: `${r.hasil} ${r.satuan}` },
-          ].map(({ ik: Ik, l, v }) => (
-            <div key={l} className="flex flex-col items-center gap-0.5 rounded-2xl bg-white px-2 py-2.5 text-center ring-1 ring-garis">
-              <Ik size={18} className="text-brand-600" aria-hidden />
-              <dt className="text-caption text-teks-3">{l}</dt>
-              <dd className="text-sm font-bold leading-tight">{v}</dd>
+            { l: "Waktu", v: `${r.durasiMenit} menit` },
+            { l: "Tingkat", v: r.kesulitan },
+            { l: "Hasil", v: `${r.hasil} ${r.satuan}` },
+          ].map(({ l, v }) => (
+            <div key={l} className="flex gap-1.5">
+              <dt className="text-teks-3">{l}</dt>
+              <dd className="font-bold">{v}</dd>
             </div>
           ))}
         </dl>
@@ -89,7 +88,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       </div>
 
       <section className="nota mt-5" aria-label={`Hitungan per ${r.satuan}`}>
-        <p className="pt-1 text-center text-caption font-semibold tracking-wide text-teks-3">HITUNGAN PER {r.satuan.toUpperCase()}</p>
+        <p className="pt-1 text-center text-sm font-semibold text-teks-2">Hitungan per {r.satuan}</p>
         <div className="nota-garis mt-2" />
         <div className="nota-baris"><span className="text-teks-2">Modal</span><span className="font-semibold">{rupiah(h.hppPerPorsi)}</span></div>
         <div className="nota-baris"><span className="text-teks-2">Harga jual</span><span className="font-semibold">{rupiah(r.hargaJual)}</span></div>
@@ -104,14 +103,14 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       </section>
 
       <Link href={`/resep/${r.slug}/masak`} className="tombol mt-4 w-full"><ChefHat size={20} />Mulai mode masak</Link>
-      <nav aria-label="Aksi resep" className="mt-2 grid grid-cols-3 gap-2">
+      <nav aria-label="Aksi resep" className="kartu mt-2 grid grid-cols-3 divide-x divide-garis overflow-hidden">
         {[
           { href: `/resep/${r.slug}/rencana`, t: "Rencana jualan", ik: ClipboardList },
           { href: `/hpp/baru?dari=${r.slug}`, t: "Ubah HPP", ik: Calculator },
           { href: `/alat/label?resep=${r.slug}`, t: "Label kemasan", ik: Sticker },
         ].map(({ href, t, ik: Ik }) => (
-          <Link key={t} href={href} className="kartu kartu-tekan flex min-h-[76px] flex-col items-center justify-center gap-1.5 px-1 text-center text-caption font-bold leading-tight">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand-50 text-brand-700"><Ik size={18} aria-hidden /></span>
+          <Link key={t} href={href} className="kartu-tekan flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-center text-caption font-bold leading-tight">
+            <Ik size={20} className="text-brand-700" aria-hidden />
             {t}
           </Link>
         ))}
@@ -232,15 +231,15 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         </section>
       )}
 
-      {r.tips.length > 0 && <section className="mt-7 border-l-[3px] border-kunyit-400 pl-4">
-        <h3 className="judul flex items-center gap-2 text-lg font-bold"><Lightbulb size={18} />Tips jualan</h3>
+      {r.tips.length > 0 && <section className="mt-7">
+        <h3 className="judul text-lg font-bold">Tips jualan</h3>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
           {r.tips.map((t) => <li key={t}>{t}</li>)}
         </ul>
       </section>}
 
       <Link href={`/alat/tanya-resep?resep=${r.slug}`} className="tombol-2 mt-7 w-full">
-        <Sparkles size={18} /> Tanya AI: ganti bahan, tekan modal, atau ubah porsi
+        <MessagesSquare size={18} /> Tanya AI soal resep ini
       </Link>
     </main>
   );

@@ -12,7 +12,7 @@ export function Sampul({ id, jenis, lebar = 320, className = "", prioritas }: { 
   const [gagal, setGagal] = useState(jenis === "audio" || jenis === "zip");
   const Ikon = IKON[jenis];
   return (
-    <span className={`relative block overflow-hidden bg-gradient-to-br from-brand-100 to-kertas ${className}`}>
+    <span className={`relative block overflow-hidden bg-kertas ${className}`}>
       {gagal ? (
         <Ikon size={26} strokeWidth={1.8} className="absolute inset-0 m-auto text-brand-600" aria-hidden />
       ) : (

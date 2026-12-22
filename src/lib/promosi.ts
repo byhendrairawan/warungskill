@@ -39,17 +39,17 @@ export type InfoJenis = "buka" | "libur" | "jam" | "baru";
 export type AturFoto = { zoom: number; x: number; y: number; cerah: boolean };
 export const FOTO_AWAL: AturFoto = { zoom: 1, x: 50, y: 50, cerah: true };
 
-export type Tujuan = { k: TujuanK; n: string; d: string; emoji: string; template: string[] };
+export type Tujuan = { k: TujuanK; n: string; d: string; template: string[] };
 
 /** Urutan template = rekomendasi terbaik dulu untuk tujuan itu. */
 export const TUJUAN: Tujuan[] = [
-  { k: "andalan", n: "Menu andalan", d: "Kenalkan menu jagoanmu", emoji: "⭐", template: ["sorot", "penuh", "polaroid", "klasik"] },
-  { k: "promo", n: "Promo / diskon", d: "Harga coret, flash sale", emoji: "🏷️", template: ["coret", "sorot", "penuh"] },
-  { k: "po", n: "Buka PO", d: "Tanggal tutup, ambil, kuota", emoji: "📅", template: ["po", "sorot", "penuh"] },
-  { k: "hariini", n: "Menu hari ini", d: "Beberapa menu sekaligus", emoji: "📋", template: ["daftar", "kisi"] },
-  { k: "paket", n: "Paket hemat", d: "Bundling, hampers, nasi kotak", emoji: "🎁", template: ["paket", "sorot", "daftar"] },
-  { k: "testimoni", n: "Testimoni", d: "Ulasan pembeli jadi bukti", emoji: "💬", template: ["chat", "polaroid", "kutipan"] },
-  { k: "info", n: "Info toko", d: "Buka, libur, jam, menu baru", emoji: "📣", template: ["pengumuman"] },
+  { k: "andalan", n: "Menu andalan", d: "Kenalkan satu menu", template: ["sorot", "penuh", "polaroid", "klasik"] },
+  { k: "promo", n: "Promo / diskon", d: "Harga coret, flash sale", template: ["coret", "sorot", "penuh"] },
+  { k: "po", n: "Buka PO", d: "Tanggal tutup, ambil, kuota", template: ["po", "sorot", "penuh"] },
+  { k: "hariini", n: "Menu hari ini", d: "Beberapa menu sekaligus", template: ["daftar", "kisi"] },
+  { k: "paket", n: "Paket hemat", d: "Hampers, nasi kotak, snack box", template: ["paket", "sorot", "daftar"] },
+  { k: "testimoni", n: "Testimoni", d: "Ulasan asli dari pembeli", template: ["chat", "polaroid", "kutipan"] },
+  { k: "info", n: "Info toko", d: "Buka, libur, jam, menu baru", template: ["pengumuman"] },
 ];
 
 export const NAMA_TEMPLATE: Record<string, string> = {
@@ -79,43 +79,43 @@ type Kalimat = { judul: string; sub: string; badge: string; ajakan: string };
 /** {menu} dan {usaha} diganti otomatis. Semua tanpa klaim berlebihan. */
 const BANK: Record<TujuanK, Kalimat[]> = {
   andalan: [
-    { judul: "{menu}", sub: "Dibuat fresh tiap hari, rasa rumahan", badge: "Favorit pelanggan", ajakan: "Pesan sekarang via WA" },
-    { judul: "{menu} Juara", sub: "Sekali coba, pasti pengin nambah", badge: "Menu andalan", ajakan: "Yuk order hari ini" },
-    { judul: "Lagi Pengin {menu}?", sub: "Hangat, enak, harga bersahabat", badge: "Fresh tiap hari", ajakan: "Chat kami sekarang" },
-    { judul: "{menu} Bikin Nagih", sub: "Bahan pilihan, dimasak dengan sepenuh hati", badge: "Best seller", ajakan: "Pesan antar / ambil" },
+    { judul: "{menu}", sub: "Dimasak hari ini, dari dapur rumah", badge: "Menu andalan", ajakan: "Pesan lewat WA" },
+    { judul: "Lagi Pengin {menu}?", sub: "Tinggal chat, kami siapkan", badge: "Siap dipesan", ajakan: "Chat untuk pesan" },
+    { judul: "{menu} Buatan Rumah", sub: "Bisa pesan satuan atau untuk acara", badge: "Buatan rumah", ajakan: "Tanya stok hari ini" },
+    { judul: "Hari Ini Ada {menu}", sub: "Pesan dulu supaya kebagian", badge: "Menu andalan", ajakan: "Antar atau ambil sendiri" },
   ],
   promo: [
-    { judul: "Promo {menu}", sub: "Harga spesial, selama persediaan ada", badge: "Promo", ajakan: "Buruan order sebelum habis" },
-    { judul: "Flash Sale!", sub: "{menu} lebih hemat hari ini saja", badge: "Hari ini saja", ajakan: "Chat sekarang, stok terbatas" },
-    { judul: "Gajian? Jajan!", sub: "{menu} harga spesial akhir bulan", badge: "Promo gajian", ajakan: "Pesan via WA" },
-    { judul: "Beli Lebih, Hemat Lebih", sub: "Promo {menu} untuk pesanan hari ini", badge: "Diskon", ajakan: "Order sekarang" },
+    { judul: "Promo {menu}", sub: "Berlaku selama persediaan ada", badge: "Promo", ajakan: "Pesan lewat WA" },
+    { judul: "{menu} Turun Harga", sub: "Harga ini untuk hari ini saja", badge: "Hari ini saja", ajakan: "Chat untuk pesan" },
+    { judul: "Gajian? Jajan!", sub: "{menu} harga khusus akhir bulan", badge: "Promo gajian", ajakan: "Pesan lewat WA" },
+    { judul: "Ajak Teman Jajan", sub: "{menu} lagi ada potongan harga", badge: "Diskon", ajakan: "Pesan sekarang" },
   ],
   po: [
-    { judul: "Open PO {menu}", sub: "Dibuat sesuai pesanan, dijamin fresh", badge: "Open PO", ajakan: "Isi pesanan lewat WA" },
-    { judul: "PO {menu} Dibuka!", sub: "Kuota terbatas, siapa cepat dia dapat", badge: "Kuota terbatas", ajakan: "Amankan pesananmu" },
-    { judul: "Pre-Order Minggu Ini", sub: "{menu} dimasak di hari pengambilan", badge: "Open PO", ajakan: "Chat untuk ikut PO" },
+    { judul: "Open PO {menu}", sub: "Dimasak sesuai jumlah pesanan", badge: "Open PO", ajakan: "Kirim pesanan lewat WA" },
+    { judul: "PO {menu} Dibuka", sub: "Cek tanggal tutup dan ambilnya ya", badge: "Open PO", ajakan: "Chat untuk ikut PO" },
+    { judul: "Pre-Order Minggu Ini", sub: "{menu} dimasak di hari pengambilan", badge: "Open PO", ajakan: "Catat pesananmu lewat WA" },
   ],
   hariini: [
-    { judul: "Menu Hari Ini", sub: "Dimasak pagi ini, siap diantar", badge: "Ready", ajakan: "Pesan via WA" },
-    { judul: "Ready Hari Ini!", sub: "Pilih favoritmu sebelum habis", badge: "Fresh", ajakan: "Chat untuk pesan" },
-    { judul: "Daftar Menu {usaha}", sub: "Enak, rumahan, harga bersahabat", badge: "Menu", ajakan: "Order sekarang" },
+    { judul: "Menu Hari Ini", sub: "Dimasak hari ini, siap diantar", badge: "Hari ini", ajakan: "Pesan lewat WA" },
+    { judul: "Hari Ini Masak Apa?", sub: "Ini yang siap dipesan", badge: "Siap dipesan", ajakan: "Chat untuk pesan" },
+    { judul: "Daftar Menu {usaha}", sub: "Pilih menunya, kirim lewat chat", badge: "Menu", ajakan: "Pesan sekarang" },
   ],
   paket: [
-    { judul: "Paket Hemat", sub: "Lebih lengkap, lebih untung", badge: "Hemat", ajakan: "Pesan paketnya via WA" },
-    { judul: "Paket Kenyang", sub: "Cocok buat makan bareng keluarga", badge: "Paket", ajakan: "Order sekarang" },
-    { judul: "Nasi Kotak & Snack Box", sub: "Untuk arisan, pengajian, acara kantor", badge: "Terima pesanan", ajakan: "Tanya paket via WA" },
-    { judul: "Hampers Spesial", sub: "Hadiah enak untuk orang tersayang", badge: "Hampers", ajakan: "Pesan sebelum kehabisan" },
+    { judul: "Paket Hemat", sub: "Beli sepaket, lebih murah dari satuan", badge: "Hemat", ajakan: "Pesan paket lewat WA" },
+    { judul: "Paket Makan Bareng", sub: "Cukup untuk sekeluarga", badge: "Paket", ajakan: "Pesan sekarang" },
+    { judul: "Nasi Kotak & Snack Box", sub: "Untuk arisan, pengajian, acara kantor", badge: "Terima pesanan", ajakan: "Tanya paket lewat WA" },
+    { judul: "Hampers {usaha}", sub: "Untuk kado atau oleh-oleh", badge: "Hampers", ajakan: "Tanya isi hampers" },
   ],
   testimoni: [
-    { judul: "Kata Mereka", sub: "Terima kasih sudah percaya sama kami", badge: "Testimoni", ajakan: "Giliran kamu coba" },
-    { judul: "Pelanggan Puas", sub: "Ulasan asli dari pembeli kami", badge: "Review", ajakan: "Pesan via WA" },
-    { judul: "Bikin Ketagihan", sub: "Bukan kata kami, kata pelanggan", badge: "Testimoni", ajakan: "Coba sendiri yuk" },
+    { judul: "Kata Mereka", sub: "Terima kasih sudah pesan", badge: "Testimoni", ajakan: "Pesan lewat WA" },
+    { judul: "Kata yang Sudah Coba", sub: "Ulasan dari pembeli kami", badge: "Ulasan", ajakan: "Mau coba juga? Chat ya" },
+    { judul: "Dari Chat Pembeli", sub: "Makasih ya sudah cerita", badge: "Testimoni", ajakan: "Pesan lewat WA" },
   ],
   info: [
-    { judul: "Kami Buka Lagi!", sub: "Terima kasih sudah menunggu", badge: "Info", ajakan: "Yuk pesan lagi" },
-    { judul: "Libur Sebentar", sub: "Sampai jumpa lagi, terima kasih!", badge: "Info", ajakan: "Pesan untuk setelah libur" },
-    { judul: "Jam Buka", sub: "Pesan di jam ini supaya cepat dilayani", badge: "Info", ajakan: "Chat kami" },
-    { judul: "Menu Baru!", sub: "Ada yang baru, wajib dicoba", badge: "Baru", ajakan: "Pesan sekarang" },
+    { judul: "Kami Buka Lagi", sub: "Terima kasih sudah menunggu", badge: "Info", ajakan: "Yuk pesan lagi" },
+    { judul: "Libur Sebentar", sub: "Sampai ketemu lagi, terima kasih", badge: "Info", ajakan: "Pesan untuk setelah libur" },
+    { judul: "Jam Buka", sub: "Pesan di jam ini ya", badge: "Info", ajakan: "Chat kami" },
+    { judul: "Menu Baru", sub: "Sudah bisa dipesan mulai sekarang", badge: "Baru", ajakan: "Pesan sekarang" },
   ],
 };
 
@@ -230,47 +230,47 @@ const tag = (s: string) =>
 export function buatCaption(d: Desain): string {
   const m = d.item[0];
   const baris: string[] = [];
-  const pesan = d.wa ? `📲 Pesan: wa.me/${nomorWA(d.wa) || d.wa}` : "📲 Pesan lewat DM ya";
+  const pesan = d.wa ? `Pesan: wa.me/${nomorWA(d.wa) || d.wa}` : "Pesan lewat DM ya";
   const daftar = d.item.filter((i) => i.nama).map((i) => `• ${i.nama}${i.harga ? ` ${rupiah(i.harga)}` : ""}`);
   switch (d.tujuan) {
     case "promo": {
       const p = persenDiskon(d.hargaNormal, m?.harga ?? 0);
-      baris.push(`🔥 ${d.judul || "PROMO"}${p ? ` HEMAT ${p}%` : ""} 🔥`, "");
-      if (m) baris.push(`${m.nama}${d.hargaNormal > (m.harga || 0) ? ` dari ~${rupiah(d.hargaNormal)}~ jadi` : ""} ${rupiah(m.harga)} aja!`);
+      baris.push(`${d.judul || "Promo"}${p ? `, HEMAT ${p}%` : ""}`, "");
+      if (m) baris.push(`${m.nama}${d.hargaNormal > (m.harga || 0) ? ` dari ~${rupiah(d.hargaNormal)}~ jadi` : ""} ${rupiah(m.harga)}`);
       baris.push(d.sub || "Selama persediaan masih ada.");
       break;
     }
     case "po": {
-      baris.push(`📢 ${d.judul || "OPEN PO"}`, "");
+      baris.push(`${d.judul || "OPEN PO"}`, "");
       if (m) baris.push(`${m.nama}${m.harga ? ` ${rupiah(m.harga)}` : ""}`);
-      if (tanggalPendek(d.poTutup)) baris.push(`🗓️ PO ditutup: ${tanggalPendek(d.poTutup)}`);
-      if (tanggalPendek(d.poAmbil)) baris.push(`🛵 Diambil/diantar: ${tanggalPendek(d.poAmbil)}`);
-      if (d.kuota) baris.push(`⏳ ${d.kuota}`);
-      baris.push("", "Cara ikut PO: chat WA → sebut menu & jumlah → transfer DP → tunggu tanggal ambil 😊");
+      if (tanggalPendek(d.poTutup)) baris.push(`PO ditutup: ${tanggalPendek(d.poTutup)}`);
+      if (tanggalPendek(d.poAmbil)) baris.push(`Diambil/diantar: ${tanggalPendek(d.poAmbil)}`);
+      if (d.kuota) baris.push(d.kuota);
+      baris.push("", "Cara ikut: chat WA, sebut menu dan jumlahnya, lalu transfer DP.");
       break;
     }
     case "hariini":
-      baris.push(`🍽️ ${d.judul || "Menu hari ini"}`, "", ...daftar, "", d.sub);
+      baris.push(`${d.judul || "Menu hari ini"}`, "", ...daftar, "", d.sub);
       break;
     case "paket": {
       const { total, hemat } = hitungPaket(d.item, d.hargaPaket);
-      baris.push(`🎁 ${d.judul || "Paket hemat"}`, "", "Isi paket:", ...d.item.filter((i) => i.nama).map((i) => `✅ ${i.nama}`), "");
-      if (d.hargaPaket) baris.push(`Cukup ${rupiah(d.hargaPaket)}${hemat ? ` (hemat ${rupiah(hemat)} dari ${rupiah(total)})` : ""}`);
+      baris.push(`${d.judul || "Paket hemat"}`, "", "Isi paket:", ...d.item.filter((i) => i.nama).map((i) => `• ${i.nama}`), "");
+      if (d.hargaPaket) baris.push(`Harga ${rupiah(d.hargaPaket)}${hemat ? ` (hemat ${rupiah(hemat)} dari ${rupiah(total)})` : ""}`);
       baris.push(d.sub);
       break;
     }
     case "testimoni":
-      baris.push(`💬 ${d.judul || "Kata pelanggan"}`, "", `"${d.testimoni || "…"}"`, `— ${d.pemberi || "Pelanggan"}`, "", `Makasih banyak ya 🙏 ${m ? `Yang belum coba ${m.nama}, yuk!` : ""}`.trim());
+      baris.push(`${d.judul || "Kata pelanggan"}`, "", `"${d.testimoni || "…"}"`, `${d.pemberi || "Pelanggan"}`, "", "Makasih ya, Kak 🙏");
       break;
     case "info": {
-      baris.push(`📣 ${d.judul}`, "", d.sub);
-      if (tanggalPendek(d.infoTanggal)) baris.push(`🗓️ ${tanggalPendek(d.infoTanggal)}`);
-      if (d.jam) baris.push(`🕘 ${d.jam}`);
+      baris.push(d.judul, "", d.sub);
+      if (tanggalPendek(d.infoTanggal)) baris.push(tanggalPendek(d.infoTanggal));
+      if (d.jam) baris.push(d.jam);
       break;
     }
     default:
-      baris.push(`✨ ${d.judul || m?.nama || "Menu andalan"} ✨`, "", d.sub);
-      if (m?.harga) baris.push(`Cuma ${rupiah(m.harga)}!`);
+      baris.push(d.judul || m?.nama || "Menu andalan", "", d.sub);
+      if (m?.harga) baris.push(`Harga ${rupiah(m.harga)}`);
   }
   baris.push("", pesan);
   if (d.lokasi) baris.push(`📍 ${d.lokasi}`);
@@ -300,7 +300,7 @@ export function cekDesain(d: Desain): string[] {
   if (d.tujuan === "po" && !tanggalPendek(d.poTutup)) s.push("Isi tanggal PO ditutup supaya pembeli segera pesan.");
   if (d.tujuan === "paket" && d.item.filter((i) => i.nama).length < 2) s.push("Pilih minimal 2 isi paket.");
   if (d.tujuan === "testimoni" && !d.testimoni.trim()) s.push("Tempel ulasan asli dari chat pembeli (minta izin dulu ya).");
-  if (["andalan", "promo", "po", "paket"].includes(d.tujuan) && !m?.foto) s.push("Pakai foto asli makananmu. Foto membuat postingan jauh lebih menarik.");
+  if (["andalan", "promo", "po", "paket"].includes(d.tujuan) && !m?.foto) s.push("Pakai foto asli makananmu. Pembeli ingin lihat barangnya dulu.");
   if ((d.judul || "").length > 34) s.push("Judul agak panjang. Judul pendek (≤ 4 kata) lebih mudah dibaca sekilas.");
   return s;
 }
