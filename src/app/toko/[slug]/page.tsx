@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { supabasePublik } from "@/lib/supabase";
+import { MapPin } from "lucide-react";
+import { teksDiAtas } from "@/lib/warna";
 import Link from "next/link";
 import Keranjang from "./Keranjang";
 
@@ -44,15 +46,15 @@ export default async function Toko({ params }: { params: Promise<{ slug: string 
   const warna = /^#[0-9a-f]{6}$/i.test(toko.warna ?? "") ? toko.warna : "#C94A0A";
   return (
     <div className="mx-auto min-h-dvh max-w-xl pb-32">
-      <header className="px-5 pb-8 pt-10 text-white" style={{ background: warna }}>
-        <h1 className="text-3xl font-extrabold">{toko.nama}</h1>
-        {toko.tagline && <p className="mt-1 text-white/90">{toko.tagline}</p>}
-        {toko.area && <p className="mt-3 inline-block rounded-full bg-white/20 px-3 py-1 text-sm">{toko.area}</p>}
+      <header className="px-5 pb-8 pt-10" style={{ background: warna, color: teksDiAtas(warna) }}>
+        <h1 className="text-3xl font-extrabold text-balance">{toko.nama}</h1>
+        {toko.tagline && <p className="mt-1">{toko.tagline}</p>}
+        {toko.area && <p className="mt-3 flex items-start gap-1.5 text-sm font-semibold"><MapPin size={16} aria-hidden className="mt-0.5 shrink-0" /><span className="min-w-0">{toko.area}</span></p>}
       </header>
       <main className="-mt-4 rounded-t-3xl bg-krem px-4 pt-5">
         {toko.cara_pesan && <p className="kartu mb-4 p-3 text-sm"><b>Cara pesan:</b> {toko.cara_pesan}</p>}
         <Keranjang menu={menu} wa={toko.whatsapp} nama={toko.nama} warna={warna} slug={toko.slug} qris={"qris" in toko ? (toko.qris as string | null) : null} />
-        <p className="mt-10 text-center text-xs text-teks-3">Toko dibuat dengan <Link href="/" className="font-semibold">WarungSkill</Link></p>
+        <p className="mt-10 text-center text-caption text-teks-3">Toko dibuat dengan <Link href="/" className="inline-flex min-h-11 items-center font-semibold underline">WarungSkill</Link></p>
       </main>
     </div>
   );
