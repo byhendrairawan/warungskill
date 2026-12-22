@@ -43,3 +43,7 @@ next-env.d.ts
 # foto mini dibuat otomatis saat build (scripts/foto-kecil.mjs)
 /public/resep/kecil/
 __pycache__/
+
+# alat desain (skill Claude Code): binary Impeccable diunduh otomatis
+/.claude/skills/impeccable/scripts/bin/
+/.claude/settings.local.json

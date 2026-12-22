@@ -7,7 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { ambil } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
-import { rupiah, angka } from "@/lib/hitung";
+import { rupiah, angka, untungAtauRugi } from "@/lib/hitung";
 import { tglLokal, type Menu } from "@/lib/menu";
 import { tambahHari } from "@/lib/pesanan";
 import { bacaTarget, hitungTarget, tulisTarget, type MenuTarget } from "@/lib/target";
@@ -75,10 +75,10 @@ export default function HalamanTarget() {
           <NumInput id="tg-untung" desimal={false} className="input pl-11 text-xl font-extrabold" value={untung} onChange={(n) => { setUntung(n); setTersimpan(false); }} />
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {PILIHAN.map((p) => <Chip key={p} aktif={untung === p} onClick={() => { setUntung(p); setTersimpan(false); }} className="min-h-10">{rupiah(p)}</Chip>)}
+          {PILIHAN.map((p) => <Chip key={p} aktif={untung === p} onClick={() => { setUntung(p); setTersimpan(false); }} className="min-h-11">{rupiah(p)}</Chip>)}
         </div>
         <details className="mt-3">
-          <summary className="min-h-10 cursor-pointer py-2 text-sm font-bold text-brand-700">Ada biaya tetap bulanan? (sewa, gaji, listrik)</summary>
+          <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-brand-700">Ada biaya tetap bulanan? (sewa, gaji, listrik)</summary>
           <div className="grid grid-cols-2 gap-2">
             <label className="text-caption text-teks-2">Biaya per bulan<NumInput label="Biaya per bulan" desimal={false} className="input mt-1" value={biaya} placeholder="0" onChange={(n) => { setBiaya(n); setTersimpan(false); }} /></label>
             <label className="text-caption text-teks-2">Hari jualan / bulan<NumInput label="Hari jualan per bulan" desimal={false} className="input mt-1" value={hari} onChange={(n) => { setHari(Math.min(31, Math.max(1, Math.round(n) || 1))); setTersimpan(false); }} /></label>
@@ -106,7 +106,7 @@ export default function HalamanTarget() {
           <p className="text-caption text-teks-2">{dariMenu ? "Mengikuti menu yang paling laku 30 hari terakhir." : "Dibagi rata antar menu."}</p>
           <ul className="mt-2 divide-y divide-garis">
             {h.perMenu.map((m) => (
-              <li key={m.nama} className="flex items-baseline justify-between py-2 text-sm"><span className="font-semibold">{m.nama}</span><span><b className="text-base">{m.porsi}</b> porsi <span className="text-caption text-untung">+{rupiah(m.untung)}</span></span></li>
+              <li key={m.nama} className="flex items-baseline justify-between gap-3 py-2 text-sm"><span className="min-w-0 flex-1 font-semibold">{m.nama}</span><span className="shrink-0 text-right"><b className="text-base">{angka(m.porsi)}</b> porsi <span className={`block text-caption ${Math.round(m.untung) < 0 ? "text-bahaya" : "text-untung"}`}>{untungAtauRugi(m.untung)}</span></span></li>
             ))}
           </ul>
         </section>
@@ -120,7 +120,7 @@ export default function HalamanTarget() {
             <li key={i} className="rounded-2xl bg-kertas/60 p-2">
               <div className="flex gap-2">
                 <input aria-label="Nama menu" className="input flex-1 py-2" value={m.nama} onChange={(e) => ubahMenu(i, { nama: e.target.value })} />
-                {menu.length > 1 && <button type="button" aria-label={`Hapus ${m.nama}`} onClick={() => setMenu(menu.filter((_, k) => k !== i))} className="grid size-10 place-items-center rounded-lg text-teks-3"><Trash2 size={16} /></button>}
+                {menu.length > 1 && <button type="button" aria-label={`Hapus ${m.nama}`} onClick={() => setMenu(menu.filter((_, k) => k !== i))} className="grid size-11 place-items-center rounded-lg text-teks-3"><Trash2 size={16} /></button>}
               </div>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <label className="text-caption text-teks-2">Harga jual<NumInput label="Harga jual" desimal={false} className="input mt-0.5 py-2" value={m.harga} onChange={(n) => ubahMenu(i, { harga: n })} /></label>

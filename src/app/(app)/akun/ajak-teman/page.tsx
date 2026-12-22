@@ -67,7 +67,7 @@ export default function AjakTeman() {
         <p className="relative mt-1 text-sm text-white/75">Bagikan link-mu. Teman yang daftar lewat link ini otomatis tercatat sebagai ajakanmu.</p>
         <div className="relative mt-4 flex items-center gap-2 rounded-2xl bg-white/10 p-2 pl-3">
           <span className="min-w-0 flex-1 truncate text-sm font-semibold">{link.replace(/^https?:\/\//, "")}</span>
-          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(link); setSalin(true); setTimeout(() => setSalin(false), 2000); } catch {} }} className="flex min-h-10 items-center gap-1 rounded-xl bg-white px-3 text-sm font-bold text-tinta">
+          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(link); setSalin(true); setTimeout(() => setSalin(false), 2000); } catch {} }} className="flex min-h-11 items-center gap-1 rounded-xl bg-white px-3 text-sm font-bold text-tinta">
             {salin ? <><Check size={16} />Tersalin</> : <><Copy size={16} />Salin</>}
           </button>
         </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { balikModal, hargaSaran, hitungResep, rupiah, biayaPakai } from "@/lib/hitung";
+import { balikModal, hargaSaran, hitungResep, rupiah, untungAtauRugi, biayaPakai } from "@/lib/hitung";
 import { dariResep, hitungHpp, HPP_KOSONG } from "@/lib/hpp";
 import { tujuanAman } from "@/lib/aman";
 import { RESEP_MAP } from "@/data/resep";
@@ -41,6 +41,10 @@ describe("hitung modal", () => {
   it("format rupiah", () => {
     expect(rupiah(1758.4)).toBe("Rp1.758");
     expect(rupiah(0)).toBe("Rp0");
+    expect(rupiah(-0.3)).toBe("Rp0");
+    expect(rupiah(-5310000)).toBe("−Rp5.310.000");
+    expect(untungAtauRugi(-200)).toBe("rugi ±Rp200");
+    expect(untungAtauRugi(200)).toBe("untung ±Rp200");
   });
 });
 

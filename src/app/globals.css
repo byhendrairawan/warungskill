@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Folder skill Claude Code bukan kode app: jangan ikut dibaca Tailwind */
+@source not "../../.claude";
 
 @theme {
   /* Desain B "Hangat & Menggugah Selera": oranye hangat sebagai warna utama, hijau khusus untuk angka untung */
@@ -54,9 +56,10 @@ a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, select:focus-
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 /* Gulir horizontal: sembunyikan scrollbar & pudarkan tepi sebagai petunjuk ada isi lain */
-.gulir-x { scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); }
+.gulir-x { scrollbar-width: none; padding-top: 3px; /* garis tepi chip tidak terpotong */ -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); }
 .gulir-x::-webkit-scrollbar { display: none; }
 body {
+  overflow-wrap: break-word; /* nama/tautan tanpa spasi tidak mendorong halaman melebar */
   background: var(--color-krem);
   color: var(--color-tinta);
   font-variant-numeric: tabular-nums;
@@ -77,15 +80,15 @@ button, a, [role="tab"] { -webkit-user-select: none; user-select: none; }
 @keyframes kilau { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 .halaman-muncul { animation: muncul .22s cubic-bezier(.2, .8, .2, 1) both; }
 .kilau { background: linear-gradient(100deg, var(--color-kertas) 30%, #fff 50%, var(--color-kertas) 70%) 0 0 / 200% 100%; animation: kilau 1.3s ease-in-out infinite; }
-.gerak-pegas { transition-timing-function: cubic-bezier(.34, 1.4, .5, 1); }
+.gerak-halus { transition-timing-function: cubic-bezier(.2, .8, .2, 1); }
 
 @layer components {
   .kartu { @apply rounded-2xl bg-white shadow-lembut; }
   .tombol { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-bold text-white transition active:scale-[.98] hover:bg-brand-700 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500; }
   .tombol-2 { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-tinta ring-1 ring-garis transition active:scale-[.98] hover:bg-brand-50 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500; }
-  .input { @apply w-full rounded-2xl border border-garis bg-white px-4 py-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+  .input { @apply min-h-11 w-full rounded-2xl border border-garis bg-white px-4 py-3 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
   .label { @apply mb-1 block text-sm font-semibold text-teks-2; }
-  .chip { @apply inline-flex min-h-11 items-center gap-1 rounded-full bg-white px-4 py-1.5 text-sm font-bold whitespace-nowrap ring-1 ring-garis transition duration-200 active:scale-95; }
+  .chip { @apply inline-flex min-h-11 max-w-full items-center gap-1 rounded-full bg-white px-4 py-1.5 text-sm font-bold whitespace-nowrap ring-1 ring-garis transition duration-200 active:scale-95; }
   .kartu-tekan { @apply transition active:scale-[.99] active:bg-kertas; }
   /* Nota: gaya struk warung untuk angka modal/jual/untung */
   .nota { @apply rounded-2xl bg-white px-4 py-3 shadow-lembut; background-image: radial-gradient(circle at 8px -2px, var(--color-krem) 6px, transparent 6.5px); background-size: 16px 8px; background-repeat: repeat-x; background-position: top; }

@@ -98,8 +98,8 @@ export default function LaporanKur() {
         <section className="kartu space-y-3 p-4">
           <div>
             <p className="label">Periode laporan</p>
-            <div className="flex gap-2">{[3, 6, 12].map((x) => <button key={x} className={`chip ${n === x ? "chip-aktif" : ""}`} onClick={() => setN(x)}>{x} bulan</button>)}</div>
-            <label className="mt-2 flex items-center gap-2 text-sm text-teks-2"><input type="checkbox" checked={bulanIni} onChange={(e) => setBulanIni(e.target.checked)} /> Sertakan bulan ini (belum lengkap)</label>
+            <div className="flex flex-wrap gap-2">{[3, 6, 12].map((x) => <button key={x} className={`chip ${n === x ? "chip-aktif" : ""}`} onClick={() => setN(x)}>{x} bulan</button>)}</div>
+            <label className="mt-2 flex min-h-11 items-center gap-2 text-sm text-teks-2"><input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={bulanIni} onChange={(e) => setBulanIni(e.target.checked)} /> Sertakan bulan ini (belum lengkap)</label>
           </div>
           {isian("pemilik", "Nama pemilik")}
           {isian("alamat", "Alamat usaha", "Jalan, kelurahan, kota")}
@@ -111,7 +111,7 @@ export default function LaporanKur() {
           {isian("hp", "No. HP/WA")}
           <div>
             <p className="label">Rencana tenor pinjaman</p>
-            <div className="flex gap-2">{[12, 24, 36].map((x) => <button key={x} className={`chip ${tenor === x ? "chip-aktif" : ""}`} onClick={() => setTenor(x)}>{x} bulan</button>)}</div>
+            <div className="flex flex-wrap gap-2">{[12, 24, 36].map((x) => <button key={x} className={`chip ${tenor === x ? "chip-aktif" : ""}`} onClick={() => setTenor(x)}>{x} bulan</button>)}</div>
           </div>
         </section>
         <button className="tombol mt-4 w-full" onClick={() => window.print()} disabled={!data}><Printer size={18} />Simpan PDF / cetak</button>
@@ -124,7 +124,7 @@ export default function LaporanKur() {
       ) : !data ? (
         <Memuat />
       ) : (
-        <article className="laporan-cetak mt-2 rounded-2xl bg-white p-5 text-sm leading-relaxed text-tinta shadow-lembut print:mt-0 print:rounded-none print:p-0 print:shadow-none">
+        <article className="laporan-cetak mt-2 rounded-2xl bg-white p-4 text-sm sm:p-5 leading-relaxed text-tinta shadow-lembut print:mt-0 print:rounded-none print:p-0 print:shadow-none">
           <header className="border-b-2 border-tinta pb-2 text-center">
             <p className="text-lg font-extrabold uppercase tracking-wide">Laporan Keuangan Usaha</p>
             <p className="font-bold">{usaha}</p>
@@ -134,22 +134,22 @@ export default function LaporanKur() {
           <h3 className="mt-4 font-extrabold">A. Data usaha</h3>
           <table className="mt-1 w-full"><tbody>
             {[["Nama usaha", usaha], ["Pemilik", p.pemilik], ["Jenis usaha", p.jenis], ["Alamat", p.alamat], ["NIB", p.nib], ["Mulai usaha", p.mulai], ["No. HP", p.hp]].map(([k, v]) => (
-              <tr key={k}><td className="w-32 py-0.5 align-top text-teks-2">{k}</td><td className="py-0.5">: {v || "-"}</td></tr>
+              <tr key={k}><td className="w-28 py-0.5 align-top text-teks-2">{k}</td><td className="py-0.5 [overflow-wrap:anywhere]">: {v || "-"}</td></tr>
             ))}
           </tbody></table>
 
           <h3 className="mt-4 font-extrabold">B. Ringkasan</h3>
           <table className="mt-1 w-full"><tbody>
-            <tr><td className="py-0.5 text-teks-2">Rata-rata omzet per bulan</td><td className="text-right font-bold">{rupiah(kb.omzetRata)}</td></tr>
-            <tr><td className="py-0.5 text-teks-2">Rata-rata laba bersih per bulan</td><td className="text-right font-bold">{rupiah(kb.labaRata)}</td></tr>
-            <tr><td className="py-0.5 text-teks-2">Total omzet {n} bulan</td><td className="text-right">{rupiah(total.omzet)}</td></tr>
-            <tr><td className="py-0.5 text-teks-2">Total pengeluaran {n} bulan</td><td className="text-right">{rupiah(total.keluar)}</td></tr>
-            <tr><td className="py-0.5 text-teks-2">Total laba bersih {n} bulan</td><td className="text-right font-bold">{rupiah(total.laba)}</td></tr>
+            <tr><td className="py-0.5 text-teks-2">Rata-rata omzet per bulan</td><td className="pl-2 text-right align-top font-bold">{rupiah(kb.omzetRata)}</td></tr>
+            <tr><td className="py-0.5 text-teks-2">Rata-rata laba bersih per bulan</td><td className="pl-2 text-right align-top font-bold">{rupiah(kb.labaRata)}</td></tr>
+            <tr><td className="py-0.5 text-teks-2">Total omzet {n} bulan</td><td className="pl-2 text-right ">{rupiah(total.omzet)}</td></tr>
+            <tr><td className="py-0.5 text-teks-2">Total pengeluaran {n} bulan</td><td className="pl-2 text-right ">{rupiah(total.keluar)}</td></tr>
+            <tr><td className="py-0.5 text-teks-2">Total laba bersih {n} bulan</td><td className="pl-2 text-right font-bold ">{rupiah(total.laba)}</td></tr>
             {kb.bulanAktif >= 2 && <tr><td className="py-0.5 text-teks-2">Tren omzet</td><td className="text-right">{kb.tren >= 0 ? "naik" : "turun"} {angka(Math.abs(kb.tren))}%</td></tr>}
           </tbody></table>
 
           <h3 className="mt-4 font-extrabold">C. Laba rugi per bulan</h3>
-          <table className="mt-1 w-full border-collapse text-caption">
+          <div role="region" aria-label="Laba rugi per bulan" tabIndex={0} className="mt-1 overflow-x-auto print:overflow-visible"><table className="w-full border-collapse whitespace-nowrap text-caption">
             <thead><tr className="border-y border-tinta/40 text-left"><th className="py-1">Bulan</th><th className="pl-2 text-right">Omzet</th><th className="pl-2 text-right">Pengeluaran</th><th className="pl-2 text-right">Laba bersih</th></tr></thead>
             <tbody>
               {b.map((x) => (
@@ -162,7 +162,7 @@ export default function LaporanKur() {
               ))}
               <tr className="border-t border-tinta/40 font-bold"><td className="py-1">Jumlah</td><td className="pl-2 text-right">{rupiah(total.omzet)}</td><td className="pl-2 text-right">{rupiah(total.keluar)}</td><td className="pl-2 text-right">{rupiah(total.laba)}</td></tr>
             </tbody>
-          </table>
+          </table></div>
           <div className="mt-3 flex h-24 items-end gap-1.5" aria-hidden>
             {b.map((x) => (
               <div key={x.bulan} className="flex flex-1 flex-col items-center gap-0.5">
@@ -174,7 +174,7 @@ export default function LaporanKur() {
               </div>
             ))}
           </div>
-          <p className="text-caption text-teks-3">■ Omzet (oranye) ■ Laba bersih (hijau)</p>
+          <p className="flex gap-3 text-caption text-teks-3"><span className="flex items-center gap-1"><i aria-hidden className="size-2.5 rounded-sm bg-brand-600" style={{ printColorAdjust: "exact" }} />Omzet</span><span className="flex items-center gap-1"><i aria-hidden className="size-2.5 rounded-sm bg-untung" style={{ printColorAdjust: "exact" }} />Laba bersih</span></p>
 
           {rekap.length > 0 && (
             <>
@@ -189,7 +189,7 @@ export default function LaporanKur() {
             <>
               <h3 className="mt-4 font-extrabold">E. Produk terlaris</h3>
               <table className="mt-1 w-full"><tbody>
-                {r.perMenu.slice(0, 5).map((m) => <tr key={m.nama}><td className="py-0.5">{m.nama}</td><td className="text-right text-teks-2">{angka(m.qty)} porsi</td><td className="text-right tabular-nums">{rupiah(m.omzet)}</td></tr>)}
+                {r.perMenu.slice(0, 5).map((m) => <tr key={m.nama}><td className="py-0.5 align-top [overflow-wrap:anywhere]">{m.nama}</td><td className="pl-2 text-right align-top whitespace-nowrap text-teks-2">{angka(m.qty)} porsi</td><td className="pl-2 text-right align-top whitespace-nowrap tabular-nums">{rupiah(m.omzet)}</td></tr>)}
               </tbody></table>
             </>
           )}

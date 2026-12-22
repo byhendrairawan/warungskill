@@ -5,13 +5,17 @@ import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { bacaAngka } from "@/lib/satuan";
-import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, Drumstick, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
+import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
+import { AngkaMuat } from "@/components/AngkaMuat";
+import { hurufDepan } from "@/lib/nama";
+import { useFotoGagal } from "@/lib/foto-gagal";
+import { IkonJajanan } from "@/components/ikon";
 import { LINK_BELI } from "@/lib/lisensi";
 
 const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
   "makanan-berat": Soup,
-  "jajanan-gurih": Drumstick,
+  "jajanan-gurih": IkonJajanan,
   "kue-manis": Cookie,
   roti: Croissant,
   dessert: IceCreamBowl,
@@ -45,7 +49,7 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
       <span className="relative block aspect-[11/10] overflow-hidden rounded-3xl shadow-lembut">
         <FotoResep r={r} prioritas={prioritas} className="size-full transition duration-300 group-active:scale-[1.03]" />
         {r.nonHalal && <span className="absolute left-2 top-2 rounded-lg bg-bahaya px-1.5 py-0.5 text-caption font-bold text-white">NON-HALAL</span>}
-        <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-teks-3">/{r.satuan}</span></span>
+        <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-teks-3">/{r.satuan}</span></span>
       </span>
       <span className="line-clamp-2 text-base font-bold leading-snug">{r.nama}</span>
       <span className="text-caption text-teks-2">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</span>
@@ -58,7 +62,7 @@ export function Stat({ label, nilai, warna = "text-tinta", kecil }: { label: str
   return (
     <div className="rounded-2xl bg-brand-50 p-3">
       <p className="text-caption text-teks-2">{label}</p>
-      <p className={`text-lg font-extrabold leading-tight ${warna}`}>{nilai}</p>
+      <p className={`text-lg font-extrabold leading-tight ${warna}`}><AngkaMuat teks={nilai} /></p>
       {kecil && <p className="text-caption text-teks-3">{kecil}</p>}
     </div>
   );
@@ -126,11 +130,12 @@ export function Memuat() {
 /** Foto menu jualan; bila belum ada foto, tampilkan emoji pilihan pemilik atau huruf depan nama menu */
 export function FotoMenu({ m, besar }: { m: { nama: string; foto_url: string | null; emoji: string | null }; besar?: boolean }) {
   const uk = besar ? "size-16 rounded-2xl text-2xl" : "size-12 rounded-2xl text-lg";
-  if (m.foto_url) return <img src={m.foto_url} alt="" loading="lazy" decoding="async" className={`${uk} shrink-0 bg-kertas object-cover`} />;
+  const foto = useFotoGagal(m.foto_url);
+  if (m.foto_url && !foto.gagal) return <img {...foto.props} src={m.foto_url} alt="" loading="lazy" decoding="async" className={`${uk} shrink-0 bg-kertas object-cover`} />;
   const emoji = m.emoji && m.emoji !== "🍽️" ? m.emoji : null;
   return (
     <span aria-hidden className={`${uk} grid shrink-0 place-items-center bg-brand-100 font-extrabold text-brand-700`}>
-      {emoji ?? (m.nama.trim()[0] || "?").toUpperCase()}
+      {emoji ?? hurufDepan(m.nama)}
     </span>
   );
 }

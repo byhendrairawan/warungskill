@@ -3,15 +3,16 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
+import { IkonLabelKemasan, IkonOjol } from "@/components/ikon";
 import { FotoResep, NumInput } from "@/components/ui";
 import { KATEGORI, type Resep } from "@/data/kategori";
-import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka } from "@/lib/hitung";
+import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka, untungAtauRugi } from "@/lib/hitung";
 import { ambil, db } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { pesanGalat } from "@/lib/galat";
 import { bulatTakaran, faktorSkala } from "@/lib/resep-alat";
 import { videoUntukResep } from "@/data/video-singkat";
-import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clock, MessagesSquare, Bike, Sticker, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
+import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clock, MessagesSquare, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
 
 export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: string; judul: string } }) {
   const { harga, user } = useAuth();
@@ -81,7 +82,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
           ))}
         </dl>
         {sumber && (
-          <Link href={`/kelas/${sumber.slug}`} className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-700">
+          <Link href={`/kelas/${sumber.slug}`} className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-700">
             <BookOpen size={16} />Dari materi: {sumber.judul}
           </Link>
         )}
@@ -95,10 +96,10 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         <div className="nota-garis" />
         <div className="nota-baris text-base"><span className="font-bold">Untung</span><span className="font-extrabold text-untung">{rupiah(h.untungPerPorsi)} <span className="text-caption font-semibold text-teks-3">({angka(h.marginPersen)}%)</span></span></div>
         <p className="mt-1 border-t border-dashed border-tinta/25 pt-2 text-caption text-teks-2">
-          Harga pasaran {rupiah(r.hargaPasar[0])}–{rupiah(r.hargaPasar[1])}. Sekali masak {r.hasil} {r.satuan}, untung ±{rupiah(h.untungPerPorsi * r.hasil)}.
+          Harga pasaran {rupiah(r.hargaPasar[0])}–{rupiah(r.hargaPasar[1])}. Sekali masak {r.hasil} {r.satuan}, {untungAtauRugi(h.untungPerPorsi * r.hasil)}.
         </p>
-        <Link href={`/alat/harga-jual?nama=${encodeURIComponent(r.nama)}&hpp=${Math.round(h.hppPerPorsi)}&jual=${r.hargaJual}`} className="mt-1 flex min-h-10 items-center gap-1.5 text-sm font-semibold text-brand-700">
-          <Bike size={16} />Harga di GoFood/GrabFood, reseller & paket
+        <Link href={`/alat/harga-jual?nama=${encodeURIComponent(r.nama)}&hpp=${Math.round(h.hppPerPorsi)}&jual=${r.hargaJual}`} className="mt-1 flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-700">
+          <IkonOjol size={16} aria-hidden />Harga di GoFood/GrabFood, reseller & paket
         </Link>
       </section>
 
@@ -107,7 +108,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         {[
           { href: `/resep/${r.slug}/rencana`, t: "Rencana jualan", ik: ClipboardList },
           { href: `/hpp/baru?dari=${r.slug}`, t: "Ubah HPP", ik: Calculator },
-          { href: `/alat/label?resep=${r.slug}`, t: "Label kemasan", ik: Sticker },
+          { href: `/alat/label?resep=${r.slug}`, t: "Label kemasan", ik: IkonLabelKemasan },
         ].map(({ href, t, ik: Ik }) => (
           <Link key={t} href={href} className="kartu-tekan flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-center text-caption font-bold leading-tight">
             <Ik size={20} className="text-brand-700" aria-hidden />
@@ -118,9 +119,9 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
 
       <div role="tablist" aria-label="Isi resep" className="sticky top-[max(56px,calc(env(safe-area-inset-top)+52px))] z-20 -mx-4 mt-7 bg-krem/90 px-4 py-2 backdrop-blur-md">
         <div className="relative grid grid-cols-2 rounded-full bg-kertas p-1">
-          <span aria-hidden className={`gerak-pegas absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-lembut transition-transform duration-500 ${tab === "langkah" ? "translate-x-full" : ""}`} />
+          <span aria-hidden className={`gerak-halus absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-lembut transition-transform duration-500 ${tab === "langkah" ? "translate-x-full" : ""}`} />
           {([["bahan", `Bahan (${r.bahan.length})`], ["langkah", `Cara membuat (${r.langkah.length})`]] as const).map(([k, t]) => (
-            <button key={k} role="tab" id={`tab-${k}`} aria-controls={`isi-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={`relative min-h-10 rounded-full text-sm font-bold transition-colors ${tab === k ? "text-tinta" : "text-teks-3"}`}>
+            <button key={k} role="tab" id={`tab-${k}`} aria-controls={`isi-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={`relative min-h-11 rounded-full text-sm font-bold transition-colors ${tab === k ? "text-tinta" : "text-teks-3"}`}>
               {t}
             </button>
           ))}
@@ -128,22 +129,22 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       </div>
 
       <section role="tabpanel" id="isi-bahan" aria-labelledby="tab-bahan" hidden={tab !== "bahan"} className="kartu mt-2 px-4 py-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="judul text-lg font-bold">Bahan untuk</h3>
           <div className="flex items-center gap-1" role="group" aria-label="Ubah jumlah porsi">
-            <button type="button" aria-label="Kurangi porsi" onClick={() => setTarget((t) => Math.max(1, t - Math.max(1, Math.round(r.hasil / 4))))} className="grid size-10 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={16} /></button>
+            <button type="button" aria-label="Kurangi porsi" onClick={() => setTarget((t) => Math.max(1, t - Math.max(1, Math.round(r.hasil / 4))))} className="grid size-11 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={16} /></button>
             <label className="flex items-center gap-1 text-sm font-bold">
               <span className="sr-only">Jumlah {r.satuan}</span>
-              <NumInput desimal={false} value={target} onFocus={(e) => e.currentTarget.select()} onChange={(n) => setTarget(Math.min(100000, Math.round(n)))} onBlur={() => setTarget((t) => Math.max(1, t))} className="h-10 w-16 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500" />
+              <NumInput desimal={false} value={target} onFocus={(e) => e.currentTarget.select()} onChange={(n) => setTarget(Math.min(100000, Math.round(n)))} onBlur={() => setTarget((t) => Math.max(1, t))} className="h-11 w-16 rounded-2xl border border-garis bg-white text-center text-base font-extrabold outline-none focus:border-brand-500" />
               {r.satuan}
             </label>
-            <button type="button" aria-label="Tambah porsi" onClick={() => setTarget((t) => t + Math.max(1, Math.round(r.hasil / 4)))} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={16} /></button>
+            <button type="button" aria-label="Tambah porsi" onClick={() => setTarget((t) => t + Math.max(1, Math.round(r.hasil / 4)))} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={16} /></button>
           </div>
         </div>
         <div className="mt-2 grid grid-cols-4 gap-1.5" aria-label="Kelipatan resep">
           {[0.5, 1, 2, 3].map((x) => {
             const n = Math.max(1, Math.round(r.hasil * x));
-            return <button key={x} type="button" aria-pressed={target === n} onClick={() => setTarget(n)} className={`chip min-h-10 justify-center px-2 ${target === n ? "chip-aktif" : "text-teks-2"}`}>{x === 0.5 ? "½" : x}× resep</button>;
+            return <button key={x} type="button" aria-pressed={target === n} onClick={() => setTarget(n)} className={`chip h-auto justify-center px-1 text-center leading-tight whitespace-normal ${target === n ? "chip-aktif" : "text-teks-2"}`}>{x === 0.5 ? "½" : x}× resep</button>;
           })}
         </div>
         {diskala && <p className="mt-2 rounded-2xl bg-peringatan-50 px-3 py-2 text-caption text-peringatan">Takaran sudah diubah untuk {target} {r.satuan} (resep asli {r.hasil} {r.satuan}). Bumbu & pengembang sebaiknya ditambah sedikit-sedikit sambil dicicipi.</p>}
@@ -180,7 +181,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         </div>
         {r.bahanAsli && r.bahanAsli.length > 0 && (
           <details className="mt-3 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-garis">
-            <summary className="min-h-10 cursor-pointer py-2 text-sm font-semibold">Takaran asli dari materi</summary>
+            <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">Takaran asli dari materi</summary>
             <p className="text-caption text-teks-3">Daftar di atas sudah diubah ke satuan belanja untuk hitung modal. Ini takaran seperti tertulis di materinya.</p>
             <ul className="mt-2 list-disc space-y-0.5 pb-2 pl-5 text-sm">
               {r.bahanAsli.map((b, i) => <li key={i}>{b}</li>)}

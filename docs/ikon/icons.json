@@ -1,0 +1,176 @@
+{
+ "name": "ikon-warungskill",
+ "package": "ikon-warungskill",
+ "description": "Uniform rounded line (1.5 to 2). Pairs with line sets; dense UI, toolbars.",
+ "style": {
+  "name": "outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "prefix": "ic",
+  "stroke": {
+   "width": 2,
+   "linecap": "round",
+   "linejoin": "round"
+  },
+  "radius": {
+   "outer": 2.5,
+   "inner": 1
+  },
+  "tones": {
+   "line": {
+    "fallbackOpacity": 1
+   }
+  },
+  "palette": {
+   "light": {
+    "default": {
+     "line": "#5E6676"
+    },
+    "hover": {
+     "line": "#2F3542"
+    },
+    "active": {
+     "line": "#3D4FE0"
+    },
+    "disabled": {
+     "line": "#B4BAC6"
+    }
+   },
+   "dark": {
+    "default": {
+     "line": "#A7AFBE"
+    },
+    "hover": {
+     "line": "#E2E5EB"
+    },
+    "active": {
+     "line": "#B3BEFF"
+    },
+    "disabled": {
+     "line": "#5A6273"
+    }
+   }
+  },
+  "sizes": [
+   16,
+   20,
+   24
+  ],
+  "darkMode": "class",
+  "context": {
+   "font": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+   "radius": 10,
+   "brand": "#3D4FE0",
+   "onBrand": "#FFFFFF",
+   "surface": "#FFFFFF",
+   "sidebar": "#F4F5F8",
+   "text": "#1B1F27",
+   "border": "#E3E6EC",
+   "surfaceDark": "#12151C",
+   "sidebarDark": "#181C25",
+   "textDark": "#E6E8EE",
+   "borderDark": "#2A303C"
+  }
+ },
+ "icons": [
+  {
+   "name": "ojol",
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3,
+     "y": 3.5,
+     "width": 7.5,
+     "height": 6.5,
+     "rx": 1.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 13.5H11v5h4.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M13.5 5H16l1.9 11"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 6.5,
+     "cy": 18.5,
+     "r": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 18,
+     "cy": 18.5,
+     "r": 2.5
+    }
+   ]
+  },
+  {
+   "name": "label-kemasan",
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 3h11v3.5l1.4 12.3a2 2 0 0 1-2 2.2H7.1a2 2 0 0 1-2-2.2L6.5 6.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 6.5h11"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 9,
+     "y": 11,
+     "width": 6,
+     "height": 6,
+     "rx": 1
+    }
+   ]
+  },
+  {
+   "name": "jajanan",
+   "shapes": [
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 21l3.1-3.1"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 8.1,
+     "cy": 15.9,
+     "r": 2.75
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 2.75
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 15.9,
+     "cy": 8.1,
+     "r": 2.75
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17.9 6.1L21 3"
+    }
+   ]
+  }
+ ]
+}

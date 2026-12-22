@@ -10,7 +10,7 @@ import type { Resep } from "@/data/kategori";
 import { balikModal, hitungResep, rupiah, angka } from "@/lib/hitung";
 import { db } from "@/lib/db";
 import Link from "next/link";
-import { Share2, ShoppingBasket, Store } from "lucide-react";
+import { Check, Share2, ShoppingBasket, Store } from "lucide-react";
 
 export default function RencanaJualan({ r }: { r: Resep }) {
   const toast = useToast();
@@ -95,20 +95,20 @@ export default function RencanaJualan({ r }: { r: Resep }) {
         <div className="mt-2 flex justify-between border-t border-dashed border-black/20 pt-2 font-bold">
           <span>Total belanja</span><span>{rupiah(h.totalBelanja)}</span>
         </div>
-        <Link href={`/alat/belanja?resep=${r.slug}`} className="mt-3 flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2.5 text-sm font-semibold text-brand-700"><ShoppingBasket size={18} aria-hidden />Masak beberapa menu sekaligus? Gabungkan daftar belanjanya</Link>
+        <Link href={`/alat/belanja?resep=${r.slug}`} className="mt-3 flex min-h-11 items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2.5 text-sm font-semibold text-brand-700"><ShoppingBasket size={18} aria-hidden />Masak beberapa menu sekaligus? Gabungkan daftar belanjanya</Link>
         <p className="mt-1 text-xs text-teks-3">Sisa bahan (mis. sisa tepung) bisa dipakai untuk masak berikutnya, jadi modal masak kedua lebih kecil: ±{rupiah(h.totalBatch)}.</p>
       </section>
 
       <section className="kartu mt-4 p-4">
         <h3 className="judul text-lg font-bold">Alat yang dibutuhkan</h3>
-        <p className="text-xs text-teks-2">Centang alat yang <b>belum</b> kamu punya, biayanya ikut dihitung ke modal mulai.</p>
+        <p className="text-caption text-teks-2">Centang alat yang <b>belum</b> kamu punya, biayanya ikut dihitung ke modal mulai.</p>
         <ul className="mt-2 space-y-1">
           {h.alat.map((a) => (
             <li key={a.key}>
-              <label className="flex items-center gap-3 py-1.5 text-sm">
+              <label className="flex min-h-11 items-center gap-3 text-sm">
                 <input
                   type="checkbox"
-                  className="size-5 accent-brand-600"
+                  className="size-5 shrink-0 accent-brand-600"
                   checked={belumPunya.has(a.key)}
                   onChange={() => {
                     const s = new Set(belumPunya);
@@ -117,7 +117,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
                     setBelumPunya(s);
                   }}
                 />
-                <span className="flex-1">{a.nama}</span>
+                <span className="min-w-0 flex-1">{a.nama}</span>
                 <span className="text-teks-2">{rupiah(a.harga)}</span>
               </label>
             </li>
@@ -128,7 +128,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
       <div className="mt-4 grid grid-cols-2 gap-3">
         <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teksWA())}`} target="_blank" rel="noreferrer"><Share2 size={18} />Kirim ke WA</a>
         <button className="tombol" onClick={jadikanMenu} disabled={simpan !== ""}>
-          <Store size={18} />{simpan === "ok" ? "Masuk menu ✓" : simpan === "proses" ? "Menyimpan..." : "Jadikan menu jualan"}
+          {simpan === "ok" ? <Check size={18} aria-hidden /> : <Store size={18} aria-hidden />}{simpan === "ok" ? "Sudah masuk menu" : simpan === "proses" ? "Menyimpan..." : "Jadikan menu jualan"}
         </button>
       </div>
       {simpan === "ok" && <p className="mt-2 text-center text-sm font-semibold text-untung">Menu ditambahkan. Atur di Catat Jualan atau Toko Online.</p>}

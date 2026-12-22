@@ -65,8 +65,13 @@ export function hargaSaran(hpp: number, marginPersen: number) {
   return Math.ceil(raw / 500) * 500;
 }
 
-export const rupiah = (n: number) =>
-  "Rp" + Math.round(n).toLocaleString("id-ID");
+/** 5000 jadi "Rp5.000", -5000 jadi "−Rp5.000" (minus di depan, dan tidak pernah "Rp-0"). */
+export const rupiah = (n: number) => {
+  const b = Math.round(n);
+  return (b < 0 ? "−" : "") + "Rp" + Math.abs(b).toLocaleString("id-ID");
+};
+/** Perkiraan untung dalam kalimat: "untung ±Rp5.000" atau "rugi ±Rp5.000", supaya tidak muncul "untung ±−Rp5.000". */
+export const untungAtauRugi = (n: number) => `${Math.round(n) < 0 ? "rugi" : "untung"} ±${rupiah(Math.abs(n))}`;
 
 export const angka = (n: number, d = 0) =>
   n.toLocaleString("id-ID", { maximumFractionDigits: d });

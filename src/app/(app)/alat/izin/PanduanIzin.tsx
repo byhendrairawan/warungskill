@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useChecklist } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { IZIN, SEMUA_LANGKAH_IZIN } from "@/data/izin";
-import { Check, ChevronDown, ExternalLink, Sticker, ShieldCheck } from "lucide-react";
+import { Check, ChevronDown, ExternalLink, ShieldCheck } from "lucide-react";
+import { IkonLabelKemasan } from "@/components/ikon";
 
 export default function PanduanIzin() {
   const { data: cek, toggle } = useChecklist();
@@ -27,7 +28,7 @@ export default function PanduanIzin() {
           return (
             <section key={iz.k} className="kartu overflow-hidden">
               <button type="button" aria-expanded={terbuka} onClick={() => setBuka(terbuka ? null : iz.k)} className="flex w-full items-center gap-3 p-4 text-left">
-                <span className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-extrabold ${beres ? "bg-sukses text-white" : "bg-brand-100 text-brand-700"}`}>{beres ? <Check size={18} /> : n + 1}</span>
+                <span className={`grid size-11 shrink-0 place-items-center rounded-full text-sm font-extrabold ${beres ? "bg-sukses text-white" : "bg-brand-100 text-brand-700"}`}>{beres ? <Check size={18} /> : n + 1}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-extrabold leading-snug">{iz.judul}</span>
                   <span className="block text-caption text-teks-2">{iz.biaya.split(".")[0]} · {iz.untuk}</span>
@@ -56,8 +57,8 @@ export default function PanduanIzin() {
                   {iz.catatan?.map((c) => <p key={c} className="mt-2 rounded-xl bg-peringatan-50 px-3 py-2 text-caption">{c}</p>)}
                   <p className="mt-2 text-caption text-teks-2">Biaya: {iz.biaya}</p>
                   <a href={iz.situs.url} target="_blank" rel="noreferrer" className="tombol-2 mt-3 w-full text-sm"><ExternalLink size={16} />Buka {iz.situs.label}</a>
-                  {iz.k === "pirt" && <Link href="/alat/label" className="mt-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700"><Sticker size={16} />Buat rancangan label kemasan</Link>}
-                  {iz.k === "halal" && <Link href="/alat/halal" className="mt-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700"><ShieldCheck size={16} />Cek bahan dengan Asisten Halal</Link>}
+                  {iz.k === "pirt" && <Link href="/alat/label" className="mt-2 flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-700"><IkonLabelKemasan size={16} aria-hidden />Buat rancangan label kemasan</Link>}
+                  {iz.k === "halal" && <Link href="/alat/halal" className="mt-2 flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-700"><ShieldCheck size={16} />Cek bahan dengan Asisten Halal</Link>}
                 </div>
               )}
             </section>

@@ -1,5 +1,7 @@
 "use client";
 import { useKonfirmasi, useToast } from "@/components/Umpan";
+import { AngkaMuat } from "@/components/AngkaMuat";
+import { IkonOjol } from "@/components/ikon";
 import { Chip, Kolom, Kotak, RupiahInput, Tombol, kelasTombol } from "@/components/dasar";
 import { pesanGalat } from "@/lib/galat";
 import { useEffect, useState } from "react";
@@ -17,7 +19,7 @@ import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, statusModal, uid, type Dat
 import Link from "next/link";
 import { PeringatanHpp } from "@/components/PeringatanHpp";
 import { cekHargaBerubah, perbaruiHarga } from "@/lib/peringatan-hpp";
-import { Plus, Trash2, Save, Store, Share2, Bike, ShieldCheck, CheckCircle2, AlertTriangle } from "lucide-react";
+import { Plus, Trash2, Save, Store, Share2, ShieldCheck, CheckCircle2, AlertTriangle } from "lucide-react";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs"];
 
@@ -81,7 +83,7 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
           <label className="block text-caption text-teks-2">Rp</label>
           <NumInput label="Rp" desimal={false} className="input py-2" value={it.hargaBeli} onChange={(n) => ubah({ hargaBeli: n })} />
         </div>
-        <button onClick={hapus} aria-label="Hapus baris" className="grid size-10 shrink-0 place-items-center rounded-lg text-teks-3 hover:bg-black/5 hover:text-bahaya"><Trash2 size={18} /></button>
+        <button onClick={hapus} aria-label="Hapus baris" className="grid size-11 shrink-0 place-items-center rounded-lg text-teks-3 hover:bg-black/5 hover:text-bahaya"><Trash2 size={18} /></button>
       </div>
     );
   }
@@ -89,7 +91,7 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
     <div className="rounded-2xl bg-kertas/60 p-2">
       <div className="flex gap-2">
         <input list="katalog-bahan" aria-label={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} className="input flex-1 py-2" value={it.nama} placeholder={it.jenis === "kemasan" ? "Nama kemasan" : "Nama bahan"} onChange={(e) => pilihKatalog(e.target.value)} />
-        <button onClick={hapus} aria-label="Hapus baris" className="grid size-10 shrink-0 place-items-center rounded-lg text-teks-3 hover:bg-black/5 hover:text-bahaya"><Trash2 size={18} /></button>
+        <button onClick={hapus} aria-label="Hapus baris" className="grid size-11 shrink-0 place-items-center rounded-lg text-teks-3 hover:bg-black/5 hover:text-bahaya"><Trash2 size={18} /></button>
       </div>
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-[1.1fr_1.25fr_1.45fr] sm:gap-1.5">
         <div>
@@ -100,7 +102,7 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
           <label className="block truncate text-caption text-teks-2">Isi kemasan</label>
           <div className="flex">
             <NumInput label="Isi kemasan" className="input min-w-0 rounded-r-none px-2 py-2" value={isiTampil} onChange={(n) => ubah({ isiBeli: n * faktor })} />
-            <select aria-label="Satuan isi kemasan" className="w-[4.25rem] shrink-0 rounded-r-2xl border border-l-0 border-garis bg-white px-0.5 text-caption" value={faktor === 1 ? it.satuan : it.satuanBeli} onChange={(e) => ubah({ satuanBeli: e.target.value === it.satuan ? undefined : e.target.value, isiBeli: isiTampil * faktorSatuan(it.satuan, e.target.value) })}>
+            <select aria-label="Satuan isi kemasan" className="w-[min(4.25rem,72px)] shrink-0 rounded-r-2xl border border-l-0 border-garis bg-white px-0.5 text-caption" value={faktor === 1 ? it.satuan : it.satuanBeli} onChange={(e) => ubah({ satuanBeli: e.target.value === it.satuan ? undefined : e.target.value, isiBeli: isiTampil * faktorSatuan(it.satuan, e.target.value) })}>
               {pilihanSatuanBeli(it.satuan).map((s) => <option key={s}>{s}</option>)}
             </select>
           </div>
@@ -109,7 +111,7 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
           <label className="block truncate text-caption text-teks-2">Dipakai{susut ? " (bersih)" : ""}</label>
           <div className="flex">
             <NumInput label="Jumlah dipakai" className="input min-w-0 rounded-r-none px-2 py-2" value={it.pakai} onChange={(n) => ubah({ pakai: n })} />
-            <select aria-label="Satuan" className="w-[4.25rem] shrink-0 rounded-r-2xl border border-l-0 border-garis bg-white px-0.5 text-caption" value={it.satuan} onChange={(e) => ubah({ satuan: e.target.value, satuanBeli: undefined, isiBeli: it.isiBeli / faktor })}>
+            <select aria-label="Satuan" className="w-[min(4.25rem,72px)] shrink-0 rounded-r-2xl border border-l-0 border-garis bg-white px-0.5 text-caption" value={it.satuan} onChange={(e) => ubah({ satuan: e.target.value, satuanBeli: undefined, isiBeli: it.isiBeli / faktor })}>
               {SATUAN.map((s) => <option key={s}>{s}</option>)}
             </select>
           </div>
@@ -139,10 +141,10 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
               <NumInput label="Susut persen" className="input w-14 px-2 py-1 text-center" value={susut} onChange={(n) => ubah({ susut: batasSusut(n) || undefined })} />%
             </label>
           ) : (
-            <button type="button" className="-ml-1 min-h-9 rounded-full px-1 font-semibold text-brand-700 active:bg-brand-50" onClick={() => setBukaSusut(true)}>+ Susut (kulit/tulang terbuang)</button>
+            <button type="button" className="-ml-1 min-h-11 rounded-full px-1 font-semibold text-brand-700 active:bg-brand-50" onClick={() => setBukaSusut(true)}>+ Susut (kulit/tulang terbuang)</button>
           )}
           {saran && saran.persen !== susut && (
-            <Chip className="min-h-9" onClick={() => ubah({ susut: saran.persen })}>Biasanya ±{saran.persen}% ({saran.alasan})</Chip>
+            <Chip onClick={() => ubah({ susut: saran.persen })}>Biasanya ±{saran.persen}% ({saran.alasan})</Chip>
           )}
           {susut > 0 && it.pakai > 0 && <span className="w-full">Beli kotor ±{angka(beratKotor(it.pakai, susut))} {it.satuan} untuk dapat {angka(it.pakai)} {it.satuan} bersih.</span>}
         </div>
@@ -304,9 +306,9 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       <section aria-live="polite" aria-label="Ringkasan hitungan" className="mb-4 rounded-3xl bg-white p-4 text-center shadow-angkat">
         <p className="text-sm font-semibold text-teks-2">Setiap 1 {d.satuan || "porsi"}{d.nama ? ` ${d.nama}` : ""}, kamu {untung >= 0 ? "untung" : "rugi"}</p>
         <p className={`mt-0.5 text-angka-besar font-extrabold leading-tight tracking-tight ${untung > 0 ? "text-untung" : untung < 0 ? "text-bahaya" : "text-teks-3"}`}>{rupiah(Math.abs(untung))}</p>
-        <div className="mt-3 grid grid-cols-3 rounded-2xl bg-brand-50 py-2.5">
-          <span><span className="block text-caption text-teks-2">Modal</span><span className="font-extrabold">{rupiah(h.hpp)}</span></span>
-          <span className="border-x border-brand-200"><span className="block text-caption text-teks-2">Jual</span><span className="font-extrabold">{rupiah(jual)}</span></span>
+        <div className="mt-3 grid grid-cols-3 rounded-2xl [&>span]:min-w-0 [&>span]:px-1.5 bg-brand-50 py-2.5">
+          <span><span className="block text-caption text-teks-2">Modal</span><span className="font-extrabold"><AngkaMuat teks={rupiah(h.hpp)} maks={1} /></span></span>
+          <span className="border-x border-brand-200"><span className="block text-caption text-teks-2">Jual</span><span className="font-extrabold"><AngkaMuat teks={rupiah(jual)} maks={1} /></span></span>
           <span><span className="block text-caption text-teks-2">Hasil</span><span className="font-extrabold">{angka(d.porsi)} {d.satuan}</span></span>
         </div>
       </section>
@@ -384,14 +386,14 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         )}
         {untung <= 0 && <div className="mt-2"><Kotak nada="bahaya" role="note">Harga jual di bawah modal. Naikkan harga atau kurangi biaya bahan.</Kotak></div>}
         {h.hpp > 0 && jual > 0 && (
-          <Link href={`/alat/harga-jual?nama=${encodeURIComponent(d.nama)}&hpp=${Math.round(h.hpp)}&jual=${Math.round(jual)}`} className="mt-3 flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700">
-            <Bike size={18} /> Hitung harga GoFood/GrabFood, reseller & paket
+          <Link href={`/alat/harga-jual?nama=${encodeURIComponent(d.nama)}&hpp=${Math.round(h.hpp)}&jual=${Math.round(jual)}`} className="mt-3 flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-700">
+            <IkonOjol size={18} aria-hidden /> Hitung harga GoFood/GrabFood, reseller & paket
           </Link>
         )}
         {d.items.some((i) => i.jenis === "bahan" && i.nama.trim()) && (
           <Link
             href={`/alat/halal?nama=${encodeURIComponent(d.nama)}&bahan=${encodeURIComponent(d.items.filter((i) => i.jenis === "bahan" && i.nama.trim()).map((i) => i.nama.trim()).join("\n").slice(0, 1500))}`}
-            className="flex min-h-10 items-center gap-2 text-sm font-semibold text-brand-700"
+            className="flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-700"
           >
             <ShieldCheck size={18} /> Cek bahan untuk sertifikat halal
           </Link>

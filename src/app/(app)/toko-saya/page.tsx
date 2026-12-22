@@ -7,6 +7,7 @@ import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
 import { ambil, db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { laporGalat } from "@/lib/lapor";
+import { teksDiAtas } from "@/lib/warna";
 import { BATAS } from "@/lib/batas";
 import { Copy, ExternalLink, Share2, Store } from "lucide-react";
 import { QrisPenjual } from "@/components/QrisPenjual";
@@ -73,15 +74,15 @@ export default function TokoSaya() {
     <main>
       <Header judul="Toko Online" />
       {ada && (
-        <section className="mb-4 rounded-2xl p-4 text-white" style={{ background: t.warna }}>
-          <p className="text-sm text-white">Link tokomu</p>
+        <section className="mb-4 rounded-2xl p-4" style={{ background: t.warna, color: teksDiAtas(t.warna) }}>
+          <p className="text-sm">Link tokomu</p>
           <p className="break-all font-bold">{url}</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
-            <button className="flex items-center justify-center gap-1 min-h-11 rounded-full bg-[#9E3A08] py-2 font-semibold" onClick={() => navigator.clipboard.writeText(url).then(() => setPesan("Link disalin ✓"))}><Copy size={16} />Salin</button>
-            <a className="flex items-center justify-center gap-1 min-h-11 rounded-full bg-[#9E3A08] py-2 font-semibold" href={`https://wa.me/?text=${encodeURIComponent(`Yuk pesan di ${t.nama}! Lihat menu & order langsung lewat link ini: ${url}`)}`} target="_blank" rel="noreferrer"><Share2 size={16} />Sebar</a>
-            <a className="flex items-center justify-center gap-1 rounded-2xl bg-white py-2 font-semibold" style={{ color: t.warna }} href={`/toko/${t.slug}`} target="_blank"><ExternalLink size={16} />Lihat</a>
+            <button className="flex items-center justify-center gap-1 min-h-11 rounded-full bg-white py-2 font-semibold text-tinta" onClick={() => navigator.clipboard.writeText(url).then(() => setPesan("Link disalin"))}><Copy size={16} />Salin</button>
+            <a className="flex items-center justify-center gap-1 min-h-11 rounded-full bg-white py-2 font-semibold text-tinta" href={`https://wa.me/?text=${encodeURIComponent(`Yuk pesan di ${t.nama}! Lihat menu & order langsung lewat link ini: ${url}`)}`} target="_blank" rel="noreferrer"><Share2 size={16} />Sebar</a>
+            <a className="flex items-center justify-center gap-1 min-h-11 rounded-full bg-white py-2 font-semibold text-tinta" href={`/toko/${t.slug}`} target="_blank"><ExternalLink size={16} />Lihat</a>
           </div>
-          <p className="mt-2 text-caption text-white">Taruh link ini di bio Instagram, TikTok, dan status WhatsApp.</p>
+          <p className="mt-2 text-caption">Taruh link ini di bio Instagram, TikTok, dan status WhatsApp.</p>
         </section>
       )}
 
@@ -90,7 +91,7 @@ export default function TokoSaya() {
         <div>
           <label className="label">Alamat link</label>
           <div className="flex items-center rounded-2xl border border-black/10 bg-white pl-3 text-sm text-teks-3">
-            /toko/<input aria-label="Alamat link toko" className="w-full rounded-r-2xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
+            /toko/<input aria-label="Alamat link toko" className="min-h-11 w-full min-w-0 rounded-r-2xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
           </div>
         </div>
         <div><label className="label">Tagline</label><input aria-label="Tagline" className="input" maxLength={BATAS.toko.tagline} value={t.tagline ?? ""} placeholder="mis. Risol & cireng, buka tiap sore" onChange={(e) => setT({ ...t, tagline: e.target.value })} /></div>
@@ -101,9 +102,9 @@ export default function TokoSaya() {
           <label className="label">Warna toko</label>
           <div className="flex flex-wrap gap-2.5">{WARNA.map((w) => <button type="button" key={w} aria-label={`Warna ${NAMA_WARNA[w] ?? w}`} aria-pressed={t.warna === w} onClick={() => setT({ ...t, warna: w })} className={`size-11 shrink-0 rounded-full ring-offset-2 ring-offset-white transition active:scale-90 ${t.warna === w ? "ring-[3px] ring-tinta" : ""}`} style={{ background: w }} />)}</div>
         </div>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-5 accent-brand-600" checked={t.aktif} onChange={(e) => setT({ ...t, aktif: e.target.checked })} />Toko buka (bisa dilihat pembeli)</label>
+        <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={t.aktif} onChange={(e) => setT({ ...t, aktif: e.target.checked })} />Toko buka (bisa dilihat pembeli)</label>
         <button className="tombol w-full">{ada ? "Simpan perubahan" : "Buat toko"}</button>
-        {pesan && <p className="text-center text-sm font-semibold text-brand-600">{pesan}</p>}
+        {pesan && <p role="status" className="text-center text-sm font-semibold text-brand-600">{pesan}</p>}
       </form>
       {ada && <QrisPenjual userId={user!.id} awal={t.qris ?? null} />}
       <p className="mt-3 text-center text-sm text-teks-2">

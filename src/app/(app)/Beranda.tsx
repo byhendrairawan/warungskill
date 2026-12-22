@@ -3,12 +3,15 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth, useChecklist } from "@/components/AuthProvider";
 import type { Kategori, ResepKartu } from "@/data/kategori";
-import { hitungResep, rupiah } from "@/lib/hitung";
+import { angka, hitungResep, rupiah } from "@/lib/hitung";
+import { hurufDepan } from "@/lib/nama";
+import { IkonLabelKemasan, IkonOjol } from "@/components/ikon";
+import { AngkaMuat } from "@/components/AngkaMuat";
 import { FotoResep } from "@/components/ui";
 import { ambil } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { tglLokal } from "@/lib/menu";
-import { Store, Palette, Tags, UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, GraduationCap, Bike, Sticker, ShoppingBasket, ShieldCheck, Plus, ClipboardList, Package, Lightbulb, FileBadge } from "lucide-react";
+import { Store, Palette, Tags, UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, GraduationCap, ShoppingBasket, ShieldCheck, Plus, ClipboardList, Package, Lightbulb, FileBadge } from "lucide-react";
 import { bacaTarget } from "@/lib/target";
 import { PasangApp } from "@/components/PasangApp";
 import { Tombol } from "@/components/dasar";
@@ -32,8 +35,8 @@ const PINTASAN = [
   { href: "/alat/desain", t: "Desain promosi", icon: Palette },
   { href: "/alat/ide-usaha", t: "Ide usaha", icon: Lightbulb },
   { href: "/alat/izin", t: "Izin usaha", icon: FileBadge },
-  { href: "/alat/harga-jual", t: "Harga ojol", icon: Bike },
-  { href: "/alat/label", t: "Label kemasan", icon: Sticker },
+  { href: "/alat/harga-jual", t: "Harga ojol", icon: IkonOjol },
+  { href: "/alat/label", t: "Label kemasan", icon: IkonLabelKemasan },
   { href: "/alat/belanja", t: "Belanja", icon: ShoppingBasket },
   { href: "/harga-bahan", t: "Harga bahan", icon: Tags },
   { href: "/alat/halal", t: "Cek halal", icon: ShieldCheck },
@@ -82,21 +85,21 @@ function HariIni() {
           <p className="text-sm font-bold">Jualan hari ini</p>
           <p className="text-caption text-white/70 first-letter:uppercase">{tglTeks}</p>
         </div>
-        <Link href="/jualan/laporan" className="-mr-1 inline-flex min-h-10 items-center gap-0.5 rounded-full px-2 text-caption font-bold text-white/85 active:bg-white/10">
+        <Link href="/jualan/laporan" className="-mr-1 inline-flex min-h-11 items-center gap-0.5 rounded-full px-2 text-caption font-bold text-white/85 active:bg-white/10">
           Laporan<ChevronRight size={14} />
         </Link>
       </div>
       {gagal ? (
         <p className="relative mt-3 text-sm text-white/75">Ringkasan belum bisa dimuat. Catatanmu tetap aman.</p>
       ) : (
-        <div className="relative mt-3 grid grid-cols-[1.25fr_1fr] items-end gap-3">
+        <div className="relative mt-3 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-end gap-3">
           <div>
             <p className="text-caption text-white/70">Untung bersih</p>
-            {r ? <p className="text-angka font-extrabold leading-none tracking-tight text-kunyit-400">{rupiah(r.untung)}</p> : <p className="mt-1 h-7 w-32 animate-pulse rounded-lg bg-white/15" />}
+            {r ? <p className="text-angka font-extrabold leading-none tracking-tight text-kunyit-400"><AngkaMuat teks={rupiah(r.untung)} maks={1.5} /></p> : <p className="mt-1 h-7 w-32 animate-pulse rounded-lg bg-white/15" />}
             {r && r.untungKemarin > 0 && (
               lewatKemarin ? (
-                <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-untung/30 px-2 py-0.5 text-caption font-bold text-[#9BE3B0]">
-                  <TrendingUp size={12} aria-hidden />Sudah melewati kemarin ({rupiah(r.untungKemarin)})
+                <p className="mt-1.5 inline-flex items-center gap-1 rounded-xl bg-untung/30 px-2 py-0.5 text-caption font-bold text-[#9BE3B0]">
+                  <TrendingUp size={12} aria-hidden className="shrink-0" /><span className="min-w-0 [overflow-wrap:anywhere]">Sudah melewati kemarin ({rupiah(r.untungKemarin)})</span>
                 </p>
               ) : (
                 <p className="mt-1.5 text-caption text-white/70">Kemarin {rupiah(r.untungKemarin)}</p>
@@ -104,8 +107,8 @@ function HariIni() {
             )}
           </div>
           <dl className="space-y-1 text-right text-caption">
-            <div><dt className="text-white/70">Uang masuk</dt><dd className="text-sm font-bold">{r ? rupiah(r.omzet) : "…"}</dd></div>
-            <div><dt className="text-white/70">Terjual</dt><dd className="text-sm font-bold">{r ? `${r.porsi} porsi` : "…"}</dd></div>
+            <div><dt className="text-white/70">Uang masuk</dt><dd className="text-sm font-bold">{r ? <AngkaMuat teks={rupiah(r.omzet)} maks={0.875} /> : "…"}</dd></div>
+            <div><dt className="text-white/70">Terjual</dt><dd className="text-sm font-bold">{r ? `${angka(r.porsi)} porsi` : "…"}</dd></div>
           </dl>
         </div>
       )}
@@ -142,10 +145,10 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
     <main className="pt-[max(12px,env(safe-area-inset-top))]">
       <header className="mb-3 flex min-h-12 items-center gap-3">
         <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-600 text-lg font-extrabold text-white">
-          {(profil?.nama_usaha || profil?.nama || "W").trim()[0]?.toUpperCase()}
+          {hurufDepan(profil?.nama_usaha || profil?.nama || "W")}
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-caption font-semibold text-teks-3">{user ? (profil?.nama ? `Halo, ${profil.nama}` : "Halo") : "Selamat datang di"}</p>
+          <p className="truncate text-caption font-semibold text-teks-3">{user ? (profil?.nama ? `Halo, ${profil.nama}` : "Halo") : "Selamat datang di"}</p>
           <p className="truncate text-lg font-extrabold">
             {profil?.nama_usaha || (
               <>Warung<span className="text-brand-600">Skill</span></>
@@ -167,7 +170,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           <HariIni />
           <Link href="/resep" className="mt-4 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-teks-2 ring-1 ring-garis active:bg-kertas">
             <Search size={20} aria-hidden />
-            <span className="flex-1 text-base font-medium">Cari {jumlah} resep siap jual…</span>
+            <span className="flex-1 text-base font-medium">Cari {angka(jumlah)} resep siap jual…</span>
           </Link>
         </>
       ) : (
@@ -184,7 +187,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           </section>
           <Link href="/resep" className="relative mx-4 -mt-7 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-teks-2 shadow-angkat active:bg-kertas">
             <Search size={20} aria-hidden />
-            <span className="flex-1 text-base font-medium">Cari {jumlah} resep siap jual…</span>
+            <span className="flex-1 text-base font-medium">Cari {angka(jumlah)} resep siap jual…</span>
           </Link>
           <div className="mt-4 flex gap-2">
             <Tombol href="/masuk?mode=masuk" className="flex-1">Masuk</Tombol>
@@ -208,7 +211,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         <h2 id="judul-kategori" className="text-lg font-extrabold">Resep per kategori</h2>
         <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
           {wakil.map(({ k, t, r }) => (
-            <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[72px] shrink-0 flex-col items-center gap-1.5 text-center text-caption font-bold leading-tight">
+            <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5 text-center text-caption font-bold leading-tight">
               <FotoResep r={r!} className="size-[68px] rounded-3xl shadow-lembut" />
               {t}
             </Link>
@@ -265,7 +268,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
             })}
           </ol>
         )}
-        <button onClick={() => setSemua(!semua)} aria-expanded={semua} className="flex min-h-10 items-center gap-1 text-sm font-semibold text-brand-700">
+        <button onClick={() => setSemua(!semua)} aria-expanded={semua} className="flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-700">
           {semua ? "Tampilkan langkah berikutnya saja" : `Lihat semua ${LANGKAH.length} langkah`}
           <ChevronDown size={16} className={`transition ${semua ? "rotate-180" : ""}`} />
         </button>

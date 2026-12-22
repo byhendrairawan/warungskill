@@ -59,3 +59,19 @@ Yang sengaja tidak dipakai lagi (dibersihkan Desember 2026):
 - **Kalimat pengisi** di bawah judul. Subjudul hanya bila menambah informasi.
 - **Emoji di tampilan app.** Di caption/pesan untuk pembeli paling banyak satu.
 - **Klaim yang belum tentu benar** di teks siap pakai: "best seller", "tanpa pengawet", "favorit pelanggan", "bikin nagih". Contoh ulasan harus terlihat sebagai tempat kosong, bukan ulasan karangan.
+
+## Tahan data ekstrem
+
+Tampilan harus tetap terbaca dengan nama menu panjang, omzet ratusan juta, HP 320 px, dan huruf HP 150%.
+
+- **Nominal tidak pernah dipotong "…"** dan tidak boleh keluar kartu. Angka besar di kotak sempit memakai `AngkaMuat` (`components/AngkaMuat.tsx`), yang mengecil sampai 12 px mengikuti lebar kotaknya. `Stat` dan `KartuStat` sudah memakainya.
+- **Nama boleh pindah baris** (`line-clamp-2`, `min-w-0 flex-1`), angka di sebelahnya `shrink-0`. Jangan `truncate` kalau nama itu satu-satunya petunjuk.
+- **Angka minus** lewat `rupiah()` menjadi "−Rp5.000". Dalam kalimat pakai `untungAtauRugi()`, supaya tertulis "rugi", bukan "untung" dengan angka minus.
+- **Nama orang** untuk pesan WA lewat `sapaan()` ("Bu Rina" tetap "Bu Rina"), inisial lewat `hurufDepan()` (melewati emoji).
+- **Foto gagal dimuat** diganti inisial lewat `useFotoGagal()`.
+- **Warna toko** dipilih pemilik, jadi tulisan di atasnya memakai `teksDiAtas(warna)`.
+- **Sasaran sentuh minimal 44 px** (`min-h-11`, `size-11`), termasuk label kotak centang.
+
+## Ikon
+
+Ikon umum tetap dari Lucide. Ikon yang tidak ada di sana digambar sendiri di `components/ikon.tsx` (motor ojol, label kemasan, jajanan): grid 24, garis 2, ujung bulat. Sumbernya `docs/ikon/icons.json`; periksa dengan `python3 -I .claude/skills/generate-icons/scripts/validate.py docs/ikon/icons.json --strict`, lalu lihat di ukuran 16 dan 24 px. Jangan pakai karakter seperti ✓ × + sebagai ikon.

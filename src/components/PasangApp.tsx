@@ -38,7 +38,7 @@ export function PasangApp() {
           <>
             <p className="text-base font-extrabold">Nyalakan pengingat</p>
             <p className="text-xs text-teks-2">Diingatkan catat jualan tiap malam & pesanan yang diambil besok.</p>
-            <Link href="/akun/pengingat" className="mt-2 inline-flex min-h-10 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white">Atur pengingat</Link>
+            <Link href="/akun/pengingat" className="mt-2 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white">Atur pengingat</Link>
           </>
         ) : (
           <>
@@ -48,13 +48,13 @@ export function PasangApp() {
             ) : (
               <>
                 <p className="text-xs text-teks-2">Buka sekali ketuk dari layar utama, lebih cepat, dan tetap bisa dipakai saat sinyal hilang.</p>
-                <button type="button" onClick={() => pasangSekarang().then(() => setMode(sudahTerpasang() ? "pengingat" : null))} className="mt-2 inline-flex min-h-10 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white">Pasang sekarang</button>
+                <button type="button" onClick={() => pasangSekarang().then(() => setMode(sudahTerpasang() ? "pengingat" : null))} className="mt-2 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white">Pasang sekarang</button>
               </>
             )}
           </>
         )}
       </div>
-      <button type="button" onClick={tutup} aria-label="Tutup" className="absolute top-2 right-2 grid size-10 place-items-center rounded-full text-teks-3 active:bg-brand-200"><X size={18} /></button>
+      <button type="button" onClick={tutup} aria-label="Tutup" className="absolute top-2 right-2 grid size-11 place-items-center rounded-full text-teks-3 active:bg-brand-200"><X size={18} /></button>
     </section>
   );
 }

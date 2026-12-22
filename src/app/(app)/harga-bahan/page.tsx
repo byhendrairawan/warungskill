@@ -59,7 +59,7 @@ export default function HargaBahan() {
         </button>
       </div>
       {saranWilayah && saranWilayah !== "jawa" && (
-        <button type="button" onClick={() => setWilayah(saranWilayah)} className="mt-2 flex w-full items-center gap-2 rounded-xl bg-peringatan-50 px-3 py-2.5 text-left text-sm">
+        <button type="button" onClick={() => setWilayah(saranWilayah)} className="mt-2 flex min-h-11 w-full items-center gap-2 rounded-xl bg-peringatan-50 px-3 py-2.5 text-left text-sm">
           <MapPin size={16} className="shrink-0" aria-hidden />
           <span className="flex-1">Kamu di {profil?.kota}? Pakai harga wilayah {WILAYAH.find((x) => x.k === saranWilayah)?.nama}.</span>
           <ChevronRight size={16} aria-hidden />
@@ -120,7 +120,7 @@ export default function HargaBahan() {
                 />
               </label>
               {ov && (
-                <button aria-label={`Kembalikan harga bawaan ${b.nama}`} onClick={async () => { const g = await resetHarga(b.key); setGalat(g ?? ""); if (!g) setDiubah(b.key); }} className="-mr-1 grid size-10 shrink-0 place-items-center rounded-full text-teks-3 hover:bg-black/5"><RotateCcw size={16} /></button>
+                <button aria-label={`Kembalikan harga bawaan ${b.nama}`} onClick={async () => { const g = await resetHarga(b.key); setGalat(g ?? ""); if (!g) setDiubah(b.key); }} className="-mr-1 grid size-11 shrink-0 place-items-center rounded-full text-teks-3 hover:bg-black/5"><RotateCcw size={16} /></button>
               )}
             </li>
           );
@@ -192,7 +192,7 @@ function LembarStruk({ buka, tutup, simpan }: { buka: boolean; tutup: () => void
                 <input type="checkbox" aria-label={`Pakai harga ${x.teks}`} className="size-5 accent-brand-600" disabled={!x.bahan} checked={pilih.has(i)} onChange={() => { const s = new Set(pilih); if (s.has(i)) s.delete(i); else s.add(i); setPilih(s); }} />
                 <span className="min-w-0 flex-1 text-sm leading-tight">
                   <span className="block truncate font-semibold">{x.teks}</span>
-                  {x.bahan ? <span className="block text-caption text-teks-2">→ {x.bahan.nama}: <b>{rupiah(x.hargaPerKemasan!)}</b> per {x.bahan.kemasanBeli}</span> : <span className="block text-caption text-teks-3">Tidak ada di katalog, ubah manual di daftar</span>}
+                  {x.bahan ? <span className="block text-caption text-teks-2">Cocok dengan {x.bahan.nama}: <b>{rupiah(x.hargaPerKemasan!)}</b> per {x.bahan.kemasanBeli}</span> : <span className="block text-caption text-teks-3">Tidak ada di katalog, ubah manual di daftar</span>}
                 </span>
               </li>
             ))}

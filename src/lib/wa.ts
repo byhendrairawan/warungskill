@@ -1,3 +1,5 @@
+import { namaPanggil, sapaan } from "@/lib/nama";
+
 // Nomor WhatsApp: ubah format apa pun (0812..., +62 812-..., 62812...) ke format wa.me (62812...).
 
 export function nomorWa(no: string | null | undefined): string {
@@ -14,8 +16,7 @@ export function linkWa(no: string | null | undefined, teks: string) {
   return `https://wa.me/${n}?text=${encodeURIComponent(teks)}`;
 }
 
-/** Ganti {nama} di templat pesan dengan nama depan pelanggan */
+/** Ganti {nama} di templat pesan dengan nama depan pelanggan. "Kak {nama}" untuk Bu Rina jadi "Bu Rina", bukan "Kak Bu". */
 export function isiTemplat(t: string, nama: string) {
-  const depan = nama.trim().split(/\s+/)[0] || "Kak";
-  return t.replace(/\{nama\}/gi, depan);
+  return t.replace(/\bKak \{nama\}/gi, () => sapaan(nama)).replace(/\{nama\}/gi, () => namaPanggil(nama));
 }

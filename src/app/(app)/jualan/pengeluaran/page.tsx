@@ -122,12 +122,12 @@ export default function HalamanPengeluaran() {
 
       <section className="mt-6">
         <div className="flex items-center justify-between">
-          <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-11 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
+          <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-11 shrink-0 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
           <div className="text-center">
             <h2 className="text-lg font-bold capitalize">{labelBulan(bulan)}</h2>
             <p className="text-sm text-teks-2">Total keluar <b className="text-tinta">{rupiah(total)}</b></p>
           </div>
-          <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-11 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
+          <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-11 shrink-0 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
         </div>
 
         {daftar.length === 0 ? (

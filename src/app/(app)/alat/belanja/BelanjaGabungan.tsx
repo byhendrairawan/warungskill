@@ -68,7 +68,7 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
         <div className="relative">
           <Search size={18} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-teks-3" aria-hidden />
           <input className="input pl-10" placeholder="Cari resep, mis. risol, brownies" value={cari} onChange={(e) => setCari(e.target.value)} aria-label="Cari resep" />
-          {cari && <button className="absolute top-1/2 right-3 -translate-y-1/2 text-teks-3" onClick={() => setCari("")} aria-label="Hapus pencarian"><X size={18} /></button>}
+          {cari && <button className="absolute top-1/2 right-1 grid size-11 -translate-y-1/2 place-items-center rounded-full text-teks-3" onClick={() => setCari("")} aria-label="Hapus pencarian"><X size={18} /></button>}
         </div>
         {hasil.length > 0 && (
           <ul className="mt-2 divide-y divide-garis rounded-2xl border border-garis">
@@ -88,15 +88,15 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
         {h.resep.length > 0 ? (
           <ul className="mt-3 space-y-2">
             {h.resep.map((r) => (
-              <li key={r.slug} className="flex items-center gap-3 rounded-2xl bg-brand-50 px-3 py-2">
-                <div className="min-w-0 flex-1">
+              <li key={r.slug} className="flex flex-wrap items-center justify-end gap-x-1 gap-y-1 rounded-2xl bg-brand-50 px-3 py-2">
+                <div className="min-w-32 flex-1">
                   <p className="line-clamp-2 text-sm font-bold leading-tight">{r.nama}</p>
                   <p className="text-caption text-teks-3">{r.batch}x masak · {r.porsi} {r.satuan}</p>
                 </div>
-                <button className="grid size-8 place-items-center rounded-full bg-white" onClick={() => ubah(r.slug, -1)} aria-label={`Kurangi ${r.nama}`}><Minus size={16} /></button>
+                <button className="grid size-11 place-items-center rounded-full bg-white" onClick={() => ubah(r.slug, -1)} aria-label={`Kurangi ${r.nama}`}><Minus size={16} /></button>
                 <span className="w-5 text-center font-bold">{r.batch}</span>
-                <button className="grid size-8 place-items-center rounded-full bg-brand-600 text-white" onClick={() => ubah(r.slug, 1)} aria-label={`Tambah ${r.nama}`}><Plus size={16} /></button>
-                <button className="grid size-10 place-items-center text-teks-3" onClick={() => hapus(r.slug)} aria-label={`Hapus ${r.nama}`}><Trash2 size={16} /></button>
+                <button className="grid size-11 place-items-center rounded-full bg-brand-600 text-white" onClick={() => ubah(r.slug, 1)} aria-label={`Tambah ${r.nama}`}><Plus size={16} /></button>
+                <button className="grid size-11 place-items-center text-teks-3" onClick={() => hapus(r.slug)} aria-label={`Hapus ${r.nama}`}><Trash2 size={16} /></button>
               </li>
             ))}
           </ul>

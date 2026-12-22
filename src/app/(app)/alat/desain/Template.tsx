@@ -138,7 +138,7 @@ function StikerHarga({ harga, coret, t, s, ukuran = 250 }: { harga: number; core
 
 const dasar = (w: number, h: number, bg: string, fg: string): CSSProperties => ({ width: w, height: h, position: "relative", overflow: "hidden", boxSizing: "border-box", background: bg, color: fg, fontFamily: TEKS });
 const H1 = (teks: string, ukuran: number, muat: number, extra: CSSProperties = {}) => (
-  <h1 style={{ fontFamily: JUDUL, fontWeight: 800, fontSize: ukuranMuat(teks, ukuran, muat), lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, textWrap: "balance", ...extra }}>{teks}</h1>
+  <div className="judul" style={{ fontFamily: JUDUL, fontWeight: 800, fontSize: ukuranMuat(teks, ukuran, muat), lineHeight: 0.98, letterSpacing: "-0.02em", margin: 0, textWrap: "balance", ...extra }}>{teks}</div>
 );
 
 /** Baris info tambahan sesuai tujuan (tanggal PO, hemat paket, dsb) untuk template umum. */

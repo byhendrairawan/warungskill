@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header } from "@/components/Nav";
-import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, Bike, ChevronRight, ShoppingBasket, CalendarDays, Sticker, ShieldCheck, Lightbulb, Target, FileBadge, PlayCircle, Refrigerator, type LucideIcon } from "lucide-react";
+import { IkonLabelKemasan, IkonOjol } from "@/components/ikon";
+import { Store, Megaphone, ChefHat, MessagesSquare, Palette, Calculator, Tags, ChevronRight, ShoppingBasket, CalendarDays, ShieldCheck, Lightbulb, Target, FileBadge, PlayCircle, Refrigerator, type LucideIcon } from "lucide-react";
 
 type Alat = { href: string; t: string; d: string; icon: LucideIcon; ai?: boolean };
 
@@ -19,7 +20,7 @@ const KELOMPOK: { judul: string; isi: Alat[] }[] = [
     judul: "Harga & untung",
     isi: [
       { href: "/hpp", t: "Kalkulator HPP", d: "Modal, harga jual, dan balik modal", icon: Calculator },
-      { href: "/alat/harga-jual", t: "Harga Ojol, Reseller & Paket", d: "Harga GoFood/GrabFood, titip jual, paket hemat", icon: Bike },
+      { href: "/alat/harga-jual", t: "Harga Ojol, Reseller & Paket", d: "Harga GoFood/GrabFood, titip jual, paket hemat", icon: IkonOjol },
       { href: "/harga-bahan", t: "Harga Bahan", d: "Per wilayah, atau dari struk belanja", icon: Tags },
       { href: "/jualan/target", t: "Target Harian", d: "Mau untung segini, harus jual berapa porsi", icon: Target },
       { href: "/alat/ide-usaha", t: "Ide Usaha dari Modal", d: "Punya modal sekian, cocok jualan apa", icon: Lightbulb },
@@ -30,7 +31,7 @@ const KELOMPOK: { judul: string; isi: Alat[] }[] = [
     isi: [
       { href: "/alat/belanja", t: "Belanja Gabungan", d: "Satu daftar belanja untuk beberapa menu", icon: ShoppingBasket },
       { href: "/resep/dari-bahan", t: "Masak dari Bahan di Rumah", d: "Centang bahan yang ada, muncul resepnya", icon: Refrigerator },
-      { href: "/alat/label", t: "Label Kemasan", d: "Komposisi, kedaluwarsa, dan nomor PIRT", icon: Sticker },
+      { href: "/alat/label", t: "Label Kemasan", d: "Komposisi, kedaluwarsa, dan nomor PIRT", icon: IkonLabelKemasan },
     ],
   },
   {
