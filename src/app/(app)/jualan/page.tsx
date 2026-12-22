@@ -8,7 +8,8 @@ import { TabJualan } from "@/components/TabJualan";
 import { FotoMenu, GagalMuat, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { ambil, db } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
-import { rupiah } from "@/lib/hitung";
+import { AngkaMuat } from "@/components/AngkaMuat";
+import { angka, rupiah } from "@/lib/hitung";
 import { tglLokal, type Menu, type Penjualan } from "@/lib/menu";
 import { Minus, Plus, Settings2, Save, Wallet, CalendarDays, Store, ListOrdered, CloudOff, Check, X, CheckCircle2, AlertTriangle, UtensilsCrossed } from "lucide-react";
 import { AksiJudul, Kosong, Kotak, Segmen, Tombol } from "@/components/dasar";
@@ -263,10 +264,10 @@ export default function CatatJualan() {
       ) : mode === "kasir" ? (
         <>
           <section aria-label="Ringkasan hari ini" className="kartu flex items-start justify-between gap-3 p-4">
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="text-sm text-teks-2">Untung hari ini</p>
-              <p className="text-angka font-extrabold text-untung">{rupiah(untungHari)}</p>
-              <p className="mt-0.5 text-sm text-teks-2">Uang masuk {rupiah(omzet)} · {porsiHari} porsi</p>
+              <p className={`text-angka font-extrabold ${untungHari < 0 ? "text-bahaya" : "text-untung"}`}><AngkaMuat teks={rupiah(untungHari)} maks={1.5} /></p>
+              <p className="mt-0.5 text-sm text-teks-2">Uang masuk {rupiah(omzet)} · {angka(porsiHari)} porsi</p>
             </div>
             {targetUntung > 0 ? (
               <Link href="/jualan/target" className="w-28 shrink-0 pt-1 text-right">
@@ -295,9 +296,9 @@ export default function CatatJualan() {
                 <li key={m.id} className="relative">
                   <button type="button" onClick={() => tambahKeranjang(m.id, 1)} aria-label={`Tambah ${m.nama}, ${rupiah(m.harga)}${n ? `, sudah ${n}` : ""}`} className={`kartu flex w-full flex-col items-start gap-1.5 p-3 text-left transition active:scale-[.97] ${n ? "bg-brand-50 ring-2 ring-brand-600" : ""}`}>
                     <FotoMenu m={m} />
-                    <span className="mt-0.5 line-clamp-2 min-h-10 text-sm font-bold leading-tight">{m.nama}</span>
-                    <span className="text-base font-extrabold text-brand-700">{rupiah(m.harga)}</span>
-                    <span className="text-caption text-teks-3">Hari ini: {q(m.id)}</span>
+                    <span className="mt-0.5 line-clamp-2 h-[2.5em] w-full text-sm font-bold leading-tight">{m.nama}</span>
+                    <span className="w-full font-extrabold text-brand-700"><AngkaMuat teks={rupiah(m.harga)} maks={1} /></span>
+                    <span className="text-caption text-teks-3">Hari ini: {angka(q(m.id))}</span>
                   </button>
                   {n > 0 && (
                     <span className="absolute top-2 right-2 flex items-center gap-1">
@@ -331,7 +332,7 @@ export default function CatatJualan() {
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Uang diterima">
                   {tombolUang.map((u) => (
-                    <button key={u} type="button" aria-pressed={diterima === u} onClick={() => setDiterima(u)} className={`min-h-10 rounded-full px-3.5 text-sm font-bold transition ${diterima === u ? "bg-white text-tinta" : "bg-white/10 text-white active:bg-white/20"}`}>{u === totalKeranjang ? "Uang pas" : rupiah(u)}</button>
+                    <button key={u} type="button" aria-pressed={diterima === u} onClick={() => setDiterima(u)} className={`min-h-11 rounded-full px-3.5 text-sm font-bold transition ${diterima === u ? "bg-white text-tinta" : "bg-white/10 text-white active:bg-white/20"}`}>{u === totalKeranjang ? "Uang pas" : rupiah(u)}</button>
                   ))}
                 </div>
                 {diterima > 0 && <p className="mt-2 text-sm">Kembalian: <b className={kembalian < 0 ? "text-[#FFB3B5]" : "text-kunyit-400"}>{kembalian < 0 ? `kurang ${rupiah(-kembalian)}` : rupiah(kembalian)}</b></p>}
@@ -350,7 +351,7 @@ export default function CatatJualan() {
             <div className="flex items-end justify-between gap-2">
               <div>
                 <h2 id="judul-7hari" className="text-sm font-bold">7 hari terakhir</h2>
-                <p className="text-caption text-teks-2">Untung bersih {rupiah(totalU7)}</p>
+                <p className="text-caption text-teks-2">{totalU7 < 0 ? "Rugi" : "Untung"} bersih {rupiah(Math.abs(totalU7))}</p>
               </div>
               <div className="flex gap-3 text-caption text-teks-2">
                 <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-brand-200" />Uang masuk</span>
@@ -373,7 +374,7 @@ export default function CatatJualan() {
           <section aria-labelledby="judul-tgl" className="mt-5">
             <div className="flex items-center justify-between">
               <h2 id="judul-tgl" className="text-base font-extrabold">Catat untuk</h2>
-              <label className="relative flex min-h-10 items-center gap-1.5 rounded-full px-1 text-sm font-bold text-brand-700">
+              <label className="relative flex min-h-11 items-center gap-1.5 rounded-full px-1 text-sm font-bold text-brand-700">
                 <CalendarDays size={16} aria-hidden />
                 {new Date(tgl + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
                 <input aria-label="Pilih tanggal lain" type="date" className="absolute inset-0 w-full opacity-0" value={tgl} max={tglLokal()} onChange={(e) => e.target.value && pilihTgl(e.target.value)} />
@@ -398,7 +399,7 @@ export default function CatatJualan() {
                 <FotoMenu m={m} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{m.nama}</p>
-                  <p className="text-caption text-teks-2">{rupiah(m.harga)} · untung {rupiah(m.harga - m.modal)}{tertunda?.tambah[m.id] ? ` · +${tertunda.tambah[m.id]} di HP` : ""}</p>
+                  <p className="text-caption text-teks-2">{rupiah(m.harga)} · {m.harga < m.modal ? `rugi ${rupiah(m.modal - m.harga)}` : `untung ${rupiah(m.harga - m.modal)}`}{tertunda?.tambah[m.id] ? ` · +${tertunda.tambah[m.id]} di HP` : ""}</p>
                 </div>
                 <div className="flex items-center gap-1">
                   <button type="button" aria-label={`Kurangi ${m.nama}`} disabled={!siapSimpan} className="grid size-11 place-items-center rounded-full bg-kertas text-tinta transition active:scale-90 disabled:opacity-40" onClick={() => ubahQty(m.id, (qty[m.id] ?? 0) - 1)}><Minus size={16} /></button>
@@ -410,9 +411,9 @@ export default function CatatJualan() {
           </ul>
           <section aria-label="Total rekap" className="sticky bottom-[92px] z-10 mt-4 rounded-3xl bg-brand-900 p-4 text-white shadow-angkat lg:bottom-4">
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div><p className="text-caption text-white/70">Uang masuk</p><p className="font-extrabold">{rupiah(omzet)}</p></div>
-              <div><p className="text-caption text-white/70">Modal</p><p className="font-extrabold">{rupiah(modal)}</p></div>
-              <div><p className="text-caption text-white/70">Untung</p><p className="font-extrabold text-kunyit-400">{rupiah(omzet - modal)}</p></div>
+              <div><p className="text-caption text-white/70">Uang masuk</p><p className="font-extrabold"><AngkaMuat teks={rupiah(omzet)} maks={1} /></p></div>
+              <div><p className="text-caption text-white/70">Modal</p><p className="font-extrabold"><AngkaMuat teks={rupiah(modal)} maks={1} /></p></div>
+              <div><p className="text-caption text-white/70">Untung</p><p className={`font-extrabold ${omzet - modal < 0 ? "text-[#FFB3B5]" : "text-kunyit-400"}`}><AngkaMuat teks={rupiah(omzet - modal)} maks={1} /></p></div>
             </div>
             <p role="status" className="flex items-center justify-center gap-1.5 text-center text-caption text-white/85 [&:not(:empty)]:mt-2">
               {kotor ? (<><span aria-hidden className="size-2 shrink-0 rounded-full bg-kunyit-400" />Ada perubahan yang belum disimpan</>) : pesanStatus || (!siapSimpan ? "Memuat catatan tanggal ini..." : null)}

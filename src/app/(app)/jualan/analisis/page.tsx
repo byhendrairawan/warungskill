@@ -10,7 +10,7 @@ import { pesanGalat } from "@/lib/galat";
 import { angka, rupiah } from "@/lib/hitung";
 import type { Penjualan } from "@/lib/menu";
 import { analisisMenu, rentangHari, KELOMPOK, type Kelompok } from "@/lib/analisis-menu";
-import { ChartScatter, Share2, Info } from "lucide-react";
+import { ChartScatter, Share2, Info, ChevronRight } from "lucide-react";
 
 const PERIODE = [
   { n: 7, t: "7 hari" },
@@ -95,7 +95,7 @@ export default function AnalisisMenu() {
           )}
 
           <section aria-label="Peta menu" className="relative">
-            <div className="grid grid-cols-[1.25rem_1fr_1fr] grid-rows-[1fr_1fr_1.25rem] gap-1.5">
+            <div className="grid grid-cols-[1.25rem_minmax(0,1fr)_minmax(0,1fr)] grid-rows-[1fr_1fr_1.25rem] gap-1.5">
               <span className="row-span-2 flex items-center justify-center text-caption font-semibold text-teks-3 [writing-mode:vertical-rl] rotate-180">Untung per porsi →</span>
               {KOTAK.map((k) => {
                 const isi = a.menu.filter((m) => m.kelompok === k);
@@ -105,7 +105,7 @@ export default function AnalisisMenu() {
                     <p className="text-sm font-extrabold" style={{ color: K.warna }}>{K.nama}</p>
                     <p className="text-caption leading-tight text-teks-3">{K.ringkas}</p>
                     <ul className="mt-1.5 space-y-0.5 text-xs font-semibold">
-                      {isi.slice(0, 4).map((m) => <li key={m.kunci} className="truncate">{m.nama}</li>)}
+                      {isi.slice(0, 4).map((m) => <li key={m.kunci} className="line-clamp-2">{m.nama}</li>)}
                       {isi.length > 4 && <li className="text-teks-3">+{isi.length - 4} lainnya</li>}
                       {isi.length === 0 && <li className="font-normal text-teks-3">Belum ada</li>}
                     </ul>
@@ -127,10 +127,10 @@ export default function AnalisisMenu() {
                   <button className="flex w-full items-center gap-3 px-4 py-3 text-left" onClick={() => setBuka(terbuka ? null : m.kunci)} aria-expanded={terbuka}>
                     <span className="size-3 shrink-0 rounded-full" style={{ background: K.warna }} aria-hidden />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-bold">{m.nama}</span>
-                      <span className="block text-xs text-teks-2">{angka(m.qty)} porsi ({angka(m.porsiPersen)}%) · untung {rupiah(m.untungPerPorsi)}/porsi</span>
+                      <span className="line-clamp-2 font-bold leading-snug">{m.nama}</span>
+                      <span className="block text-xs text-teks-2">{angka(m.qty)} porsi ({angka(m.porsiPersen)}%) · {m.untungPerPorsi < 0 ? "rugi" : "untung"} {rupiah(Math.abs(m.untungPerPorsi))}/porsi</span>
                     </span>
-                    <span className="text-right">
+                    <span className="shrink-0 text-right">
                       <span className={`block font-extrabold tabular-nums ${m.untung >= 0 ? "text-untung" : "text-cabai-600"}`}>{rupiah(m.untung)}</span>
                       <span className="block text-caption font-semibold" style={{ color: K.warna }}>{K.nama}</span>
                     </span>
@@ -141,8 +141,8 @@ export default function AnalisisMenu() {
                       <ul className="mt-2 list-disc space-y-1 pl-5">
                         {m.saran.map((s) => <li key={s}>{s}</li>)}
                       </ul>
-                      <Link href={`/alat/harga-jual?nama=${encodeURIComponent(m.nama)}&hpp=${Math.round(m.modalRata)}&jual=${Math.round(m.hargaRata)}`} className="mt-2 flex min-h-10 items-center text-sm font-semibold text-brand-700">
-                        Hitung harga ojol, reseller & paket →
+                      <Link href={`/alat/harga-jual?nama=${encodeURIComponent(m.nama)}&hpp=${Math.round(m.modalRata)}&jual=${Math.round(m.hargaRata)}`} className="mt-2 flex min-h-11 items-center text-sm font-semibold text-brand-700">
+                        Hitung harga ojol, reseller & paket<ChevronRight size={16} aria-hidden />
                       </Link>
                     </div>
                   )}

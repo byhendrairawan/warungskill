@@ -10,6 +10,7 @@ import { db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
+import { hurufDepan, sapaan } from "@/lib/nama";
 import { isiTemplat, linkWa, nomorWa } from "@/lib/wa";
 import { Users, Plus, Search, Megaphone, MessageCircle, Pencil, Check, Trash2 } from "lucide-react";
 
@@ -107,8 +108,8 @@ export default function HalamanPelanggan() {
       </label>
       {semuaTag.length > 0 && (
         <div className="gulir-x -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 pb-1">
-          <button type="button" aria-pressed={!tag} onClick={() => setTag(null)} className={`chip min-h-10 shrink-0 text-caption ${!tag ? "chip-aktif" : "text-teks-2"}`}>Semua ({daftar.length})</button>
-          {semuaTag.map((t) => <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={`chip min-h-10 shrink-0 text-caption ${tag === t ? "chip-aktif" : "text-teks-2"}`}>{t}</button>)}
+          <button type="button" aria-pressed={!tag} onClick={() => setTag(null)} className={`chip shrink-0 text-caption ${!tag ? "chip-aktif" : "text-teks-2"}`}>Semua ({daftar.length})</button>
+          {semuaTag.map((t) => <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={`chip shrink-0 text-caption ${tag === t ? "chip-aktif" : "text-teks-2"}`}><span className="max-w-56 truncate">{t}</span></button>)}
         </div>
       )}
 
@@ -118,12 +119,12 @@ export default function HalamanPelanggan() {
         <ul className="kartu mt-3 divide-y divide-garis overflow-hidden">
           {tampil.map((p) => (
             <li key={p.id} className="flex items-center gap-3 px-4 py-3">
-              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 font-extrabold text-brand-700">{p.nama.trim()[0]?.toUpperCase()}</span>
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 font-extrabold text-brand-700">{hurufDepan(p.nama)}</span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{p.nama}{p.tag && <span className="ml-1.5"><Lencana>{p.tag}</Lencana></span>}</p>
-                <p className="truncate text-caption text-teks-2">{stat[p.id] ? `${stat[p.id].n} pesanan · terakhir ${new Date(stat[p.id].terakhir + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" })}` : p.wa || "Tanpa nomor"}{p.catatan ? ` · ${p.catatan}` : ""}</p>
+                <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-semibold leading-snug"><span className="line-clamp-2 min-w-0">{p.nama}</span>{p.tag && <Lencana><span className="truncate">{p.tag}</span></Lencana>}</p>
+                <p className="line-clamp-2 text-caption text-teks-2">{stat[p.id] ? `${stat[p.id].n} pesanan · terakhir ${new Date(stat[p.id].terakhir + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short" })}` : p.wa || "Tanpa nomor"}{p.catatan ? ` · ${p.catatan}` : ""}</p>
               </div>
-              {nomorWa(p.wa) && <a href={linkWa(p.wa, `Halo Kak ${p.nama.split(" ")[0]} 👋`)} target="_blank" rel="noreferrer" aria-label={`Chat ${p.nama} di WhatsApp`} className="grid size-11 place-items-center rounded-full bg-sukses-50 text-sukses"><MessageCircle size={18} /></a>}
+              {nomorWa(p.wa) && <a href={linkWa(p.wa, `Halo ${sapaan(p.nama)} 👋`)} target="_blank" rel="noreferrer" aria-label={`Chat ${p.nama} di WhatsApp`} className="grid size-11 place-items-center rounded-full bg-sukses-50 text-sukses"><MessageCircle size={18} /></a>}
               <button type="button" onClick={() => setForm(p)} aria-label={`Ubah ${p.nama}`} className="grid size-11 place-items-center rounded-full text-teks-3 active:bg-kertas"><Pencil size={16} /></button>
             </li>
           ))}
@@ -201,7 +202,7 @@ function KirimPromo({ penerima }: { penerima: Pelanggan[] }) {
   return (
     <div className="mt-2 space-y-3">
       <div className="gulir-x -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
-        {TEMPLAT.map((t) => <button key={t.t} type="button" aria-pressed={teks === t.isi} onClick={() => setTeks(t.isi)} className={`chip min-h-10 shrink-0 text-caption ${teks === t.isi ? "chip-aktif" : "text-teks-2"}`}>{t.t}</button>)}
+        {TEMPLAT.map((t) => <button key={t.t} type="button" aria-pressed={teks === t.isi} onClick={() => setTeks(t.isi)} className={`chip shrink-0 text-caption ${teks === t.isi ? "chip-aktif" : "text-teks-2"}`}>{t.t}</button>)}
       </div>
       <div>
         <label htmlFor="promo-teks" className="label">Pesan ({"{nama}"} diganti nama pelanggan)</label>
@@ -209,7 +210,7 @@ function KirimPromo({ penerima }: { penerima: Pelanggan[] }) {
       </div>
       <p className="rounded-xl bg-kertas px-3 py-2 text-caption text-teks-2">Contoh: {isiTemplat(teks, penerima[0].nama)}</p>
       {berikut ? (
-        <Tombol penuh ikon={MessageCircle} onClick={() => kirim(berikut)}>Kirim ke {berikut.nama} ({terkirim.size + 1}/{penerima.length})</Tombol>
+        <Tombol penuh ikon={MessageCircle} onClick={() => kirim(berikut)}><span className="min-w-0 truncate">Kirim ke {berikut.nama}</span> ({terkirim.size + 1}/{penerima.length})</Tombol>
       ) : (
         <p className="flex items-center justify-center gap-1.5 rounded-full bg-sukses-50 py-3 text-sm font-bold text-sukses"><Check size={16} />Semua {penerima.length} pesan sudah dibuka di WA</p>
       )}
@@ -217,7 +218,7 @@ function KirimPromo({ penerima }: { penerima: Pelanggan[] }) {
         {penerima.map((p) => (
           <li key={p.id} className="flex items-center gap-2 py-2 text-sm">
             <span className="min-w-0 flex-1 truncate">{p.nama}</span>
-            {terkirim.has(p.id) ? <span className="flex items-center gap-1 text-caption font-bold text-sukses"><Check size={14} />Dibuka</span> : <button type="button" onClick={() => kirim(p)} className="min-h-10 rounded-full px-3 text-caption font-bold text-brand-700 active:bg-brand-50">Kirim</button>}
+            {terkirim.has(p.id) ? <span className="flex items-center gap-1 text-caption font-bold text-sukses"><Check size={14} />Dibuka</span> : <button type="button" onClick={() => kirim(p)} className="min-h-11 rounded-full px-3 text-caption font-bold text-brand-700 active:bg-brand-50">Kirim</button>}
           </li>
         ))}
       </ul>

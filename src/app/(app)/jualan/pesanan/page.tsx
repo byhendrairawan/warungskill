@@ -11,7 +11,8 @@ import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
 import { laporGalat } from "@/lib/lapor";
-import { rupiah } from "@/lib/hitung";
+import { angka, rupiah } from "@/lib/hitung";
+import { sapaan } from "@/lib/nama";
 import { tglLokal, type Menu } from "@/lib/menu";
 import { linkWa } from "@/lib/wa";
 import { aturJadwal } from "@/lib/pengingat";
@@ -26,7 +27,7 @@ type Pelanggan = { id: string; nama: string; wa: string | null };
 
 const KOSONG = (): Omit<Pesanan, "id"> => ({ pelanggan_id: null, nama: "", wa: "", ambil_tgl: tambahHari(tglLokal(), 1), ambil_jam: "", items: [], total: 0, dibayar: 0, status: "baru", catatan: "", dicatat: false });
 
-const teksTagih = (p: Pesanan, usaha: string) => `Halo Kak ${p.nama.split(" ")[0]}, terima kasih sudah pesan${usaha ? ` di ${usaha}` : ""} 🙏 Sisa pembayaran pesanan tanggal ${tglPanjang(p.ambil_tgl)}: ${rupiah(sisaBayar(p))}. Boleh ditransfer kapan sempat ya Kak.`;
+const teksTagih = (p: Pesanan, usaha: string) => `Halo ${sapaan(p.nama)}, terima kasih sudah pesan${usaha ? ` di ${usaha}` : ""} 🙏 Sisa pembayaran pesanan tanggal ${tglPanjang(p.ambil_tgl)}: ${rupiah(sisaBayar(p))}. Boleh ditransfer kapan sempat ya Kak.`;
 
 const NADA_BAYAR = { belum: "bahaya", dp: "peringatan", lunas: "sukses" } as const;
 
@@ -172,11 +173,11 @@ export default function HalamanPesanan() {
       <section aria-labelledby="judul-rekap" className="kartu mt-4 p-4">
         <div className="flex items-center justify-between">
           <h2 id="judul-rekap" className="flex items-center gap-2 font-extrabold"><ChefHat size={18} className="text-brand-700" />Rekap masak</h2>
-          {rekap.length > 0 && <a href={linkWa("", teksRekap(rekap, tglRekap))} target="_blank" rel="noreferrer" className="flex min-h-10 items-center gap-1 text-sm font-bold text-brand-700"><Share2 size={16} />Kirim</a>}
+          {rekap.length > 0 && <a href={linkWa("", teksRekap(rekap, tglRekap))} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-1 text-sm font-bold text-brand-700"><Share2 size={16} />Kirim</a>}
         </div>
         <div className="gulir-x -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 pb-1">
           {urutTgl.map((t, i) => (
-            <button key={t} type="button" aria-pressed={tglRekap === t} onClick={() => setTglRekap(t)} className={`chip min-h-10 shrink-0 text-caption ${tglRekap === t ? "chip-aktif" : "text-teks-2"}`}>
+            <button key={t} type="button" aria-pressed={tglRekap === t} onClick={() => setTglRekap(t)} className={`chip shrink-0 text-caption ${tglRekap === t ? "chip-aktif" : "text-teks-2"}`}>
               {i === 0 ? "Hari ini" : i === 1 ? "Besok" : new Date(t + "T00:00").toLocaleDateString("id-ID", { weekday: "short", day: "numeric" })}
             </button>
           ))}
@@ -186,9 +187,9 @@ export default function HalamanPesanan() {
         ) : (
           <ul className="mt-2 divide-y divide-garis">
             {rekap.map((r) => (
-              <li key={r.nama} className="flex items-baseline justify-between py-2 text-sm">
-                <span className="font-semibold">{r.nama}</span>
-                <span><b className="text-base">{r.jumlah}</b> <span className="text-caption text-teks-3">dari {r.pesanan} pesanan</span></span>
+              <li key={r.nama} className="flex items-baseline justify-between gap-3 py-2 text-sm">
+                <span className="min-w-0 flex-1 font-semibold">{r.nama}</span>
+                <span className="shrink-0 text-right"><b className="text-base">{angka(r.jumlah)}</b> <span className="text-caption text-teks-3">dari {r.pesanan} pesanan</span></span>
               </li>
             ))}
           </ul>
@@ -247,29 +248,29 @@ function KartuPesanan({ p, usaha, buka, lunas, selesai }: { p: Pesanan; usaha: s
   const aktif = p.status === "baru";
   const belumLunas = p.status === "selesai" && sisa > 0;
   return (
-    <li className={`kartu p-3.5 ${aktif || belumLunas ? "" : "opacity-75"}`}>
+    <li className={`kartu p-3.5 ${aktif || belumLunas ? "" : "bg-white/60 text-teks-2 shadow-none ring-1 ring-garis"}`}>
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <p className="truncate font-bold">{p.nama}</p>
-          <p className="flex items-center gap-1 text-caption text-teks-2"><Clock size={12} aria-hidden />{tglPanjang(p.ambil_tgl)}{p.ambil_jam ? `, ${p.ambil_jam}` : ""}{p.status === "batal" ? " · batal" : ""}</p>
+          <p className="line-clamp-2 font-bold leading-snug">{p.nama}</p>
+          <p className="flex items-center gap-1 text-caption text-teks-2"><Clock size={12} aria-hidden className="shrink-0" /><span className="min-w-0">{tglPanjang(p.ambil_tgl)}{p.ambil_jam ? `, ${p.ambil_jam}` : ""}{p.status === "batal" ? " · batal" : ""}</span></p>
         </div>
         <Lencana nada={NADA_BAYAR[sb]}>{LABEL_BAYAR[sb]}</Lencana>
         <button type="button" onClick={buka} aria-label={`Ubah pesanan ${p.nama}`} className="-mt-1.5 -mr-1.5 grid size-11 place-items-center rounded-full text-teks-3 active:bg-kertas"><Pencil size={16} /></button>
       </div>
-      <p className="mt-1.5 text-sm">{p.items.filter((i) => i.jumlah > 0).map((i) => `${i.nama} ×${i.jumlah}`).join(", ") || "-"}</p>
+      <p className="mt-1.5 text-sm">{p.items.filter((i) => i.jumlah > 0).map((i) => `${i.nama} ×${angka(i.jumlah)}`).join(", ") || "-"}</p>
       {p.catatan && <p className="mt-1 text-caption text-teks-2">Catatan: {p.catatan}</p>}
       <p className="mt-1.5 text-sm">Total <b>{rupiah(p.total)}</b>{sb !== "lunas" && sb !== "belum" ? ` · DP ${rupiah(p.dibayar)}` : ""}{sisa > 0 && (aktif || belumLunas) ? <span className="font-semibold text-bahaya"> · sisa {rupiah(sisa)}</span> : ""}</p>
       {belumLunas && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {p.wa && <a href={linkWa(p.wa, teksTagih(p, usaha))} target="_blank" rel="noreferrer" className="chip min-h-10 text-caption"><MessageCircle size={15} />Ingatkan bayar</a>}
-          <button type="button" onClick={lunas} className="chip min-h-10 text-caption"><Wallet size={15} />Terima pelunasan</button>
+          {p.wa && <a href={linkWa(p.wa, teksTagih(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><MessageCircle size={15} />Ingatkan bayar</a>}
+          <button type="button" onClick={lunas} className="chip text-caption"><Wallet size={15} />Terima pelunasan</button>
         </div>
       )}
       {aktif && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {p.wa && <a href={linkWa(p.wa, p.ambil_tgl <= tambahHari(tglLokal(), 1) ? teksPengingat(p, usaha) : teksKonfirmasi(p, usaha))} target="_blank" rel="noreferrer" className="chip min-h-10 text-caption"><MessageCircle size={15} />{p.ambil_tgl <= tambahHari(tglLokal(), 1) ? "Ingatkan" : "Konfirmasi"}</a>}
-          {sisa > 0 && <button type="button" onClick={lunas} className="chip min-h-10 text-caption"><Wallet size={15} />Terima pelunasan</button>}
-          <button type="button" onClick={selesai} className="chip min-h-10 bg-sukses text-caption text-white ring-sukses"><CheckCircle2 size={15} />Selesai</button>
+          {p.wa && <a href={linkWa(p.wa, p.ambil_tgl <= tambahHari(tglLokal(), 1) ? teksPengingat(p, usaha) : teksKonfirmasi(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><MessageCircle size={15} />{p.ambil_tgl <= tambahHari(tglLokal(), 1) ? "Ingatkan" : "Konfirmasi"}</a>}
+          {sisa > 0 && <button type="button" onClick={lunas} className="chip text-caption"><Wallet size={15} />Terima pelunasan</button>}
+          <button type="button" onClick={selesai} className="chip bg-sukses text-caption text-white ring-sukses"><CheckCircle2 size={15} />Selesai</button>
         </div>
       )}
     </li>
@@ -363,15 +364,15 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
             return (
               <li key={m.id} className={`flex items-center gap-2 rounded-2xl px-3 py-1.5 ${n ? "bg-brand-50" : "bg-white"}`}>
                 <span className="min-w-0 flex-1 text-sm"><span className="block truncate font-semibold">{m.nama}</span><span className="text-caption text-teks-3">{rupiah(m.harga)}</span></span>
-                <button type="button" aria-label={`Kurangi ${m.nama}`} onClick={() => aturMenu(m, n - 1)} className="grid size-10 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
+                <button type="button" aria-label={`Kurangi ${m.nama}`} onClick={() => aturMenu(m, n - 1)} className="grid size-11 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
                 <NumInput label={`Jumlah ${m.nama}`} desimal={false} className="h-10 w-14 rounded-xl border border-garis bg-white text-center font-extrabold" value={n} placeholder="0" onChange={(x) => aturMenu(m, Math.round(x))} />
-                <button type="button" aria-label={`Tambah ${m.nama}`} onClick={() => aturMenu(m, n + 1)} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
+                <button type="button" aria-label={`Tambah ${m.nama}`} onClick={() => aturMenu(m, n + 1)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
               </li>
             );
           })}
           {f.items.filter((i) => !i.menu_id).map((i, k) => (
             <li key={`lain-${k}`} className="flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2 text-sm">
-              <span className="flex-1 font-semibold">{i.nama} ×{i.jumlah}</span><span>{rupiah(i.harga * i.jumlah)}</span>
+              <span className="min-w-0 flex-1 font-semibold">{i.nama} ×{i.jumlah}</span><span>{rupiah(i.harga * i.jumlah)}</span>
               <button type="button" aria-label={`Hapus ${i.nama}`} onClick={() => setF({ ...f, items: f.items.filter((x) => x !== i) })} className="grid size-11 place-items-center rounded-full text-teks-3 hover:bg-bahaya-50 hover:text-bahaya"><Trash2 size={15} /></button>
             </li>
           ))}
@@ -388,7 +389,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
         <p className="label mt-2">Sudah dibayar</p>
         <div className="flex flex-wrap gap-1.5">
           {[["Belum", 0], ["DP 50%", Math.round(total / 2 / 500) * 500], ["Lunas", total]].map(([t, v]) => (
-            <button key={t as string} type="button" aria-pressed={f.dibayar === v} onClick={() => setF({ ...f, dibayar: v as number })} className={`chip min-h-10 text-caption ${f.dibayar === v ? "chip-aktif" : "text-teks-2"}`}>{t}</button>
+            <button key={t as string} type="button" aria-pressed={f.dibayar === v} onClick={() => setF({ ...f, dibayar: v as number })} className={`chip text-caption ${f.dibayar === v ? "chip-aktif" : "text-teks-2"}`}>{t}</button>
           ))}
           <NumInput label="Jumlah dibayar" desimal={false} className="input w-32 py-2 text-sm" value={f.dibayar} placeholder="Rp lain" onChange={(n) => setF({ ...f, dibayar: n })} />
         </div>

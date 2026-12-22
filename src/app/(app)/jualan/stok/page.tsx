@@ -10,6 +10,7 @@ import { BAHAN } from "@/data/bahan";
 import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
+import { AngkaMuat } from "@/components/AngkaMuat";
 import { angka } from "@/lib/hitung";
 import type { ItemHpp } from "@/lib/hpp";
 import { kurangiSetelahMasak, levelStok, teksBelanjaStok, urutStok, type Level, type Stok } from "@/lib/stok";
@@ -104,18 +105,18 @@ export default function HalamanStok() {
             const lv = levelStok(s);
             const st = langkah(s.satuan);
             return (
-              <li key={s.id} className="kartu flex items-center gap-3 p-3">
-                <button type="button" onClick={() => setForm(s)} className="min-w-0 flex-1 text-left" aria-label={`Ubah ${s.nama}`}>
-                  <span className="block truncate font-semibold">{s.nama}</span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-caption text-teks-2">
+              <li key={s.id} className="kartu flex flex-wrap items-center justify-end gap-x-3 gap-y-2 p-3">
+                <button type="button" onClick={() => setForm(s)} className="min-h-11 min-w-32 flex-1 text-left" aria-label={`Ubah ${s.nama}, ${LABEL[lv]}`}>
+                  <span className="line-clamp-2 font-semibold leading-snug">{s.nama}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-caption text-teks-2">
                     <Lencana nada={NADA[lv]}>{LABEL[lv]}</Lencana>
                     {s.batas > 0 ? `batas ${angka(s.batas)} ${s.satuan}` : "tanpa batas"}
                   </span>
                 </button>
                 <div className="flex items-center gap-1">
-                  <button type="button" aria-label={`Kurangi ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah - st)} className="grid size-10 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={15} /></button>
-                  <span className="w-20 text-center text-sm leading-tight"><b className="block text-base">{angka(s.jumlah, 2)}</b><span className="text-caption text-teks-3">{s.satuan}</span></span>
-                  <button type="button" aria-label={`Tambah ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah + st)} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={15} /></button>
+                  <button type="button" aria-label={`Kurangi ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah - st)} className="grid size-11 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={15} /></button>
+                  <span className="w-20 text-center text-sm leading-tight"><b className="block"><AngkaMuat teks={angka(s.jumlah, 2)} maks={1} /></b><span className="text-caption text-teks-3">{s.satuan}</span></span>
+                  <button type="button" aria-label={`Tambah ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah + st)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={15} /></button>
                 </div>
               </li>
             );
@@ -245,15 +246,15 @@ function KurangiMasak({ stok, selesai }: { stok: Stok[]; selesai: (baru: Stok[],
       </div>
       <div className="flex items-center gap-2">
         <span className="label mb-0 flex-1">Berapa kali masak?</span>
-        <button type="button" aria-label="Kurangi" onClick={() => setKali((k) => Math.max(1, k - 1))} className="grid size-10 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
+        <button type="button" aria-label="Kurangi" onClick={() => setKali((k) => Math.max(1, k - 1))} className="grid size-11 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
         <span className="w-8 text-center text-lg font-extrabold">{kali}</span>
-        <button type="button" aria-label="Tambah" onClick={() => setKali((k) => k + 1)} className="grid size-10 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
+        <button type="button" aria-label="Tambah" onClick={() => setKali((k) => k + 1)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
       </div>
       {hasil && (
         <div className="rounded-2xl bg-white p-3 ring-1 ring-garis">
           {hasil.perubahan.length ? (
             <ul className="divide-y divide-garis text-sm">
-              {hasil.perubahan.map((p) => <li key={p.id} className="flex justify-between py-1.5"><span>{p.nama}</span><span>{angka(p.dari, 2)} → <b>{angka(p.jadi, 2)}</b> {p.satuan}</span></li>)}
+              {hasil.perubahan.map((p) => <li key={p.id} className="flex justify-between gap-3 py-1.5"><span className="min-w-0">{p.nama}</span><span className="shrink-0">{angka(p.dari, 2)} → <b>{angka(p.jadi, 2)}</b> {p.satuan}</span></li>)}
             </ul>
           ) : <p className="text-sm text-teks-2">Tidak ada bahan di stok yang cocok dengan hitungan ini.</p>}
           {hasil.tidakCocok.length > 0 && <p className="mt-2 text-caption text-teks-3">Tidak dikurangi (nama/satuan beda atau belum ada di stok): {hasil.tidakCocok.join(", ")}</p>}

@@ -8,7 +8,7 @@ import { GagalMuat, Memuat, PerluMasuk, Stat } from "@/components/ui";
 import { Kosong, Tombol } from "@/components/dasar";
 import { ambilSemua } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
-import { rupiah, angka } from "@/lib/hitung";
+import { rupiah, angka, untungAtauRugi } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
 import { csvLaporan, geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
 import { BarChart3, ChevronLeft, ChevronRight, Download, Landmark, Share2, ChartScatter } from "lucide-react";
@@ -100,14 +100,14 @@ export default function HalamanLaporan() {
               <>
                 <div className="nota-baris"><span className="text-teks-2">Uang keluar</span><span className="font-semibold tabular-nums">−{rupiah(r.totalKeluar)}</span></div>
                 <div className="nota-garis" />
-                <div className="nota-baris text-base"><span className="font-bold">Untung bersih</span><span className={`font-extrabold tabular-nums ${r.untungBersih >= 0 ? "text-sukses" : "text-bahaya"}`}>{rupiah(r.untungBersih)}</span></div>
+                <div className="nota-baris flex-wrap text-base"><span className="font-bold">Untung bersih</span><span className={`font-extrabold tabular-nums ${r.untungBersih >= 0 ? "text-sukses" : "text-bahaya"}`}>{rupiah(r.untungBersih)}</span></div>
                 <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-caption text-teks-2">Perkiraan dari HPP menu: {rupiah(r.untungHpp)}. Kalau untung bersih jauh lebih kecil, ada biaya yang belum masuk hitungan HPP atau bahan terbuang.</p>
               </>
             ) : (
               <>
                 <div className="nota-baris"><span className="text-teks-2">Modal bahan (dari HPP)</span><span className="font-semibold tabular-nums">−{rupiah(r.modalHpp)}</span></div>
                 <div className="nota-garis" />
-                <div className="nota-baris text-base"><span className="font-bold">Perkiraan untung</span><span className="font-extrabold tabular-nums text-sukses">{rupiah(r.untungHpp)}</span></div>
+                <div className="nota-baris flex-wrap text-base"><span className="font-bold">Perkiraan untung</span><span className="font-extrabold tabular-nums text-sukses">{rupiah(r.untungHpp)}</span></div>
                 <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-caption text-teks-2">
                   {data.keluarSiap ? <>Catat <Link href="/jualan/pengeluaran" className="font-semibold text-brand-700 underline">pengeluaran</Link> (bahan, gas, sewa) untuk melihat untung bersih yang sebenarnya.</> : "Hitungan dari HPP tiap menu, belum termasuk biaya lain."}
                 </p>
@@ -131,8 +131,8 @@ export default function HalamanLaporan() {
                     <th scope="col" className="w-6 py-2 font-semibold"><span className="sr-only">Peringkat</span></th>
                     <th scope="col" className="py-2 font-semibold">Menu</th>
                     <th scope="col" className="w-12 py-2 text-right font-semibold">Porsi</th>
-                    <th scope="col" className="w-24 py-2 text-right font-semibold">Uang masuk</th>
-                    <th scope="col" className="w-24 py-2 text-right font-semibold">Untung ±</th>
+                    <th scope="col" className="w-28 py-2 text-right font-semibold">Uang masuk</th>
+                    <th scope="col" className="w-28 py-2 text-right font-semibold">Untung ±</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-garis">
@@ -152,10 +152,10 @@ export default function HalamanLaporan() {
                   <li key={m.nama} className="flex items-center gap-3 py-2.5">
                     <span className="w-5 text-center text-sm font-bold text-teks-3">{i + 1}</span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold">{m.nama}</p>
-                      <p className="text-caption text-teks-2">{angka(m.qty)} porsi · untung ±{rupiah(m.untung)}</p>
+                      <p className="line-clamp-2 font-semibold leading-snug">{m.nama}</p>
+                      <p className="text-caption text-teks-2">{angka(m.qty)} porsi · {untungAtauRugi(m.untung)}</p>
                     </div>
-                    <p className="font-bold tabular-nums">{rupiah(m.omzet)}</p>
+                    <p className="shrink-0 font-bold tabular-nums">{rupiah(m.omzet)}</p>
                   </li>
                 ))}
               </ol>
