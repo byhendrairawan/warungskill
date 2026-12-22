@@ -36,7 +36,7 @@ export default async function HalamanSatuKelas({ params }: Props) {
       <ProgresKelas ids={semua.map((m) => m.id)} />
       {k.kelompok === "resep" && (
         <Link href={`/resep?ebook=${k.slug}`} className="mb-5 flex items-center gap-3 rounded-2xl bg-brand-100 p-4 active:bg-brand-200">
-          <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white"><BookOpen size={20} /></span>
+          <BookOpen size={22} className="shrink-0 text-brand-700" aria-hidden />
           <span className="flex-1 text-sm">
             <span className="block font-extrabold">Lihat resepnya + hitungan HPP</span>
             Resep dari ebook ini sudah masuk ke menu Resep

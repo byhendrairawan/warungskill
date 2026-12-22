@@ -91,7 +91,7 @@ export default function HalamanStok() {
 
       {daftar.length > 0 && (
         <button type="button" onClick={() => setMasak(true)} className="kartu kartu-tekan mt-3 flex w-full items-center gap-3 p-3.5 text-left">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><ChefHat size={20} aria-hidden /></span>
+          <ChefHat size={22} className="shrink-0 text-brand-700" aria-hidden />
           <span className="flex-1"><span className="block font-bold">Habis masak? Kurangi stok</span><span className="block text-caption text-teks-2">Pilih hitungan HPP & berapa kali masak</span></span>
         </button>
       )}

@@ -46,3 +46,16 @@ Token ada di `src/app/globals.css` (`@theme`), komponen di `src/components/dasar
 | `LembarBawah` (ui.tsx) | Filter & pilihan tambahan. |
 
 Contoh halaman yang sudah memakai semuanya: `src/app/(app)/jualan/pengeluaran/page.tsx`.
+
+## Supaya tidak terlihat seperti template
+
+Yang sengaja tidak dipakai lagi (dibersihkan Desember 2026):
+
+- **Ikon di dalam kotak berwarna.** Ikon berdiri sendiri di samping teks. Kotak berwarna hanya untuk foto, inisial, atau nomor.
+- **Bulatan cahaya kabur, gradasi latar, ikon raksasa miring** di belakang kartu. Panel gelap/oranye cukup warna rata.
+- **Garis warna di tepi kartu** dan legenda warna-warni. Tulis nama jenisnya.
+- **Ikon bintang kilau (`Sparkles`)** untuk AI. Tulis "pakai AI" supaya jelas.
+- **Grid ubin seragam** untuk daftar alat. Pakai baris daftar yang dikelompokkan menurut pekerjaan.
+- **Kalimat pengisi** di bawah judul. Subjudul hanya bila menambah informasi.
+- **Emoji di tampilan app.** Di caption/pesan untuk pembeli paling banyak satu.
+- **Klaim yang belum tentu benar** di teks siap pakai: "best seller", "tanpa pengawet", "favorit pelanggan", "bikin nagih". Contoh ulasan harus terlihat sebagai tempat kosong, bukan ulasan karangan.

@@ -101,13 +101,13 @@ export default function AnalisisMenu() {
                 const isi = a.menu.filter((m) => m.kelompok === k);
                 const K = KELOMPOK[k];
                 return (
-                  <div key={k} className="min-h-28 rounded-2xl bg-white p-2.5 shadow-lembut" style={{ borderTop: `4px solid ${K.warna}` }}>
+                  <div key={k} className="min-h-28 rounded-2xl bg-white p-2.5 shadow-lembut">
                     <p className="text-sm font-extrabold" style={{ color: K.warna }}>{K.nama}</p>
                     <p className="text-caption leading-tight text-teks-3">{K.ringkas}</p>
                     <ul className="mt-1.5 space-y-0.5 text-xs font-semibold">
                       {isi.slice(0, 4).map((m) => <li key={m.kunci} className="truncate">{m.nama}</li>)}
                       {isi.length > 4 && <li className="text-teks-3">+{isi.length - 4} lainnya</li>}
-                      {isi.length === 0 && <li className="font-normal text-teks-3">—</li>}
+                      {isi.length === 0 && <li className="font-normal text-teks-3">Belum ada</li>}
                     </ul>
                   </div>
                 );

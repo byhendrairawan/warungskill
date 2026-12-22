@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Check, Minus, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
+import { FotoResep } from "@/components/ui";
 import type { ResepKartu } from "@/data/kategori";
 import { belanjaGabungan, formatJumlah, teksBelanja, type Pilihan } from "@/lib/belanja";
 import { rupiah } from "@/lib/hitung";
@@ -74,7 +75,7 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
             {hasil.map((r) => (
               <li key={r.slug}>
                 <button className="flex w-full items-center gap-3 px-3 py-2.5 text-left" onClick={() => tambah(r.slug)}>
-                  <span className="text-xl" aria-hidden>{r.emoji}</span>
+                  <FotoResep r={r} className="size-10 shrink-0 rounded-xl" />
                   <span className="flex-1 text-sm font-semibold">{r.nama}<span className="block text-caption font-normal text-teks-3">{r.hasil} {r.satuan} sekali masak</span></span>
                   <Plus size={18} className="text-brand-700" />
                 </button>
@@ -88,7 +89,6 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
           <ul className="mt-3 space-y-2">
             {h.resep.map((r) => (
               <li key={r.slug} className="flex items-center gap-3 rounded-2xl bg-brand-50 px-3 py-2">
-                <span className="text-xl" aria-hidden>{r.emoji}</span>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-sm font-bold leading-tight">{r.nama}</p>
                   <p className="text-caption text-teks-3">{r.batch}x masak · {r.porsi} {r.satuan}</p>

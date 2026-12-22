@@ -253,7 +253,7 @@ function Kartu({ ikon: Ikon, judul, teks, children }: { ikon: typeof KeyRound; j
     <main className="flex min-h-[85dvh] flex-col items-center justify-center py-8">
       <Logo className="mb-5" />
       <div className="kartu flex w-full max-w-md flex-col items-center gap-3 p-6 text-center">
-        <span className="grid size-14 place-items-center rounded-2xl bg-brand-100 text-brand-700"><Ikon size={28} /></span>
+        <Ikon size={32} strokeWidth={1.75} className="text-brand-700" aria-hidden />
         <h1 className="text-xl font-extrabold leading-snug">{judul}</h1>
         <p className="text-sm text-teks-2">{teks}</p>
         <div className="mt-2 flex w-full flex-col items-center gap-2">{children}</div>

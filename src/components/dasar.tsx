@@ -124,7 +124,7 @@ export function Kotak({ nada = "info", judul, children, aksi, role }: { nada?: N
 export function Kosong({ ikon: Ikon, judul, teks, aksi }: { ikon?: LucideIcon; judul: string; teks?: ReactNode; aksi?: ReactNode }) {
   return (
     <div className="kartu flex flex-col items-center gap-2 p-6 text-center">
-      {Ikon && <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-700"><Ikon size={24} aria-hidden /></span>}
+      {Ikon && <Ikon size={28} strokeWidth={1.75} className="text-teks-3" aria-hidden />}
       <p className="font-bold">{judul}</p>
       {teks && <p className="text-sm text-teks-2">{teks}</p>}
       {aksi && <div className="mt-2">{aksi}</div>}

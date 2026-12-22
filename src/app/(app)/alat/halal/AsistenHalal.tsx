@@ -176,11 +176,11 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
             </p>
           )}
 
-          <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+          <div className="kartu mt-4 grid grid-cols-4 divide-x divide-garis py-3 text-center">
             {(["tidak-boleh", "kritis", "periksa", "aman"] as const).map((t) => (
-              <div key={t} className={`rounded-xl px-1 py-2 ring-1 ${LABEL_TINGKAT[t].kelas}`}>
+              <div key={t} className="px-1">
                 <p className="text-lg font-extrabold leading-none">{hasil.jumlah[t]}</p>
-                <p className="mt-1 text-caption font-semibold leading-tight">{LABEL_TINGKAT[t].teks}</p>
+                <p className="mt-1 text-caption leading-tight text-teks-2">{LABEL_TINGKAT[t].teks}</p>
               </div>
             ))}
           </div>

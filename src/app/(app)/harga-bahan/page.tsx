@@ -50,11 +50,11 @@ export default function HargaBahan() {
       </p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button type="button" onClick={() => setLembarWilayah(true)} className="kartu kartu-tekan flex items-center gap-2.5 p-3 text-left">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><MapPin size={20} aria-hidden /></span>
+          <MapPin size={22} className="shrink-0 text-brand-700" aria-hidden />
           <span className="min-w-0 flex-1 leading-tight"><span className="block text-caption text-teks-2">Wilayah harga</span><span className="block truncate text-sm font-bold">{w.nama}{faktor !== 1 ? ` (+${Math.round((faktor - 1) * 100)}%)` : ""}</span></span>
         </button>
         <button type="button" onClick={() => setLembarStruk(true)} className="kartu kartu-tekan flex items-center gap-2.5 p-3 text-left">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><ReceiptText size={20} aria-hidden /></span>
+          <ReceiptText size={22} className="shrink-0 text-brand-700" aria-hidden />
           <span className="min-w-0 flex-1 leading-tight"><span className="block text-caption text-teks-2">Perbarui dari</span><span className="block text-sm font-bold">Struk belanja</span></span>
         </button>
       </div>

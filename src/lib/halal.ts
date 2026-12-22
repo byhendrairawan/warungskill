@@ -206,10 +206,10 @@ export function teksDaftarBahan(namaProduk: string, bahan: HasilBahan[], catatan
 }
 
 export const LABEL_TINGKAT: Record<Tingkat, { teks: string; kelas: string }> = {
-  "tidak-boleh": { teks: "Tidak boleh", kelas: "bg-red-50 text-red-800 ring-red-200" },
-  kritis: { teks: "Perlu logo halal", kelas: "bg-amber-50 text-amber-900 ring-amber-200" },
-  periksa: { teks: "Periksa", kelas: "bg-sky-50 text-sky-900 ring-sky-200" },
-  aman: { teks: "Aman", kelas: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
+  "tidak-boleh": { teks: "Tidak boleh", kelas: "bg-bahaya-50 text-bahaya ring-bahaya/20" },
+  kritis: { teks: "Perlu logo halal", kelas: "bg-peringatan-50 text-peringatan ring-peringatan/20" },
+  periksa: { teks: "Periksa", kelas: "bg-kertas text-teks-2 ring-garis" },
+  aman: { teks: "Aman", kelas: "bg-sukses-50 text-sukses ring-sukses/20" },
 };
 
 // Kriteria SEHATI 2026 (Kepkaban BPJPH 146/2025), ditulis ulang dengan bahasa sederhana.

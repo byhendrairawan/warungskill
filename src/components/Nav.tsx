@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { adaHalamanSebelumnya, catatHalaman } from "@/lib/riwayat";
 import { useEffect, useState } from "react";
-import { Home, BookOpen, Calculator, Wallet, Sparkles, GraduationCap, Store, Heart, Tags, UserRound, ShieldCheck } from "lucide-react";
+import { Home, BookOpen, Calculator, Wallet, Toolbox, GraduationCap, Store, Heart, Tags, UserRound, ShieldCheck } from "lucide-react";
 import { useLisensi } from "@/components/GerbangLisensi";
 import { Logo } from "@/components/Logo";
 
@@ -12,7 +12,7 @@ const ITEMS = [
   { href: "/resep", label: "Resep", icon: BookOpen },
   { href: "/hpp", label: "HPP", icon: Calculator },
   { href: "/jualan", label: "Jualan", icon: Wallet },
-  { href: "/alat", label: "Alat", icon: Sparkles },
+  { href: "/alat", label: "Alat", icon: Toolbox },
 ];
 
 export function BottomNav() {
@@ -88,7 +88,7 @@ export function SideNav() {
       <Link href="/" aria-label="WarungSkill, ke Beranda" className="px-3"><Logo terang /></Link>
       <ul className="flex flex-col gap-1">{ITEMS.map(({ href, label, icon }) => tautan(href, label, icon))}</ul>
       <div>
-        <p className="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-nav-redup/80">Lainnya</p>
+        <p className="mb-2 px-3 text-sm font-semibold text-nav-redup/80">Lainnya</p>
         <ul className="flex flex-col gap-1">{lainnya.map(({ href, label, icon }) => tautan(href, label, icon))}</ul>
       </div>
     </nav>

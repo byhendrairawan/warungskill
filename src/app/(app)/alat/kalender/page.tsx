@@ -9,7 +9,7 @@ import { tanyaAI } from "@/lib/ai";
 import { rupiah, angka } from "@/lib/hitung";
 import { tglLokal, type Menu } from "@/lib/menu";
 import { buatKalender, csvKalender, hitungPaket, momenDalam, MOMEN, PILAR, type IsiPaket, type Momen } from "@/lib/kalender";
-import { CalendarDays, Copy, Check, Download, Sparkles, Gift } from "lucide-react";
+import { Copy, Check, Download } from "lucide-react";
 
 type HasilMusiman = { paket: { nama: string; isi: IsiPaket[]; harga: number; alasan: string }[]; ide: { judul: string; caption: string }[]; tips: string[] };
 const LS_SELESAI = "ws_kalender_selesai";
@@ -98,7 +98,7 @@ export default function Kalender() {
   return (
     <main>
       <Header judul="Kalender Konten" kembali="/alat" />
-      <p className="-mt-2 mb-4 text-sm text-teks-2">Rencana posting 30 hari yang seimbang: pamer produk, cerita dapur, testimoni, dan promo. Hari besar & tanggal gajian otomatis masuk.</p>
+      <p className="-mt-2 mb-4 text-sm text-teks-2">Satu ide posting per hari selama 30 hari, lengkap dengan caption. Hari besar dan tanggal gajian sudah ikut dihitung.</p>
 
       <section className="kartu space-y-3 p-4">
         <div>
@@ -119,7 +119,7 @@ export default function Kalender() {
       </section>
 
       <section className="mt-6">
-        <h2 className="flex items-center gap-2 text-lg font-extrabold"><Gift size={20} className="text-brand-700" />Momen terdekat</h2>
+        <h2 className="text-lg font-extrabold">Momen terdekat</h2>
         <ul className="gulir-x -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
           {terdekat.map((m) => {
             const s = sisaHari(m.tanggal);
@@ -129,7 +129,7 @@ export default function Kalender() {
                 <p className="text-caption text-teks-2">{tglPendek(m.tanggal)}{m.perkiraan ? " (perkiraan)" : ""} · {s === 0 ? "hari ini" : `${s} hari lagi`}</p>
                 <p className="mt-1 line-clamp-2 text-caption">{m.ide}</p>
                 <button className="mt-2 flex min-h-10 items-center gap-1 text-sm font-bold text-brand-700" onClick={() => buatPaket(m)} disabled={proses}>
-                  <Sparkles size={15} />{proses && momen?.k === m.k ? "Menyusun paket..." : "Buat paket dengan AI"}
+                  {proses && momen?.k === m.k ? "Menyusun paket..." : "Buat paket dengan AI"}
                 </button>
               </li>
             );
@@ -175,24 +175,21 @@ export default function Kalender() {
 
       <section className="mt-7">
         <div className="flex items-end justify-between">
-          <h2 className="flex items-center gap-2 text-lg font-extrabold"><CalendarDays size={20} className="text-brand-700" />Rencana 30 hari</h2>
+          <h2 className="text-lg font-extrabold">Rencana 30 hari</h2>
           <span className="text-sm font-bold text-brand-700">{sudah}/30 terposting</span>
-        </div>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {Object.entries(PILAR).map(([k, p]) => <span key={k} className="flex items-center gap-1 text-caption text-teks-2"><span className="size-2.5 rounded-full" style={{ background: p.warna }} />{p.nama}</span>)}
         </div>
         {minggu.map((w, i) => (
           <div key={i} className="mt-4">
             <h3 className="mb-1.5 text-sm font-bold text-teks-2">Minggu {i + 1}</h3>
             <ul className="space-y-2">
               {w.map((h) => (
-                <li key={h.tanggal} className={`kartu p-3 ${selesai[h.tanggal] ? "opacity-60" : ""}`} style={{ borderLeft: `4px solid ${PILAR[h.pilar].warna}` }}>
+                <li key={h.tanggal} className={`kartu p-3 ${selesai[h.tanggal] ? "opacity-60" : ""}`}>
                   <div className="flex items-start gap-2">
                     <label className="-mt-2 -ml-2 grid size-11 shrink-0 cursor-pointer place-items-center"><input type="checkbox" aria-label={`Sudah diposting ${h.tanggal}`} className="size-5 accent-brand-600" checked={!!selesai[h.tanggal]} onChange={() => centang(h.tanggal)} /></label>
                     <div className="min-w-0 flex-1">
-                      <p className="text-caption text-teks-3">{h.hari}, {tglPendek(h.tanggal)} · {h.format}</p>
+                      <p className="text-caption text-teks-3">{h.hari}, {tglPendek(h.tanggal)} · {PILAR[h.pilar].nama}</p>
                       <p className="font-bold leading-snug">{h.judul}</p>
-                      <p className="mt-0.5 text-sm text-teks-2">{h.ide}</p>
+                      <p className="mt-0.5 text-sm text-teks-2">{h.format}: {h.ide}</p>
                       <p className="mt-1.5 rounded-xl bg-kertas px-2.5 py-1.5 text-sm">{h.caption}</p>
                     </div>
                     <Salin teks={h.caption} />

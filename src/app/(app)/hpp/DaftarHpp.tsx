@@ -36,11 +36,10 @@ function DaftarHpp({ resep: RESEP }: { resep: ResepKartu[] }) {
   return (
     <main>
       <Header judul="Kalkulator HPP" />
-      <section className="relative overflow-hidden rounded-3xl bg-brand-600 p-5 text-white shadow-angkat">
-        <Calculator size={140} strokeWidth={1.25} className="absolute -bottom-6 -right-6 rotate-[-12deg] text-white/10" aria-hidden />
-        <p className="judul relative text-xl leading-tight">Hitung modal, harga jual & balik modal untuk resepmu sendiri</p>
-        <p className="relative mt-2 text-sm text-white">Masukkan bahan, harga beli, dan takaran. Semua dihitung otomatis.</p>
-        <Link href="/hpp/baru" className="relative mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 py-3 font-extrabold text-brand-700 shadow-lembut transition active:scale-[.98] hover:bg-brand-50">
+      <section className="rounded-3xl bg-brand-600 p-5 text-white">
+        <p className="judul text-xl leading-tight">Hitung modal, harga jual & balik modal resepmu sendiri</p>
+        <p className="mt-2 text-sm text-white">Isi bahan, harga beli, dan takarannya.</p>
+        <Link href="/hpp/baru" className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 py-3 font-extrabold text-brand-700 transition active:scale-[.98] hover:bg-brand-50">
           <Plus size={18} /> Hitung resep baru
         </Link>
       </section>

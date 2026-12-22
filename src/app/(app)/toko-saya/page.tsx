@@ -93,7 +93,7 @@ export default function TokoSaya() {
             /toko/<input aria-label="Alamat link toko" className="w-full rounded-r-2xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
           </div>
         </div>
-        <div><label className="label">Tagline</label><input aria-label="Tagline" className="input" maxLength={BATAS.toko.tagline} value={t.tagline ?? ""} placeholder="mis. Camilan renyah, bikin nagih" onChange={(e) => setT({ ...t, tagline: e.target.value })} /></div>
+        <div><label className="label">Tagline</label><input aria-label="Tagline" className="input" maxLength={BATAS.toko.tagline} value={t.tagline ?? ""} placeholder="mis. Risol & cireng, buka tiap sore" onChange={(e) => setT({ ...t, tagline: e.target.value })} /></div>
         <div><label className="label">Nomor WhatsApp penerima pesanan</label><input aria-label="Nomor WhatsApp penerima pesanan" className="input" inputMode="tel" required value={t.whatsapp} placeholder="08xxxxxxxxxx" onChange={(e) => setT({ ...t, whatsapp: e.target.value })} /></div>
         <div><label className="label">Area antar / kota</label><input aria-label="Area antar / kota" className="input" maxLength={BATAS.toko.area} value={t.area ?? ""} placeholder="mis. Bekasi Timur & sekitarnya" onChange={(e) => setT({ ...t, area: e.target.value })} /></div>
         <div><label className="label">Cara pesan & bayar</label><textarea aria-label="Cara pesan & bayar" className="input" rows={2} maxLength={BATAS.toko.cara_pesan} value={t.cara_pesan ?? ""} onChange={(e) => setT({ ...t, cara_pesan: e.target.value })} /></div>

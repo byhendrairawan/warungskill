@@ -29,14 +29,14 @@ export const MOMEN: Momen[] = [
 
 export type Pilar = "produk" | "proses" | "testimoni" | "promo" | "edukasi" | "interaksi" | "cerita";
 
-export const PILAR: Record<Pilar, { nama: string; warna: string }> = {
-  produk: { nama: "Pamer produk", warna: "#F97316" },
-  proses: { nama: "Di balik dapur", warna: "#B45309" },
-  testimoni: { nama: "Testimoni", warna: "#16A34A" },
-  promo: { nama: "Promo / PO", warna: "#DC2626" },
-  edukasi: { nama: "Tips & edukasi", warna: "#0EA5E9" },
-  interaksi: { nama: "Ajak interaksi", warna: "#8B5CF6" },
-  cerita: { nama: "Cerita usaha", warna: "#DB2777" },
+export const PILAR: Record<Pilar, { nama: string }> = {
+  produk: { nama: "Pamer produk" },
+  proses: { nama: "Di balik dapur" },
+  testimoni: { nama: "Testimoni" },
+  promo: { nama: "Promo / PO" },
+  edukasi: { nama: "Tips & edukasi" },
+  interaksi: { nama: "Ajak interaksi" },
+  cerita: { nama: "Cerita usaha" },
 };
 
 export type HariKonten = {
@@ -71,34 +71,34 @@ export function momenDalam(awal: string, hari: number): Momen[] {
 // Bank ide per pilar. {menu} diganti nama menu, {usaha} nama usaha.
 const IDE: Record<Pilar, { format: string; judul: string; ide: string; caption: string }[]> = {
   produk: [
-    { format: "Reels/TikTok 10 detik", judul: "Close-up gigitan pertama", ide: "Rekam {menu} dibelah/digigit dekat kamera, tunjukkan isi & teksturnya.", caption: "Lihat isinya dulu sebelum pesan 😋 {menu} dari {usaha}, dibuat fresh tiap hari. Pesan lewat WA ya!" },
-    { format: "Foto feed", judul: "Foto andalan dengan cahaya jendela", ide: "Foto {menu} dekat jendela pagi hari, latar polos, dari atas & samping.", caption: "{menu} favorit pelanggan kami ✨ Mau coba? Klik link di bio atau chat WA." },
-    { format: "Story WA", judul: "Stok hari ini", ide: "Foto {menu} yang baru matang + tulis jumlah stok yang tersisa.", caption: "Ready hari ini: {menu}! Stok terbatas, siapa cepat dia dapat 🔥" },
+    { format: "Reels/TikTok 10 detik", judul: "Close-up gigitan pertama", ide: "Rekam {menu} dibelah/digigit dekat kamera, tunjukkan isi & teksturnya.", caption: "Lihat isinya dulu sebelum pesan. {menu} dari {usaha}, pesan lewat WA ya." },
+    { format: "Foto feed", judul: "Foto andalan dengan cahaya jendela", ide: "Foto {menu} dekat jendela pagi hari, latar polos, dari atas & samping.", caption: "{menu} dari {usaha}. Mau pesan? Klik link di bio atau chat WA." },
+    { format: "Story WA", judul: "Stok hari ini", ide: "Foto {menu} yang baru matang + tulis jumlah stok yang tersisa.", caption: "Baru matang: {menu}. Yang mau, langsung balas ya." },
   ],
   proses: [
-    { format: "Reels/TikTok 15 detik", judul: "Proses masak dipercepat", ide: "Rekam proses membuat {menu} dari bahan sampai matang, percepat jadi 15 detik.", caption: "Dari dapur kami ke tanganmu 👩‍🍳 Begini cara kami bikin {menu}, tanpa pengawet." },
-    { format: "Story WA", judul: "Belanja bahan pagi ini", ide: "Foto bahan segar yang baru dibeli di pasar.", caption: "Bahan segar pagi ini untuk {menu} 🧺 Kualitas bahan = rasa yang bikin balik lagi." },
-    { format: "Foto carousel", judul: "Bersih & higienis", ide: "Tunjukkan dapur rapi, sarung tangan, celemek, dan kemasan tertutup.", caption: "Kebersihan nomor satu ✅ Setiap {menu} dibuat di dapur yang bersih dan dikemas rapi." },
+    { format: "Reels/TikTok 15 detik", judul: "Proses masak dipercepat", ide: "Rekam proses membuat {menu} dari bahan sampai matang, percepat jadi 15 detik.", caption: "Begini cara kami bikin {menu}, dari bahan mentah sampai siap diantar." },
+    { format: "Story WA", judul: "Belanja bahan pagi ini", ide: "Foto bahan segar yang baru dibeli di pasar.", caption: "Habis belanja pagi ini, buat {menu}. Yang mau pesan untuk hari ini masih bisa." },
+    { format: "Foto carousel", judul: "Dapur kami", ide: "Tunjukkan dapur rapi, sarung tangan, celemek, dan kemasan tertutup.", caption: "Ini dapur kami. {menu} dimasak dan dikemas di sini." },
   ],
   testimoni: [
-    { format: "Story WA", judul: "Screenshot chat pembeli", ide: "Tangkap layar pujian pembeli (sembunyikan nomor) lalu unggah.", caption: "Terima kasih reviewnya, Kak! 🥹 Kalian yang bikin {usaha} semangat masak tiap hari." },
-    { format: "Reels/TikTok", judul: "Reaksi pembeli", ide: "Minta izin merekam reaksi pembeli saat mencicipi {menu}.", caption: "Reaksi jujur pertama kali coba {menu} 😆 Kamu tim yang mana?" },
+    { format: "Story WA", judul: "Screenshot chat pembeli", ide: "Tangkap layar pujian pembeli (sembunyikan nomor) lalu unggah.", caption: "Makasih ulasannya, Kak 🙏 Senang dengarnya." },
+    { format: "Reels/TikTok", judul: "Reaksi pembeli", ide: "Minta izin merekam reaksi pembeli saat mencicipi {menu}.", caption: "Baru pertama kali coba {menu}, ini katanya." },
   ],
   promo: [
-    { format: "Foto feed + Story", judul: "Buka PO", ide: "Umumkan PO {menu}: batas pesan, tanggal kirim, cara bayar.", caption: "PO {menu} DIBUKA! 📣 Pesan paling lambat besok jam 20.00, dikirim lusa. Bayar QRIS/transfer. Chat WA sekarang!" },
-    { format: "Story WA", judul: "Paket hemat", ide: "Tawarkan paket isi lebih banyak dengan harga lebih hemat.", caption: "Beli banyak lebih hemat! Paket {menu} cocok buat arisan, kantor, dan acara keluarga 🎉" },
+    { format: "Foto feed + Story", judul: "Buka PO", ide: "Umumkan PO {menu}: batas pesan, tanggal kirim, cara bayar.", caption: "PO {menu} dibuka. Pesan paling lambat besok jam 20.00, dikirim lusa. Bayar QRIS atau transfer, pesannya lewat WA ya." },
+    { format: "Story WA", judul: "Paket hemat", ide: "Tawarkan paket isi lebih banyak dengan harga lebih hemat.", caption: "Mau pesan banyak? Ada harga paket {menu} buat arisan, kantor, atau acara keluarga." },
   ],
   edukasi: [
-    { format: "Foto carousel", judul: "Cara simpan & hangatkan", ide: "Jelaskan cara menyimpan {menu} dan cara menghangatkannya supaya tetap enak.", caption: "Biar {menu} tetap enak sampai besok: simpan di wadah tertutup dan hangatkan sebentar di teflon. Save dulu ya! 📌" },
-    { format: "Reels/TikTok", judul: "Fakta bahan", ide: "Ceritakan bahan pilihan yang kamu pakai dan kenapa beda dari yang lain.", caption: "Kenapa {menu} kami beda? Karena bahannya dipilih sendiri tiap pagi 👌" },
+    { format: "Foto carousel", judul: "Cara simpan & hangatkan", ide: "Jelaskan cara menyimpan {menu} dan cara menghangatkannya supaya tetap enak.", caption: "Biar {menu} tetap enak sampai besok: simpan di wadah tertutup, lalu hangatkan sebentar di teflon. Simpan postingan ini biar tidak lupa." },
+    { format: "Reels/TikTok", judul: "Fakta bahan", ide: "Ceritakan bahan pilihan yang kamu pakai dan kenapa beda dari yang lain.", caption: "Banyak yang tanya {menu} kami pakai bahan apa. Ini jawabannya." },
   ],
   interaksi: [
-    { format: "Story polling", judul: "Polling rasa baru", ide: "Buat polling: varian rasa {menu} berikutnya mau apa?", caption: "Bantu kami pilih rasa baru {menu}! Vote di story ya 🗳️" },
-    { format: "Story kuis", judul: "Tebak-tebakan", ide: "Kuis: berapa {menu} yang kami buat hari ini? Tebakan terdekat dapat diskon.", caption: "Tebak berapa {menu} yang kami bikin hari ini? Tebakan paling dekat dapat bonus 🎁" },
+    { format: "Story polling", judul: "Polling rasa baru", ide: "Buat polling: varian rasa {menu} berikutnya mau apa?", caption: "Kami mau tambah rasa baru {menu}. Enaknya rasa apa? Pilih di story ya." },
+    { format: "Story kuis", judul: "Tebak-tebakan", ide: "Kuis: berapa {menu} yang kami buat hari ini? Tebakan terdekat dapat diskon.", caption: "Tebak, berapa {menu} yang kami bikin hari ini? Tebakan paling dekat dapat diskon." },
   ],
   cerita: [
-    { format: "Foto feed", judul: "Kenapa mulai usaha ini", ide: "Ceritakan awal mula {usaha} dan siapa yang memasak.", caption: "Cerita kecil di balik {usaha} 💛 Semua berawal dari dapur rumah dan resep keluarga." },
-    { format: "Reels/TikTok", judul: "Sehari jadi penjual", ide: "Rekam potongan kegiatanmu dari subuh sampai antar pesanan.", caption: "A day in my life jualan {menu} dari rumah 🛵 Capek, tapi senang lihat pelanggan puas." },
+    { format: "Foto feed", judul: "Kenapa mulai usaha ini", ide: "Ceritakan awal mula {usaha} dan siapa yang memasak.", caption: "Banyak yang tanya awalnya {usaha} gimana. Ini ceritanya." },
+    { format: "Reels/TikTok", judul: "Sehari jadi penjual", ide: "Rekam potongan kegiatanmu dari subuh sampai antar pesanan.", caption: "Sehari jualan {menu} dari rumah, dari subuh sampai antar pesanan." },
   ],
 };
 
@@ -130,10 +130,12 @@ export function buatKalender({ awal, hari = 30, menu, usaha }: { awal: string; h
       hasil.push({
         tanggal: tgl, hari: NAMA_HARI[hariKe], pilar: "promo", momen: mm.nama, format: sisa === 0 ? "Foto feed + Story" : "Reels + Story WA",
         judul: label,
-        ide: sisa === 0 ? `Ucapkan selamat ${mm.nama} dengan foto ${mm.produk}. Jangan jualan keras, cukup ucapan hangat.` : sisa === 1 ? `Pengingat terakhir pesanan ${mm.produk}, sebutkan sisa slot.` : `${mm.ide} Tampilkan ${mm.produk} berisi ${m || "menu andalan"}.`,
+        ide: sisa === 0 ? `Ucapkan selamat ${mm.nama} dengan foto ${mm.produk}. Hari ini cukup ucapan, tidak usah jualan.` : sisa === 1 ? `Pengingat terakhir pesanan ${mm.produk}, sebutkan sisa slot.` : `${mm.ide} Tampilkan ${mm.produk} berisi ${m || "menu andalan"}.`,
         caption: sisa === 0
-          ? `Selamat ${mm.nama} dari ${usaha || "kami"} 🙏 Terima kasih sudah mempercayakan hidangan spesialmu pada kami.`
-          : `${label}! ${mm.ide} Slot ${mm.produk} terbatas, amankan pesananmu via WA sekarang 📲`,
+          ? `Selamat ${mm.nama} dari ${usaha || "kami"} 🙏 Terima kasih sudah pesan di sini.`
+          : sisa === 1
+            ? `${label}. Yang masih mau pesan ${mm.produk}, terakhir hari ini ya. Chat WA.`
+            : `${label}. Kami terima pesanan ${mm.produk}. Mau tanya isi dan harganya? Chat WA ya.`,
       });
       continue;
     }

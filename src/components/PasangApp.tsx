@@ -32,7 +32,7 @@ export function PasangApp() {
   };
   return (
     <section aria-label="Pasang aplikasi" className="relative mt-4 flex items-start gap-3 rounded-2xl bg-brand-100 p-4 pr-12">
-      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white">{mode === "pengingat" ? <BellRing size={22} /> : <Smartphone size={22} />}</span>
+      <span className="mt-0.5 shrink-0 text-brand-700" aria-hidden>{mode === "pengingat" ? <BellRing size={22} /> : <Smartphone size={22} />}</span>
       <div className="flex-1">
         {mode === "pengingat" ? (
           <>
