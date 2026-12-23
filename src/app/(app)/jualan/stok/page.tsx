@@ -1,6 +1,6 @@
 "use client";
 import { useKonfirmasi, useToast } from "@/components/Umpan";
-import { AksiJudul, Kolom, Kosong, Kotak, Lencana, Tombol, kelasTombol } from "@/components/dasar";
+import { AksiJudul, Kolom, Kosong, Kotak, Lencana, RupiahInput, Tombol, kelasTombol } from "@/components/dasar";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -11,11 +11,14 @@ import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
 import { AngkaMuat } from "@/components/AngkaMuat";
-import { angka } from "@/lib/hitung";
+import { angka, rupiah } from "@/lib/hitung";
+import { ingat, simpanIngatan } from "@/lib/ingat";
+import { tglLokal } from "@/lib/menu";
+import { faktorSatuan, pilihanSatuanBeli, satuanBeliOtomatis } from "@/lib/satuan";
 import type { ItemHpp } from "@/lib/hpp";
 import { kurangiSetelahMasak, levelStok, teksBelanjaStok, urutStok, type Level, type Stok } from "@/lib/stok";
 import { linkWa } from "@/lib/wa";
-import { Package, Plus, Minus, ChefHat, Share2, Trash2 } from "lucide-react";
+import { Package, Plus, Minus, ChefHat, Search, Share2, ShoppingBasket, Trash2 } from "lucide-react";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs", "pak", "kg", "liter"];
 const NADA: Record<Level, "bahaya" | "peringatan" | "sukses"> = { habis: "bahaya", menipis: "peringatan", aman: "sukses" };
@@ -26,12 +29,14 @@ const langkah = (s: string) => (s === "gram" || s === "ml" ? 100 : 1);
 export default function HalamanStok() {
   const toast = useToast();
   const { user, siap } = useAuth();
-  const [daftar, setDaftar] = useState<Stok[] | null>(null);
+  const [daftar, setDaftar] = useState<Stok[] | null>(() => ingat<Stok[]>(user?.id, "stok"));
   const [belumAda, setBelumAda] = useState(false);
   const [galat, setGalat] = useState("");
   const [form, setForm] = useState<Partial<Stok> | null>(null);
   const [masak, setMasak] = useState(false);
-  const tunda = useRef(new Map<string, { t: ReturnType<typeof setTimeout>; asal: Stok }>());
+  const [belanja, setBelanja] = useState(false);
+  const [cari, setCari] = useState("");
+  const tunda = useRef(new Map<string, { t: ReturnType<typeof setTimeout>; asal: Stok; kirim: () => Promise<void> }>());
 
   const muat = useCallback(async () => {
     setGalat("");
@@ -50,6 +55,23 @@ export default function HalamanStok() {
   useEffect(() => {
     if (user) muat();
   }, [user, muat]);
+  useEffect(() => {
+    if (daftar) simpanIngatan(user?.id, "stok", daftar);
+  }, [daftar, user]);
+
+  /** Kirim sekarang semua perubahan +/- yang masih menunggu jeda */
+  const kirimTertunda = useCallback(() => Promise.all([...tunda.current.values()].map((x) => { clearTimeout(x.t); return x.kirim(); })), []);
+  // App ditutup atau pindah ke app lain sebelum jeda habis: simpan saat itu juga supaya hitungan tidak hilang
+  useEffect(() => {
+    const saatHilang = () => document.visibilityState === "hidden" && void kirimTertunda();
+    document.addEventListener("visibilitychange", saatHilang);
+    window.addEventListener("pagehide", kirimTertunda);
+    return () => {
+      document.removeEventListener("visibilitychange", saatHilang);
+      window.removeEventListener("pagehide", kirimTertunda);
+      void kirimTertunda();
+    };
+  }, [kirimTertunda]);
 
   if (siap && !user) return <main><Header judul="Stok Bahan" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat stok bahan" ikon={Package} manfaat={["Peringatan saat bahan hampir habis", "Stok berkurang otomatis setelah masak", "Daftar belanja langsung ke WA"]} /></main>;
   if (belumAda) return <main><Header judul="Stok Bahan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
@@ -66,24 +88,34 @@ export default function HalamanStok() {
     const asal = tunda.current.get(s.id)?.asal ?? s;
     clearTimeout(tunda.current.get(s.id)?.t);
     setDaftar((d) => d!.map((x) => (x.id === s.id ? { ...x, jumlah: j } : x)));
-    const t = setTimeout(async () => {
+    const kirim = async () => {
       tunda.current.delete(s.id);
       const { error } = await db()
         .then((sb) => sb.from("stok_bahan").update({ jumlah: j, updated_at: new Date().toISOString() }).eq("id", s.id))
         .catch((e: unknown) => ({ error: e }));
       if (error) {
-        setDaftar((d) => d!.map((x) => (x.id === s.id ? asal : x)));
+        setDaftar((d) => d!.map((x) => (x.id === s.id ? { ...x, jumlah: asal.jumlah } : x)));
         toast(pesanGalat(error), { jenis: "galat" });
       }
-    }, 700);
-    tunda.current.set(s.id, { t, asal });
+    };
+    tunda.current.set(s.id, { t: setTimeout(kirim, 700), asal, kirim });
   };
+  // Lembar menghitung dari stok yang tampil, jadi ketukan +/- yang masih menunggu disimpan dulu
+  const bukaLembar = async (f: () => void) => {
+    await kirimTertunda();
+    f();
+  };
+  const kata = cari.trim().toLowerCase();
+  const tampil = kata ? urut.filter((s) => s.nama.toLowerCase().includes(kata)) : urut;
+  const gabung = (baru: Stok[]) => setDaftar((d) => d!.map((x) => baru.find((b) => b.id === x.id) ?? x));
 
   return (
     <main>
       <Header judul="Stok Bahan" kanan={<AksiJudul utama ikon={Plus} onClick={() => setForm({ satuan: "gram" })}>Tambah</AksiJudul>} />
       <TabJualan />
 
+      <div className={daftar.length ? "lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-6" : ""}>
+      <div className="lg:sticky lg:top-6 lg:order-2">
       {perlu.length > 0 && (
         <Kotak nada="peringatan" role="status" judul={`${perlu.length} bahan perlu dibeli`} aksi={<a href={linkWa("", teksBelanjaStok(daftar))} target="_blank" rel="noreferrer" className={kelasTombol({ varian: "kedua", ukuran: "sm", penuh: true })}><Share2 size={16} aria-hidden />Kirim daftar belanja ke WA</a>}>
           {perlu.slice(0, 4).map((s) => s.nama).join(", ")}{perlu.length > 4 ? ", …" : ""}
@@ -91,22 +123,38 @@ export default function HalamanStok() {
       )}
 
       {daftar.length > 0 && (
-        <button type="button" onClick={() => setMasak(true)} className="kartu kartu-tekan mt-3 flex w-full items-center gap-3 p-3.5 text-left">
-          <ChefHat size={22} className="shrink-0 text-brand-700" aria-hidden />
-          <span className="flex-1"><span className="block font-bold">Habis masak? Kurangi stok</span><span className="block text-caption text-teks-2">Pilih hitungan HPP & berapa kali masak</span></span>
-        </button>
+        <div className={`kartu divide-y divide-garis overflow-hidden ${perlu.length ? "mt-3" : ""}`}>
+          <button type="button" onClick={() => bukaLembar(() => setBelanja(true))} className="flex w-full items-center gap-3 p-3.5 text-left active:bg-kertas">
+            <ShoppingBasket size={22} className="shrink-0 text-brand-700" aria-hidden />
+            <span className="flex-1"><span className="block font-bold">Habis belanja? Tambah stok</span><span className="block text-caption text-teks-2">Uang belanja bisa sekalian dicatat</span></span>
+          </button>
+          <button type="button" onClick={() => bukaLembar(() => setMasak(true))} className="flex w-full items-center gap-3 p-3.5 text-left active:bg-kertas">
+            <ChefHat size={22} className="shrink-0 text-brand-700" aria-hidden />
+            <span className="flex-1"><span className="block font-bold">Habis masak? Kurangi stok</span><span className="block text-caption text-teks-2">Pilih hitungan HPP dan berapa kali masak</span></span>
+          </button>
+        </div>
       )}
+      </div>
 
+      <div className="min-w-0">
       {daftar.length === 0 ? (
         <div className="mt-4"><Kosong ikon={Package} judul="Belum ada stok tercatat" teks="Catat bahan yang kamu simpan dan batas minimumnya. Begitu stok di bawah batas, app memberi peringatan." aksi={<Tombol ikon={Plus} onClick={() => setForm({ satuan: "gram" })}>Tambah bahan</Tombol>} /></div>
       ) : (
-        <ul className="mt-4 space-y-2">
-          {urut.map((s) => {
+        <>
+        {daftar.length > 6 && (
+          <label className="relative mt-4 block lg:mt-0">
+            <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-teks-3" />
+            <input type="search" aria-label="Cari bahan" className="input rounded-full pl-10" placeholder="Cari bahan" value={cari} onChange={(e) => setCari(e.target.value)} />
+          </label>
+        )}
+        {tampil.length === 0 && <p className="mt-4 text-center text-sm text-teks-2">Tidak ada bahan bernama &quot;{cari}&quot;. <button type="button" className="min-h-11 font-bold text-brand-700 underline" onClick={() => setCari("")}>Hapus pencarian</button></p>}
+        <ul className={`mt-4 space-y-2 ${daftar.length > 6 ? "lg:mt-3" : "lg:mt-0"}`}>
+          {tampil.map((s) => {
             const lv = levelStok(s);
             const st = langkah(s.satuan);
             return (
               <li key={s.id} className="kartu flex flex-wrap items-center justify-end gap-x-3 gap-y-2 p-3">
-                <button type="button" onClick={() => setForm(s)} className="min-h-11 min-w-32 flex-1 text-left" aria-label={`Ubah ${s.nama}, ${LABEL[lv]}`}>
+                <button type="button" onClick={() => bukaLembar(() => setForm(s))} className="min-h-11 min-w-32 flex-1 text-left" aria-label={`Ubah ${s.nama}, ${LABEL[lv]}`}>
                   <span className="line-clamp-2 font-semibold leading-snug">{s.nama}</span>
                   <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-caption text-teks-2">
                     <Lencana nada={NADA[lv]}>{LABEL[lv]}</Lencana>
@@ -118,17 +166,22 @@ export default function HalamanStok() {
                   <span className="w-20 text-center text-sm leading-tight"><b className="block"><AngkaMuat teks={angka(s.jumlah, 2)} maks={1} /></b><span className="text-caption text-teks-3">{s.satuan}</span></span>
                   <button type="button" aria-label={`Tambah ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah + st)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={15} /></button>
                 </div>
+                {s.batas > 0 && <BilahStok s={s} lv={lv} />}
               </li>
             );
           })}
         </ul>
+        </>
       )}
+      </div>
+      </div>
 
       <LembarBawah buka={!!form} tutup={() => setForm(null)} judul={form?.id ? "Ubah stok" : "Tambah bahan"}>
         {form && (
           <FormStok
             key={form.id ?? "baru"}
             awal={form}
+            ada={daftar}
             selesai={(s, hapus) => {
               setDaftar((d) => (hapus ? d!.filter((x) => x.id !== s.id) : d!.some((x) => x.id === s.id) ? d!.map((x) => (x.id === s.id ? s : x)) : [...d!, s]));
               setForm(null);
@@ -143,18 +196,104 @@ export default function HalamanStok() {
           <KurangiMasak
             stok={daftar}
             selesai={(baru, pesan) => {
-              setDaftar((d) => d!.map((x) => baru.find((b) => b.id === x.id) ?? x));
+              gabung(baru);
               toast(pesan);
               setMasak(false);
             }}
           />
         )}
       </LembarBawah>
+
+      <LembarBawah buka={belanja} tutup={() => setBelanja(false)} judul="Tambah stok dari belanja">
+        {belanja && <CatatBelanja stok={urut} tersimpan={(x) => gabung([x])} selesai={(pesan) => { toast(pesan); setBelanja(false); }} />}
+      </LembarBawah>
     </main>
   );
 }
 
-function FormStok({ awal, selesai }: { awal: Partial<Stok>; selesai: (s: Stok, hapus?: boolean) => void }) {
+const WARNA_BILAH: Record<Level, string> = { habis: "bg-bahaya", menipis: "bg-kunyit-400", aman: "bg-sukses" };
+
+/** Isi stok dibanding batas minimum. Garis tegak = batasnya, jadi terlihat berapa jauh lagi sebelum harus belanja. */
+function BilahStok({ s, lv }: { s: Stok; lv: Level }) {
+  return (
+    <span aria-hidden className="relative block h-1.5 w-full rounded-full bg-kertas">
+      <span className={`block h-full origin-left rounded-full transition-transform duration-300 ${WARNA_BILAH[lv]}`} style={{ transform: `scaleX(${Math.min(1, s.jumlah / (s.batas * 3))})` }} />
+      <span className="absolute -top-0.5 left-1/3 h-2.5 w-0.5 rounded-full bg-teks-3" />
+    </span>
+  );
+}
+
+/** Setelah belanja: tambah stok beberapa bahan sekaligus, dan bila diisi, uangnya masuk Pengeluaran (kategori Bahan baku). */
+function CatatBelanja({ stok, tersimpan, selesai }: { stok: Stok[]; tersimpan: (s: Stok) => void; selesai: (pesan: string) => void }) {
+  const [daftar] = useState(stok); // urutan & jumlah awal dibekukan supaya baris tidak lompat saat disimpan
+  const [isi, setIsi] = useState<Record<string, { n: number; satuan: string }>>({});
+  const [uang, setUang] = useState(0);
+  const [err, setErr] = useState("");
+  const [proses, setProses] = useState(false);
+  // Bila gagal di tengah jalan, "Simpan" berikutnya melanjutkan, tidak menambah dua kali
+  const sudah = useRef({ bahan: new Set<string>(), uang: false });
+  const satuanDari = (s: Stok) => isi[s.id]?.satuan ?? satuanBeliOtomatis(s.satuan, 1000) ?? s.satuan;
+  const dibeli = daftar.filter((s) => (isi[s.id]?.n ?? 0) > 0);
+
+  const simpan = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (proses) return;
+    if (!dibeli.length) return setErr("Isi jumlah yang dibeli minimal satu bahan.");
+    setErr("");
+    setProses(true);
+    try {
+      const sb = await db();
+      for (const s of dibeli) {
+        if (sudah.current.bahan.has(s.id)) continue;
+        const jumlah = Math.round((s.jumlah + isi[s.id].n * faktorSatuan(s.satuan, satuanDari(s))) * 1000) / 1000;
+        const { error } = await sb.from("stok_bahan").update({ jumlah, updated_at: new Date().toISOString() }).eq("id", s.id);
+        if (error) throw error;
+        sudah.current.bahan.add(s.id);
+        tersimpan({ ...s, jumlah });
+      }
+      if (uang > 0 && !sudah.current.uang) {
+        const { error } = await sb.from("pengeluaran").insert({ tanggal: tglLokal(), kategori: "bahan", jumlah: Math.round(uang), keterangan: `Belanja ${dibeli.map((s) => s.nama).join(", ")}`.slice(0, 120) });
+        if (error) throw error;
+        sudah.current.uang = true;
+      }
+      selesai(`Stok ${dibeli.length} bahan ditambah${uang > 0 ? `, ${rupiah(uang)} masuk Pengeluaran` : ""}`);
+    } catch (e) {
+      setErr(`${pesanGalat(e)}${sudah.current.bahan.size ? " Bahan yang sudah tersimpan tidak akan ditambah dua kali." : ""}`);
+      setProses(false);
+    }
+  };
+
+  return (
+    <form onSubmit={simpan} className="mt-1 space-y-3">
+      <p className="text-sm text-teks-2">Isi hanya bahan yang baru dibeli.</p>
+      <ul className="divide-y divide-garis">
+        {daftar.map((s) => {
+          const lv = levelStok(s);
+          const terkunci = sudah.current.bahan.has(s.id);
+          return (
+            <li key={s.id} className="flex items-center gap-2 py-2">
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 text-sm font-semibold leading-snug">{s.nama}</span>
+                <span className={`text-caption ${lv === "aman" ? "text-teks-3" : "font-semibold text-bahaya"}`}>sisa {angka(s.jumlah, 2)} {s.satuan}</span>
+              </span>
+              <span className="flex shrink-0">
+                <NumInput label={`Jumlah beli ${s.nama}`} disabled={terkunci} className="input w-20 rounded-r-none px-2 py-2 text-center" placeholder="0" value={isi[s.id]?.n ?? 0} onChange={(n) => setIsi((x) => ({ ...x, [s.id]: { n, satuan: satuanDari(s) } }))} />
+                <select aria-label={`Satuan beli ${s.nama}`} disabled={terkunci} className="w-[4.5rem] rounded-r-2xl border border-l-0 border-garis bg-white px-1 text-caption" value={satuanDari(s)} onChange={(e) => setIsi((x) => ({ ...x, [s.id]: { n: x[s.id]?.n ?? 0, satuan: e.target.value } }))}>
+                  {[...new Set([s.satuan, ...pilihanSatuanBeli(s.satuan)])].map((u) => <option key={u}>{u}</option>)}
+                </select>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <Kolom label="Total uang belanja (opsional)" bantuan="Bila diisi, langsung tercatat di Pengeluaran sebagai Bahan baku."><RupiahInput value={uang} onChange={setUang} /></Kolom>
+      {err && <Kotak nada="bahaya">{err}</Kotak>}
+      <Tombol type="submit" penuh memuat={proses}>{proses ? "Menyimpan..." : dibeli.length ? `Tambah stok ${dibeli.length} bahan` : "Tambah stok"}</Tombol>
+    </form>
+  );
+}
+
+function FormStok({ awal, ada, selesai }: { awal: Partial<Stok>; ada: Stok[]; selesai: (s: Stok, hapus?: boolean) => void }) {
   const konfirmasi = useKonfirmasi();
   const [f, setF] = useState({ nama: awal.nama ?? "", satuan: awal.satuan ?? "gram", jumlah: awal.jumlah ?? 0, batas: awal.batas ?? 0 });
   const [err, setErr] = useState("");
@@ -167,6 +306,8 @@ function FormStok({ awal, selesai }: { awal: Partial<Stok>; selesai: (s: Stok, h
     e.preventDefault();
     if (proses) return;
     if (!f.nama.trim()) return setErr("Isi nama bahan.");
+    const kembar = ada.find((x) => x.id !== awal.id && x.nama.trim().toLowerCase() === f.nama.trim().toLowerCase());
+    if (kembar) return setErr(`${kembar.nama} sudah ada di stok. Ubah jumlahnya di daftar, supaya tidak tercatat dua kali.`);
     const row = { nama: f.nama.trim(), satuan: f.satuan, jumlah: Math.max(0, f.jumlah || 0), batas: Math.max(0, f.batas || 0), updated_at: new Date().toISOString() };
     setProses(true);
     try {

@@ -2,9 +2,9 @@
 import { useKonfirmasi, useToast } from "@/components/Umpan";
 import { AngkaMuat } from "@/components/AngkaMuat";
 import { IkonOjol } from "@/components/ikon";
-import { Chip, Kolom, Kotak, RupiahInput, Tombol, kelasTombol } from "@/components/dasar";
+import { BilahModal, Chip, Kolom, Kotak, RupiahInput, Tombol, kelasTombol } from "@/components/dasar";
 import { pesanGalat } from "@/lib/galat";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { ResepKartu } from "@/data/kategori";
 import { useAuth } from "@/components/AuthProvider";
@@ -16,10 +16,11 @@ import { bahanDenganHarga } from "@/lib/hitung";
 import { ambil, db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
 import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, statusModal, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
+import { bacaDraf, hapusDraf, kunciDraf, simpanDraf } from "@/lib/draf-hpp";
 import Link from "next/link";
 import { PeringatanHpp } from "@/components/PeringatanHpp";
 import { cekHargaBerubah, perbaruiHarga } from "@/lib/peringatan-hpp";
-import { Plus, Trash2, Save, Store, Share2, ShieldCheck, CheckCircle2, AlertTriangle } from "lucide-react";
+import { ChevronDown, Copy, Plus, Trash2, Save, Store, Share2, ShieldCheck, CheckCircle2, AlertTriangle } from "lucide-react";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs"];
 
@@ -63,6 +64,8 @@ function TenagaKerja({ tambah }: { tambah: (nama: string, rp: number) => void })
 
 function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) => void; hapus: () => void }) {
   const [bukaSusut, setBukaSusut] = useState(false);
+  // Baris yang sudah lengkap tampil ringkas (satu baris), yang baru/belum lengkap langsung terbuka
+  const [buka, setBuka] = useState(() => !it.nama.trim() || !(it.pakai > 0) || !(it.hargaBeli > 0) || isiMencurigakan(it) || isiTerlaluBesar(it));
   const faktor = faktorSatuan(it.satuan, it.satuanBeli);
   const isiTampil = it.isiBeli / faktor;
   const susut = batasSusut(it.susut);
@@ -87,6 +90,18 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
       </div>
     );
   }
+  const namaIsi = faktor === 1 ? it.satuan : it.satuanBeli;
+  if (!buka)
+    return (
+      <button type="button" aria-expanded={false} onClick={() => setBuka(true)} className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-kertas/60 px-3 py-2 text-left active:bg-kertas">
+        <span className="min-w-0 flex-1">
+          <span className="line-clamp-2 font-semibold leading-snug">{it.nama}</span>
+          <span className="block text-caption text-teks-2">{angka(it.pakai, 2)} {it.satuan} dari {angka(isiTampil, 2)} {namaIsi} ({rupiah(it.hargaBeli)}){susut ? `, susut ${angka(susut)}%` : ""}</span>
+        </span>
+        <span className="shrink-0 font-bold tabular-nums">{rupiah(biayaItem(it))}</span>
+        <ChevronDown size={18} aria-hidden className="shrink-0 text-teks-3" />
+      </button>
+    );
   return (
     <div className="rounded-2xl bg-kertas/60 p-2">
       <div className="flex gap-2">
@@ -149,7 +164,10 @@ function Baris({ it, ubah, hapus }: { it: ItemHpp; ubah: (p: Partial<ItemHpp>) =
           {susut > 0 && it.pakai > 0 && <span className="w-full">Beli kotor ±{angka(beratKotor(it.pakai, susut))} {it.satuan} untuk dapat {angka(it.pakai)} {it.satuan} bersih.</span>}
         </div>
       )}
-      <p className="mt-1 text-right text-caption text-teks-2">Biaya: <b>{rupiah(biayaItem(it))}</b></p>
+      <div className="mt-1 flex items-center justify-between gap-2 pl-1">
+        <p className="text-caption text-teks-2">Biaya: <b className="text-sm text-tinta">{rupiah(biayaItem(it))}</b></p>
+        <button type="button" disabled={!it.nama.trim()} onClick={() => setBuka(false)} className="min-h-11 rounded-full px-3 text-sm font-bold text-brand-700 active:bg-brand-50 disabled:opacity-40">Selesai</button>
+      </div>
     </div>
   );
 }
@@ -175,17 +193,47 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     return () => window.removeEventListener("beforeunload", cegah);
   }, [kotor]);
 
+  const uidAkun = user?.id ?? null;
+  const versi = useRef(0); // bertambah tiap perubahan, supaya ketikan saat "Menyimpan..." tidak dianggap ikut tersimpan
+  const [drafDipulihkan, setDrafDipulihkan] = useState<DataHpp | null>(null); // isi sebelum draf dipakai, untuk "Buang draf"
+  const pakai = (asli: DataHpp, sejak = 0) => {
+    const draf = bacaDraf(kunciDraf(asli), uidAkun, sejak);
+    setD(draf ? { ...draf.d, id: asli.id } : asli);
+    setDrafDipulihkan(draf ? asli : null);
+    setKotor(!!draf);
+  };
+  // Simpan draf di perangkat setengah detik setelah ketikan terakhir, dan saat halaman ditinggal
+  const tundaDraf = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!d || !kotor) return;
+    const tulis = () => {
+      tundaDraf.current = null;
+      simpanDraf(kunciDraf(d), uidAkun, d);
+    };
+    tundaDraf.current = tulis;
+    const t = setTimeout(tulis, 500);
+    return () => clearTimeout(t);
+  }, [d, kotor, uidAkun]);
+  useEffect(() => {
+    const tulis = () => tundaDraf.current?.();
+    window.addEventListener("pagehide", tulis);
+    return () => {
+      window.removeEventListener("pagehide", tulis);
+      tulis();
+    };
+  }, []);
+
   useEffect(() => {
     if (!siap) return;
     if (id === "baru") {
-      setD(dariResep(templat, harga) || structuredClone(HPP_KOSONG));
+      pakai(dariResep(templat, harga) || structuredClone(HPP_KOSONG));
       return;
     }
     setGalatMuat("");
     // Bila gagal memuat, JANGAN tampilkan form kosong: pengguna mengira datanya hilang
     // dan menyimpan ulang jadi hitungan ganda.
     ambil((sb) => sb.from("hpp").select("*").eq("id", id).maybeSingle())
-      .then((data) => (data ? setD(data as DataHpp) : setGalatMuat("Hitungan ini tidak ditemukan. Mungkin sudah dihapus.")))
+      .then((data) => (data ? pakai(data as DataHpp, Date.parse((data as { updated_at?: string }).updated_at ?? "") || 0) : setGalatMuat("Hitungan ini tidak ditemukan. Mungkin sudah dihapus.")))
       .catch((e) => setGalatMuat(pesanGalat(e, "Gagal memuat hitungan")));
   }, [id, siap, ulang]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -206,6 +254,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const sm = statusModal(h.hpp, jual);
   const set = (p: Partial<DataHpp>) => {
     setD({ ...d, ...p });
+    versi.current++;
     setKotor(true);
     if (status && status !== "Menyimpan...") setStatus(""); // "Tersimpan" lama jangan menipu setelah diubah lagi
   };
@@ -213,6 +262,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const cek = d.id ? cekHargaBerubah(d, harga) : null;
   const pakaiHargaBaru = (jualBaru?: number) => {
     setD({ ...perbaruiHarga(d, harga), ...(jualBaru ? { harga_jual: jualBaru } : {}) });
+    versi.current++;
     setKotor(true);
     setSamakanMenu(true);
     setStatus("Harga bahan diperbarui. Tekan Simpan supaya tersimpan.");
@@ -241,12 +291,40 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       setSibuk(false);
     }
   };
+  const beresSimpan = (v: number, kunci: string) => {
+    setDrafDipulihkan(null);
+    if (versi.current !== v) return false; // sempat diubah lagi selama menyimpan: tetap ditandai belum disimpan
+    tundaDraf.current = null;
+    hapusDraf(kunci);
+    setKotor(false);
+    return true;
+  };
+  const buangDraf = () => {
+    tundaDraf.current = null;
+    hapusDraf(kunciDraf(d));
+    setD(drafDipulihkan);
+    setDrafDipulihkan(null);
+    setKotor(false);
+    setStatus("");
+  };
+  const salin = () => {
+    setD({ ...d, id: undefined, nama: `${d.nama || "Tanpa nama"} (salinan)`.slice(0, 100), items: d.items.map((i) => ({ ...i, id: uid() })) });
+    versi.current++;
+    setDrafDipulihkan(null);
+    setKotor(true);
+    setStatus("");
+    window.history.pushState(null, "", "/hpp/baru");
+    window.scrollTo({ top: 0 });
+    toast("Salinan dibuat. Ubah isinya lalu tekan Simpan.");
+  };
   const simpanKe = async () => {
+    const v = versi.current;
+    const kunci = kunciDraf(d);
     const row = { nama: d.nama || "Tanpa nama", porsi: d.porsi, satuan: d.satuan, items: d.items, target_margin: d.target_margin, harga_jual: jual, modal_alat: d.modal_alat, dari_resep: d.dari_resep, updated_at: new Date().toISOString() };
     if (d.id) {
       const { error } = await (await db()).from("hpp").update(row).eq("id", d.id);
       if (error) return setStatus(pesanGalat(error));
-      setKotor(false);
+      const beres = beresSimpan(v, kunci);
       if (samakanMenu && d.nama) {
         // Menu jualan dengan nama sama ikut memakai modal terbaru supaya laporan untungnya benar
         const { data: m, error: em } = await (await db()).from("menu").update({ modal: Math.round(h.hpp), harga: jual }).eq("nama", d.nama).select("id");
@@ -254,22 +332,26 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         if (em) return setStatus(pesanGalat(em, "Gagal memperbarui menu jualan (hitungan sudah tersimpan)"));
         return setStatus(m?.length ? "Tersimpan. Modal & harga di menu jualan ikut diperbarui." : "Tersimpan");
       }
-      setStatus("Tersimpan");
+      setStatus(beres ? "Tersimpan" : "");
     } else {
       const { data, error } = await (await db()).from("hpp").insert(row).select("id").single();
       if (error) return setStatus(pesanGalat(error));
-      setKotor(false);
-      setD({ ...d, id: data.id });
-      setStatus("Tersimpan");
-      router.replace(`/hpp/${data.id}`);
+      hapusDraf(kunci);
+      const beres = beresSimpan(v, kunci);
+      setD((x) => ({ ...x!, id: data.id }));
+      setStatus(beres ? "Tersimpan" : "");
+      // Alamat diganti tanpa memuat ulang halaman, supaya yang sedang diketik tidak tertimpa versi server
+      window.history.replaceState(null, "", `/hpp/${data.id}`);
     }
   };
 
   const galatStatus = /^Gagal|Coba lagi|offline|habis/i.test(status);
   const hapus = async () => {
     if (!d.id || !(await konfirmasi({ judul: "Hapus hitungan ini?", isi: d.nama || undefined, aksi: "Hapus", bahaya: true }))) return;
-    const { error } = await (await db()).from("hpp").delete().eq("id", d.id);
+    const { error } = await db().then((sb) => sb.from("hpp").delete().eq("id", d.id!)).catch((e: unknown) => ({ error: e }));
     if (error) return setStatus(pesanGalat(error, "Gagal menghapus"));
+    tundaDraf.current = null;
+    hapusDraf(kunciDraf(d));
     setKotor(false);
     router.push("/hpp");
   };
@@ -303,9 +385,16 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
 
       {cek && <PeringatanHpp c={cek} satuan={d.satuan || "porsi"} pakai={() => pakaiHargaBaru()} pakaiDanHarga={() => pakaiHargaBaru(cek.jualTetapUntung)} />}
 
-      <section aria-live="polite" aria-label="Ringkasan hitungan" className="mb-4 rounded-3xl bg-white p-4 text-center shadow-angkat">
+      {drafDipulihkan && (
+        <div className="mb-4">
+          <Kotak nada="peringatan" role="status" judul="Melanjutkan yang belum disimpan" aksi={<Tombol varian="kedua" ukuran="sm" onClick={buangDraf}>{d.id ? "Pakai versi tersimpan" : "Mulai dari awal"}</Tombol>}>Perubahan terakhirmu di perangkat ini dikembalikan.</Kotak>
+        </div>
+      )}
+
+      <section aria-live="polite" aria-label="Ringkasan hitungan" className="mb-4 xl:hidden rounded-3xl bg-white p-4 text-center shadow-angkat">
         <p className="text-sm font-semibold text-teks-2">Setiap 1 {d.satuan || "porsi"}{d.nama ? ` ${d.nama}` : ""}, kamu {untung >= 0 ? "untung" : "rugi"}</p>
         <p className={`mt-0.5 text-angka-besar font-extrabold leading-tight tracking-tight ${untung > 0 ? "text-untung" : untung < 0 ? "text-bahaya" : "text-teks-3"}`}>{rupiah(Math.abs(untung))}</p>
+        <div className="mt-2"><BilahModal modal={h.hpp} jual={jual} tebal /></div>
         <div className="mt-3 grid grid-cols-3 rounded-2xl [&>span]:min-w-0 [&>span]:px-1.5 bg-brand-50 py-2.5">
           <span><span className="block text-caption text-teks-2">Modal</span><span className="font-extrabold"><AngkaMuat teks={rupiah(h.hpp)} maks={1} /></span></span>
           <span className="border-x border-brand-200"><span className="block text-caption text-teks-2">Jual</span><span className="font-extrabold"><AngkaMuat teks={rupiah(jual)} maks={1} /></span></span>
@@ -313,6 +402,8 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         </div>
       </section>
 
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-6">
+      <div className="min-w-0">
       <section className="kartu space-y-3 p-4">
         <Kolom label="Nama menu"><input className="input" value={d.nama} placeholder="mis. Risol mayo" onChange={(e) => set({ nama: e.target.value })} /></Kolom>
         <div className="grid grid-cols-2 gap-3">
@@ -358,8 +449,11 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         </section>
       ))}
 
-      <section className="nota mt-6 pb-4">
+      </div>
+      <div className="min-w-0 xl:sticky xl:top-6">
+      <section className="nota mt-6 pb-4 xl:mt-0">
         <h2 className="judul pt-2 text-lg">Hasil hitungan</h2>
+        <div className="my-2 hidden xl:block"><BilahModal modal={h.hpp} jual={jual} tebal /></div>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Stat label="Modal sekali masak" nilai={rupiah(h.total)} />
           <Stat label={`HPP per ${d.satuan}`} nilai={rupiah(h.hpp)} />
@@ -401,15 +495,18 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       </section>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <Tombol varian="kedua" ikon={Store} onClick={jadikanMenu} disabled={sibuk}>Jadikan menu</Tombol>
-        <a className={kelasTombol({ varian: "kedua" })} href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} aria-hidden />Bagikan</a>
+        <Tombol varian="kedua" ukuran="sm" ikon={Store} onClick={jadikanMenu} disabled={sibuk}>Jadikan menu</Tombol>
+        <a className={kelasTombol({ varian: "kedua", ukuran: "sm" })} href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer"><Share2 size={18} aria-hidden />Bagikan</a>
       </div>
       {d.id && (
-        <div className="mt-3 text-center">
+        <div className="mt-3 flex flex-wrap justify-center gap-2">
+          <Tombol varian="hantu" ukuran="sm" ikon={Copy} onClick={salin}>Salin hitungan</Tombol>
           <Tombol varian="bahaya" ukuran="sm" ikon={Trash2} onClick={hapus}>Hapus hitungan ini</Tombol>
         </div>
       )}
       {!user && <p className="mt-2 text-center text-caption text-teks-2">Masuk dulu supaya hitungan bisa disimpan.</p>}
+      </div>
+      </div>
 
       {/* Bar simpan menempel di bawah: selalu terlihat saat ada perubahan, jadi tidak perlu gulir ke akhir halaman */}
       <div className="sticky bottom-[92px] z-10 mt-4 flex items-center gap-3 rounded-3xl bg-white p-3 pl-4 shadow-angkat ring-1 ring-garis lg:bottom-4">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cariResep, SEMUA_SLUG } from "@/data/katalog";
+import { resepMirip } from "@/data/mirip";
 import { KELAS } from "@/data/materi";
 import DetailResep from "./DetailResep";
 
@@ -19,5 +20,5 @@ export default async function Halaman({ params }: Props) {
   const r = cariResep((await params).slug);
   if (!r) notFound();
   const kelas = r.sumber ? KELAS.find((k) => k.slug === r.sumber) : undefined;
-  return <DetailResep r={r} sumber={kelas && { slug: kelas.slug, judul: kelas.judul }} />;
+  return <DetailResep r={r} mirip={resepMirip(r)} sumber={kelas && { slug: kelas.slug, judul: kelas.judul }} />;
 }

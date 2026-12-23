@@ -1,28 +1,29 @@
 "use client";
 // Gambar sampul materi dari Google Drive (cuplikan video / halaman depan PDF).
 // Bila Drive tidak punya cuplikan, tampil latar polos berikon supaya kartu tetap rapi.
-import { useState } from "react";
 import { PlayCircle, FileText, Headphones, File, Check } from "lucide-react";
 import { urlGambar, type JenisMateri } from "@/data/materi-tipe";
+import { useFotoGagal } from "@/lib/foto-gagal";
 import { useTontonan } from "@/lib/tontonan";
 
 const IKON = { video: PlayCircle, pdf: FileText, audio: Headphones, gambar: File, dokumen: File, zip: File } as const;
 
 export function Sampul({ id, jenis, lebar = 320, className = "", prioritas }: { id: string; jenis: JenisMateri; lebar?: number; className?: string; prioritas?: boolean }) {
-  const [gagal, setGagal] = useState(jenis === "audio" || jenis === "zip");
+  const url = jenis === "audio" || jenis === "zip" ? null : urlGambar(id, lebar);
+  const foto = useFotoGagal(url);
   const Ikon = IKON[jenis];
   return (
     <span className={`relative block overflow-hidden bg-kertas ${className}`}>
-      {gagal ? (
+      {!url || foto.gagal ? (
         <Ikon size={26} strokeWidth={1.8} className="absolute inset-0 m-auto text-brand-600" aria-hidden />
       ) : (
         <img
-          src={urlGambar(id, lebar)}
+          {...foto.props}
+          src={url}
           alt=""
           loading={prioritas ? "eager" : "lazy"}
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setGagal(true)}
           className="size-full object-cover"
         />
       )}

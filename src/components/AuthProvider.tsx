@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { adaSesi, db, saatSiap } from "@/lib/db";
@@ -127,15 +127,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // Supabase mengirim SIGNED_IN lagi setiap app dibuka kembali dari latar belakang (mis. habis menyalin nomor
+  // dari WhatsApp). Untuk akun yang sama itu bukan kabar baru: memuat ulang akan menghapus isian yang sedang
+  // diketik dan mengunduh ulang semua data halaman.
+  const uidAktif = useRef<string | null | undefined>(undefined);
   useEffect(() => {
     let batal = false;
+    const pakai = (u: User | null, paksa = false) => {
+      if (!paksa && uidAktif.current === (u?.id ?? null)) return;
+      uidAktif.current = u?.id ?? null;
+      setUser(u);
+      muat(u);
+    };
     let lepas: (() => void) | undefined;
     const pasang = (sb: SupabaseClient) => {
       const { data: sub } = sb.auth.onAuthStateChange((evt, session) => {
         if (evt === "SIGNED_IN" || evt === "SIGNED_OUT" || evt === "USER_UPDATED") {
-          const u = session?.user ?? null;
-          setUser(u);
-          muat(u);
+          pakai(session?.user ?? null, evt === "USER_UPDATED");
         }
       });
       lepas = () => sub.subscription.unsubscribe();
@@ -152,23 +160,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             awal = (await sb.auth.getSession()).data.session?.user ?? null;
           } catch {}
           if (batal) return;
-          if (awal) {
-            setUser(awal);
-            muat(awal);
-          }
+          if (awal) pakai(awal);
           const u = (await sb.auth.getUser()).data.user;
           if (batal) return;
-          if (u?.id !== awal?.id) {
-            setUser(u);
-            muat(u);
-          }
+          pakai(u);
         })
         .catch(() => {
-          if (!batal && !awal) muat(null);
+          if (!batal && !awal) pakai(null);
         });
     } else {
       // Tamu: tidak perlu memuat Supabase. Bila nanti dimuat (mis. di halaman Masuk), langsung pantau sesinya.
-      muat(null);
+      pakai(null);
       lepas = saatSiap((sb) => {
         if (!batal) pasang(sb);
       });

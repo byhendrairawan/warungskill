@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/Nav";
 import { Sampul } from "@/components/Sampul";
 import { LanjutkanBelajar } from "@/components/ProgresKelas";
+import { CariMateri } from "./CariMateri";
 import { KELAS } from "@/data/materi";
 import { TOPIK_VIDEO } from "@/data/video-singkat";
 import { KELOMPOK, LABEL_JENIS, hitungJenis, type KelompokKelas, type JenisMateri, type Kelas } from "@/data/materi-tipe";
@@ -31,6 +32,7 @@ export default function HalamanKelas() {
       <Header judul="Kelas & Materi" kembali="/" />
       <p className="-mt-2 mb-5 text-sm text-teks-2">{KELAS.length} kelas, {total} materi: video praktik, ebook resep, dan materi bisnis.</p>
 
+      <CariMateri total={total}>
       <LanjutkanBelajar />
 
       <section className="mb-6">
@@ -60,12 +62,12 @@ export default function HalamanKelas() {
         <section key={g} className="mb-6">
           <h2 className="text-lg font-extrabold">{KELOMPOK[g].judul}</h2>
           <p className="mb-2 text-caption text-teks-2">{KELOMPOK[g].sub}</p>
-          <ul className="kartu divide-y divide-garis overflow-hidden">
+          <ul className="kartu divide-y divide-garis overflow-hidden lg:grid lg:grid-cols-2 lg:gap-3 lg:divide-y-0 lg:overflow-visible lg:rounded-none lg:bg-transparent lg:shadow-none">
             {KELAS.filter((k) => k.kelompok === g).map((k) => {
               const s = sampulKelas(k);
               const ringkas = ringkasJenis(hitungJenis(k));
               return (
-                <li key={k.slug}>
+                <li key={k.slug} className="lg:overflow-hidden lg:rounded-2xl lg:bg-white lg:shadow-lembut">
                   <Link href={`/kelas/${k.slug}`} prefetch={false} className="kartu-tekan flex items-center gap-3 px-3 py-3">
                     {s ? (
                       <Sampul id={s.id} jenis={s.jenis} lebar={160} className={`${s.jenis === "video" ? "w-20 aspect-video" : "w-12 aspect-[4/5]"} shrink-0 rounded-xl`} />
@@ -84,6 +86,7 @@ export default function HalamanKelas() {
           </ul>
         </section>
       ))}
+      </CariMateri>
       <p className="flex items-center gap-1.5 text-caption text-teks-3"><PlayCircle size={14} /> Video diputar dari Google Drive. Pakai Wi-Fi supaya kuota hemat.</p>
     </main>
   );

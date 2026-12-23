@@ -82,6 +82,16 @@ Tampilan harus tetap terbaca dengan nama menu panjang, omzet ratusan juta, HP 32
 - **`lib/ingat.ts`**: data terakhir tiap halaman langsung tampil saat kembali, lalu disegarkan. Kunci selalu memuat id akun.
 - **Transaksi** hanya ditulis lewat `kirimTransaksi`/`kirimHari` (`lib/antrean.ts`) dengan id buatan HP, supaya kiriman ulang tidak dobel.
 
+## Ilustrasi, daftar panjang, dan layar lebar
+
+- **Resep tanpa foto** memakai ilustrasi jenis masakannya: `public/ilustrasi/*.svg`, dibuat oleh `node scripts/ilustrasi.mjs`, dipilih lewat `ilustrasiResep()` (`lib/ilustrasi.ts`). Foto asli selalu menggantikannya. Bila isi SVG diubah, naikkan `VERSI` di `public/sw.js`.
+- **Harga jual = modal + untung** digambar dengan `BilahModal`: cokelat muda untuk modal, hijau untuk untung, merah penuh bila rugi.
+- **Daftar yang bisa panjang** punya kotak cari begitu isinya lebih dari satu layar, dan tampil bertahap ("Tampilkan lagi").
+- **Baris isian yang sudah lengkap** tampil ringkas dan dibuka saat diketuk (bahan di HPP).
+- **Layar lebar**: isi utama di kiri, ringkasan/aksi di kanan (`lg:grid-cols-[minmax(0,1fr)_19rem]`, kolom kanan `lg:sticky`). Di HP kolom kanan tampil lebih dulu.
+- **Isian tidak boleh hilang.** Formulir panjang menyimpan draf di perangkat (`lib/draf-hpp.ts`); data dari server tidak menimpa isian yang sedang diketik; simpanan yang ditunda dikirim saat `pagehide`.
+- **Menyembunyikan panel yang harus muncul di layar lebar** pakai kelas `hidden lg:block`, bukan atribut `hidden` (Tailwind memberinya `!important`).
+
 ## Ikon
 
 Ikon umum tetap dari Lucide. Ikon yang tidak ada di sana digambar sendiri di `components/ikon.tsx` (motor ojol, label kemasan, jajanan): grid 24, garis 2, ujung bulat. Sumbernya `docs/ikon/icons.json`; periksa dengan `python3 -I .claude/skills/generate-icons/scripts/validate.py docs/ikon/icons.json --strict`, lalu lihat di ukuran 16 dan 24 px. Jangan pakai karakter seperti ✓ × + sebagai ikon.

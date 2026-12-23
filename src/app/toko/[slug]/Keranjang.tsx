@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, Search } from "lucide-react";
 import { renderSVG } from "uqr";
 import { cekQris, nomorPesanan, qrisDenganNominal } from "@/lib/qris";
 import { AngkaMuat } from "@/components/AngkaMuat";
@@ -33,6 +33,7 @@ export default function Keranjang({ menu, wa, nama, warna, slug, qris }: { menu:
   const [bayar, setBayar] = useState<Bayar>(qrisOk ? "qris" : "transfer");
   const [nomor, setNomor] = useState("");
   const [tampilQr, setTampilQr] = useState(false);
+  const [cari, setCari] = useState("");
 
   // Keranjang & data pembeli diingat di HP pembeli, jadi tidak hilang kalau halaman tertutup
   useEffect(() => {
@@ -131,10 +132,20 @@ export default function Keranjang({ menu, wa, nama, warna, slug, qris }: { menu:
   const isi = { background: warna, color: teksDiAtas(warna) };
   const siapPesan = !!pembeli.nama.trim() && (ambil || !!pembeli.alamat.trim());
 
+  const kata = cari.trim().toLowerCase();
+  const tampil = kata ? menu.filter((m) => `${m.nama} ${m.deskripsi ?? ""}`.toLowerCase().includes(kata)) : menu;
+
   return (
     <>
+      {menu.length > 8 && (
+        <label className="relative mb-3 block">
+          <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-teks-3" />
+          <input type="search" aria-label="Cari menu" className="input rounded-full pl-10" placeholder={`Cari dari ${menu.length} menu`} value={cari} onChange={(e) => setCari(e.target.value)} />
+        </label>
+      )}
+      {tampil.length === 0 && <p className="py-6 text-center text-sm text-teks-2">Tidak ada menu &quot;{cari}&quot;. <button type="button" className="min-h-11 font-bold underline" onClick={() => setCari("")}>Lihat semua menu</button></p>}
       <ul className="space-y-3">
-        {menu.map((m) => (
+        {tampil.map((m) => (
           <li key={m.id} className="kartu flex gap-3 p-3">
             <FotoToko m={m} warna={warna} />
             <div className="flex min-w-0 flex-1 flex-col">

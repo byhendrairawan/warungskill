@@ -1,5 +1,5 @@
 "use client";
-import { Kotak } from "@/components/dasar";
+import { Kotak, Tombol } from "@/components/dasar";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -25,6 +25,7 @@ export default function Akun() {
   const [f, setF] = useState({ nama: "", nama_usaha: "", whatsapp: "", kota: "" });
   const [ok, setOk] = useState(false);
   const [gagal, setGagal] = useState("");
+  const [proses, setProses] = useState(false);
   useEffect(() => {
     if (profil) setF({ nama: profil.nama ?? "", nama_usaha: profil.nama_usaha ?? "", whatsapp: profil.whatsapp ?? "", kota: profil.kota ?? "" });
   }, [profil]);
@@ -45,8 +46,11 @@ export default function Akun() {
         className="kartu space-y-3 p-4"
         onSubmit={async (e) => {
           e.preventDefault();
+          if (proses) return;
           setGagal("");
+          setProses(true);
           const g = await simpanProfil({ ...f, whatsapp: f.whatsapp.replace(/[^\d+]/g, "") });
+          setProses(false);
           if (g) setGagal(g);
           else setOk(true);
         }}
@@ -59,7 +63,7 @@ export default function Akun() {
           </div>
         ))}
         {gagal && <div className="mt-2"><Kotak nada="bahaya">{gagal}</Kotak></div>}
-        <button className="tombol w-full">{ok ? "Tersimpan" : "Simpan"}</button>
+        <Tombol type="submit" penuh memuat={proses}>{proses ? "Menyimpan..." : ok ? "Tersimpan" : "Simpan"}</Tombol>
       </form>
       <div>
       <nav aria-label="Akun" className="kartu mt-4 divide-y divide-garis overflow-hidden lg:mt-0">
