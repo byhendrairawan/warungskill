@@ -2,7 +2,7 @@
 // - Halaman: ambil dari jaringan dulu; bila sinyal lambat (lebih dari 3 detik) atau offline, pakai salinan terakhir.
 // - Berkas statis (JS/CSS/font/foto): ambil dari cache dulu, karena namanya berubah tiap rilis.
 // Tidak pernah menyimpan /api atau data akun (Supabase ada di domain lain dan tidak disentuh).
-const VERSI = "ws-v9";
+const VERSI = "ws-v10";
 const HALAMAN = `${VERSI}-halaman`;
 const STATIS = `${VERSI}-statis`;
 const AWAL = ["/", "/resep", "/hpp", "/jualan", "/jualan/pesanan", "/harga-bahan", "/manifest.webmanifest", "/icon.svg", "/ikon-192.png"];
@@ -19,7 +19,7 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-const statis = (url) => url.pathname.startsWith("/_next/static/") || url.pathname === "/data/katalog.json" || url.pathname.startsWith("/resep/") && url.pathname.endsWith(".webp") || /\.(png|svg|woff2)$/.test(url.pathname);
+const statis = (url) => url.pathname.startsWith("/_next/static/") || url.pathname === "/data/katalog.json" || url.pathname.startsWith("/ilustrasi/") || url.pathname.startsWith("/resep/") && url.pathname.endsWith(".webp") || /\.(png|svg|woff2)$/.test(url.pathname);
 
 // Batasi isi cache statis (foto resep bisa ribuan): buang yang paling lama tersimpan
 const MAKS_STATIS = 500;

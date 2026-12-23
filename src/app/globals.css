@@ -24,6 +24,7 @@
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --color-kertas: #FFF1E6;
   --color-garis: #F1E2D6;
+  --color-garis-kuat: #D9BFAE; /* bagian "modal" di bilah harga jual */
   --shadow-lembut: 0 1px 2px rgb(80 40 10 / .05), 0 2px 10px rgb(80 40 10 / .05);
   --shadow-angkat: 0 10px 30px rgb(43 26 18 / .16);
 

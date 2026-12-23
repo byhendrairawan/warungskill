@@ -150,3 +150,15 @@ export function KartuStat({ label, nilai, nada, kecil }: { label: string; nilai:
     </div>
   );
 }
+
+/** Harga jual dibagi dua: bagian modal dan bagian untung. Rugi = seluruh bilah merah. */
+export function BilahModal({ modal, jual, tebal }: { modal: number; jual: number; tebal?: boolean }) {
+  if (!(jual > 0)) return null;
+  const p = Math.min(100, Math.max(0, (modal / jual) * 100));
+  return (
+    <span role="img" aria-label={modal > jual ? "Modal melebihi harga jual" : `Modal ${Math.round(p)}% dari harga jual, untung ${Math.round(100 - p)}%`} className={`flex w-full gap-0.5 overflow-hidden rounded-full ${tebal ? "h-2.5" : "h-1.5"}`}>
+      <span className={modal > jual ? "bg-bahaya" : "bg-garis-kuat"} style={{ width: `${p}%` }} />
+      <span className="flex-1 bg-untung" />
+    </span>
+  );
+}

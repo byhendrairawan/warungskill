@@ -11,7 +11,7 @@ export function ProgresKelas({ ids }: { ids: string[] }) {
   const persen = Math.round((n / ids.length) * 100);
   return (
     <div className="mb-4 rounded-2xl bg-untung-50 px-4 py-3">
-      <p className="mb-1.5 flex justify-between text-xs font-bold text-untung"><span>{n} dari {ids.length} materi sudah dibuka</span><span>{persen}%</span></p>
+      <p className="mb-1.5 flex justify-between text-caption font-bold text-untung"><span>{n} dari {ids.length} materi sudah dibuka</span><span>{persen}%</span></p>
       <div className="h-1.5 overflow-hidden rounded-full bg-white" role="progressbar" aria-valuenow={persen} aria-valuemin={0} aria-valuemax={100} aria-label="Kemajuan kelas">
         <div className="h-full rounded-full bg-untung" style={{ width: `${persen}%` }} />
       </div>
@@ -25,11 +25,11 @@ export function LanjutkanBelajar() {
   if (!terakhir) return null;
   return (
     <Link href={`/kelas/${terakhir.kelas}/${terakhir.id}`} prefetch={false} className="kartu kartu-tekan mb-6 flex items-center gap-3 p-3.5">
-      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-untung text-white"><PlayCircle size={22} aria-hidden /></span>
+      <PlayCircle size={26} aria-hidden className="shrink-0 text-untung" />
       <span className="min-w-0 flex-1">
-        <span className="block text-xs font-bold text-untung">Lanjutkan belajar</span>
+        <span className="block text-caption font-bold text-untung">Lanjutkan belajar</span>
         <span className="block truncate font-extrabold">{terakhir.judul}</span>
-        <span className="block truncate text-xs text-teks-2">{terakhir.judulKelas}</span>
+        <span className="block truncate text-caption text-teks-2">{terakhir.judulKelas}</span>
       </span>
       <ChevronRight size={18} className="shrink-0 text-teks-3" />
     </Link>

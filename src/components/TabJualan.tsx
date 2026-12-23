@@ -50,7 +50,7 @@ export function TabJualan() {
             return (
               <li key={href}>
                 <Link href={href} onClick={() => setBuka(false)} aria-current={aktif ? "page" : undefined} className="flex min-h-14 items-center gap-3 py-2.5">
-                  <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${aktif ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-700"}`}><Ikon size={20} aria-hidden /></span>
+                  <Ikon size={22} aria-hidden className={`shrink-0 ${aktif ? "text-brand-700" : "text-teks-2"}`} />
                   <span className="min-w-0 flex-1"><span className="block font-bold">{t}</span><span className="block text-caption text-teks-2">{d}</span></span>
                   <ChevronRight size={18} aria-hidden className="text-teks-3" />
                 </Link>

@@ -7,7 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { GagalMuat, LembarBawah, Memuat, NumInput, PerluMasuk } from "@/components/ui";
-import { ambil, db } from "@/lib/db";
+import { ambil, ambilSemua, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
 import { ingat, simpanIngatan } from "@/lib/ingat";
@@ -19,16 +19,19 @@ import { linkWa } from "@/lib/wa";
 import { aturJadwal } from "@/lib/pengingat";
 import { kirimTransaksi } from "@/lib/antrean";
 import {
-  JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, totalPiutang, rekapMasak, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksPengingat, teksRekap, tglPanjang, totalItem,
+  JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, totalPiutang, rekapMasak, salinPesanan, cocokCari, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksNota, teksPengingat, teksRekap, tglPanjang, totalItem,
   type ItemPesanan, type Kelompok, type Pesanan,
 } from "@/lib/pesanan";
-import { ClipboardList, Plus, Minus, MessageCircle, CheckCircle2, Pencil, ChefHat, Share2, Clock, Wallet, Trash2 } from "lucide-react";
+import { ClipboardList, Plus, Minus, MessageCircle, CheckCircle2, Pencil, ChefHat, Share2, Clock, Wallet, Trash2, Search, RotateCcw, ReceiptText } from "lucide-react";
 
 type Pelanggan = { id: string; nama: string; wa: string | null };
 
 const KOSONG = (): Omit<Pesanan, "id"> => ({ pelanggan_id: null, nama: "", wa: "", ambil_tgl: tambahHari(tglLokal(), 1), ambil_jam: "", items: [], total: 0, dibayar: 0, status: "baru", catatan: "", dicatat: false });
 
 const teksTagih = (p: Pesanan, usaha: string) => `Halo ${sapaan(p.nama)}, terima kasih sudah pesan${usaha ? ` di ${usaha}` : ""} 🙏 Sisa pembayaran pesanan tanggal ${tglPanjang(p.ambil_tgl)}: ${rupiah(sisaBayar(p))}. Boleh ditransfer kapan sempat ya Kak.`;
+
+/** Pesanan selesai yang langsung tampil; sisanya dibuka lewat tombol */
+const SELESAI_AWAL = 8;
 
 const NADA_BAYAR = { belum: "bahaya", dp: "peringatan", lunas: "sukses" } as const;
 
@@ -45,6 +48,8 @@ export default function HalamanPesanan() {
   const hariIni = tglLokal();
   const [tglRekap, setTglRekap] = useState(hariIni);
   const [tutupPesanan, setTutupPesanan] = useState<Pesanan | null>(null); // Selesai tapi masih ada sisa: tanya lunas/utang
+  const [cari, setCari] = useState("");
+  const [semuaSelesai, setSemuaSelesai] = useState(false);
   const sibuk = useRef(new Set<string>()); // pesanan yang sedang diproses (cegah ketuk dobel)
 
   const muat = useCallback(async () => {
@@ -52,19 +57,24 @@ export default function HalamanPesanan() {
     const sb = await db().catch(() => null);
     if (!sb) return setGalat("Gagal memuat. Periksa internet.");
     const dari = tambahHari(tglLokal(), -30);
-    const { data, error } = await sb.from("pesanan").select("*").gte("ambil_tgl", dari).order("ambil_tgl").order("ambil_jam", { nullsFirst: false }).order("created_at");
+    const [{ data, error }, lama] = await Promise.all([
+      sb.from("pesanan").select("*").gte("ambil_tgl", dari).order("ambil_tgl").order("ambil_jam", { nullsFirst: false }).order("created_at"),
+      // Pesanan selesai yang lebih lama dari 30 hari tapi belum lunas tetap dimuat supaya tagihannya tidak hilang
+      ambilSemua<Pesanan>((k) => k.from("pesanan").select("*").eq("status", "selesai").lt("ambil_tgl", dari).order("ambil_tgl", { ascending: false }).order("id")).catch((e) => {
+        laporGalat(e, "pesanan:lama");
+        return [];
+      }),
+    ]);
     if (error) {
       if (tabelBelumAda(error)) return setBelumAda(true);
       return setGalat(pesanGalat(error, "Gagal memuat pesanan"));
     }
-    // Pesanan selesai yang lebih lama dari 30 hari tapi belum lunas tetap dimuat supaya tagihannya tidak hilang
-    const { data: lama } = await sb.from("pesanan").select("*").eq("status", "selesai").lt("ambil_tgl", dari).order("ambil_tgl").limit(500);
     const rapikan = (p: Pesanan) => ({ ...p, total: Number(p.total), dibayar: Number(p.dibayar), items: Array.isArray(p.items) ? p.items : [] });
-    const belumLunasLama = ((lama as Pesanan[] | null) ?? []).map(rapikan).filter((p) => p.ambil_tgl < dari && sisaBayar(p) > 0);
+    const belumLunasLama = lama.map(rapikan).filter((p) => p.ambil_tgl < dari && sisaBayar(p) > 0).reverse();
     setDaftar([...belumLunasLama, ...(data as Pesanan[]).map(rapikan)]);
     ambil((s) => s.from("menu").select("*").order("urutan").order("created_at")).then((m) => setMenu((m as Menu[]) ?? [])).catch((e) => laporGalat(e, "pesanan:menu"));
-    ambil((s) => s.from("pelanggan").select("id,nama,wa").order("nama").limit(1000))
-      .then((p) => setPelanggan((p as Pelanggan[]) ?? []))
+    ambilSemua<Pelanggan>((s) => s.from("pelanggan").select("id,nama,wa").order("nama").order("id"))
+      .then(setPelanggan)
       .catch(() => {}); // tabel pelanggan opsional
   }, []);
 
@@ -74,6 +84,15 @@ export default function HalamanPesanan() {
   useEffect(() => {
     if (daftar) simpanIngatan(user?.id, "pesanan", daftar);
   }, [daftar, user]);
+
+  // Dibuka dari halaman Pelanggan ("Buat pesanan"): formulir langsung terisi nama & nomornya
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("pelanggan");
+    const p = id && pelanggan.find((x) => x.id === id);
+    if (!p) return;
+    window.history.replaceState(window.history.state, "", window.location.pathname);
+    setForm({ ...KOSONG(), pelanggan_id: p.id, nama: p.nama, wa: p.wa });
+  }, [pelanggan]);
 
   // Pengingat di HP: sore sebelum hari ambil & pagi hari ambil
   useEffect(() => {
@@ -93,10 +112,10 @@ export default function HalamanPesanan() {
 
   const kelompok = useMemo(() => {
     const g: Record<Kelompok, Pesanan[]> = { terlambat: [], "hari-ini": [], besok: [], "belum-lunas": [], nanti: [], selesai: [] };
-    (daftar ?? []).forEach((p) => g[kelompokPesanan(p, hariIni)].push(p));
+    (daftar ?? []).filter((p) => !cari.trim() || cocokCari(p, cari)).forEach((p) => g[kelompokPesanan(p, hariIni)].push(p));
     g.selesai.reverse();
     return g;
-  }, [daftar, hariIni]);
+  }, [daftar, hariIni, cari]);
   const rekap = useMemo(() => rekapMasak((daftar ?? []).filter((p) => p.status === "baru"), tglRekap), [daftar, tglRekap]);
 
   const judul = <Header judul="Pesanan PO" kanan={<AksiJudul utama ikon={Plus} onClick={() => setForm(KOSONG())}>Baru</AksiJudul>} />;
@@ -159,6 +178,12 @@ export default function HalamanPesanan() {
     toast(`Pesanan ${p.nama} dihapus`);
   };
 
+  const batalkan = async (p: Pesanan) => {
+    if (!(await konfirmasi({ judul: `Batalkan pesanan ${p.nama}?`, isi: p.dibayar > 0 ? `Pesanan ini sudah dibayar ${rupiah(p.dibayar)}. Ingat mengembalikan uangnya bila perlu.` : undefined, aksi: "Batalkan pesanan", bahaya: true }))) return;
+    setForm(null);
+    ubah(p, { status: "batal" }, `Pesanan ${p.nama} dibatalkan`);
+  };
+
   const urutTgl = Array.from({ length: 7 }, (_, i) => tambahHari(hariIni, i));
   const aktif = daftar.filter((p) => p.status === "baru");
   const piutang = totalPiutang(daftar);
@@ -171,11 +196,12 @@ export default function HalamanPesanan() {
 
       <section className="grid grid-cols-3 gap-2">
         <KartuStat label="Aktif" nilai={aktif.length} />
-        <KartuStat label="Diambil hari ini" nilai={kelompok["hari-ini"].length} />
+        <KartuStat label="Diambil hari ini" nilai={aktif.filter((p) => p.ambil_tgl === hariIni).length} />
         <KartuStat label="Belum dibayar" nilai={rupiah(piutang)} nada={piutang > 0 ? "bahaya" : undefined} />
       </section>
 
-      <section aria-labelledby="judul-rekap" className="kartu mt-4 p-4">
+      <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-6">
+      <section aria-labelledby="judul-rekap" className="kartu p-4 lg:sticky lg:top-6 lg:order-2">
         <div className="flex items-center justify-between">
           <h2 id="judul-rekap" className="flex items-center gap-2 font-extrabold"><ChefHat size={18} className="text-brand-700" />Rekap masak</h2>
           {rekap.length > 0 && <a href={linkWa("", teksRekap(rekap, tglRekap))} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-1 text-sm font-bold text-brand-700"><Share2 size={16} />Kirim</a>}
@@ -201,18 +227,36 @@ export default function HalamanPesanan() {
         )}
       </section>
 
-      {daftar.length === 0 ? (
-        <div className="mt-4"><Kosong ikon={ClipboardList} judul="Belum ada pesanan" teks="Catat pesanan PO dari WhatsApp di sini: tanggal ambil, DP, dan isinya. Rekap masak dibuat otomatis." aksi={<Tombol ikon={Plus} onClick={() => setForm(KOSONG())}>Catat pesanan pertama</Tombol>} /></div>
-      ) : (
-        (Object.keys(kelompok) as Kelompok[]).filter((k) => kelompok[k].length).map((k) => (
-          <section key={k} aria-label={JUDUL_KELOMPOK[k]} className="mt-5">
-            <h2 className={`text-base font-extrabold ${k === "terlambat" ? "text-bahaya" : ""}`}>{JUDUL_KELOMPOK[k]} <span className="text-sm font-semibold text-teks-3">({kelompok[k].length})</span></h2>
-            <ul className="mt-2 space-y-2">
-              {kelompok[k].map((p) => <KartuPesanan key={p.id} p={p} usaha={profil?.nama_usaha ?? ""} buka={() => setForm(p)} lunas={() => ubah(p, { dibayar: p.total }, `Pesanan ${p.nama} lunas.`)} selesai={() => (sisaBayar(p) > 0 ? setTutupPesanan(p) : selesai(p))} />)}
-            </ul>
-          </section>
-        ))
-      )}
+      <div className="mt-4 min-w-0 lg:mt-0">
+        {daftar.length === 0 ? (
+          <Kosong ikon={ClipboardList} judul="Belum ada pesanan" teks="Catat pesanan PO dari WhatsApp di sini: tanggal ambil, DP, dan isinya. Rekap masak dibuat otomatis." aksi={<Tombol ikon={Plus} onClick={() => setForm(KOSONG())}>Catat pesanan pertama</Tombol>} />
+        ) : (
+          <>
+            {(daftar.length > 4 || cari) && (
+              <label className="relative block">
+                <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-teks-3" />
+                <input type="search" aria-label="Cari pesanan" className="input rounded-full pl-10" placeholder="Cari nama, menu, atau nomor" value={cari} onChange={(e) => setCari(e.target.value)} />
+              </label>
+            )}
+            {(Object.keys(kelompok) as Kelompok[]).filter((k) => kelompok[k].length).map((k, urutan) => {
+              const isi = k === "selesai" && !semuaSelesai && !cari ? kelompok[k].slice(0, SELESAI_AWAL) : kelompok[k];
+              return (
+                <section key={k} aria-label={JUDUL_KELOMPOK[k]} className={urutan || daftar.length > 4 || cari ? "mt-5" : ""}>
+                  <h2 className={`text-base font-extrabold ${k === "terlambat" ? "text-bahaya" : ""}`}>{JUDUL_KELOMPOK[k]} <span className="text-sm font-semibold text-teks-3">({kelompok[k].length})</span></h2>
+                  <ul className="mt-2 space-y-2">
+                    {isi.map((p) => <KartuPesanan key={p.id} p={p} usaha={profil?.nama_usaha ?? ""} buka={() => setForm(p)} lagi={() => setForm(salinPesanan(p, menu, tambahHari(hariIni, 1)))} lunas={() => ubah(p, { dibayar: p.total }, `Pesanan ${p.nama} lunas.`)} selesai={() => (sisaBayar(p) > 0 ? setTutupPesanan(p) : selesai(p))} />)}
+                  </ul>
+                  {isi.length < kelompok[k].length && <Tombol varian="hantu" ukuran="sm" penuh className="mt-2" onClick={() => setSemuaSelesai(true)}>Tampilkan {kelompok[k].length - isi.length} pesanan lagi</Tombol>}
+                </section>
+              );
+            })}
+            {cari && Object.values(kelompok).every((x) => !x.length) && (
+              <p className="mt-4 text-center text-sm text-teks-2">Tidak ada pesanan yang cocok dengan &quot;{cari}&quot;. <button type="button" className="min-h-11 font-bold text-brand-700 underline" onClick={() => setCari("")}>Hapus pencarian</button></p>
+            )}
+          </>
+        )}
+      </div>
+      </div>
 
       <LembarBawah buka={!!tutupPesanan} tutup={() => setTutupPesanan(null)} judul={`Pesanan ${tutupPesanan?.nama ?? ""} sudah lunas?`}>
         {tutupPesanan && (
@@ -225,11 +269,12 @@ export default function HalamanPesanan() {
         )}
       </LembarBawah>
 
-      <LembarBawah buka={!!form} tutup={() => setForm(null)} judul={form?.id ? "Ubah pesanan" : "Pesanan baru"}>
+      <LembarBawah buka={!!form} tutup={() => setForm(null)} judul={form?.id ? "Ubah pesanan" : form?.items.length ? `Pesan lagi: ${form.nama}` : "Pesanan baru"}>
         {form && (
           <FormPesanan
             key={form.id ?? "baru"}
             awal={form}
+            batalkan={form.id && form.status === "baru" ? () => batalkan(form as Pesanan) : undefined}
             menu={menu}
             pelanggan={pelanggan}
             hapus={form.id ? () => hapus(form as Pesanan) : undefined}
@@ -247,7 +292,7 @@ export default function HalamanPesanan() {
   );
 }
 
-function KartuPesanan({ p, usaha, buka, lunas, selesai }: { p: Pesanan; usaha: string; buka: () => void; lunas: () => void; selesai: () => void }) {
+function KartuPesanan({ p, usaha, buka, lagi, lunas, selesai }: { p: Pesanan; usaha: string; buka: () => void; lagi: () => void; lunas: () => void; selesai: () => void }) {
   const sb = statusBayar(p);
   const sisa = sisaBayar(p);
   const aktif = p.status === "baru";
@@ -271,6 +316,12 @@ function KartuPesanan({ p, usaha, buka, lunas, selesai }: { p: Pesanan; usaha: s
           <button type="button" onClick={lunas} className="chip text-caption"><Wallet size={15} />Terima pelunasan</button>
         </div>
       )}
+      {!aktif && !belumLunas && (
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          <button type="button" onClick={lagi} className="chip text-caption"><RotateCcw size={15} aria-hidden />Pesan lagi</button>
+          {p.status === "selesai" && p.wa && <a href={linkWa(p.wa, teksNota(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><ReceiptText size={15} aria-hidden />Kirim nota</a>}
+        </div>
+      )}
       {aktif && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {p.wa && <a href={linkWa(p.wa, p.ambil_tgl <= tambahHari(tglLokal(), 1) ? teksPengingat(p, usaha) : teksKonfirmasi(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><MessageCircle size={15} />{p.ambil_tgl <= tambahHari(tglLokal(), 1) ? "Ingatkan" : "Konfirmasi"}</a>}
@@ -282,12 +333,13 @@ function KartuPesanan({ p, usaha, buka, lunas, selesai }: { p: Pesanan; usaha: s
   );
 }
 
-function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
+function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangganBaru }: {
   awal: Omit<Pesanan, "id"> & { id?: string };
   menu: Menu[];
   pelanggan: Pelanggan[];
   selesai: (p: Pesanan, baru: boolean) => void;
   hapus?: () => void;
+  batalkan?: () => void;
   pelangganBaru: (p: Pelanggan) => void;
 }) {
   const [f, setF] = useState({ ...awal, wa: awal.wa ?? "", ambil_jam: awal.ambil_jam ?? "", catatan: awal.catatan ?? "" });
@@ -368,7 +420,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
             const n = jumlahDari(m.id);
             return (
               <li key={m.id} className={`flex items-center gap-2 rounded-2xl px-3 py-1.5 ${n ? "bg-brand-50" : "bg-white"}`}>
-                <span className="min-w-0 flex-1 text-sm"><span className="block truncate font-semibold">{m.nama}</span><span className="text-caption text-teks-3">{rupiah(m.harga)}</span></span>
+                <span className="min-w-0 flex-1 text-sm"><span className="line-clamp-2 font-semibold leading-snug">{m.nama}</span><span className="text-caption text-teks-3">{rupiah(m.harga)}</span></span>
                 <button type="button" aria-label={`Kurangi ${m.nama}`} onClick={() => aturMenu(m, n - 1)} className="grid size-11 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
                 <NumInput label={`Jumlah ${m.nama}`} desimal={false} className="h-10 w-14 rounded-xl border border-garis bg-white text-center font-extrabold" value={n} placeholder="0" onChange={(x) => aturMenu(m, Math.round(x))} />
                 <button type="button" aria-label={`Tambah ${m.nama}`} onClick={() => aturMenu(m, n + 1)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
@@ -405,7 +457,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, pelangganBaru }: {
       <Tombol type="submit" penuh memuat={proses}>{proses ? "Menyimpan..." : f.id ? "Simpan perubahan" : "Simpan pesanan"}</Tombol>
       {hapus && (
         <div className="flex justify-between">
-          {f.status === "baru" && <button type="button" onClick={async () => { const sb = await db(); const { error } = await sb.from("pesanan").update({ status: "batal", updated_at: new Date().toISOString() }).eq("id", f.id!); if (error) return setErr(pesanGalat(error)); selesai({ ...(f as Pesanan), status: "batal" }, false); }} className="min-h-11 text-sm font-bold text-teks-2">Batalkan pesanan</button>}
+          {batalkan && <button type="button" onClick={batalkan} className="min-h-11 text-sm font-bold text-teks-2">Batalkan pesanan</button>}
           <span className="ml-auto"><Tombol varian="bahaya" ukuran="sm" ikon={Trash2} onClick={hapus}>Hapus pesanan</Tombol></span>
         </div>
       )}

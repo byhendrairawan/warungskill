@@ -3,12 +3,13 @@ import { denganKatalog } from "@/components/DenganKatalog";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { KartuResep, LembarBawah } from "@/components/ui";
+import { FotoResep, KartuResep, LembarBawah } from "@/components/ui";
 import { KATEGORI, KATEGORI_LAMA, type Kategori, type ResepKartu } from "@/data/kategori";
 import { angka, hitungResep } from "@/lib/hitung";
+import { resepDilihat } from "@/lib/jejak-resep";
 import { fotoResep } from "@/data/foto-resep";
 import { BAHAN_MAP } from "@/data/bahan";
-import { Search, X, SlidersHorizontal, Check, Globe, ChevronRight, BookOpen, Refrigerator, Heart } from "lucide-react";
+import { ArrowUpDown, Search, X, SlidersHorizontal, Check, Globe, ChevronRight, BookOpen, Refrigerator, Heart } from "lucide-react";
 import Link from "next/link";
 import { Kosong, Tombol } from "@/components/dasar";
 
@@ -22,6 +23,15 @@ const FILTER = [
   { k: "untung", t: "Margin ≥ 50%" },
 ] as const;
 
+const URUTAN = [
+  { k: "bawaan", t: "Bawaan" },
+  { k: "untung", t: "Untung terbesar" },
+  { k: "margin", t: "Margin tertinggi" },
+  { k: "modal", t: "Modal terkecil" },
+  { k: "cepat", t: "Paling cepat dibuat" },
+] as const;
+type Urutan = (typeof URUTAN)[number]["k"];
+
 function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?: Record<string, string> }) {
   const NEGARA = useMemo(
     () => ["Indonesia", ...Array.from(new Set(RESEP.flatMap((r) => (r.asal ? negaraDari(r.asal) : [])))).filter((n) => n !== "Indonesia").sort()],
@@ -34,6 +44,12 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
   const [asal, setAsal] = useState("semua");
   const [buku, setBuku] = useState<string | null>(null);
   const [lembar, setLembar] = useState(false);
+  const [urutan, setUrutan] = useState<Urutan>("bawaan");
+  const [dilihat, setDilihat] = useState<ResepKartu[]>([]);
+  useEffect(() => {
+    const peta = new Map(RESEP.map((r) => [r.slug, r]));
+    setDilihat(resepDilihat().flatMap((s) => peta.get(s) ?? []));
+  }, [RESEP]);
 
   // Dari Beranda: /resep?kategori=minuman langsung membuka kategorinya (nama lama tetap dikenali)
   useEffect(() => {
@@ -49,8 +65,20 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
   const barisKat = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = barisKat.current;
-    const aktif = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (el && aktif) el.scrollTo({ left: aktif.offsetLeft - (el.clientWidth - aktif.offsetWidth) / 2, behavior: "smooth" });
+    if (!el) return;
+    const geser = () => {
+      const aktif = el.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (aktif) el.scrollLeft = aktif.offsetLeft - (el.clientWidth - aktif.offsetWidth) / 2;
+    };
+    if (el.clientWidth) return geser();
+    // Halaman dibuka langsung: isinya masih disembunyikan selama akses diperiksa, jadi tunggu sampai punya lebar
+    const ob = new ResizeObserver(() => {
+      if (!el.clientWidth) return;
+      geser();
+      ob.disconnect();
+    });
+    ob.observe(el);
+    return () => ob.disconnect();
   }, [kat]);
   const pilihKat = (k: Kategori | "semua") => {
     setKat(k);
@@ -95,6 +123,16 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
     return [...cocok].sort((a, b) => beda(a) - beda(b));
   }, [urut, kata, teksCari, kat, f, perluHitung, harga, asal, buku]);
 
+  const terurut = useMemo(() => {
+    if (urutan === "bawaan") return hasil;
+    const nilai = (r: ResepKartu) => {
+      if (urutan === "cepat") return r.durasiMenit;
+      const h = hitungResep(r, harga);
+      return urutan === "untung" ? -h.untungPerPorsi : urutan === "margin" ? -h.marginPersen : h.totalBelanja;
+    };
+    return hasil.map((r) => ({ r, n: nilai(r) })).sort((a, b) => a.n - b.n).map((x) => x.r);
+  }, [hasil, urutan, harga]);
+
   const toggle = (k: string) => {
     const s = new Set(f);
     if (s.has(k)) s.delete(k);
@@ -107,7 +145,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
   const [batas, setBatas] = useState(PER_HALAMAN);
   useEffect(() => {
     setBatas(PER_HALAMAN);
-  }, [kata, kat, f, asal, buku]);
+  }, [kata, kat, f, asal, buku, urutan]);
   const ujung = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ujung.current;
@@ -118,7 +156,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
   }, [batas, hasil.length, kat, kata]);
 
   // "Semua" tanpa pencarian: tampil per jenis (minuman dengan minuman, jajanan dengan jajanan, dst.)
-  const perJenis = kat === "semua" && kata === "" && !buku;
+  const perJenis = kat === "semua" && kata === "" && !buku && urutan === "bawaan";
   const kelompok = useMemo(
     () => (Object.keys(KATEGORI) as Kategori[]).map((k) => ({ k, isi: hasil.filter((r) => r.kategori === k) })).filter((g) => g.isi.length > 0),
     [hasil],
@@ -223,8 +261,31 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
       )}
       <div className="mt-2 flex items-center justify-between text-sm">
         <p className="text-teks-2" aria-live="polite"><b className="text-tinta">{angka(hasil.length)}</b> resep</p>
+        <span className="flex items-center gap-1">
         {adaFilter && <button onClick={reset} className="min-h-11 rounded-full px-2 font-bold text-brand-700 active:bg-brand-50">Hapus filter</button>}
+          <span className="relative flex items-center">
+            <ArrowUpDown size={16} aria-hidden className="pointer-events-none absolute left-3 text-brand-700" />
+            <select aria-label="Urutkan resep" value={urutan} onChange={(e) => setUrutan(e.target.value as Urutan)} className="min-h-11 max-w-48 appearance-none [field-sizing:content] truncate rounded-full bg-white pr-3.5 pl-8 text-sm font-bold ring-1 ring-garis">
+              {URUTAN.map(({ k, t }) => <option key={k} value={k}>{k === "bawaan" ? "Urutkan" : t}</option>)}
+            </select>
+          </span>
+        </span>
       </div>
+      {perJenis && !jumlahFilter && dilihat.length > 0 && (
+        <section aria-labelledby="judul-dilihat" className="mt-3">
+          <h2 id="judul-dilihat" className="text-base">Terakhir dibuka</h2>
+          <ul className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
+            {dilihat.map((r) => (
+              <li key={r.slug} className="w-20 shrink-0">
+                <Link href={`/resep/${r.slug}`} className="block transition active:scale-95">
+                  <FotoResep r={r} className="size-20 rounded-2xl" />
+                  <span className="mt-1 line-clamp-2 text-caption font-semibold leading-tight">{r.nama}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {kat !== "semua" && <h2 className="mt-1 text-xl">{KATEGORI[kat].nama}</h2>}
       {perJenis && hasil.length > 0 ? (
         kelompok.map(({ k, isi }, gi) => (
@@ -246,7 +307,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         <>
           <h2 className="sr-only">Daftar resep</h2>
           <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 xl:grid-cols-4">
-            {hasil.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 4} />)}
+            {terurut.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 4} />)}
             {hasil.length === 0 && (
               <div className="col-span-full">
                 <Kosong ikon={Search} judul={q ? `Belum ada resep "${q}"` : "Belum ada resep yang cocok"} teks={<>Coba kata lain atau kurangi filternya. Punya bahan di rumah? <Link href="/resep/dari-bahan" className="font-bold text-brand-700 underline">Cari dari bahan</Link>.</>} aksi={<Tombol varian="kedua" onClick={reset}>Lihat semua resep</Tombol>} />

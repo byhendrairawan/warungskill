@@ -97,6 +97,36 @@ export function teksKonfirmasi(p: Pesanan, usaha = "") {
   ].filter((x) => x !== "").join("\n");
 }
 
+/** Nota setelah pesanan diambil: dikirim ke pelanggan sebagai bukti */
+export function teksNota(p: Pesanan, usaha = "") {
+  const sisa = sisaBayar(p);
+  return [
+    `*Nota pesanan${usaha ? ` ${usaha}` : ""}*`,
+    `${p.nama}, ${tglPanjang(p.ambil_tgl)}`,
+    "",
+    ...p.items.filter((i) => i.jumlah > 0).map((i) => `• ${i.nama} ${i.jumlah} x ${rupiah(i.harga)} = ${rupiah(i.jumlah * i.harga)}`),
+    `Total: *${rupiah(p.total)}*`,
+    sisa > 0 ? `Dibayar ${rupiah(p.dibayar)}, sisa ${rupiah(sisa)}` : "Lunas",
+    "",
+    "Terima kasih 🙏",
+  ].join("\n");
+}
+
+/** Isi formulir "Pesan lagi": menu yang sama, harga & modal mengikuti menu terbaru, belum dibayar. */
+export function salinPesanan(p: Pesanan, menu: { id: string; nama: string; harga: number; modal: number }[], ambil_tgl: string): Omit<Pesanan, "id"> {
+  const items = p.items.filter((i) => i.jumlah > 0).map((i) => {
+    const m = menu.find((x) => x.id === i.menu_id);
+    return m ? { ...i, nama: m.nama, harga: Number(m.harga), modal: Number(m.modal) } : { ...i, menu_id: null };
+  });
+  return { pelanggan_id: p.pelanggan_id, nama: p.nama, wa: p.wa, ambil_tgl, ambil_jam: p.ambil_jam, items, total: totalItem(items), dibayar: 0, status: "baru", catatan: p.catatan, dicatat: false };
+}
+
+/** Cari di nama pemesan, nomor WA, isi pesanan, dan catatan. Semua kata harus ada. */
+export function cocokCari(p: Pesanan, q: string) {
+  const isi = [p.nama, p.wa ?? "", p.catatan ?? "", ...p.items.map((i) => i.nama)].join(" ").toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every((k) => isi.includes(k));
+}
+
 export function teksPengingat(p: Pesanan, usaha = "") {
   const sisa = sisaBayar(p);
   return [

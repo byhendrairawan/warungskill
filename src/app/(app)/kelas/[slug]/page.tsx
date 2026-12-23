@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Nav";
 import { Sampul, LencanaTonton } from "@/components/Sampul";
+import { GambarDrive } from "@/components/GambarDrive";
 import { ProgresKelas } from "@/components/ProgresKelas";
 import { KELAS } from "@/data/materi";
 import { LABEL_JENIS, hitungJenis, urlGambar, type JenisMateri } from "@/data/materi-tipe";
@@ -59,7 +60,7 @@ export default async function HalamanSatuKelas({ params }: Props) {
                 {b.isi.map((m, j) => (
                   <li key={m.id}>
                     <Link href={`/kelas/${k.slug}/${m.id}`} prefetch={false} className="block overflow-hidden rounded-2xl bg-white shadow-lembut active:scale-[.98]">
-                      <img src={urlGambar(m.id, 360)} alt="" loading={j < 4 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" width={360} height={360} className="aspect-square w-full bg-kertas object-cover" />
+                      <GambarDrive src={urlGambar(m.id, 360)} prioritas={j < 4} />
                       <p className="line-clamp-2 px-2.5 py-2 text-sm font-bold leading-snug">{m.judul}</p>
                     </Link>
                   </li>

@@ -1,30 +1,19 @@
 "use client";
 import Link from "next/link";
-import { type Kategori, type ResepKartu } from "@/data/kategori";
+import { type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { bacaAngka } from "@/lib/satuan";
-import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, Cookie, Soup, CupSoda, Snowflake, Croissant, IceCreamBowl, Salad, type LucideIcon } from "lucide-react";
+import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
 import { AngkaMuat } from "@/components/AngkaMuat";
 import { hurufDepan } from "@/lib/nama";
 import { useFotoGagal } from "@/lib/foto-gagal";
-import { IkonJajanan } from "@/components/ikon";
+import { ALAS, ilustrasiResep } from "@/lib/ilustrasi";
 import { LINK_BELI } from "@/lib/lisensi";
 
-const IKON_KATEGORI: Record<Kategori, LucideIcon> = {
-  "makanan-berat": Soup,
-  "jajanan-gurih": IkonJajanan,
-  "kue-manis": Cookie,
-  roti: Croissant,
-  dessert: IceCreamBowl,
-  "rujak-salad": Salad,
-  minuman: CupSoda,
-  frozen: Snowflake,
-};
-
-/** Foto resep, atau bidang polos berikon kategori bila fotonya belum ada */
+/** Foto resep, atau ilustrasi jenis masakannya bila fotonya belum ada (lib/ilustrasi.ts) */
 export function FotoResep({ r, className = "", besar, prioritas }: { r: ResepKartu; className?: string; besar?: boolean; prioritas?: boolean }) {
   const asli = fotoResep(r.slug);
   if (asli) {
@@ -33,11 +22,11 @@ export function FotoResep({ r, className = "", besar, prioritas }: { r: ResepKar
     const cepat = besar || prioritas;
     return <img src={src} alt={besar ? r.nama : ""} loading={cepat ? "eager" : "lazy"} fetchPriority={cepat ? "high" : "auto"} decoding="async" width={besar ? 1024 : 160} height={besar ? 768 : 160} className={`bg-kertas object-cover ${className}`} />;
   }
-  const Ikon = IKON_KATEGORI[r.kategori];
+  const gambar = ilustrasiResep(r);
   return (
-    <div className={`grid place-items-center bg-kertas text-brand-700/45 ${className}`} aria-hidden>
-      <Ikon size={besar ? 56 : 28} strokeWidth={1.5} />
-    </div>
+    <span className={`grid place-items-center overflow-hidden ${ALAS[gambar]} ${className}`} aria-hidden>
+      <img src={`/ilustrasi/${gambar}.svg`} alt="" loading={besar || prioritas ? "eager" : "lazy"} decoding="async" width={120} height={100} className={`object-contain ${besar ? "h-[78%] max-w-[70%]" : "size-[88%]"}`} />
+    </span>
   );
 }
 

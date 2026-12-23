@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { IkonLabelKemasan, IkonOjol } from "@/components/ikon";
-import { FotoResep, NumInput } from "@/components/ui";
-import { KATEGORI, type Resep } from "@/data/kategori";
+import { FotoResep, KartuResep, NumInput } from "@/components/ui";
+import { BilahModal } from "@/components/dasar";
+import { catatanResep, catatDilihat, MAKS_CATATAN, simpanCatatanResep } from "@/lib/jejak-resep";
+import { KATEGORI, type Resep, type ResepKartu } from "@/data/kategori";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka, untungAtauRugi } from "@/lib/hitung";
 import { ambil, db } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
@@ -14,7 +16,7 @@ import { bulatTakaran, faktorSkala } from "@/lib/resep-alat";
 import { videoUntukResep } from "@/data/video-singkat";
 import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clock, MessagesSquare, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
 
-export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: string; judul: string } }) {
+export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip?: ResepKartu[]; sumber?: { slug: string; judul: string } }) {
   const { harga, user } = useAuth();
   const [fav, setFav] = useState(false);
   const [tab, setTab] = useState<"bahan" | "langkah">("bahan");
@@ -26,6 +28,10 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       .then((data) => setFav(!!data))
       .catch((e) => laporGalat(e, "resep:cek-favorit"));
   }, [user, r]);
+
+  useEffect(() => {
+    if (r) catatDilihat(r.slug);
+  }, [r]);
 
   if (!r) return <main><Header judul="Resep tidak ditemukan" kembali="/resep" /></main>;
   const h = hitungResep(r, harga);
@@ -59,8 +65,10 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
           </button>
         }
       />
-      <FotoResep r={r} besar className="-mx-4 aspect-[5/4] w-[calc(100%+2rem)] max-w-none md:aspect-[16/9]" />
-      <div className="relative -mx-4 -mt-7 rounded-t-3xl bg-krem px-4 pt-5">
+      <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-8 lg:pt-16">
+      <div className="lg:sticky lg:top-20">
+      <FotoResep r={r} besar className="-mx-4 aspect-[5/4] w-[calc(100%+2rem)] max-w-none md:aspect-[16/9] lg:mx-0 lg:aspect-[5/3] lg:w-full lg:rounded-3xl" />
+      <div className="relative -mx-4 -mt-7 rounded-t-3xl bg-krem px-4 pt-5 lg:mx-0 lg:mt-0 lg:rounded-none lg:px-0 lg:pt-4">
         <p className="text-sm font-semibold text-brand-700">{k.nama}{r.asal && <span className="font-medium text-teks-3"> · Tren dari {r.asal}</span>}</p>
         <h2 className="mt-1 text-2xl font-extrabold leading-tight">{r.nama}</h2>
         {r.nonHalal && (
@@ -95,6 +103,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         <div className="nota-baris"><span className="text-teks-2">Harga jual</span><span className="font-semibold">{rupiah(r.hargaJual)}</span></div>
         <div className="nota-garis" />
         <div className="nota-baris text-base"><span className="font-bold">Untung</span><span className="font-extrabold text-untung">{rupiah(h.untungPerPorsi)} <span className="text-caption font-semibold text-teks-3">({angka(h.marginPersen)}%)</span></span></div>
+        <div className="my-1"><BilahModal modal={h.hppPerPorsi} jual={r.hargaJual} tebal /></div>
         <p className="mt-1 border-t border-dashed border-tinta/25 pt-2 text-caption text-teks-2">
           Harga pasaran {rupiah(r.hargaPasar[0])}–{rupiah(r.hargaPasar[1])}. Sekali masak {r.hasil} {r.satuan}, {untungAtauRugi(h.untungPerPorsi * r.hasil)}.
         </p>
@@ -117,7 +126,9 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         ))}
       </nav>
 
-      <div role="tablist" aria-label="Isi resep" className="sticky top-[max(56px,calc(env(safe-area-inset-top)+52px))] z-20 -mx-4 mt-7 bg-krem/90 px-4 py-2 backdrop-blur-md">
+      </div>
+      <div className="min-w-0">
+      <div role="tablist" aria-label="Isi resep" className="lg:hidden sticky top-[max(56px,calc(env(safe-area-inset-top)+52px))] z-20 -mx-4 mt-7 bg-krem/90 px-4 py-2 backdrop-blur-md">
         <div className="relative grid grid-cols-2 rounded-full bg-kertas p-1">
           <span aria-hidden className={`gerak-halus absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-lembut transition-transform duration-500 ${tab === "langkah" ? "translate-x-full" : ""}`} />
           {([["bahan", `Bahan (${r.bahan.length})`], ["langkah", `Cara membuat (${r.langkah.length})`]] as const).map(([k, t]) => (
@@ -128,7 +139,7 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
         </div>
       </div>
 
-      <section role="tabpanel" id="isi-bahan" aria-labelledby="tab-bahan" hidden={tab !== "bahan"} className="kartu mt-2 px-4 py-3">
+      <section role="tabpanel" id="isi-bahan" aria-labelledby="tab-bahan" className={`kartu mt-2 px-4 py-3 lg:mt-0 lg:block ${tab === "bahan" ? "" : "hidden"}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="judul text-lg font-bold">Bahan untuk</h3>
           <div className="flex items-center gap-1" role="group" aria-label="Ubah jumlah porsi">
@@ -188,12 +199,12 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
             </ul>
           </details>
         )}
-        <button type="button" onClick={() => { setTab("langkah"); window.scrollTo({ top: (document.getElementById("tab-bahan")?.closest("[role=tablist]") as HTMLElement | null)?.offsetTop ?? 0, behavior: "smooth" }); }} className="mt-3 flex min-h-11 w-full items-center justify-center gap-1 rounded-full bg-kertas text-sm font-bold text-brand-700 active:bg-brand-100">
+        <button type="button" onClick={() => { setTab("langkah"); window.scrollTo({ top: (document.getElementById("tab-bahan")?.closest("[role=tablist]") as HTMLElement | null)?.offsetTop ?? 0, behavior: "smooth" }); }} className="mt-3 flex min-h-11 w-full items-center justify-center gap-1 rounded-full bg-kertas text-sm font-bold text-brand-700 active:bg-brand-100 lg:hidden">
           Lanjut ke cara membuat<ChevronRight size={16} />
         </button>
       </section>
 
-      <section role="tabpanel" id="isi-langkah" aria-labelledby="tab-langkah" hidden={tab !== "langkah"} className="kartu mt-2 px-4 py-4">
+      <section role="tabpanel" id="isi-langkah" aria-labelledby="tab-langkah" className={`kartu mt-2 px-4 py-4 lg:mt-4 lg:block ${tab === "langkah" ? "" : "hidden"}`}>
         <h3 className="judul text-lg font-bold">Cara membuat</h3>
         <ol className="mt-3 space-y-4">
           {r.langkah.map((l, i) => (
@@ -204,6 +215,8 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
           ))}
         </ol>
       </section>
+
+      <CatatanSendiri key={r.slug} slug={r.slug} />
 
       {!r.nonHalal && (
         <Link href={`/alat/halal?resep=${r.slug}`} className="kartu kartu-tekan mt-7 flex items-center gap-3 px-4 py-3">
@@ -242,6 +255,45 @@ export default function DetailResep({ r, sumber }: { r: Resep; sumber?: { slug: 
       <Link href={`/alat/tanya-resep?resep=${r.slug}`} className="tombol-2 mt-7 w-full">
         <MessagesSquare size={18} /> Tanya AI soal resep ini
       </Link>
+      </div>
+      </div>
+
+      {mirip.length > 0 && (
+        <section aria-labelledby="judul-mirip" className="mt-8">
+          <h3 id="judul-mirip" className="judul text-lg font-bold">Resep yang mirip</h3>
+          <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4">
+            {mirip.map((x) => <KartuResep key={x.slug} r={x} harga={harga} />)}
+          </div>
+        </section>
+      )}
     </main>
+  );
+}
+
+/** Catatan pribadi (mis. "gula cukup 80 gram"), tersimpan otomatis di perangkat ini */
+function CatatanSendiri({ slug }: { slug: string }) {
+  const [teks, setTeks] = useState("");
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    setTeks(catatanResep(slug));
+  }, [slug]);
+  return (
+    <section className="mt-7">
+      <label htmlFor="catatan-resep" className="judul block text-lg font-bold">Catatanku</label>
+      <textarea
+        id="catatan-resep"
+        aria-describedby="ket-catatan"
+        className="input mt-2 text-sm [field-sizing:content]"
+        rows={2}
+        maxLength={MAKS_CATATAN}
+        placeholder="mis. gula cukup 80 gram, goreng api kecil"
+        value={teks}
+        onChange={(e) => {
+          setTeks(e.target.value);
+          setStatus(simpanCatatanResep(slug, e.target.value) ? "Tersimpan di perangkat ini" : "Tidak bisa disimpan. Penyimpanan browser penuh atau mode privat aktif.");
+        }}
+      />
+      <p id="ket-catatan" role="status" className="mt-1 text-caption text-teks-3">{status || "Hanya kamu yang melihat, tersimpan di perangkat ini."}</p>
+    </section>
   );
 }
