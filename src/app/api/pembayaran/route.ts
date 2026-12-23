@@ -155,10 +155,16 @@ export async function POST(req: Request) {
 
   // ---------- Scalev ----------
   if (tandaScalev !== null) {
-    // Event uji saat webhook diaktifkan di Scalev: selalu dijawab 200 (tidak mengubah apa pun),
-    // supaya webhook bisa diaktifkan sebelum kunci tanda tangan dipasang di Vercel.
-    if (/^\s*\{[^]*"event"\s*:\s*"business\.test_event"/.test(teks.slice(0, 300))) return ok("tes diterima");
-    if (!tandaTanganScalevSah(teks, tandaScalev, process.env.SCALEV_SIGNING_SECRET)) return Response.json({ error: "Tanda tangan salah" }, { status: 401 });
+    const kunci = process.env.SCALEV_SIGNING_SECRET?.trim(); // spasi/baris baru ikut tersalin saat menempel kunci
+    const sah = tandaTanganScalevSah(teks, tandaScalev, kunci);
+    // Event uji saat webhook disimpan di Scalev: selalu dijawab 200 (tidak mengubah apa pun), supaya webhook
+    // bisa diaktifkan sebelum kunci dipasang. Hasil ceknya dicatat, karena kunci yang salah membuat semua
+    // notifikasi pembayaran ditolak tanpa terlihat.
+    const uji = /^\s*\{[^]*"event"\s*:\s*"business\.test_event"/.test(teks.slice(0, 300));
+    if (!sah) {
+      console.error(JSON.stringify({ tipe: "galat-server", tahap: "webhook-scalev", pesan: kunci ? "tanda tangan tidak cocok: periksa SCALEV_SIGNING_SECRET" : "SCALEV_SIGNING_SECRET belum dipasang", uji }));
+      return uji ? ok("tes diterima") : Response.json({ error: "Tanda tangan salah" }, { status: 401 });
+    }
     let body: unknown;
     try {
       body = JSON.parse(teks);
@@ -166,10 +172,16 @@ export async function POST(req: Request) {
       return Response.json({ error: "JSON tidak valid" }, { status: 400 });
     }
     const e = bacaEventScalev(body);
-    if (e.event === "business.test_event") return ok("tes diterima");
-    if (!sv) return Response.json({ error: "Server belum siap" }, { status: 503 });
+    if (!sv) {
+      console.error(JSON.stringify({ tipe: "galat-server", tahap: "webhook-scalev", pesan: "SUPABASE_SERVICE_ROLE_KEY belum dipasang", uji }));
+      return uji ? ok("tes diterima") : Response.json({ error: "Server belum siap" }, { status: 503 });
+    }
 
     try {
+      if (e.event === "business.test_event") {
+        await catat(sv, { sumber: "scalev", event: e.event, event_id: e.eventId, hasil: "tes: tanda tangan cocok" });
+        return ok("tes diterima");
+      }
       return await prosesScalev(sv, req, e, body);
     } catch (g) {
       return ulangi("webhook-scalev", g, e.nomorOrder);
