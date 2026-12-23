@@ -25,7 +25,7 @@ export function AmbilAkses() {
 
   const formulir = (
     <form onSubmit={(e) => { e.preventDefault(); setBukti({ pesanan: isi }); }} className="space-y-3">
-      <p className="text-sm text-teks-2">Tempel link pesananmu. Biasanya ada di chat WhatsApp dari toko atau di riwayat browser. Link berlaku 7 hari sejak pesanan dibuat.</p>
+      <p className="text-sm text-teks-2">Tempel link pesananmu. Cari di email tagihan Scalev, chat WhatsApp dari toko, atau riwayat browser. Link berlaku 7 hari sejak pesanan dibuat.</p>
       <div>
         <label htmlFor="pesanan" className="label">Link pesanan</label>
         <input id="pesanan" className="input" inputMode="url" autoCapitalize="none" autoComplete="off" placeholder="https://kukinara.myscalev.com/o/..." value={isi} onChange={(e) => setIsi(e.target.value)} required />
