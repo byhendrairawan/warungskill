@@ -1,27 +1,39 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
-import { GagalMuat, Memuat, PerluMasuk, Stat } from "@/components/ui";
-import { Kosong, Tombol } from "@/components/dasar";
+import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { KartuStat, Kosong, Tombol } from "@/components/dasar";
 import { ambilSemua } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah, angka, untungAtauRugi } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
-import { csvLaporan, geserBulan, labelBulan, laporan, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
-import { BarChart3, ChevronLeft, ChevronRight, Download, Landmark, Share2, ChartScatter } from "lucide-react";
+import { bandingBulanLalu, csvLaporan, geserBulan, labelBulan, laporan, perHari, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
+import { GrafikHarian } from "@/components/GrafikHarian";
+import { ingat, simpanIngatan } from "@/lib/ingat";
+import { laporGalat } from "@/lib/lapor";
+import { LABEL_METODE, ringkasMetode, type Metode, type Transaksi } from "@/lib/transaksi";
+import { BarChart3, ChevronLeft, ChevronRight, Download, Landmark, Share2, ChartScatter, TrendingUp, TrendingDown } from "lucide-react";
+
+type Isi = { jual: Penjualan[]; keluar: Pengeluaran[]; keluarSiap: boolean };
+type Tambahan = { bulan: string; lalu: Pick<Penjualan, "tanggal" | "jumlah" | "harga" | "modal">[]; trx: Pick<Transaksi, "metode" | "total" | "dibatalkan">[] };
 
 export default function HalamanLaporan() {
   const { user, siap, profil } = useAuth();
   const [bulan, setBulan] = useState(tglLokal().slice(0, 7));
-  const [data, setData] = useState<{ jual: Penjualan[]; keluar: Pengeluaran[]; keluarSiap: boolean } | null>(null);
+  const [data, setData] = useState<Isi | null>(() => ingat<Isi>(user?.id, `laporan:${tglLokal().slice(0, 7)}`));
+  const [tambahan, setTambahan] = useState<Tambahan | null>(null);
+  const uid = user?.id;
+  const diminta = useRef("");
 
   const [galat, setGalat] = useState("");
 
   const muat = useCallback(async () => {
-    setData(null);
+    diminta.current = bulan;
+    const kunci = `laporan:${bulan}`;
+    setData(ingat<Isi>(uid, kunci));
     setGalat("");
     const { awal, akhir } = rentangBulan(bulan);
     try {
@@ -35,16 +47,27 @@ export default function HalamanLaporan() {
             throw e;
           }),
       ]);
-      setData({ jual, keluar: k.keluar, keluarSiap: k.siap });
+      const isi = { jual, keluar: k.keluar, keluarSiap: k.siap };
+      simpanIngatan(uid, kunci, isi);
+      if (diminta.current !== bulan) return; // sudah pindah ke bulan lain
+      setData(isi);
     } catch (e) {
       // Jangan tampilkan laporan Rp0 seolah-olah benar
-      setGalat(pesanGalat(e, "Gagal memuat laporan"));
+      if (diminta.current === bulan) setGalat(pesanGalat(e, "Gagal memuat laporan"));
+      return;
     }
-  }, [bulan]);
+    // Pelengkap: pembanding bulan lalu & cara bayar. Bila gagal, laporan utama tetap tampil.
+    const l = rentangBulan(geserBulan(bulan, -1));
+    const [lalu, trx] = await Promise.all([
+      ambilSemua<Tambahan["lalu"][number]>((sb) => sb.from("penjualan").select("tanggal,jumlah,harga,modal").gte("tanggal", l.awal).lte("tanggal", l.akhir).order("tanggal").order("id")).catch((e) => { laporGalat(e, "laporan:bulan-lalu"); return []; }),
+      ambilSemua<Tambahan["trx"][number]>((sb) => sb.from("transaksi").select("metode,total,dibatalkan").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal").order("id")).catch((e) => { if (!tabelBelumAda(e)) laporGalat(e, "laporan:cara-bayar"); return []; }),
+    ]);
+    if (diminta.current === bulan) setTambahan({ bulan, lalu, trx });
+  }, [bulan, uid]);
 
   useEffect(() => {
-    if (user) muat();
-  }, [user, muat]);
+    if (uid) muat();
+  }, [uid, muat]);
 
   if (siap && !user) return <main><Header judul="Laporan" /><TabJualan /><PerluMasuk pesan="Masuk untuk melihat laporan untung rugi" ikon={BarChart3} manfaat={["Untung bersih tiap bulan", "Menu paling laku dan paling untung", "Unduh untuk Excel atau Google Sheets"]} /></main>;
 
@@ -61,6 +84,9 @@ export default function HalamanLaporan() {
 
   const r = laporan(data.jual, data.keluar);
   const adaKeluar = data.keluar.length > 0;
+  const banding = tambahan?.bulan === bulan ? bandingBulanLalu(r.omzet, tambahan.lalu, bulan, tglLokal()) : null;
+  const perMetode = tambahan?.bulan === bulan ? ringkasMetode(tambahan.trx) : null;
+  const metodeAda = perMetode ? (Object.keys(perMetode) as Metode[]).filter((k) => perMetode[k].total > 0) : [];
   const maksKat = Math.max(1, ...r.perKategori.map((x) => x.jumlah));
 
   const unduh = () => {
@@ -96,6 +122,12 @@ export default function HalamanLaporan() {
           <div className="lg:col-start-1 lg:row-start-1">
           <section className="nota mt-3" aria-label="Ringkasan untung rugi">
             <div className="nota-baris pt-2"><span className="text-teks-2">Uang masuk</span><span className="font-semibold tabular-nums">{rupiah(r.omzet)}</span></div>
+            {banding && (
+              <p className={`-mt-1 mb-1 flex items-center gap-1 text-caption ${banding.persen > 0 ? "font-semibold text-sukses" : "text-teks-2"}`}>
+                {banding.persen > 0 ? <TrendingUp size={14} aria-hidden /> : banding.persen < 0 ? <TrendingDown size={14} aria-hidden /> : null}
+                {banding.persen === 0 ? "Sama dengan" : `${banding.persen > 0 ? "Naik" : "Turun"} ${angka(Math.abs(banding.persen))}% dari`} {banding.sampai ? `1–${banding.sampai} ` : ""}{labelBulan(geserBulan(bulan, -1))} ({rupiah(banding.dulu)})
+              </p>
+            )}
             {adaKeluar ? (
               <>
                 <div className="nota-baris"><span className="text-teks-2">Uang keluar</span><span className="font-semibold tabular-nums">−{rupiah(r.totalKeluar)}</span></div>
@@ -116,14 +148,15 @@ export default function HalamanLaporan() {
           </section>
 
           <div className="mt-3 grid grid-cols-3 gap-2">
-            <Stat label="Porsi terjual" nilai={angka(r.terjual)} />
-            <Stat label="Hari jualan" nilai={String(r.hariJualan)} />
-            <Stat label="Rata-rata/hari" nilai={rupiah(r.rataHarian)} />
+            <KartuStat label="Porsi terjual" nilai={angka(r.terjual)} />
+            <KartuStat label="Hari jualan" nilai={String(r.hariJualan)} />
+            <KartuStat label="Rata-rata/hari" nilai={rupiah(r.rataHarian)} />
           </div>
+          {r.omzet > 0 && <div className="mt-3"><GrafikHarian key={bulan} data={perHari(data.jual, bulan)} judul="Uang masuk per hari" /></div>}
           </div>
 
           {r.perMenu.length > 0 && (
-            <section className="mt-6 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-3">
+            <section className="mt-6 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-3">
               <h3 className="text-lg font-bold">Menu terlaris</h3>
               <table className="mt-2 hidden w-full table-fixed text-sm md:table">
                 <thead>
@@ -163,6 +196,18 @@ export default function HalamanLaporan() {
                 <ChartScatter size={22} className="shrink-0 text-brand-700" aria-hidden />
                 <span className="flex-1 text-sm"><b className="block">Analisis menu: laris vs untung</b><span className="text-teks-2">Lihat menu andalan, yang perlu naik harga, dan saran tiap menu</span></span>
               </Link>
+            </section>
+          )}
+
+          {perMetode && metodeAda.length > 0 && (
+            <section className="mt-6 lg:col-start-1">
+              <h3 className="text-lg font-bold">Cara bayar pembeli</h3>
+              <ul className="mt-1 divide-y divide-garis border-y border-garis text-sm">
+                {metodeAda.map((k) => (
+                  <li key={k} className="flex justify-between gap-3 py-2.5"><span>{LABEL_METODE[k]} <span className="text-teks-2">· {angka(perMetode[k].kali)} transaksi</span></span><span className="font-semibold tabular-nums">{rupiah(perMetode[k].total)}</span></li>
+                ))}
+              </ul>
+              <p className="mt-1.5 text-caption text-teks-2">Dari transaksi Kasir dan Pesanan. Rekap harian tidak mencatat cara bayar.</p>
             </section>
           )}
 

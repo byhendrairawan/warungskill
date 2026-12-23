@@ -92,3 +92,31 @@ export function csvLaporan(jual: Penjualan[], keluar: Pengeluaran[]) {
   for (const x of semua) baris.push(x.row);
   return "﻿" + baris.map((r) => r.map(sel).join(",")).join("\n");
 }
+
+export type TitikHari = { tanggal: string; omzet: number; untung: number };
+type BarisJual = Pick<Penjualan, "tanggal" | "jumlah" | "harga" | "modal">;
+
+/** Uang masuk & untung (dari HPP) tiap tanggal dalam satu bulan; hari tanpa jualan bernilai 0 */
+export function perHari(jual: BarisJual[], bulan: string): TitikHari[] {
+  const { jumlahHari } = rentangBulan(bulan);
+  const d: TitikHari[] = Array.from({ length: jumlahHari }, (_, i) => ({ tanggal: `${bulan}-${String(i + 1).padStart(2, "0")}`, omzet: 0, untung: 0 }));
+  for (const r of jual) {
+    const t = r.tanggal.startsWith(bulan) ? d[Number(r.tanggal.slice(8, 10)) - 1] : undefined;
+    if (!t) continue;
+    t.omzet += r.jumlah * Number(r.harga);
+    t.untung += r.jumlah * (Number(r.harga) - Number(r.modal));
+  }
+  return d;
+}
+
+/**
+ * Bandingkan uang masuk dengan bulan sebelumnya. Bulan yang masih berjalan dibandingkan dengan tanggal yang
+ * sama di bulan lalu, supaya tanggal 5 tidak terlihat "turun 80%". null = bulan lalu belum ada catatan.
+ */
+export function bandingBulanLalu(omzet: number, lalu: BarisJual[], bulan: string, hariIni: string) {
+  const berjalan = hariIni.slice(0, 7) === bulan;
+  const sampai = berjalan ? Number(hariIni.slice(8, 10)) : 31;
+  const dulu = lalu.filter((r) => Number(r.tanggal.slice(8, 10)) <= sampai).reduce((s, r) => s + r.jumlah * Number(r.harga), 0);
+  if (dulu <= 0) return null;
+  return { dulu, persen: Math.round(((omzet - dulu) / dulu) * 100), sampai: berjalan ? sampai : null };
+}

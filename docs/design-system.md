@@ -72,6 +72,16 @@ Tampilan harus tetap terbaca dengan nama menu panjang, omzet ratusan juta, HP 32
 - **Warna toko** dipilih pemilik, jadi tulisan di atasnya memakai `teksDiAtas(warna)`.
 - **Sasaran sentuh minimal 44 px** (`min-h-11`, `size-11`), termasuk label kotak centang.
 
+## Kasir, grafik, dan data yang diingat
+
+- **Ubin menu kasir** (`jualan/UbinMenu.tsx`): foto memenuhi bagian atas, tanpa foto diganti inisial besar. Satu ketukan = satu porsi.
+- **Panel transaksi di HP** hanya menampilkan total, cara bayar, dan Selesai. Pilihan bayar dibuka seperlunya supaya menu tidak tertutup.
+- **Grafik batang** (`components/GrafikHarian.tsx`): satu ukuran = satu warna, hari terpilih `brand-600`, sisanya `brand-200`. Angka hari terpilih ditulis di atas grafik; bisa digeser dengan jari atau panah keyboard.
+- **Perbandingan** bulan berjalan selalu dengan tanggal yang sama di bulan lalu, bukan sebulan penuh.
+- **"Perlu dikerjakan"** di Beranda hanya tampil bila ada isinya.
+- **`lib/ingat.ts`**: data terakhir tiap halaman langsung tampil saat kembali, lalu disegarkan. Kunci selalu memuat id akun.
+- **Transaksi** hanya ditulis lewat `kirimTransaksi`/`kirimHari` (`lib/antrean.ts`) dengan id buatan HP, supaya kiriman ulang tidak dobel.
+
 ## Ikon
 
 Ikon umum tetap dari Lucide. Ikon yang tidak ada di sana digambar sendiri di `components/ikon.tsx` (motor ojol, label kemasan, jajanan): grid 24, garis 2, ujung bulat. Sumbernya `docs/ikon/icons.json`; periksa dengan `python3 -I .claude/skills/generate-icons/scripts/validate.py docs/ikon/icons.json --strict`, lalu lihat di ukuran 16 dan 24 px. Jangan pakai karakter seperti ✓ × + sebagai ikon.

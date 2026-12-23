@@ -1,7 +1,7 @@
 // Uji untuk perbaikan dari pengecekan ulang 2026-12-05
 import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { antriJualan, tambahHari } from "@/lib/antrean";
+import { antriJualan, kirimTransaksi } from "@/lib/antrean";
 import { RESEP } from "@/data/resep";
 import { hitungResep } from "@/lib/hitung";
 import { KELOMPOK } from "@/lib/analisis-menu";
@@ -12,6 +12,7 @@ function sbPalsu() {
   let n = 0;
   const jeda = () => new Promise((r) => setTimeout(r, Math.random() * 15));
   const sb = {
+    rpc: async () => ({ error: { code: "PGRST202", message: "Could not find the function" } }), // database lama: fungsi belum dipasang
     from: () => ({
       select: () => {
         const q = { _tgl: "", _in: null as string[] | null };
@@ -33,8 +34,7 @@ function sbPalsu() {
 describe("catat jualan beruntun", () => {
   it("lima transaksi kasir sekaligus tetap terhitung tepat lima", async () => {
     const { sb, total } = sbPalsu();
-    const menu = [{ id: "a", nama: "A", harga: 5000, modal: 2000 }];
-    await Promise.all(Array.from({ length: 5 }, () => tambahHari(sb, "2026-12-05", { a: 1 }, menu)));
+    await Promise.all(Array.from({ length: 5 }, (_, i) => kirimTransaksi(sb, { id: `0000000${i}-0000-4000-8000-000000000000`, tanggal: "2026-12-05", waktu: "2026-12-05T03:00:00Z", items: [{ menu_id: "a", nama: "A", jumlah: 1, harga: 5000, modal: 2000 }], metode: "tunai", diterima: null })));
     expect(total("a")).toBe(5);
   });
   it("antrean tetap jalan walau satu tugas gagal", async () => {

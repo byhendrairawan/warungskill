@@ -1,6 +1,7 @@
 "use client";
 // Gerbang lisensi: app hanya bisa dipakai akun pembeli. Status "aktif" disimpan di perangkat
 // (maks 14 hari) supaya app langsung terbuka dan kasir tetap jalan walau sinyal hilang.
+import { lupakanSemua } from "@/lib/ingat";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -56,6 +57,7 @@ export async function keluarAkun() {
     await sb.from("perangkat").delete().eq("id", idPerangkat());
   } catch {}
   hapusCacheLisensi();
+  lupakanSemua();
   await sb.auth.signOut();
 }
 

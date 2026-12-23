@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { KATEGORI, type Kategori, type ResepKartu } from "@/data/kategori";
+import { type Kategori, type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -43,7 +43,6 @@ export function FotoResep({ r, className = "", besar, prioritas }: { r: ResepKar
 
 export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: HargaOverride; prioritas?: boolean }) {
   const h = hitungResep(r, harga);
-  const k = KATEGORI[r.kategori];
   return (
     <Link href={`/resep/${r.slug}`} className="group flex flex-col gap-1.5 [content-visibility:auto] [contain-intrinsic-size:auto_240px]">
       <span className="relative block aspect-[11/10] overflow-hidden rounded-3xl shadow-lembut">
@@ -52,8 +51,10 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
         <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-teks-3">/{r.satuan}</span></span>
       </span>
       <span className="line-clamp-2 text-base font-bold leading-snug">{r.nama}</span>
-      <span className="text-caption text-teks-2">{r.asal ? r.asal : k.nama} · {r.durasiMenit} mnt · {r.kesulitan}</span>
-      <span className="text-caption text-teks-2">Modal {rupiah(h.hppPerPorsi)} · jual {rupiah(r.hargaJual)}</span>
+      <span className="-mt-0.5 text-caption text-teks-2">
+        <span className="inline-block">Modal {rupiah(h.hppPerPorsi)},</span> <span className="inline-block">jual {rupiah(r.hargaJual)}</span>
+        <span className="block text-teks-3">{r.durasiMenit} menit · {r.kesulitan}{r.asal ? ` · ${r.asal}` : ""}</span>
+      </span>
     </Link>
   );
 }

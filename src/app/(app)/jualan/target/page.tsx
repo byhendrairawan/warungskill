@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
-import { ambil } from "@/lib/db";
+import { ambil, ambilSemua } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { rupiah, angka, untungAtauRugi } from "@/lib/hitung";
 import { tglLokal, type Menu } from "@/lib/menu";
@@ -41,7 +41,7 @@ export default function HalamanTarget() {
     // Menu jualan + berapa porsi biasa laku 30 hari terakhir sebagai bobot campuran menu
     Promise.all([
       ambil((sb) => sb.from("menu").select("*").order("urutan").order("created_at")),
-      ambil((sb) => sb.from("penjualan").select("menu_id,jumlah").gte("tanggal", tambahHari(tglLokal(), -30))).catch(() => []),
+      ambilSemua<{ menu_id: string | null; jumlah: number }>((sb) => sb.from("penjualan").select("menu_id,jumlah").gte("tanggal", tambahHari(tglLokal(), -30)).order("tanggal").order("id")).catch(() => []),
     ])
       .then(([m, p]) => {
         const laku: Record<string, number> = {};
