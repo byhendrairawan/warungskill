@@ -108,8 +108,8 @@ export function Aktivasi({ bukti, saatTidakAda }: { bukti?: Bukti; saatTidakAda?
   if (tahap === "belum_lunas")
     return (
       <div className="w-full space-y-2" role="status">
-        <p className="font-bold">Pembayaranmu belum terkonfirmasi</p>
-        <p className="text-sm text-teks-2">Halaman ini boleh ditutup. Setelah pembayaran dikonfirmasi, buka <b>warungskill.vercel.app/akses</b> untuk membuat kata sandi.</p>
+        <p className="font-bold">Konfirmasi pembayaranmu masih diproses</p>
+        <p className="text-sm text-teks-2">Halaman ini boleh ditutup. Setelah dikonfirmasi, buka <b>warungskill.vercel.app/akses</b> untuk membuat kata sandi.</p>
         <button type="button" onClick={ulang} className="tombol w-full">Cek lagi</button>
       </div>
     );
