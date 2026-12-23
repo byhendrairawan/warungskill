@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { Header } from "@/components/Nav";
 import type { Resep } from "@/data/kategori";
 import { bahanDenganHarga, angka } from "@/lib/hitung";
+import { ALAT_MAP } from "@/data/bahan";
+import { judulBagian } from "@/lib/takaran";
 import { useAuth } from "@/components/AuthProvider";
 import { Pause, Play, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -59,6 +61,13 @@ export default function ModeMasak({ r }: { r: Resep }) {
   if (!r) return null;
   const total = r.langkah.length;
   const l = r.langkah[i];
+  // Takaran per bagian lebih berguna saat memasak. Kalau resepnya tidak punya, pakai daftar belanja.
+  const siapkan: { nama: string; jumlah?: string; judul?: boolean }[] = r.bahanAsli?.length
+    ? r.bahanAsli.map((b) => (judulBagian(b) ? { nama: b.replace(/:$/, ""), judul: true } : { nama: b }))
+    : r.bahan.flatMap(([k, q]) => {
+        const b = bahanDenganHarga(k, harga);
+        return b ? [{ nama: b.nama, jumlah: `${angka(q)} ${b.satuan}` }] : [];
+      });
 
   return (
     <main className="flex min-h-[80dvh] flex-col">
@@ -74,19 +83,22 @@ export default function ModeMasak({ r }: { r: Resep }) {
             <p className="text-sm font-bold text-brand-600">Siapkan dulu</p>
             <h2 className="text-2xl font-extrabold">Bahan untuk {r.hasil} {r.satuan}</h2>
             <ul className="mt-4 space-y-2">
-              {r.bahan.map(([k, q]) => {
-                const b = bahanDenganHarga(k, harga);
-                return b ? (
-                  <li key={k}>
+              {siapkan.map((b, n) =>
+                b.judul ? (
+                  <li key={n} className="pt-3 font-bold text-teks-2">{b.nama}</li>
+                ) : (
+                  <li key={n}>
                     <label className="kartu flex items-center gap-3 p-3">
-                      <input type="checkbox" className="size-5 accent-brand-600" />
+                      <input type="checkbox" className="size-5 shrink-0 accent-brand-600" />
                       <span className="flex-1">{b.nama}</span>
-                      <b>{angka(q)} {b.satuan}</b>
+                      {b.jumlah && <b>{b.jumlah}</b>}
                     </label>
                   </li>
-                ) : null;
-              })}
+                ),
+              )}
             </ul>
+            <h2 className="mt-5 font-bold">Alat</h2>
+            <p className="mt-1">{r.alat.flatMap((k) => ALAT_MAP[k]?.nama ?? []).join(", ")}</p>
           </>
         ) : (
           <>

@@ -48,23 +48,30 @@ def kemasan_default(kat, hasil, sat, nama=""):
     return [["kemasan-mika", max(1, math.ceil(hasil / 6))], ["kemasan-stiker", max(1, math.ceil(hasil / 6))]]
 
 PANAS = r"masak|rebus|goreng|kukus|panggang|oven|tumis|didih|panaskan|sangrai|bakar|grill|ungkep|presto|teflon|wajan|panci"
-ALAT_KATA = [("panci", r"rebus|didih|panci|masak .*(susu|santan|air)|kuah|ungkep|presto"), ("wajan", r"goreng|tumis|wajan|sangrai"),
-             ("kukusan", r"kukus|steam"), ("oven", r"oven|panggang"), ("loyang", r"loyang|cetak|cup|tuang"),
-             ("blender", r"blender|blend|haluskan|jus"), ("mixer", r"mixer|kocok"), ("teflon", r"teflon|pan anti"),
-             ("ulekan", r"ulek|cobek"), ("saringan", r"saring|tiriskan|serok"), ("panggangan", r"bakar|grill|panggangan"),
+# "bawang goreng", "nasi goreng", dan sejenisnya adalah nama bahan, bukan langkah menggoreng.
+NAMA_GORENG = r"\b(bawang(?: merah| putih)?|nasi|mi|mie|bihun|kwetiau|kacang(?: tanah| mete)?|ayam|tahu|tempe|telur|kerupuk|minyak|penggorengan) goreng\b|\bpemanggang roti\b"
+ALAT_KATA = [("panci", r"\brebus|didih|\bpanci\b|ungkep|presto|\b(masak|panaskan|hangatkan|larutkan)\b[^.]*\b(susu|santan|air|krim|kuah|gula|kaldu|cuka)\b|\bau bain marie|di atas air panas|lelehkan cokelat"),
+             ("wajan", r"goreng|tumis|\bwajan\b|sangrai"),
+             ("kukusan", r"kukus"), ("oven", r"\boven\b"), ("loyang", r"loyang|cetakan"),
+             ("blender", r"blender|\bjus kan\b"), ("mixer", r"\bmixer\b|kocok[^.]*(mengembang|pucat|kaku|puncak|creamy|jejak|putih)"), ("teflon", r"teflon|anti ?lengket"),
+             ("ulekan", r"\bulek|\bcobek|haluskan|tumbuk|geprek"), ("saringan", r"\bsaring|tiriskan|serok"), ("panggangan", r"\bbakar\b|\bgrill|panggangan|bara"),
              ("rice-cooker", r"rice cooker|magic com"), ("shaker", r"shaker|kocok dalam")]
 
 def alat(langkah, kat, panas):
-    t = " ".join(langkah).lower(); a = []
+    t = re.sub(NAMA_GORENG, " ", " ".join(langkah).lower()); a = []
     if panas: a.append("kompor")
     for k, p in ALAT_KATA:
         if re.search(p, t): a.append(k)
-    a.append("baskom")
+    if "oven" in a and "panggangan" in a and not re.search(r"panggangan|\bbakar\b|bara", t): a.remove("panggangan")
+    if "oven" not in a and re.search(r"\bpanggang\b", t) and "teflon" not in a:
+        a.append("oven" if kat in ("kue-manis", "roti") else "panggangan")
+    if "blender" in a and "ulekan" in a and not re.search(r"\bulek|cobek|tumbuk|geprek", t): a.remove("ulekan")
+    if "teflon" in a and "panggangan" in a and not re.search(r"grill|panggangan|bara", t): a.remove("panggangan")
+    if not {"wajan", "panci", "kukusan", "oven", "teflon", "panggangan", "rice-cooker"} & set(a) and panas: a.append("panci")
+    if panas or "blender" not in a: a.append("baskom")
     if panas: a.append("spatula")
     if kat in ("kue-manis", "roti") or "oven" in a: a.append("timbangan")
-    seen = []; [seen.append(x) for x in a if x not in seen]
-    if "oven" in seen and not panas: seen.insert(0, "kompor") if False else None
-    return seen
+    return list(dict.fromkeys(a))
 
 def baca(path):
     resep = []; cur = None
@@ -93,6 +100,7 @@ def bersih_q(x, satuan):
 def proses(r, satuan, harga, gagal):
     bahan = {}; nonhalal = False
     for a in r["A"]:
+        if re.match(r"^[^\d±½¼¾].*:$", a): continue  # judul bagian, mis. "Isian:"
         if re.match(r"^\s*(\[|bahan\b|isi\b|saus\b|topping\b|lapisan\b|kuah\b|bumbu halus\b|bumbu\b|sambal\b|pelengkap\b|olesan\b|adonan\b|vla\b|fla\b)[^,]*:\s*$", a.lower()):
             continue
         q, sat, nama = urai(a)
@@ -140,7 +148,7 @@ def main():
         desk = r["D"] or f"Resep {r['nama']} untuk {r['hasil']} {r['satuan']}, siap dihitung modal dan harga jualnya."
         hasil.append({
             "slug": slug, "nama": r["nama"], "kategori": r["kategori"], "emoji": r["emoji"], **({"nonHalal": True} if nh else {}),
-            "sumber": sumber, "deskripsi": desk, "kesulitan": kes, "durasiMenit": r["durasi"], "hasil": r["hasil"], "satuan": r["satuan"],
+            "sumber": sumber, "deskripsi": desk, "kesulitan": kes, "durasiMenit": max(r["durasi"], bulat(menit, 5)), "hasil": r["hasil"], "satuan": r["satuan"],
             "hargaJual": hj, "hargaPasar": [max(500, bulat(hj * .8)), bulat(hj * 1.4)], "gasPerMasak": gas,
             "bahan": [[k, bersih_q(q, satuan[k])] for k, q in bahan.items()], "kemasan": kem,
             "alat": alat(masak, r["kategori"], panas), "bahanAsli": r["A"], "langkah": r["L"], "tips": r["T"],

@@ -8,11 +8,13 @@ import { FotoResep, KartuResep, NumInput } from "@/components/ui";
 import { BilahModal } from "@/components/dasar";
 import { catatanResep, catatDilihat, MAKS_CATATAN, simpanCatatanResep } from "@/lib/jejak-resep";
 import { KATEGORI, type Resep, type ResepKartu } from "@/data/kategori";
+import { ALAT_MAP } from "@/data/bahan";
 import { bahanDenganHarga, biayaPakai, hitungResep, rupiah, angka, untungAtauRugi } from "@/lib/hitung";
 import { ambil, db } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import { pesanGalat } from "@/lib/galat";
 import { bulatTakaran, faktorSkala } from "@/lib/resep-alat";
+import { jamTunggu, judulBagian, skalaTakaran } from "@/lib/takaran";
 import { videoUntukResep } from "@/data/video-singkat";
 import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clock, MessagesSquare, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
 
@@ -38,6 +40,7 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
   const k = KATEGORI[r.kategori];
   const f = faktorSkala(r.hasil, target);
   const diskala = Math.abs(f - 1) > 1e-9;
+  const tunggu = jamTunggu(r.langkah, r.durasiMenit);
   const video = videoUntukResep(r.nama);
 
   const toggleFav = async () => {
@@ -79,7 +82,7 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
         <p className="mt-1.5 text-teks-2">{r.deskripsi}</p>
         <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {[
-            { l: "Waktu", v: `${r.durasiMenit} menit` },
+            { l: "Waktu", v: `${r.durasiMenit} menit${tunggu ? ` + ${tunggu} jam menunggu` : ""}` },
             { l: "Tingkat", v: r.kesulitan },
             { l: "Hasil", v: `${r.hasil} ${r.satuan}` },
           ].map(({ l, v }) => (
@@ -159,6 +162,20 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
           })}
         </div>
         {diskala && <p className="mt-2 rounded-2xl bg-peringatan-50 px-3 py-2 text-caption text-peringatan">Takaran sudah diubah untuk {target} {r.satuan} (resep asli {r.hasil} {r.satuan}). Bumbu & pengembang sebaiknya ditambah sedikit-sedikit sambil dicicipi.</p>}
+        <h4 className="mt-3 text-sm font-bold">Alat</h4>
+        <p className="mt-1 text-sm">{r.alat.flatMap((k) => ALAT_MAP[k]?.nama ?? []).join(", ")}</p>
+        {r.bahanAsli && r.bahanAsli.length > 0 && (
+          <>
+            <h4 className="mt-3 text-sm font-bold">Takaran untuk memasak</h4>
+            <ul className="mt-1 space-y-1 text-sm">
+              {r.bahanAsli.map((b, i) =>
+                judulBagian(b) ? <li key={i} className="pt-2 font-bold text-teks-2">{b.replace(/:$/, "")}</li> : <li key={i} className="ml-4 list-disc">{skalaTakaran(b, f)}</li>,
+              )}
+            </ul>
+            <h4 className="mt-5 text-sm font-bold">Belanja dan modal</h4>
+            <p className="text-caption text-teks-3">Bahan yang sama dari tiap bagian sudah dijumlahkan.</p>
+          </>
+        )}
         <ul className="mt-1 divide-y divide-garis">
           {r.bahan.map(([key, q]) => {
             const b = bahanDenganHarga(key, harga);
@@ -190,15 +207,6 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
         <div className="mt-2 flex justify-between border-t border-dashed border-tinta/25 pt-2 font-bold">
           <span>Total modal {diskala ? `${target} ${r.satuan}` : "sekali masak"}</span><span>{rupiah(diskala ? (h.biayaBahan + h.biayaKemasan) * f + r.gasPerMasak * Math.max(1, Math.ceil(f - 1e-9)) : h.totalBatch)}</span>
         </div>
-        {r.bahanAsli && r.bahanAsli.length > 0 && (
-          <details className="mt-3 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-garis">
-            <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">Takaran asli dari materi</summary>
-            <p className="text-caption text-teks-3">Daftar di atas sudah diubah ke satuan belanja untuk hitung modal. Ini takaran seperti tertulis di materinya.</p>
-            <ul className="mt-2 list-disc space-y-0.5 pb-2 pl-5 text-sm">
-              {r.bahanAsli.map((b, i) => <li key={i}>{b}</li>)}
-            </ul>
-          </details>
-        )}
         <button type="button" onClick={() => { setTab("langkah"); window.scrollTo({ top: (document.getElementById("tab-bahan")?.closest("[role=tablist]") as HTMLElement | null)?.offsetTop ?? 0, behavior: "smooth" }); }} className="mt-3 flex min-h-11 w-full items-center justify-center gap-1 rounded-full bg-kertas text-sm font-bold text-brand-700 active:bg-brand-100 lg:hidden">
           Lanjut ke cara membuat<ChevronRight size={16} />
         </button>

@@ -154,7 +154,7 @@ A: 1 sdm mentega, untuk olesan loyang
 L: Campur kecap asin, merica, bawang putih, dan garam, lalu balurkan ke ayam. Diamkan 20 menit supaya bumbu meresap. @20
 L: Aduk wortel dan kol dengan saus thousand island untuk salad, simpan di kulkas.
 L: Celup ayam ke telur, gulingkan ke terigu, celup lagi ke telur, lalu balut tepung roti.
-L: Tata di loyang beroles mentega. Panggang di suhu tinggi sekitar 20 menit per sisi sampai kuning kecokelatan. @40
+L: Tata di loyang beroles mentega. Panggang di oven 200°C sekitar 12 menit per sisi sampai kuning kecokelatan. @24
 L: Sajikan katsu dengan salad.
 T: Versi goreng lebih cepat untuk jualan: goreng di minyak sedang sampai keemasan.
 
@@ -167,7 +167,7 @@ A: 5 butir telur (adonan)
 A: 250 ml air
 A: minyak goreng secukupnya, untuk menggoreng
 A: 16 siung bawang putih, cincang halus
-A: 6 sdt merica
+A: 2 sdt merica
 A: 2 1/2 sdm garam
 A: 5 butir telur, kocok lepas (pelapis)
 A: 500 gram tepung roti (pelapis)
@@ -524,7 +524,7 @@ A: 1/2 sdt jintan (bumbu halus)
 A: 2 sdt garam (bumbu halus)
 A: 1/2 sdt penyedap rasa ayam (bumbu halus)
 L: Bersihkan ayam.
-L: Panggang ayam di oven dengan api atas sampai kecokelatan, sekitar 20 menit tiap sisi. @40
+L: Panggang ayam di oven 200°C dengan api atas sampai kecokelatan, sekitar 20 menit tiap sisi. @40
 L: Tumis bumbu halus dan serai dengan mentega sampai harum, lalu masukkan santan, air asam, dan ayam panggang. @5
 L: Masak dengan api sedang sampai ayam matang dan kuahnya mengental. @20
 
@@ -615,7 +615,7 @@ L: Masukkan ayam, kecap manis, penyedap, dan santan. Masak sampai ayam matang da
 L: Sajikan dengan taburan bawang goreng.
 T: Tambahkan irisan kol dan tomat di akhir supaya mirip tongseng kambing dan porsi terlihat lebih penuh.
 
-# Ayam Santan Pedas | makanan-berat | 🌶️ | 5 porsi | 35
+# Ayam Santan Pedas | makanan-berat | 🌶️ | 5 porsi | 50
 A: 500 gram dada ayam, rebus, suwir-suwir
 A: 700 ml santan kental
 A: 3 sdm minyak
@@ -634,6 +634,8 @@ A: 2 cm lengkuas, memarkan
 A: 2 lembar daun salam
 A: 2 sdm air asam jawa
 A: 2 sdm gula jawa sisir
+L: Rebus dada ayam sampai matang, dinginkan, lalu suwir. @20
+L: Haluskan semua bahan bumbu halus dengan ulekan atau blender. Panaskan minyak di wajan.
 L: Tumis bumbu halus sampai harum dan matang. @5
 L: Masukkan santan, ayam suwir, dan sisa bumbu. Masak sambil diaduk sampai bumbu meresap dan kuah menyusut. @20
 T: Cocok jadi lauk nasi kotak atau isian nasi bakar.
@@ -658,7 +660,7 @@ L: Masukkan ayam, masak sampai permukaannya kecokelatan. @8
 L: Larutkan terigu ke dalam santan, tuang ke ayam, lalu masak sampai ayam matang dan kuah agak kental. @25
 L: Sajikan dengan taburan bawang goreng.
 
-# Ayam Suwir Kemiri Pedas | makanan-berat | 🌶️ | 5 porsi | 30
+# Ayam Suwir Kemiri Pedas | makanan-berat | 🌶️ | 5 porsi | 45
 A: 500 gram fillet ayam, rebus, suwir-suwir
 A: 300 ml santan
 A: 2 sdm gula merah
@@ -670,6 +672,8 @@ A: 2 cm kunyit (bumbu halus)
 A: 6 buah kemiri (bumbu halus)
 A: 1 sdt garam (bumbu halus)
 A: 1/4 sdt penyedap rasa ayam (bumbu halus)
+L: Rebus fillet ayam sampai matang, dinginkan, lalu suwir. @20
+L: Haluskan semua bahan bumbu halus dengan ulekan atau blender.
 L: Didihkan santan, lalu masukkan bumbu halus dan gula merah. Aduk rata. @5
 L: Masukkan ayam suwir, masak dengan api kecil sampai santan mengental dan bumbu menempel. @15
 T: Ayam suwir pedas laku sebagai isian nasi kucing, lemper, atau dijual per toples.
@@ -807,7 +811,7 @@ A: 2 sdt terasi goreng (sambal)
 A: 2 buah tomat (sambal)
 A: 2 buah jeruk nipis, ambil airnya (sambal)
 L: Haluskan bumbu lumur dan bahan sambal secara terpisah.
-L: Bersihkan ayam, lumuri bumbu, lalu panggang di oven sekitar 20 menit sampai kedua sisi matang dan harum. Suwir-suwir. @20
+L: Bersihkan ayam, lumuri bumbu, lalu panggang di oven 200°C sekitar 30 menit, balik sekali, sampai bagian dalamnya tidak merah lagi. Suwir-suwir. @30
 L: Tumis sambal bersama serai sampai matang. @8
 L: Masukkan ayam suwir, aduk rata, dan sajikan dengan nasi hangat. @3
 T: Ayam suwir bumbu Bali cocok untuk nasi campur Bali atau dijual per toples.
@@ -838,7 +842,7 @@ A: 6 buah cabai merah (bumbu halus)
 A: 2 1/2 buah tomat (bumbu halus)
 A: 1 sdt garam (bumbu halus)
 A: 1/2 sdt penyedap rasa ayam (bumbu halus)
-L: Olesi loyang dengan margarin, tata ayam, lalu panggang di oven panas sekitar 20 menit sampai setengah matang. @20
+L: Olesi loyang dengan margarin, tata ayam, lalu panggang di oven 200°C yang sudah panas sekitar 20 menit sampai setengah matang. @20
 L: Tumis bumbu halus sampai harum. @5
 L: Lumuri ayam dengan tumisan bumbu sampai rata.
 L: Panggang lagi sekitar 20 menit sampai matang, lalu sajikan hangat. @20
@@ -1169,7 +1173,7 @@ A: 1/2 sdt garam (bumbu)
 L: Bumbui ayam dengan merica dan garam, diamkan 20 menit. @20
 L: Tumis bombay dengan mentega sampai harum, masukkan wortel, buncis, merica, dan garam sampai layu. Tambahkan krim keju, aduk rata. @6
 L: Tata ayam dan tumisan sayur di pinggan tahan panas.
-L: Panggang di oven panas 20–25 menit, sajikan hangat. @25
+L: Panggang di oven 200°C yang sudah panas 20–25 menit, sajikan hangat. @25
 
 # Ayam Kentang Pedas | makanan-berat | 🥔 | 10 porsi | 50
 A: 1 kg ayam, potong 12 bagian
@@ -1380,7 +1384,8 @@ A: 2 buah kemiri (bumbu halus)
 A: 1 sdt merica (bumbu halus)
 A: 1 sdt gula pasir (bumbu halus)
 A: 1 sdt garam (bumbu halus)
-L: Masak ayam, sayuran, tomat, jagung, dan susu bersama bumbu halus sampai ayam empuk dan sayur matang. Aduk sesekali dan jaga api tetap kecil. @25
+L: Haluskan semua bahan bumbu halus dengan ulekan atau blender.
+L: Masak ayam, sayuran, tomat, jagung, dan susu bersama bumbu halus sampai ayam empuk dan sayur matang. Aduk sesekali dan jaga api tetap kecil supaya susu tidak pecah. @25
 L: Masukkan telur puyuh dan daun bawang, didihkan sebentar, lalu sajikan hangat. @3
 
 # Timlo Ayam | makanan-berat | 🍜 | 6 porsi | 55
@@ -1687,7 +1692,7 @@ A: 4 sdm kecap manis (saus)
 L: Rebus ayam bersama bumbu halus dan daun salam sekitar 20 menit sampai bumbu meresap. @20
 L: Saus: haluskan kacang dan gula merah, lalu aduk dengan kecap manis.
 L: Balur ayam dengan saus kacang sampai rata.
-L: Panggang di oven panas sekitar 20 menit sampai harum dan sedikit gosong di pinggirnya. @20
+L: Panggang di oven 200°C yang sudah panas sekitar 20 menit sampai harum dan sedikit gosong di pinggirnya. @20
 T: Resep tertulis 4 porsi, tapi 1 kg ayam (8 potong) bisa dijual 8 porsi.
 
 # Ayam Bakar Pedas Bumbu Batak | makanan-berat | 🔥 | 8 porsi | 70
@@ -1706,7 +1711,7 @@ A: 8 buah cabai merah (saus)
 A: 8 buah cabai rawit (saus)
 A: 2 sdm minyak goreng (saus)
 L: Aduk separuh mentega dengan bawang, perasan jeruk nipis, kecap, garam, dan penyedap. Balurkan ke ayam dan diamkan 20 menit. @20
-L: Tata ayam di loyang beroles mentega, panggang di oven panas sekitar 20 menit tiap sisi. @40
+L: Tata ayam di loyang beroles mentega, panggang di oven 200°C yang sudah panas sekitar 20 menit tiap sisi. @40
 L: Saus: tumis hati ayam halus, cabai halus, merica sichuan, bawang putih bubuk, garam, dan penyedap sambil terus diaduk sampai matang dan tidak menggumpal. @8
 L: Sajikan ayam dengan siraman saus.
 T: Pakai andaliman asli supaya rasa getir khas Batak muncul.
@@ -1727,7 +1732,7 @@ A: 3 sdm air jeruk lemon (kentang)
 A: 1/2 sdt oregano (kentang)
 L: Rendam ayam dalam bumbu rendaman 15 menit. @15
 L: Aduk kentang dengan merica, garam, penyedap, minyak, dan air lemon. Taburi oregano dan perciki sedikit air.
-L: Tata ayam dan kentang di loyang, perciki ayam dengan sedikit air, lalu panggang sekitar 30 menit sampai matang. @30
+L: Tata ayam dan kentang di loyang, perciki ayam dengan sedikit air, lalu panggang di oven 200°C sekitar 30 menit sampai matang. @30
 L: Taburi keju parut dan sajikan hangat.
 
 # Ayam Apel Panggang Madu | makanan-berat | 🍎 | 5 porsi | 50
@@ -1739,7 +1744,7 @@ A: 5 butir bawang merah, iris kasar
 A: 1 sdm mentega
 A: 3 sdm madu
 L: Bumbui ayam dengan merica dan garam, diamkan 20 menit. @20
-L: Tata di loyang beroles mentega, panggang sekitar 20 menit sampai kedua sisi kecokelatan. @20
+L: Tata di loyang beroles mentega, panggang di oven 200°C sekitar 20 menit sampai kedua sisi kecokelatan. @20
 L: Tambahkan apel dan bawang merah, perciki madu sampai rata, lalu panggang lagi sampai ayam empuk. @10
 
 # Ayam Jamur Keju Mozzarella | makanan-berat | 🧀 | 5 porsi | 30
@@ -1755,7 +1760,7 @@ A: 1 sdt garam halus
 L: Tumis semua bumbu dengan minyak zaitun sampai harum. @2
 L: Masukkan ayam sampai berubah warna, lalu pindahkan ke pinggan tahan panas. @6
 L: Tumis jamur sampai layu, tuang di atas ayam, lalu beri keju mozzarella. @3
-L: Panggang sekitar 5 menit sampai keju meleleh. Sajikan dengan jagung rebus. @5
+L: Panggang di oven 200°C sekitar 5 menit sampai keju meleleh. Sajikan dengan jagung rebus. @5
 
 # Ayam Parmesan Pedas | makanan-berat | 🧀 | 5 porsi | 45
 A: 600 gram fillet dada ayam, potong 5 bagian
@@ -1766,7 +1771,7 @@ A: 2 sdt cabai bubuk
 A: 1 sdm mentega
 L: Bumbui ayam dengan merica dan penyedap.
 L: Tambahkan parmesan dan cabai bubuk, aduk rata, lalu diamkan sebentar supaya bumbu meresap. @10
-L: Tata di loyang beroles mentega dan panggang sekitar 30 menit sampai matang. @30
+L: Tata di loyang beroles mentega dan panggang di oven 200°C sekitar 30 menit sampai matang. @30
 
 # Ayam Garang Asem Panggang | makanan-berat | 🍲 | 5 porsi | 60
 A: 1 kg ayam kampung, potong 4 bagian
@@ -1780,7 +1785,7 @@ A: 1 sdm air asam jawa (bumbu halus)
 A: 1 sdt gula merah (bumbu halus)
 A: 1 sdt garam (bumbu halus)
 L: Tumis bumbu halus dengan mentega sampai harum, masukkan ayam dan air, lalu masak sampai bumbu meresap. @25
-L: Tata ayam di loyang dan panggang sekitar 30 menit sampai kecokelatan. @30
+L: Tata ayam di loyang dan panggang di oven 200°C sekitar 30 menit sampai kecokelatan. @30
 L: Sajikan hangat dengan nasi.
 
 # Ayam Barbeque Sayur Kukus | makanan-berat | 🔥 | 6 porsi | 50
@@ -1794,7 +1799,7 @@ A: 1 sdt merica (rendaman)
 A: 1 1/2 sdt garam (rendaman)
 L: Rendam ayam dalam air berbumbu merica dan garam selama 15 menit, tiriskan. @15
 L: Tata di loyang, lalu olesi saus barbeque dan saus sambal sampai rata.
-L: Panggang sekitar 10 menit, balik, olesi saus lagi, lalu panggang 20 menit sampai matang. @30
+L: Panggang di oven 200°C sekitar 10 menit, balik, olesi saus lagi, lalu panggang 20 menit sampai matang. @30
 L: Sambil menunggu, kukus wortel, kacang polong, dan buncis. @10
 L: Sajikan ayam bersama sayur kukus dan saus sambal.
 
@@ -1812,7 +1817,7 @@ A: 1 sdt cabai bubuk
 A: garam secukupnya
 L: Bumbui ayam dengan merica, penyedap, cabai bubuk, dan garam. Diamkan sebentar. @10
 L: Lelehkan mentega, balurkan ke ayam sampai rata.
-L: Tata di loyang beroles mentega, panggang sekitar 20 menit tiap sisi, lalu beri keju dan panggang lagi 5 menit. @45
+L: Tata di loyang beroles mentega, panggang di oven 200°C sekitar 20 menit tiap sisi, lalu beri keju dan panggang lagi 5 menit. @45
 L: Rebus buncis, wortel, dan jagung sampai matang. @8
 L: Sajikan ayam dengan sayur rebus dan kentang goreng.
 
@@ -1827,7 +1832,7 @@ A: 4 sdm kecap asin (rendaman)
 A: 2 sdt garam (rendaman)
 L: Lumuri ayam dengan air jeruk nipis.
 L: Rendam dalam bumbu rendaman selama 20 menit. @20
-L: Panggang di oven panas sekitar 20 menit tiap sisi. @40
+L: Panggang di oven 200°C yang sudah panas sekitar 20 menit tiap sisi. @40
 L: Sajikan dengan lalapan, sambal, dan nasi hangat.
 
 # Ayam Panggang Kemiri Crispy | makanan-berat | 🔥 | 6 porsi | 40
@@ -1842,7 +1847,7 @@ A: 1 sdt daun ketumbar kering
 A: garam secukupnya
 L: Campur kemiri halus, merica, daun ketumbar, garam, dan remahan biskuit.
 L: Olesi ayam dengan mustard madu, lalu gulingkan ke campuran kemiri sampai tertutup rata.
-L: Perciki loyang dengan minyak zaitun, tata ayam, lalu panggang 15–20 menit sampai matang dan renyah. @20
+L: Perciki loyang dengan minyak zaitun, tata ayam, lalu panggang di oven 200°C 15–20 menit sampai matang dan renyah. @20
 L: Sajikan hangat dengan kentang goreng.
 
 # Salad Ayam Pasta Saus Lemon | makanan-berat | 🥗 | 4 porsi | 35
@@ -1916,7 +1921,7 @@ A: 1 sdt merica bubuk
 A: 1 1/2 sdt garam
 L: Tumis ayam dan hati dengan mentega sampai setengah matang, sisihkan. @6
 L: Kocok telur dengan susu, lalu masukkan makaroni, tumisan ayam, keju, garam, dan merica. Aduk rata.
-L: Tuang ke pinggan beroles mentega dan panggang sekitar 30 menit sampai set dan kecokelatan. @30
+L: Tuang ke pinggan beroles mentega dan panggang di oven 180°C sekitar 30 menit sampai set dan kecokelatan. @30
 L: Sajikan dengan taburan keju.
 T: Schotel laris dijual per loyang kecil atau per potong untuk snack box.
 
@@ -1928,6 +1933,7 @@ A: 100 gram daun selada, iris kasar
 A: 5 lembar roti tawar, panggang kering, potong kotak
 A: 1 buah zukini, potong-potong
 A: 650 ml saus thousand island
+L: Rebus makaroni dalam air mendidih bergaram sampai empuk tapi masih kenyal, tiriskan, lalu dinginkan. @10
 L: Siapkan semua bahan dalam wadah besar: ayam asap, makaroni, tomat, selada, crouton roti, dan zukini.
 L: Tuang saus thousand island, aduk rata, dan sajikan dingin.
 
@@ -1994,7 +2000,7 @@ A: 100 gram tomat, buang biji, potong dadu
 A: 300 ml saus spageti italia
 L: Bumbui ayam dengan bawang putih, kecap asin, merica, dan garam. Diamkan 20 menit. @20
 L: Balur ayam dengan terigu, celup ke telur, lalu gulingkan ke tepung roti.
-L: Panggang di oven panas 20–30 menit sampai kuning kecokelatan. @25
+L: Panggang di oven 200°C yang sudah panas 20–30 menit sampai kuning kecokelatan. @25
 L: Tumis paprika dan tomat dengan mentega sampai layu, lalu masukkan saus spageti dan spageti. Aduk rata. @5
 L: Sajikan spageti bersama ayam crispy.
 

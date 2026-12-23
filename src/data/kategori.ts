@@ -32,7 +32,7 @@ export type Resep = {
   asal?: string; // negara asal tren, mis. "Korea Selatan"
   nonHalal?: boolean; // mengandung babi / bahan non-halal
   sumber?: string; // slug kelas/ebook asal resep (lihat data/materi.ts), mis. "puding"
-  bahanAsli?: string[]; // takaran bahan persis seperti di ebook
+  bahanAsli?: string[]; // takaran untuk memasak, per bagian (baris berakhir ":" adalah judul bagian)
   deskripsi: string;
   kesulitan: "Mudah" | "Sedang";
   durasiMenit: number;

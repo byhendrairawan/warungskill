@@ -1,4 +1,4 @@
-# Ayam Geprek Sambal Original | makanan-berat | 🌶️ | 10 porsi | 60
+# Ayam Geprek Sambal Original | makanan-berat | 🌶️ | 10 porsi | 110
 A: 1 ekor ayam (±1 kg), potong 10
 A: 5 gram bawang putih bubuk (bumbu marinasi)
 A: 6 gram garam (bumbu marinasi)
@@ -10,19 +10,21 @@ A: 4 gram kaldu bubuk (tepung balutan)
 A: 1/4 sdt soda kue (tepung balutan)
 A: 1 butir telur (celupan)
 A: 250 ml air (celupan)
-A: 500 ml minyak goreng, untuk menggoreng
+A: 300 ml minyak goreng yang habis terpakai (siapkan 1 liter di wajan, sisanya disaring untuk dipakai lagi)
 A: 125 gram cabai rawit merah (sambal)
 A: 125 gram cabai merah keriting (sambal)
 A: 250 ml minyak sayur (sambal)
 A: 1 sdm gula pasir (sambal)
-L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Balurkan ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas.
+L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Sisihkan 1 sdt untuk sambal. Balurkan sisanya ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas. @30
 L: Campur terigu dengan garam, kaldu bubuk, dan soda kue untuk tepung balutan. Ambil 5 sdm tepung balutan, aduk dengan telur dan air sampai tidak bergerindil untuk celupan.
-L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting. Goreng di minyak panas dengan api sedang sampai matang dan renyah. @25
-L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan sedikit air, lalu tumis lagi di sisa minyak bersama sedikit bumbu marinasi dan gula sampai airnya surut. @20
-L: Geprek ayam, siram 2 sdm sambal per potong.
+L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting.
+L: Panaskan 1 liter minyak sampai 170°C. Goreng 5 potong sekali masuk selama 12 sampai 15 menit dengan api sedang sampai cokelat keemasan. Ulangi untuk sisanya. Potongan paling tebal harus matang sampai ke tulang, suhu dalam minimal 74°C. @30
+L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan 100 ml air, lalu tumis lagi dengan minyak sambal, bumbu marinasi yang disisihkan, dan gula sampai airnya surut. @20
+L: Geprek ayam sampai agak pecah, siram 2 sdm sambal per potong.
 T: Sambal bisa dibuat sekali untuk 2 sampai 3 hari, simpan di toples dengan minyak menutupi permukaannya.
+T: Harga dan HPP di resep ini untuk ayam dan sambalnya saja, belum termasuk nasi.
 
-# Ayam Geprek Sambal Terasi | makanan-berat | 🌶️ | 10 porsi | 60
+# Ayam Geprek Sambal Terasi | makanan-berat | 🌶️ | 10 porsi | 110
 A: 1 ekor ayam (±1 kg), potong 10
 A: 5 gram bawang putih bubuk (bumbu marinasi)
 A: 6 gram garam (bumbu marinasi)
@@ -34,21 +36,23 @@ A: 4 gram kaldu bubuk (tepung balutan)
 A: 1/4 sdt soda kue (tepung balutan)
 A: 1 butir telur (celupan)
 A: 250 ml air (celupan)
-A: 500 ml minyak goreng, untuk menggoreng
+A: 300 ml minyak goreng yang habis terpakai (siapkan 1 liter di wajan, sisanya disaring untuk dipakai lagi)
 A: 125 gram cabai rawit merah (sambal)
 A: 125 gram cabai merah keriting (sambal)
 A: 250 ml minyak sayur (sambal)
 A: 1 sdm gula pasir (sambal)
 A: 1 sdm terasi, goreng dan tumbuk halus
 A: 1 sdm gula merah, sisir halus
-L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Balurkan ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas.
+L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Sisihkan 1 sdt untuk sambal. Balurkan sisanya ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas. @30
 L: Campur terigu dengan garam, kaldu bubuk, dan soda kue untuk tepung balutan. Ambil 5 sdm tepung balutan, aduk dengan telur dan air sampai tidak bergerindil untuk celupan.
-L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting. Goreng di minyak panas dengan api sedang sampai matang dan renyah. @25
-L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan sedikit air, lalu tumis lagi di sisa minyak bersama sedikit bumbu marinasi dan gula sampai airnya surut. @20
+L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting.
+L: Panaskan 1 liter minyak sampai 170°C. Goreng 5 potong sekali masuk selama 12 sampai 15 menit dengan api sedang sampai cokelat keemasan. Ulangi untuk sisanya. Potongan paling tebal harus matang sampai ke tulang, suhu dalam minimal 74°C. @30
+L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan 100 ml air, lalu tumis lagi dengan minyak sambal, bumbu marinasi yang disisihkan, dan gula sampai airnya surut. @20
 L: Untuk tiap porsi, ulek 1,5 sdm sambal dengan sedikit terasi dan gula merah, lalu siramkan di atas ayam yang sudah digeprek.
 T: Terasi yang digoreng dulu aromanya lebih harum dan tidak langu.
+T: Harga dan HPP di resep ini untuk ayam dan sambalnya saja, belum termasuk nasi.
 
-# Ayam Geprek Sambal Bawang | makanan-berat | 🧅 | 10 porsi | 60
+# Ayam Geprek Sambal Bawang | makanan-berat | 🧅 | 10 porsi | 110
 A: 1 ekor ayam (±1 kg), potong 10
 A: 5 gram bawang putih bubuk (bumbu marinasi)
 A: 6 gram garam (bumbu marinasi)
@@ -60,20 +64,22 @@ A: 4 gram kaldu bubuk (tepung balutan)
 A: 1/4 sdt soda kue (tepung balutan)
 A: 1 butir telur (celupan)
 A: 250 ml air (celupan)
-A: 500 ml minyak goreng, untuk menggoreng
+A: 300 ml minyak goreng yang habis terpakai (siapkan 1 liter di wajan, sisanya disaring untuk dipakai lagi)
 A: 125 gram cabai rawit merah (sambal)
 A: 125 gram cabai merah keriting (sambal)
 A: 250 ml minyak sayur (sambal)
 A: 1 sdm gula pasir (sambal)
 A: 20 butir bawang merah, goreng setengah matang
-L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Balurkan ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas.
+L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Sisihkan 1 sdt untuk sambal. Balurkan sisanya ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas. @30
 L: Campur terigu dengan garam, kaldu bubuk, dan soda kue untuk tepung balutan. Ambil 5 sdm tepung balutan, aduk dengan telur dan air sampai tidak bergerindil untuk celupan.
-L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting. Goreng di minyak panas dengan api sedang sampai matang dan renyah. @25
-L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan sedikit air, lalu tumis lagi di sisa minyak bersama sedikit bumbu marinasi dan gula sampai airnya surut. @20
+L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting.
+L: Panaskan 1 liter minyak sampai 170°C. Goreng 5 potong sekali masuk selama 12 sampai 15 menit dengan api sedang sampai cokelat keemasan. Ulangi untuk sisanya. Potongan paling tebal harus matang sampai ke tulang, suhu dalam minimal 74°C. @30
+L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan 100 ml air, lalu tumis lagi dengan minyak sambal, bumbu marinasi yang disisihkan, dan gula sampai airnya surut. @20
 L: Untuk tiap porsi, ulek 1,5 sdm sambal dengan 2 siung bawang merah goreng, lalu siramkan di atas ayam yang sudah digeprek.
 T: Bawang merah setengah matang memberi rasa manis dan tekstur renyah di sambal.
+T: Harga dan HPP di resep ini untuk ayam dan sambalnya saja, belum termasuk nasi.
 
-# Ayam Geprek Sambal Hitam | makanan-berat | 🖤 | 10 porsi | 60
+# Ayam Geprek Sambal Hitam | makanan-berat | 🖤 | 10 porsi | 110
 A: 1 ekor ayam (±1 kg), potong 10
 A: 5 gram bawang putih bubuk (bumbu marinasi)
 A: 6 gram garam (bumbu marinasi)
@@ -85,20 +91,22 @@ A: 4 gram kaldu bubuk (tepung balutan)
 A: 1/4 sdt soda kue (tepung balutan)
 A: 1 butir telur (celupan)
 A: 250 ml air (celupan)
-A: 500 ml minyak goreng, untuk menggoreng
+A: 300 ml minyak goreng yang habis terpakai (siapkan 1 liter di wajan, sisanya disaring untuk dipakai lagi)
 A: 125 gram cabai rawit merah (sambal)
 A: 125 gram cabai merah keriting (sambal)
 A: 250 ml minyak sayur (sambal)
 A: 1 sdm gula pasir (sambal)
 A: 10 sdt kecap manis
-L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Balurkan ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas.
+L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Sisihkan 1 sdt untuk sambal. Balurkan sisanya ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas. @30
 L: Campur terigu dengan garam, kaldu bubuk, dan soda kue untuk tepung balutan. Ambil 5 sdm tepung balutan, aduk dengan telur dan air sampai tidak bergerindil untuk celupan.
-L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting. Goreng di minyak panas dengan api sedang sampai matang dan renyah. @25
-L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan sedikit air, lalu tumis lagi di sisa minyak bersama sedikit bumbu marinasi dan gula sampai airnya surut. @20
+L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting.
+L: Panaskan 1 liter minyak sampai 170°C. Goreng 5 potong sekali masuk selama 12 sampai 15 menit dengan api sedang sampai cokelat keemasan. Ulangi untuk sisanya. Potongan paling tebal harus matang sampai ke tulang, suhu dalam minimal 74°C. @30
+L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan 100 ml air, lalu tumis lagi dengan minyak sambal, bumbu marinasi yang disisihkan, dan gula sampai airnya surut. @20
 L: Untuk tiap porsi, ulek 1,5 sdm sambal dengan 1 sdt kecap manis, lalu siramkan di atas ayam yang sudah digeprek.
 T: Varian manis pedas ini cocok untuk pembeli anak-anak dan yang kurang tahan pedas.
+T: Harga dan HPP di resep ini untuk ayam dan sambalnya saja, belum termasuk nasi.
 
-# Ayam Geprek Sambal Kacang | makanan-berat | 🥜 | 10 porsi | 60
+# Ayam Geprek Sambal Kacang | makanan-berat | 🥜 | 10 porsi | 110
 A: 1 ekor ayam (±1 kg), potong 10
 A: 5 gram bawang putih bubuk (bumbu marinasi)
 A: 6 gram garam (bumbu marinasi)
@@ -110,19 +118,21 @@ A: 4 gram kaldu bubuk (tepung balutan)
 A: 1/4 sdt soda kue (tepung balutan)
 A: 1 butir telur (celupan)
 A: 250 ml air (celupan)
-A: 500 ml minyak goreng, untuk menggoreng
+A: 300 ml minyak goreng yang habis terpakai (siapkan 1 liter di wajan, sisanya disaring untuk dipakai lagi)
 A: 125 gram cabai rawit merah (sambal)
 A: 125 gram cabai merah keriting (sambal)
 A: 250 ml minyak sayur (sambal)
 A: 1 sdm gula pasir (sambal)
 A: 100 gram kacang tanah goreng
 A: 3 siung bawang putih
-L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Balurkan ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas.
+L: Campur bawang putih bubuk, garam, kaldu bubuk, dan merica untuk bumbu marinasi. Sisihkan 1 sdt untuk sambal. Balurkan sisanya ke potongan ayam sampai rata, diamkan minimal 30 menit di kulkas. @30
 L: Campur terigu dengan garam, kaldu bubuk, dan soda kue untuk tepung balutan. Ambil 5 sdm tepung balutan, aduk dengan telur dan air sampai tidak bergerindil untuk celupan.
-L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting. Goreng di minyak panas dengan api sedang sampai matang dan renyah. @25
-L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan sedikit air, lalu tumis lagi di sisa minyak bersama sedikit bumbu marinasi dan gula sampai airnya surut. @20
+L: Gulingkan ayam di tepung, celup ke adonan celupan, lalu gulingkan lagi di tepung sambil dicubit-cubit supaya kriting.
+L: Panaskan 1 liter minyak sampai 170°C. Goreng 5 potong sekali masuk selama 12 sampai 15 menit dengan api sedang sampai cokelat keemasan. Ulangi untuk sisanya. Potongan paling tebal harus matang sampai ke tulang, suhu dalam minimal 74°C. @30
+L: Sambal: goreng cabai rawit dan cabai keriting setengah matang, blender kasar dengan 100 ml air, lalu tumis lagi dengan minyak sambal, bumbu marinasi yang disisihkan, dan gula sampai airnya surut. @20
 L: Untuk tiap porsi, ulek 1 sdm sambal dengan 10 butir kacang goreng dan sedikit bawang putih, lalu siramkan di atas ayam yang sudah digeprek.
 T: Goreng kacang dalam jumlah banyak dan simpan di toples supaya penyajian tetap cepat saat ramai.
+T: Harga dan HPP di resep ini untuk ayam dan sambalnya saja, belum termasuk nasi.
 
 # Sambal Geprek Original | makanan-berat | 🌶️ | 2 toples | 40
 A: 250 gram cabai rawit merah
