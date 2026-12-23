@@ -1,6 +1,8 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { supabasePublik } from "@/lib/supabase";
+import { fungsiBelumAda } from "@/lib/antrean";
 import { MapPin } from "lucide-react";
 import { teksDiAtas } from "@/lib/warna";
 import Link from "next/link";
@@ -10,31 +12,38 @@ export const revalidate = 30;
 
 type MenuPublik = { id: string; nama: string; harga: number; deskripsi: string | null; emoji: string | null; foto_url: string | null };
 
-async function ambil(slug: string) {
+// cache(): judul halaman dan isinya memakai satu kali ambil data yang sama
+const ambil = cache(async (slug: string) => {
   if (!/^[a-z0-9-]{3,40}$/.test(slug)) return null;
   const sb = supabasePublik();
   const { data: t, error } = await sb.rpc("toko_publik", { p_slug: slug });
   if (!error) {
     const toko = Array.isArray(t) ? t[0] : null;
     if (!toko) return null;
-    const [{ data: menu }, { data: qris }] = await Promise.all([
+    const [{ data: menu, error: galatMenu }, { data: qris }] = await Promise.all([
       sb.rpc("menu_toko", { p_slug: slug }),
       // Fungsi terpisah supaya toko tetap jalan walau migrasi QRIS belum dipasang
       sb.rpc("toko_qris", { p_slug: slug }),
     ]);
+    if (galatMenu) throw new Error(`menu_toko: ${galatMenu.message}`);
     return { toko: { ...toko, qris: typeof qris === "string" ? qris : null }, menu: (menu ?? []) as MenuPublik[] };
   }
+  // Gangguan sesaat harus tampil sebagai "coba lagi", bukan "toko tidak ditemukan"
+  if (!fungsiBelumAda(error)) throw new Error(`toko_publik: ${error.message}`);
   // Cadangan sementara bila fungsi database belum terpasang: hanya kolom aman.
-  const { data: toko } = await sb.from("toko").select("user_id,slug,nama,tagline,whatsapp,area,cara_pesan,warna").eq("slug", slug).eq("aktif", true).maybeSingle();
+  const { data: toko, error: galatToko } = await sb.from("toko").select("user_id,slug,nama,tagline,whatsapp,area,cara_pesan,warna").eq("slug", slug).eq("aktif", true).maybeSingle();
+  if (galatToko) throw new Error(`toko: ${galatToko.message}`);
   if (!toko) return null;
-  const { data: menu } = await sb.from("menu").select("id,nama,harga,deskripsi,emoji,foto_url").eq("user_id", toko.user_id).eq("tampil_toko", true).order("urutan").order("nama").limit(200);
+  const { data: menu, error: galatMenu } = await sb.from("menu").select("id,nama,harga,deskripsi,emoji,foto_url").eq("user_id", toko.user_id).eq("tampil_toko", true).order("urutan").order("nama").limit(200);
+  if (galatMenu) throw new Error(`menu: ${galatMenu.message}`);
   const { user_id: _u, ...aman } = toko;
   void _u;
   return { toko: aman, menu: (menu ?? []) as MenuPublik[] };
-}
+});
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const d = await ambil((await params).slug);
+  const d = await ambil((await params).slug).catch(() => undefined);
+  if (d === undefined) return { title: "Toko" }; // gangguan sesaat: halaman galat yang menjelaskan
   if (!d) return { title: "Toko tidak ditemukan" };
   return { title: d.toko.nama, description: d.toko.tagline || `Pesan menu ${d.toko.nama} langsung lewat WhatsApp.` };
 }

@@ -134,7 +134,16 @@ export function kirimTransaksi(sb: SupabaseClient, x: Omit<CatatanTertunda, "uid
     const { error } = await sb.rpc("catat_transaksi", { p_id: x.id, p_tanggal: x.tanggal, p_items: x.items, p_metode: x.metode, p_diterima: x.diterima, p_waktu: x.waktu });
     if (!error) return;
     if (!fungsiBelumAda(error)) throw error;
-    const { error: e } = await sb.from("penjualan").insert(barisTransaksi(x));
+    const baris = barisTransaksi(x);
+    let { error: e } = await sb.from("penjualan").insert(baris);
+    if (e && /menu tidak valid/i.test(e.message)) {
+      // Menunya sudah dihapus sejak dicatat offline. Jualannya tetap terjadi: simpan tanpa kaitan menu,
+      // kalau tidak catatan ini tertahan di antrean selamanya.
+      const { data: ada, error: g } = await sb.from("menu").select("id").in("id", baris.flatMap((b) => b.menu_id ?? []));
+      if (g) throw g;
+      const punya = new Set((ada ?? []).map((m: { id: string }) => m.id));
+      ({ error: e } = await sb.from("penjualan").insert(baris.map((b) => (b.menu_id && !punya.has(b.menu_id) ? { ...b, menu_id: null } : b))));
+    }
     if (e && e.code !== "23505") throw e;
   });
 }

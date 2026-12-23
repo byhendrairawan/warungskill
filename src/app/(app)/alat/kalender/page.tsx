@@ -1,6 +1,7 @@
 "use client";
 import { Kotak } from "@/components/dasar";
 import { useEffect, useMemo, useState } from "react";
+import { TombolSalin } from "@/components/Salin";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { ambil } from "@/lib/db";
@@ -9,19 +10,10 @@ import { tanyaAI } from "@/lib/ai";
 import { rupiah, angka } from "@/lib/hitung";
 import { tglLokal, type Menu } from "@/lib/menu";
 import { buatKalender, csvKalender, hitungPaket, momenDalam, MOMEN, PILAR, type IsiPaket, type Momen } from "@/lib/kalender";
-import { Copy, Check, Download } from "lucide-react";
+import { Download } from "lucide-react";
 
 type HasilMusiman = { paket: { nama: string; isi: IsiPaket[]; harga: number; alasan: string }[]; ide: { judul: string; caption: string }[]; tips: string[] };
 const LS_SELESAI = "ws_kalender_selesai";
-
-function Salin({ teks }: { teks: string }) {
-  const [ok, setOk] = useState(false);
-  return (
-    <button aria-label="Salin caption" className="grid size-11 shrink-0 place-items-center rounded-full text-teks-3 hover:bg-black/5" onClick={() => { navigator.clipboard.writeText(teks).then(() => { setOk(true); setTimeout(() => setOk(false), 1500); }).catch(() => {}); }}>
-      {ok ? <Check size={16} className="text-sukses" /> : <Copy size={16} />}
-    </button>
-  );
-}
 
 const tglPendek = (t: string) => new Date(`${t}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
 const sisaHari = (t: string) => Math.round((new Date(`${t}T00:00:00`).getTime() - new Date(`${tglLokal()}T00:00:00`).getTime()) / 86_400_000);
@@ -161,7 +153,7 @@ export default function Kalender() {
               {musiman.ide.map((x) => (
                 <div key={x.judul} className="kartu flex gap-2 p-3 text-sm">
                   <div className="flex-1"><p className="font-bold">{x.judul}</p><p className="whitespace-pre-wrap">{x.caption}</p></div>
-                  <Salin teks={x.caption} />
+                  <TombolSalin label="Salin caption" teks={x.caption} />
                 </div>
               ))}
             </div>
@@ -192,7 +184,7 @@ export default function Kalender() {
                       <p className="mt-0.5 text-sm text-teks-2">{h.format}: {h.ide}</p>
                       <p className="mt-1.5 rounded-xl bg-kertas px-2.5 py-1.5 text-sm">{h.caption}</p>
                     </div>
-                    <Salin teks={h.caption} />
+                    <TombolSalin label="Salin caption" teks={h.caption} />
                   </div>
                 </li>
               ))}

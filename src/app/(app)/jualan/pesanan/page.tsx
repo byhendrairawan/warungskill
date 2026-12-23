@@ -357,7 +357,10 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
   };
   const pilihPelanggan = (nama: string) => {
     const p = pelanggan.find((x) => x.nama.toLowerCase() === nama.trim().toLowerCase());
-    setF({ ...f, nama, pelanggan_id: p?.id ?? null, wa: p?.wa ?? f.wa });
+    // Nomor yang terisi otomatis dari pelanggan sebelumnya jangan terbawa ke nama lain
+    const lama = pelanggan.find((x) => x.id === f.pelanggan_id);
+    const ketikan = lama?.wa && lama.wa === f.wa ? "" : f.wa;
+    setF({ ...f, nama, pelanggan_id: p?.id ?? null, wa: p?.wa || ketikan });
   };
 
   const simpan = async (e: React.FormEvent) => {

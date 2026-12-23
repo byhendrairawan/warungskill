@@ -191,12 +191,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const lama = profil;
     setProfil({ ...(profil ?? {}), ...p, id: user.id } as Profil);
     // Kirim hanya kolom yang berubah, supaya kolom lain di database tidak ikut tertimpa
-    const { error } = await (await db()).from("profiles").upsert({ ...p, id: user.id });
-    if (error) {
+    try {
+      const { error } = await (await db()).from("profiles").upsert({ ...p, id: user.id });
+      if (error) throw error;
+      return null;
+    } catch (e) {
       setProfil(lama);
-      return pesanGalat(error);
+      return pesanGalat(e);
     }
-    return null;
   };
 
   /** Mengembalikan pesan galat bila gagal tersimpan (harga di layar dikembalikan), atau null. */

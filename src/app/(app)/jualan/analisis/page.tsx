@@ -131,7 +131,7 @@ export default function AnalisisMenu() {
                       <span className="block text-xs text-teks-2">{angka(m.qty)} porsi ({angka(m.porsiPersen)}%) · {m.untungPerPorsi < 0 ? "rugi" : "untung"} {rupiah(Math.abs(m.untungPerPorsi))}/porsi</span>
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className={`block font-extrabold tabular-nums ${m.untung >= 0 ? "text-untung" : "text-cabai-600"}`}>{rupiah(m.untung)}</span>
+                      <span className={`block font-extrabold tabular-nums ${m.untung >= 0 ? "text-untung" : "text-bahaya"}`}>{rupiah(m.untung)}</span>
                       <span className="block text-caption font-semibold" style={{ color: K.warna }}>{K.nama}</span>
                     </span>
                   </button>

@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
+import { useToast } from "@/components/Umpan";
+import { salinTeks } from "@/lib/salin";
 import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
 import { tabelBelumAda } from "@/components/TabJualan";
 import { db } from "@/lib/db";
@@ -20,6 +22,7 @@ export default function AjakTeman() {
   const [belumAda, setBelumAda] = useState(false);
   const [galat, setGalat] = useState("");
   const [salin, setSalin] = useState(false);
+  const toast = useToast();
 
   const muat = useCallback(async () => {
     setGalat("");
@@ -49,12 +52,19 @@ export default function AjakTeman() {
   const link = linkAjak(window.location.origin, kode);
   const teks = teksAjak(link, profil?.nama_usaha);
   const r = ringkasReferral(daftar);
+  const salinLink = async () => {
+    if (!(await salinTeks(link))) return toast("Link tidak bisa disalin otomatis. Pakai tombol Kirim WA atau Bagikan.", { jenis: "galat" });
+    setSalin(true);
+    setTimeout(() => setSalin(false), 2000);
+  };
   const bagikan = async () => {
     if (navigator.share) {
       try {
         await navigator.share({ title: "WarungSkill", text: teks });
         return;
-      } catch {}
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return; // pengguna menutup menu bagikan
+      }
     }
     window.open(linkWa("", teks), "_blank");
   };
@@ -67,7 +77,7 @@ export default function AjakTeman() {
         <p className="relative mt-1 text-sm text-white/75">Bagikan link-mu. Teman yang daftar lewat link ini otomatis tercatat sebagai ajakanmu.</p>
         <div className="relative mt-4 flex items-center gap-2 rounded-2xl bg-white/10 p-2 pl-3">
           <span className="min-w-0 flex-1 truncate text-sm font-semibold">{link.replace(/^https?:\/\//, "")}</span>
-          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(link); setSalin(true); setTimeout(() => setSalin(false), 2000); } catch {} }} className="flex min-h-11 items-center gap-1 rounded-xl bg-white px-3 text-sm font-bold text-tinta">
+          <button type="button" onClick={salinLink} className="flex min-h-11 items-center gap-1 rounded-xl bg-white px-3 text-sm font-bold text-tinta">
             {salin ? <><Check size={16} />Tersalin</> : <><Copy size={16} />Salin</>}
           </button>
         </div>

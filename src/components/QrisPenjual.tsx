@@ -76,7 +76,7 @@ export function QrisPenjual({ userId, awal }: { userId: string; awal: string | n
             <p className="text-teks-2">{info.kota}</p>
             <p className="mt-0.5 text-xs font-semibold text-untung">QRIS aktif di tokomu</p>
           </div>
-          <button aria-label="Hapus QRIS" className="grid size-11 place-items-center rounded-full text-cabai-600 hover:bg-black/5" onClick={async () => { if ((await konfirmasi({ judul: "Hapus QRIS dari toko?", isi: "Pembeli tidak bisa lagi membayar lewat QRIS di tokomu.", aksi: "Hapus", bahaya: true })) && (await simpan(null))) setPesan("QRIS dihapus dari toko."); }}><Trash2 size={18} /></button>
+          <button aria-label="Hapus QRIS" className="grid size-11 place-items-center rounded-full text-bahaya hover:bg-black/5" onClick={async () => { if ((await konfirmasi({ judul: "Hapus QRIS dari toko?", isi: "Pembeli tidak bisa lagi membayar lewat QRIS di tokomu.", aksi: "Hapus", bahaya: true })) && (await simpan(null))) setPesan("QRIS dihapus dari toko."); }}><Trash2 size={18} /></button>
         </div>
       )}
       <label className={`tombol-2 w-full cursor-pointer ${proses ? "opacity-60" : ""}`}>

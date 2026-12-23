@@ -8,25 +8,31 @@ import { asalApp, buatLinkAktivasiBaru, klienServis } from "@/lib/server-admin";
 
 export const dynamic = "force-dynamic";
 const perIp = buatPembatas(120, 15 * 60_000); // halaman mengecek berulang selama menunggu webhook
-const jawab = (isi: { status: StatusAktivasi; link?: string } | { error: string }, status = 200) =>
-  Response.json(isi, { status, headers: { "Cache-Control": "no-store" } });
+const jawab = (badan: { status: StatusAktivasi; link?: string } | { error: string }, status = 200) =>
+  Response.json(badan, { status, headers: { "Cache-Control": "no-store" } });
+
+/** Gangguan database harus terlihat sebagai galat (halaman mencoba lagi), bukan sebagai "kode tidak dikenal" */
+function isi<T>({ data, error }: { data: T; error: unknown }): T {
+  if (error) throw error;
+  return data;
+}
 
 async function tukar(sv: SupabaseClient, kode: string, asal: string): Promise<{ status: StatusAktivasi; link?: string }> {
-  const { data: daftar } = await sv.from("pembelian_log").select("id,pesanan_id,dibuat").eq("event_id", idEventSidik(sidikKode(kode))).eq("event", EVENT_DAFTAR).maybeSingle();
+  const daftar = isi(await sv.from("pembelian_log").select("id,pesanan_id,dibuat").eq("event_id", idEventSidik(sidikKode(kode))).eq("event", EVENT_DAFTAR).maybeSingle());
   if (!daftar?.pesanan_id || !kodeMasihBerlaku(daftar.dibuat)) return { status: "tidak_dikenal" };
 
   // Satu pesanan hanya melayani kode pertama yang didaftarkan
-  const { data: pertama } = await sv.from("pembelian_log").select("id").eq("event", EVENT_DAFTAR).eq("pesanan_id", daftar.pesanan_id).order("id", { ascending: true }).limit(1).maybeSingle();
+  const pertama = isi(await sv.from("pembelian_log").select("id").eq("event", EVENT_DAFTAR).eq("pesanan_id", daftar.pesanan_id).order("id", { ascending: true }).limit(1).maybeSingle());
   if (pertama?.id !== daftar.id) return { status: "tidak_dikenal" };
 
-  const { data: pesanan } = await sv.from("pembelian_log").select("pesanan_id,isi").eq("event", "order.created").eq("isi->data->>secret_slug", daftar.pesanan_id).order("id", { ascending: false }).limit(1).maybeSingle();
+  const pesanan = isi(await sv.from("pembelian_log").select("pesanan_id,isi").eq("event", "order.created").eq("isi->data->>secret_slug", daftar.pesanan_id).order("id", { ascending: false }).limit(1).maybeSingle());
   if (!pesanan?.pesanan_id) return { status: "menunggu" };
-  const { data: bayar } = await sv.from("pembelian_log").select("id").eq("event", "payment.received").eq("pesanan_id", pesanan.pesanan_id).limit(1).maybeSingle();
+  const bayar = isi(await sv.from("pembelian_log").select("id").eq("event", "payment.received").eq("pesanan_id", pesanan.pesanan_id).limit(1).maybeSingle());
   if (!bayar) return { status: "menunggu" };
 
   const p = bacaEventScalev(pesanan.isi);
   if (!p.email || !p.nomorOrder) return { status: "tidak_dikenal" };
-  const { data: lis } = await sv.from("lisensi").select("status,order_id,user_id").eq("email", p.email).maybeSingle();
+  const lis = isi(await sv.from("lisensi").select("status,order_id,user_id").eq("email", p.email).maybeSingle());
   if (!lis || lis.status !== "aktif") return { status: "tidak_dikenal" };
   // Email ini sudah punya akses dari pembelian lain, atau akunnya sudah dipakai: cukup masuk seperti biasa
   if (lis.order_id !== p.nomorOrder || lis.user_id) return { status: "sudah" };
@@ -47,7 +53,7 @@ export async function POST(req: Request) {
   try {
     return jawab(await tukar(sv, kode, asalApp(req)));
   } catch (e) {
-    console.error(JSON.stringify({ tipe: "galat-server", tahap: "aktivasi", pesan: String(e).slice(0, 300) }));
+    console.error(JSON.stringify({ tipe: "galat-server", tahap: "aktivasi", pesan: String((e as { message?: unknown } | null)?.message ?? e).slice(0, 300) }));
     return jawab({ error: "Gagal menyiapkan akses" }, 500);
   }
 }

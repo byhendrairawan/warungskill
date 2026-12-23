@@ -5,9 +5,10 @@ import Link from "next/link";
 import { Eye, EyeOff, KeyRound } from "lucide-react";
 import { db } from "@/lib/db";
 import { Header } from "@/components/Nav";
+import { Kotak, Tombol } from "@/components/dasar";
 import { kekuatanSandi } from "@/lib/sandi";
 
-type Tahap = "memeriksa" | "isi" | "gagal" | "selesai";
+type Tahap = "memeriksa" | "isi" | "gagal" | "sinyal" | "selesai";
 
 export default function BuatSandi() {
   const [tahap, setTahap] = useState<Tahap>("memeriksa");
@@ -20,10 +21,10 @@ export default function BuatSandi() {
 
   useEffect(() => {
     (async () => {
-      const sb = await db();
       const hash = new URLSearchParams(window.location.hash.slice(1));
       const q = new URLSearchParams(window.location.search);
       try {
+        const sb = await db();
         if (hash.get("error") || q.get("error")) throw new Error(hash.get("error_code") || q.get("error_code") || "link");
         if (hash.get("access_token") && hash.get("refresh_token")) {
           const { error } = await sb.auth.setSession({ access_token: hash.get("access_token")!, refresh_token: hash.get("refresh_token")! });
@@ -43,7 +44,10 @@ export default function BuatSandi() {
         setEmail(data.user.email ?? "");
         setTahap("isi");
       } catch (e) {
-        setPesan(/expired|otp_expired/i.test(String((e as Error)?.message ?? e)) ? "Link sudah kedaluwarsa atau sudah pernah dipakai." : "Link tidak valid atau sudah pernah dipakai.");
+        const m = String((e as Error)?.message ?? e);
+        // Token belum terpakai bila gagalnya karena sinyal: cukup muat ulang, tidak perlu link baru
+        if (/fetch|network|chunk|load failed/i.test(m)) return setTahap("sinyal");
+        setPesan(/expired|otp_expired/i.test(m) ? "Link sudah kedaluwarsa atau sudah pernah dipakai." : "Link tidak valid atau sudah pernah dipakai.");
         setTahap("gagal");
       }
     })();
@@ -57,7 +61,9 @@ export default function BuatSandi() {
     if (kuat.galat) return setPesan(kuat.galat);
     if (sandi !== ulang) return setPesan("Kedua kata sandi belum sama.");
     setProses(true);
-    const { error } = await (await db()).auth.updateUser({ password: sandi });
+    const { error } = await db()
+      .then((sb) => sb.auth.updateUser({ password: sandi }))
+      .catch((g: unknown) => ({ error: g as Error }));
     setProses(false);
     if (error) return setPesan(/same|different/i.test(error.message) ? "Pakai kata sandi yang berbeda dari sebelumnya." : /weak|short|characters/i.test(error.message) ? "Kata sandi terlalu lemah." : "Gagal menyimpan. Coba lagi.");
     setTahap("selesai");
@@ -68,6 +74,13 @@ export default function BuatSandi() {
       <Header judul="Buat kata sandi" />
       <div className="kartu p-5">
         {tahap === "memeriksa" && <p role="status" className="text-sm font-semibold text-teks-2">Memeriksa link…</p>}
+        {tahap === "sinyal" && (
+          <div className="space-y-3 text-center" role="alert">
+            <p className="font-bold">Koneksi internet bermasalah</p>
+            <p className="text-sm text-teks-2">Linkmu masih berlaku. Periksa sinyal lalu coba lagi.</p>
+            <Tombol penuh onClick={() => window.location.reload()}>Coba lagi</Tombol>
+          </div>
+        )}
         {tahap === "gagal" && (
           <div className="space-y-3 text-center">
             <p className="font-bold">{pesan}</p>
@@ -94,13 +107,13 @@ export default function BuatSandi() {
                   {lihat ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-              <p id="sandi-info" className={`mt-1 text-xs ${sandi && kuat.galat ? "text-cabai-600" : "text-teks-3"}`}>{sandi ? kuat.galat ?? "Kata sandi cukup kuat." : "Minimal 8 karakter, campur huruf dan angka."}</p>
+              <p id="sandi-info" className={`mt-1 text-xs ${sandi && kuat.galat ? "text-bahaya" : "text-teks-3"}`}>{sandi ? kuat.galat ?? "Kata sandi cukup kuat." : "Minimal 8 karakter, campur huruf dan angka."}</p>
             </div>
             <div>
               <label htmlFor="sandi-ulang" className="label">Ulangi kata sandi</label>
               <input id="sandi-ulang" type={lihat ? "text" : "password"} className="input" value={ulang} onChange={(e) => setUlang(e.target.value)} required autoComplete="new-password" />
             </div>
-            {pesan && <p role="alert" className="rounded-2xl bg-cabai-500/10 px-3 py-2 text-sm font-semibold text-cabai-600">{pesan}</p>}
+            {pesan && <Kotak nada="bahaya">{pesan}</Kotak>}
             <button className="tombol w-full" disabled={proses}>{proses ? "Menyimpan..." : "Simpan kata sandi"}</button>
           </form>
         )}

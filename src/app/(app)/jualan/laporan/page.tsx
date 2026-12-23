@@ -139,7 +139,7 @@ export default function HalamanLaporan() {
               <>
                 <div className="nota-baris"><span className="text-teks-2">Modal bahan (dari HPP)</span><span className="font-semibold tabular-nums">−{rupiah(r.modalHpp)}</span></div>
                 <div className="nota-garis" />
-                <div className="nota-baris flex-wrap text-base"><span className="font-bold">Perkiraan untung</span><span className="font-extrabold tabular-nums text-sukses">{rupiah(r.untungHpp)}</span></div>
+                <div className="nota-baris flex-wrap text-base"><span className="font-bold">Perkiraan untung</span><span className={`font-extrabold tabular-nums ${r.untungHpp < 0 ? "text-bahaya" : "text-sukses"}`}>{rupiah(r.untungHpp)}</span></div>
                 <p className="border-t border-dashed border-tinta/25 pt-2 pb-1 text-caption text-teks-2">
                   {data.keluarSiap ? <>Catat <Link href="/jualan/pengeluaran" className="font-semibold text-brand-700 underline">pengeluaran</Link> (bahan, gas, sewa) untuk melihat untung bersih yang sebenarnya.</> : "Hitungan dari HPP tiap menu, belum termasuk biaya lain."}
                 </p>

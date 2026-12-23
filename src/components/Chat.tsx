@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { obrolanAI } from "@/lib/ai";
 import { useAuth } from "@/components/AuthProvider";
 import { PerluMasuk } from "@/components/ui";
+import { Kotak } from "@/components/dasar";
 import { MessagesSquare, Send } from "lucide-react";
 import { Markdown } from "@/components/Markdown";
 
@@ -54,14 +55,14 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
             {p.content ? (p.role === "assistant" ? <Markdown teks={p.content} /> : p.content) : <span className="animate-pulse text-teks-3">Sedang mengetik...</span>}
           </div>
         ))}
-        {err && <p className="text-center text-sm text-cabai-500">{err}</p>}
+        {err && <Kotak nada="bahaya">{err}</Kotak>}
         <div ref={bawah} />
       </div>
       <form
         onSubmit={(e) => { e.preventDefault(); kirim(teks); }}
-        className="sticky bottom-[92px] mt-4 flex gap-2 rounded-2xl bg-krem py-2"
+        className="sticky bottom-[92px] mt-4 flex gap-2 bg-krem py-2 lg:bottom-4 after:absolute after:inset-x-0 after:top-full after:h-24 after:bg-krem lg:after:hidden"
       >
-        <input className="input" placeholder="Tulis pertanyaan..." value={teks} maxLength={1500} onChange={(e) => setTeks(e.target.value)} />
+        <input aria-label="Tulis pertanyaan" className="input" placeholder="Tulis pertanyaan..." value={teks} maxLength={1500} onChange={(e) => setTeks(e.target.value)} />
         <button className="tombol px-4" disabled={proses || !teks.trim()} aria-label="Kirim"><Send size={18} /></button>
       </form>
     </div>

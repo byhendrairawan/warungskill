@@ -8,8 +8,8 @@ import { usePathname } from "next/navigation";
 import { KeyRound, LogOut, MessageCircle, MonitorSmartphone, ShoppingBag, WifiOff } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { Logo, LogoIkon } from "@/components/Logo";
-import { adaSesi, db } from "@/lib/db";
-import { galatJaringan } from "@/lib/antrean";
+import { adaSesi, db, hapusSesi } from "@/lib/db";
+import { galatJaringan, idBaru } from "@/lib/antrean";
 import { laporGalat } from "@/lib/lapor";
 import {
   LINK_BELI, LS_LISENSI, LS_PERANGKAT, WA_ADMIN, cacheMasihBerlaku, namaPerangkat,
@@ -29,12 +29,12 @@ export function idPerangkat(baru = false): string {
   try {
     let id = baru ? null : localStorage.getItem(LS_PERANGKAT);
     if (!id || !/^[0-9a-f-]{36}$/.test(id)) {
-      id = crypto.randomUUID();
+      id = idBaru();
       localStorage.setItem(LS_PERANGKAT, id);
     }
     return id;
   } catch {
-    return crypto.randomUUID();
+    return idBaru();
   }
 }
 function bacaCache(): Cache | null {
@@ -52,13 +52,18 @@ export function hapusCacheLisensi() {
 
 /** Keluar dari akun dan lepaskan slot perangkat ini */
 export async function keluarAkun() {
-  const sb = await db();
-  try {
-    await sb.from("perangkat").delete().eq("id", idPerangkat());
-  } catch {}
   hapusCacheLisensi();
   lupakanSemua();
-  await sb.auth.signOut();
+  try {
+    const sb = await db();
+    try {
+      await sb.from("perangkat").delete().eq("id", idPerangkat());
+    } catch {}
+    // "local": hanya perangkat ini. Bawaannya "global", yang ikut mengeluarkan perangkat kedua.
+    await sb.auth.signOut({ scope: "local" });
+  } catch {}
+  // Sinyal putus: supabase-js membiarkan sesinya tersimpan. Keluar tetap harus keluar.
+  hapusSesi();
 }
 
 export function GerbangLisensi({ children, nav }: { children: React.ReactNode; nav: React.ReactNode }) {
@@ -217,7 +222,9 @@ function PerangkatPenuh({ daftar, maks, cekUlang, wa }: { daftar: PerangkatAktif
   const keluarkan = async (id: string) => {
     setProses(id);
     setGalat("");
-    const { error } = await (await db()).from("perangkat").delete().eq("id", id);
+    const { error } = await db()
+      .then((sb) => sb.from("perangkat").delete().eq("id", id))
+      .catch((e: unknown) => ({ error: e }));
     setProses(null);
     if (error) return setGalat("Gagal mengeluarkan perangkat. Periksa internet lalu coba lagi.");
     cekUlang();
@@ -235,7 +242,7 @@ function PerangkatPenuh({ daftar, maks, cekUlang, wa }: { daftar: PerangkatAktif
           </li>
         ))}
       </ul>
-      {galat && <p role="alert" className="text-sm font-semibold text-cabai-600">{galat}</p>}
+      {galat && <p role="alert" className="text-sm font-semibold text-bahaya">{galat}</p>}
       {wa && <a href={wa} className="text-sm font-bold text-brand-700 underline-offset-2 hover:underline" target="_blank" rel="noopener">Butuh bantuan? Hubungi admin</a>}
       <TombolKeluar />
     </Kartu>

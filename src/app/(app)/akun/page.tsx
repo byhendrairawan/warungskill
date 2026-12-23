@@ -2,7 +2,6 @@
 import { Kotak, Tombol } from "@/components/dasar";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { PerluMasuk } from "@/components/ui";
@@ -20,7 +19,6 @@ function Baris({ href, ikon: Ikon, children }: { href: string; ikon: LucideIcon;
 
 export default function Akun() {
   const { user, profil, simpanProfil } = useAuth();
-  const router = useRouter();
   const { admin } = useLisensi();
   const [f, setF] = useState({ nama: "", nama_usaha: "", whatsapp: "", kota: "" });
   const [ok, setOk] = useState(false);
@@ -76,7 +74,7 @@ export default function Akun() {
       </nav>
       <CadanganData uid={user.id} usaha={profil?.nama_usaha ?? ""} />
       <PerangkatSaya />
-      <button onClick={async () => { await keluarAkun(); router.push("/masuk"); }} className="kartu mt-4 flex min-h-14 w-full items-center gap-3 px-4 font-semibold text-bahaya active:bg-bahaya-50"><LogOut size={20} aria-hidden />Keluar</button>
+      <button onClick={async () => { await keluarAkun(); window.location.href = "/masuk?mode=masuk"; }} className="kartu mt-4 flex min-h-14 w-full items-center gap-3 px-4 font-semibold text-bahaya active:bg-bahaya-50"><LogOut size={20} aria-hidden />Keluar</button>
       </div>
       </div>
     </main>

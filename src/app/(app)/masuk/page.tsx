@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { db } from "@/lib/db";
 import { Header } from "@/components/Nav";
+import { Kotak } from "@/components/dasar";
 import { tujuanAman } from "@/lib/aman";
 import { Eye, EyeOff, ShoppingBag } from "lucide-react";
 import { LINK_BELI, WA_ADMIN } from "@/lib/lisensi";
@@ -24,7 +25,7 @@ export default function Masuk() {
     const tujuan = tujuanAman(q.get("lanjut"));
     setLanjut(tujuan);
     if (q.get("mode") === "lupa" || q.get("mode") === "aktifkan") setMode("lupa");
-    db().then((sb) => sb.auth.getSession()).then(({ data }) => { if (data.session) router.replace(tujuan); });
+    db().then((sb) => sb.auth.getSession()).then(({ data }) => { if (data.session) router.replace(tujuan); }).catch(() => {});
   }, [router]);
 
   const kirim = async (e: React.FormEvent) => {
@@ -43,8 +44,9 @@ export default function Masuk() {
       }
       return setProses(false);
     }
-    const sb = await db();
-    const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: sandi });
+    const { error } = await db()
+      .then((sb) => sb.auth.signInWithPassword({ email: email.trim(), password: sandi }))
+      .catch((g: unknown) => ({ error: g as Error }));
     if (error) {
       setProses(false);
       return setPesan(terjemah(error.message));
@@ -89,15 +91,15 @@ export default function Masuk() {
                   type="button"
                   onClick={() => setLihat(!lihat)}
                   aria-label={lihat ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                  className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-teks-3 hover:bg-black/5"
+                  className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-teks-3 hover:bg-black/5"
                 >
                   {lihat ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
           )}
-          {pesan && <p role="alert" className="rounded-2xl bg-cabai-500/10 px-3 py-2 text-sm font-semibold text-cabai-600">{pesan}</p>}
-          {info && <p role="status" className="rounded-2xl bg-untung/10 px-3 py-2 text-sm font-semibold text-untung">{info}</p>}
+          {pesan && <Kotak nada="bahaya">{pesan}</Kotak>}
+          {info && <Kotak nada="sukses" role="status">{info}</Kotak>}
           <button className="tombol w-full" disabled={proses}>{proses ? "Sebentar..." : mode === "lupa" ? "Kirim link ke email" : "Masuk"}</button>
         </form>
         <button
@@ -120,7 +122,7 @@ function terjemah(m: string) {
   if (/Invalid login/i.test(m)) return "Email atau kata sandi salah.";
   if (/already registered/i.test(m)) return "Email sudah terdaftar. Silakan masuk.";
   if (/Password should be|weak/i.test(m)) return "Kata sandi terlalu lemah. Pakai minimal 8 karakter, campur huruf & angka.";
-  if (/fetch|network/i.test(m)) return "Koneksi internet bermasalah. Coba lagi.";
+  if (/fetch|network|load|chunk/i.test(m)) return "Koneksi internet bermasalah. Coba lagi.";
   if (/Email not confirmed/i.test(m)) return "Email belum dikonfirmasi. Cek kotak masuk emailmu.";
   if (/rate limit/i.test(m)) return "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.";
   return m;

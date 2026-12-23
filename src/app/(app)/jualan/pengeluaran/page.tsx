@@ -1,12 +1,12 @@
 "use client";
 import { useKonfirmasi, useToast } from "@/components/Umpan";
 import { Chip, Kolom, Kosong, RupiahInput, Tombol, Kotak } from "@/components/dasar";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
-import { db } from "@/lib/db";
+import { ambilSemua, db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
 import { tglLokal } from "@/lib/menu";
@@ -26,15 +26,21 @@ export default function HalamanPengeluaran() {
   const [proses, setProses] = useState(false);
   const [galat, setGalat] = useState("");
 
+  const [bulanTermuat, setBulanTermuat] = useState(""); // bulan dari daftar yang sedang tampil
+  const putaran = useRef(0);
+
   const muat = useCallback(async () => {
+    const urutan = ++putaran.current;
     setGalat("");
     const { awal, akhir } = rentangBulan(bulan);
     try {
-      const { data, error } = await (await db()).from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal", { ascending: false }).order("created_at", { ascending: false }).limit(1000);
-      if (tabelBelumAda(error)) return setBelumAda(true);
-      if (error) throw error;
-      setDaftar((data as Pengeluaran[]) ?? []);
+      const data = await ambilSemua<Pengeluaran>((sb) => sb.from("pengeluaran").select("id,tanggal,kategori,keterangan,jumlah").gte("tanggal", awal).lte("tanggal", akhir).order("tanggal", { ascending: false }).order("created_at", { ascending: false }).order("id"));
+      if (urutan !== putaran.current) return; // bulan sudah diganti lagi: jangan timpa dengan jawaban yang terlambat
+      setDaftar(data);
+      setBulanTermuat(bulan);
     } catch (e) {
+      if (urutan !== putaran.current) return;
+      if (tabelBelumAda(e as { code?: string })) return setBelumAda(true);
       setGalat(pesanGalat(e, "Gagal memuat pengeluaran"));
     }
   }, [bulan]);
@@ -50,6 +56,7 @@ export default function HalamanPengeluaran() {
 
   const total = daftar.reduce((s, x) => s + Number(x.jumlah), 0);
   const bulanIni = tglLokal().slice(0, 7);
+  const pindah = bulanTermuat !== bulan; // sedang memuat bulan lain: jangan tampilkan angka bulan lama
 
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,12 +132,16 @@ export default function HalamanPengeluaran() {
           <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-11 shrink-0 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
           <div className="text-center">
             <h2 className="text-lg font-bold capitalize">{labelBulan(bulan)}</h2>
-            <p className="text-sm text-teks-2">Total keluar <b className="text-tinta">{rupiah(total)}</b></p>
+            <p className="text-sm text-teks-2">Total keluar <b className="text-tinta">{pindah ? "…" : rupiah(total)}</b></p>
           </div>
           <button onClick={() => setBulan(geserBulan(bulan, 1))} disabled={bulan >= bulanIni} aria-label="Bulan berikutnya" className="grid size-11 shrink-0 place-items-center rounded-full active:bg-kertas disabled:opacity-30"><ChevronRight size={20} /></button>
         </div>
 
-        {daftar.length === 0 ? (
+        {galat ? (
+          <div className="mt-4"><GagalMuat pesan={galat} onUlang={muat} /></div>
+        ) : pindah ? (
+          <Memuat />
+        ) : daftar.length === 0 ? (
           <div className="mt-4"><Kosong ikon={Receipt} judul="Belum ada pengeluaran bulan ini" teks="Catat setiap belanja bahan, gas, atau sewa supaya untung bersihmu kelihatan jelas." /></div>
         ) : (
           Object.entries(perTanggal).map(([tgl, isi]) => (

@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
+import { useToast } from "@/components/Umpan";
+import { salinTeks } from "@/lib/salin";
 import { ambil } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import type { DataHpp } from "@/lib/hpp";
@@ -93,12 +95,11 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
     setSyarat(baru);
     tulis(LS_SYARAT, baru);
   };
+  const toast = useToast();
   const salin = async () => {
-    try {
-      await navigator.clipboard.writeText(teksDaftarBahan(pilihan.nama, hasil.bahan, catatanPerNama));
-      setDisalin(true);
-      setTimeout(() => setDisalin(false), 1800);
-    } catch {}
+    if (!(await salinTeks(teksDaftarBahan(pilihan.nama, hasil.bahan, catatanPerNama)))) return toast("Daftar bahan tidak bisa disalin. Buka app lewat Chrome atau Safari lalu coba lagi.", { jenis: "galat" });
+    setDisalin(true);
+    setTimeout(() => setDisalin(false), 1800);
   };
 
   const selesai = SEMUA_SYARAT.filter((s) => syarat[s.id]).length;

@@ -4,6 +4,7 @@ import { useKonfirmasi } from "@/components/Umpan";
 import { useCallback, useEffect, useState } from "react";
 import { Copy, MessageCircle, Plus, RotateCcw, Search, ShieldOff, ShieldCheck, Users } from "lucide-react";
 import { Header } from "@/components/Nav";
+import { salinTeks } from "@/lib/salin";
 import { GagalMuat, Memuat } from "@/components/ui";
 import { useLisensi } from "@/components/GerbangLisensi";
 import { db } from "@/lib/db";
@@ -76,7 +77,7 @@ export default function Admin() {
       const teks = pesanAktivasi(b.nama, link);
       if (jendela) jendela.location.href = `https://wa.me/${b.whatsapp}?text=${encodeURIComponent(teks)}`;
       else {
-        await navigator.clipboard.writeText(teks);
+        if (!(await salinTeks(teks))) throw new Error("Tidak bisa menyalin otomatis di browser ini. Pakai tombol WA atau buka lewat Chrome.");
         setPesan(`Pesan + link untuk ${b.email} sudah disalin. Tempel di WA/email pembeli.`);
       }
     } catch (e) {
@@ -160,7 +161,7 @@ export default function Admin() {
                   </p>
                   {b.catatan && <p className="mt-1 text-xs text-teks-2">{b.catatan}</p>}
                 </div>
-                <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${b.status === "aktif" ? "bg-untung-50 text-untung" : "bg-cabai-500/10 text-cabai-600"}`}>{b.status === "aktif" ? "Aktif" : "Dicabut"}</span>
+                <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${b.status === "aktif" ? "bg-untung-50 text-untung" : "bg-bahaya-50 text-bahaya"}`}>{b.status === "aktif" ? "Aktif" : "Dicabut"}</span>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {b.status === "aktif" && (
@@ -172,7 +173,7 @@ export default function Admin() {
                     {b.perangkat > 0 && (
                       <button onClick={() => aksi(b, "reset_perangkat")} disabled={!!proses} className="tombol-2 min-h-11 px-3 text-sm"><RotateCcw size={16} /> Reset perangkat</button>
                     )}
-                    <button onClick={() => aksi(b, "cabut")} disabled={!!proses} className="tombol-2 min-h-11 px-3 text-sm text-cabai-600"><ShieldOff size={16} /> Cabut</button>
+                    <button onClick={() => aksi(b, "cabut")} disabled={!!proses} className="tombol-2 min-h-11 px-3 text-sm text-bahaya"><ShieldOff size={16} /> Cabut</button>
                   </>
                 )}
                 {b.status === "dicabut" && (
