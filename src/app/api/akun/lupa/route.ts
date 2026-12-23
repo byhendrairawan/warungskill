@@ -7,7 +7,7 @@ import { asalApp, klienPublik, klienServis } from "@/lib/server-admin";
 export const dynamic = "force-dynamic";
 const perIp = buatPembatas(5, 15 * 60_000);
 const perEmail = buatPembatas(3, 60 * 60_000);
-const JAWAB = { ok: true, pesan: "Bila email ini terdaftar sebagai pembeli, link untuk membuat kata sandi sudah dikirim. Cek kotak masuk & folder spam." };
+const JAWAB = { ok: true, pesan: "Bila email ini terdaftar sebagai pembeli, link untuk membuat kata sandi sudah dikirim. Cek kotak masuk & folder spam. Belum masuk dalam 5 menit? Pakai link pesananmu, atau hubungi admin." };
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
@@ -29,7 +29,9 @@ export async function POST(req: Request) {
       const undang = await sv.auth.admin.inviteUserByEmail(email, { redirectTo });
       if (!undang.error) return Response.json(JAWAB);
     }
-    await klienPublik().auth.resetPasswordForEmail(email, { redirectTo });
+    // Supabase mengembalikan galat, bukan melemparnya. Pembeli tetap mendapat jawaban yang sama, admin melihatnya di log.
+    const { error } = await klienPublik().auth.resetPasswordForEmail(email, { redirectTo });
+    if (error) console.error(JSON.stringify({ tipe: "galat-server", tahap: "lupa-sandi", pesan: error.message.slice(0, 300) }));
   } catch (e) {
     console.error(JSON.stringify({ tipe: "galat-server", tahap: "lupa-sandi", pesan: String(e).slice(0, 300) }));
   }
