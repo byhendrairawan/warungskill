@@ -1,12 +1,13 @@
 // Webhook pembayaran.
 // 1) Scalev (utama): Settings > Developers > Webhooks → URL https://<domain-app>/api/pembayaran
-//    Event: order.created + payment.received. Tanda tangan dicek dengan SCALEV_SIGNING_SECRET.
+//    Event: order.created + payment.received (memberi akses), order.status_changed + order.payment_status_changed
+//    (mencabut akses saat refund). Tanda tangan dicek dengan SCALEV_SIGNING_SECRET.
 //    Lisensi hanya dibuat untuk produk app (SCALEV_VARIANT_IDS), karena toko Scalev juga menjual produk lain.
 // 2) Platform lain (cadangan): ?token=<WEBHOOK_PEMBAYARAN_TOKEN>, format umum.
 // Semua kiriman dicatat di tabel pembelian_log.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { bacaPembelian } from "@/lib/lisensi";
-import { type EventScalev, bacaEventScalev, sudahDibayar, tandaTanganScalevSah, varianApp } from "@/lib/scalev";
+import { CATATAN_REFUND, type EventScalev, bacaEventScalev, sudahDibayar, tambahCatatanRefund, tandaRefund, tandaTanganScalevSah, tanpaCatatanRefund, varianApp } from "@/lib/scalev";
 import { asalApp, klienServis, samaAman } from "@/lib/server-admin";
 
 export const dynamic = "force-dynamic";
@@ -18,11 +19,20 @@ const ulangi = (tahap: string, e: unknown, order: string | null) => {
   return Response.json({ error: "Gangguan sementara, kirim ulang" }, { status: 503 });
 };
 
+const SUDAH_ADA = "sudah ada";
+
 /** Buat lisensi aktif (aman diulang; melempar galat bila database sedang terganggu) + coba kirim email undangan (terkirim bila SMTP sudah dipasang di Supabase). */
 async function beriLisensi(sv: SupabaseClient, req: Request, d: { email: string; nama: string | null; wa: string | null; order: string | null }) {
-  const { data: lama, error: galatLama } = await sv.from("lisensi").select("id,status").eq("email", d.email).maybeSingle();
+  const { data: lama, error: galatLama } = await sv.from("lisensi").select("id,status,order_id,catatan").eq("email", d.email).maybeSingle();
   if (galatLama) throw galatLama;
-  if (lama) return lama.status === "aktif" ? "sudah ada" : "tetap dicabut (cek manual)";
+  if (lama?.status === "aktif") return SUDAH_ADA;
+  if (lama) {
+    // Dicabut karena refund lalu membeli lagi dengan pesanan baru: aktifkan. Yang dicabut admin tetap dicabut.
+    if (!lama.catatan?.startsWith(CATATAN_REFUND) || !d.order || lama.order_id === d.order) return "tetap dicabut (cek manual)";
+    const { error } = await sv.from("lisensi").update({ status: "aktif", order_id: d.order, catatan: tanpaCatatanRefund(lama.catatan), diubah: new Date().toISOString() }).eq("id", lama.id);
+    if (error) throw error;
+    return "akses diaktifkan lagi (beli lagi setelah refund)";
+  }
   const { error } = await sv.from("lisensi").insert({ email: d.email, nama: d.nama, whatsapp: d.wa, order_id: d.order, sumber: "webhook" });
   if (error) {
     if (error.code === "23505") return "sudah ada (order sama)";
@@ -36,6 +46,45 @@ async function beriLisensi(sv: SupabaseClient, req: Request, d: { email: string;
 async function catat(sv: SupabaseClient, baris: Record<string, unknown>) {
   const { error } = await sv.from("pembelian_log").insert(baris);
   if (error && error.code !== "23505") throw error; // 23505 = event yang sama sudah tercatat
+}
+
+/**
+ * Pesanan ini direfund sesudah dibayar? Dibandingkan dengan pembayaran PERTAMA, karena Scalev mengirim
+ * payment.received lagi saat dana cair (settled) dan urutan kiriman tidak dijamin.
+ */
+async function sudahDirefund(sv: SupabaseClient, pesananId: string | null, waktuBayar: string | null, baru?: EventScalev) {
+  if (!pesananId) return false;
+  const { data, error } = await sv.from("pembelian_log").select("isi").eq("pesanan_id", pesananId);
+  if (error) throw error;
+  const semua = (data ?? []).map((b) => bacaEventScalev(b.isi));
+  const jam = (w: string | null) => Date.parse(w ?? "");
+  const dibayar = [waktuBayar, ...semua.filter((e) => e.event === "payment.received").map((e) => e.waktu)].map(jam).filter(Number.isFinite);
+  return (baru ? [baru] : semua).some((e) => !!tandaRefund(e) && !(jam(e.waktu) <= Math.min(...dibayar)));
+}
+
+/** Cabut lisensi yang berasal dari pesanan yang direfund (aman diulang). */
+async function cabutKarenaRefund(sv: SupabaseClient, e: EventScalev, alasan: string): Promise<string> {
+  if (!e.nomorOrder) return "gagal: nomor order kosong (cek manual)";
+  const { data: lis, error } = await sv.from("lisensi").select("id,status,email,catatan").eq("order_id", e.nomorOrder).maybeSingle();
+  if (error) throw error;
+  if (!lis) return "refund: tidak ada akses dari pesanan ini";
+  if (lis.status !== "aktif") return "refund: akses sudah dicabut";
+  if (e.pesananId && !(await sudahDirefund(sv, e.pesananId, null, e))) return "diabaikan: pembatalan terjadi sebelum dibayar";
+
+  // Pembeli yang sama membayar pesanan app lain yang tidak direfund: aksesnya tetap, pindah ke pesanan itu
+  const { data: lain, error: galatLain } = await sv.from("pembelian_log").select("pesanan_id,order_id,isi").eq("event", "payment.received").eq("email", lis.email).eq("hasil", SUDAH_ADA);
+  if (galatLain) throw galatLain;
+  let pengganti: string | null = null;
+  for (const b of lain ?? []) {
+    if (!b.order_id || b.order_id === e.nomorOrder) continue;
+    if (await sudahDirefund(sv, b.pesanan_id, bacaEventScalev(b.isi).waktu)) continue;
+    pengganti = b.order_id;
+    break;
+  }
+  const ubah = pengganti ? { order_id: pengganti } : { status: "dicabut", catatan: tambahCatatanRefund(lis.catatan, alasan, e.nomorOrder) };
+  const { error: galatUbah } = await sv.from("lisensi").update({ ...ubah, diubah: new Date().toISOString() }).eq("id", lis.id);
+  if (galatUbah) throw galatUbah;
+  return pengganti ? "refund: akses tetap (ada pesanan lain yang lunas)" : `akses dicabut (${alasan})`;
 }
 
 async function prosesScalev(sv: SupabaseClient, req: Request, e: EventScalev, body: unknown): Promise<Response> {
@@ -73,11 +122,26 @@ async function prosesScalev(sv: SupabaseClient, req: Request, e: EventScalev, bo
       await catat(sv, { ...dasar, hasil: "gagal: email pembeli kosong (cek manual)" });
       return ok("perlu dicek manual");
     }
+    if (await sudahDirefund(sv, e.pesananId, e.waktu)) {
+      await catat(sv, { ...dasar, email, hasil: "tidak diberi akses: pesanan sudah direfund" });
+      return ok("pesanan sudah direfund");
+    }
     const hasil = await beriLisensi(sv, req, { email, nama: snap.nama ?? e.nama, wa: snap.wa ?? e.wa, order: snap.nomorOrder ?? e.nomorOrder });
     await catat(sv, { ...dasar, email, hasil });
     if (hasil.startsWith("gagal")) console.error(JSON.stringify({ tipe: "galat-server", tahap: "webhook-scalev", hasil, order: e.nomorOrder }));
     return ok(hasil);
   }
+
+  const alasan = tandaRefund(e);
+  if (alasan) {
+    const hasil = await cabutKarenaRefund(sv, e, alasan);
+    // Toko juga menjual produk lain: simpan seperlunya saja, tanpa data pembeli
+    const ringkas = { event: e.event, timestamp: e.waktu, data: { id: e.pesananId, order_id: e.nomorOrder, status: e.statusPesanan, payment_status: e.statusBayar } };
+    await catat(sv, { ...dasar, isi: ringkas, hasil });
+    return ok(hasil);
+  }
+  // Perubahan status biasa (diproses, selesai, dst.) terlalu sering untuk dicatat
+  if (e.event === "order.status_changed" || e.event === "order.payment_status_changed") return ok("diabaikan");
 
   await catat(sv, { ...dasar, hasil: "diabaikan" });
   return ok("diabaikan");
