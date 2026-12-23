@@ -3,7 +3,7 @@ D: Puding susu lembut yang direndam kuah sirup jeruk dengan topping buah segar, 
 A: 1 bungkus agar-agar bubuk tanpa rasa
 A: 370 gram susu kental manis
 A: 2000 ml air
-A: 1 sdm esens vanila
+A: 1 sdt esens vanila
 A: 20 buah anggur merah, belah dua
 A: 1 buah nanas madu, potong-potong
 A: 500 gram nata de coco beserta airnya
@@ -655,6 +655,7 @@ A: 100 gram nanas, potong dadu
 A: 50 gram pakcoy, potong
 A: 2 buah jeruk peras
 A: 150 ml air kelapa muda
+L: Cuci pakcoy dan buah. Kupas mangga dan nanas, potong dadu, lalu peras jeruknya.
 L: Masukkan semua bahan ke blender dan proses sampai halus.
 L: Sajikan segera selagi segar.
 T: Gunakan buah dan sayur yang sudah didinginkan supaya tidak perlu es batu.
@@ -691,6 +692,7 @@ A: 1/2 buah buah naga
 A: 1 buah jeruk peras
 A: 2 sdm granola
 A: 1 sdt chia seeds
+L: Bekukan pisang dan mangga yang sudah dikupas minimal 4 jam supaya hasilnya kental.
 L: Blender pisang, mangga, stroberi, buah naga, dan air jeruk sampai halus dan kental.
 L: Tuang ke mangkuk dan beri topping granola, chia, dan buah favorit.
 T: Pisang dan mangga beku membuat smoothie kental tanpa perlu es batu.
@@ -731,6 +733,7 @@ A: 200 gram nata de coco
 A: 1000 ml air kelapa muda
 A: 4 sdm susu kental manis
 A: 1 sdm biji selasih
+L: Rendam selasih dalam air matang 10 menit sampai mengembang, lalu tiriskan. Buang biji durian dan potong alpukat.
 L: Campur alpukat, durian, nata de coco, air kelapa, kental manis, dan selasih di wadah.
 L: Aduk rata, beri es batu atau dinginkan di kulkas, lalu sajikan.
 T: Air kelapa kemasan bisa menggantikan air kelapa segar.
@@ -757,6 +760,7 @@ A: 200 gram nata de coco
 A: 1 buah apel, kupas dan potong dadu
 A: 4 sdm sirup cocopandan
 A: 1 sdm biji selasih
+L: Rendam selasih dalam air matang 10 menit sampai mengembang, lalu tiriskan. Potong dadu buah naga dan apel.
 L: Campur semua bahan di wadah dan aduk rata.
 L: Dinginkan di kulkas atau beri es batu sebelum disajikan.
 T: Ganti susu dengan air panas dan krimer bila ingin HPP lebih rendah.
@@ -767,6 +771,7 @@ A: 10 buah leci kaleng
 A: 250 ml air dingin
 A: 2 sdm sirup leci
 A: 2 sdm nata de coco
+L: Dinginkan minuman probiotik, leci, dan air di kulkas lebih dulu.
 L: Blender minuman probiotik, 6 buah leci, air, dan sirup leci sampai halus.
 L: Tuang ke gelas, beri nata de coco dan sisa leci utuh. Sajikan dingin.
 T: Gunakan minuman probiotik yang sudah dingin supaya rasanya lebih segar.
@@ -777,6 +782,7 @@ A: 250 gram nata de coco
 A: 8 buah strawberry
 A: 5 sdm sirup cocopandan
 A: 1 sdm biji selasih
+L: Rendam selasih dalam air matang 10 menit sampai mengembang, lalu tiriskan. Kerok atau potong dadu semangka, buang bijinya.
 L: Campur semangka, nata de coco, stroberi, sirup, dan selasih di wadah atau di kulit semangka yang sudah dikerok.
 L: Aduk rata, dinginkan atau beri es batu, lalu sajikan.
 T: Menyajikan langsung di kulit semangka membuat tampilan menarik untuk acara buka puasa.
@@ -802,6 +808,7 @@ A: 2 buah alpukat matang, keruk
 A: 4 buah nangka, potong dadu
 A: 5 sdm susu kental manis
 A: 500 gram es batu
+L: Kerok daging kelapa muda dan simpan airnya. Keruk alpukat, potong dadu nangka.
 L: Campur air kelapa dengan kental manis sampai rata.
 L: Masukkan kelapa muda, alpukat, nangka, dan es batu, lalu sajikan.
 T: Tambahkan kolang-kaling atau nata de coco untuk variasi tekstur dan porsi lebih banyak.
@@ -825,6 +832,7 @@ A: 4 sdm krimer bubuk
 A: 2 sdm madu
 A: 300 gram buah campur
 A: 1 sdm biji selasih
+L: Rendam selasih dalam air matang 10 menit sampai mengembang, lalu tiriskan. Potong dadu semua buah.
 L: Larutkan krimer dalam air panas, dinginkan, lalu tambahkan madu.
 L: Campur buah dan selasih dengan kuah, dinginkan atau beri es batu, lalu sajikan.
 T: Pakai buah berwarna kontras seperti semangka, mangga, dan buah naga supaya tampil menarik.

@@ -54,7 +54,7 @@ KHUSUS = {
     "cabai-merah": {"buah": 10, "biji": 10},
     "cabai-merah-besar": {"buah": 15},
     "cabai-hijau": {"buah": 12},
-    "kemiri": {"butir": 2, "buah": 2, "biji": 2},
+    "kulit-tahu": {"lembar": 15, "buah": 15}, "kemiri": {"butir": 2, "buah": 2, "biji": 2},
     "jahe": {"cm": 8, "ruas": 10, "buah": 20},
     "lengkuas": {"cm": 10, "ruas": 15, "buah": 20},
     "kunyit": {"cm": 6, "ruas": 8},
@@ -91,7 +91,7 @@ KHUSUS = {
     "kaldu-blok": {"buah": 1, "blok": 1, "butir": 1, "bungkus": 1},
     "mozzarella": {},
     "keju": {"lembar": 15},
-    "sosis": {"buah": 25, "batang": 25},
+    "sosis": {"buah": 25, "batang": 25}, "nasi": {"gelas": 150, "genggam": 60, "buah": 200}, "keluwak": {"buah": 10, "butir": 10}, "mie-telur": {"bungkus": 200}, "belimbing-wuluh": {"buah": 12}, "kecombrang": {"buah": 40, "batang": 40}, "bakso-sapi": {"buah": 12, "butir": 12}, "bakso-ikan": {"buah": 12, "butir": 12}, "abon": {}, "kolang-kaling": {"buah": 10}, "jamur": {"buah": 12}, "tempe": {"papan": 500}, "petis": {}, "kerang": {}, "lada": {},
     "apel": {"buah": 180},
     "jeruk-manis": {"buah": 150},
     "lemon": {"buah": 1, "ml": 1/40, "sdm": 1/3},
@@ -115,27 +115,18 @@ KHUSUS = {
     "biskuit": {"keping": 8},
     "biskuit-oreo": {"keping": 11},
     "ragi": {"bungkus": 11},
-    "vanili": {"bungkus": 1, "sdt": 2},
+    "vanili": {"bungkus": 1, "batang": 3},
     "kaldu-bubuk": {"bungkus": 9},
     "santan": {"bungkus": 65, "kaleng": 400},
-    "skm": {"bungkus": 40, "kaleng": 370, "sdm": 20},
+    "skm": {"bungkus": 40, "kaleng": 370},
     "kecap-manis": {"bungkus": 20},
     "susu-bubuk": {"bungkus": 27},
     "kornet": {"kaleng": 200},
     "buah-kaleng": {"kaleng": 565},
     "susu-evaporasi": {"kaleng": 380},
-    "margarin": {"sdm": 14},
-    "butter": {"sdm": 14},
-    "mentega": {"sdm": 14},
-    "gula-pasir": {"sdm": 12},
-    "tepung-terigu": {"sdm": 8},
-    "terigu": {"sdm": 8, "sdt": 3},
-    "maizena": {"sdm": 8, "sdt": 3},
-    "tapioka": {"sdm": 8, "sdt": 3},
-    "tepung-beras": {"sdm": 8},
-    "kemangi": {"ikat": 50, "genggam": 15, "batang": 3, "lembar": .1},
+        "kemangi": {"ikat": 50, "genggam": 15, "batang": 3, "lembar": .1},
     "bunga-lawang": {"buah": 1, "biji": 1, "butir": 1},
-    "cengkih": {"buah": .1, "butir": .1},
+    "cengkih": {"buah": .1, "butir": .1, "batang": .1},
     "kayu-manis": {"batang": 3, "cm": 1},
     "pala": {"butir": 5, "buah": 5},
     "kapulaga": {"butir": .3, "buah": .3},
@@ -153,7 +144,51 @@ KHUSUS = {
     "kertas-roti": {},
 }
 
+# Berat satu sendok takar rata (gram; bahan cair memakai ml: 1 sdm = 15, 1 sdt = 5).
+SENDOK = {
+    "garam": (15, 5), "gula-pasir": (12, 4), "gula-halus": (8, 3), "gula-merah": (12, 4), "merica": (6, 2), "ketumbar": (6, 2), "jintan": (6, 2),
+    "pala": (6, 2), "kayu-manis": (6, 2), "cabai-bubuk": (7, 2.5), "bawang-putih-bubuk": (9, 3), "kaldu-bubuk": (9, 3), "bumbu-kari": (6, 2), "andaliman": (6, 2),
+    "cengkih": (6, 2), "kapulaga": (6, 2), "adas": (6, 2), "herba-kering": (3, 1), "baking-powder": (12, 4), "soda-kue": (12, 4), "ragi": (9, 3), "bread-improver": (9, 3),
+    "vanili": (6, 2), "susu-bubuk": (8, 3), "krimer": (8, 3), "cokelat-bubuk": (7, 2.5), "kopi-bubuk": (5, 2), "matcha": (6, 2), "milo": (8, 3), "teh-thai": (6, 2),
+    "terigu": (8, 3), "terigu-protein-tinggi": (8, 3), "terigu-protein-rendah": (8, 3), "maizena": (8, 3), "tapioka": (8, 3), "tepung-beras": (8, 3),
+    "tepung-ketan": (8, 3), "tepung-custard": (8, 3), "tepung-panir": (7, 2.5), "tepung-kentang": (9, 3), "hunkwe": (8, 3), "gelatin": (9, 3), "agar-agar": (8, 2.5),
+    "agar-agar-jelly": (9, 3), "cream-tartar": (9, 3), "sp": (15, 5), "kelapa-parut": (6, 2), "bawang-goreng": (5, 2), "wijen": (9, 3), "ebi": (6, 2), "teri": (8, 3),
+    "kacang-tanah": (9, 3), "kacang-mete": (9, 3), "almond": (7, 2.5), "kenari": (7, 2.5), "terasi": (15, 5), "daun-bawang": (6, 2), "seledri": (4, 1.5), "kemangi": (3, 1),
+    "bawang-putih": (10, 3), "bawang-merah": (10, 3), "bawang-bombay": (10, 3), "jahe": (10, 4), "lengkuas": (10, 4), "kunyit": (10, 4), "asam-jawa": (15, 5),
+    "margarin": (14, 5), "butter": (14, 5), "shortening": (13, 4.5), "mayones": (14, 5), "mustard": (15, 5), "skm": (20, 7), "yogurt": (15, 5), "gochujang": (17, 6),
+    "petis": (17, 6), "selai-kacang": (16, 5), "selai-cokelat": (18, 6), "selai-buah": (18, 6), "saus-karamel": (18, 6), "saus-charsiew": (17, 6), "keju": (7, 2.5), "parmesan": (5, 2),
+    "meses": (12, 4), "whipping-cream": (15, 5), "cornflakes": (3, 1), "oat": (6, 2), "chia-seed": (11, 4), "abon": (5, 2),
+}
+
 # Pola nama -> key. Urutan penting: yang lebih spesifik dulu.
+# Aturan paling spesifik. Diletakkan paling depan karena kata umum (ayam, sapi, susu, telur, garam) sering
+# muncul di nama bahan lain: "mi telur" bukan telur, "petis udang" bukan udang, "daun pisang" bukan pisang.
+KHUSUS_DULU = [
+    (r"tulang sapi|karkas sapi", "tulang-sapi"), (r"(tulang|karkas) ayam", "tulang-ayam"), (r"(tulang|karkas|kepala)( dan (tulang|kepala))? ikan", "tulang-ikan"),
+    (r"kaldu.*(bubuk|instan|jamur)|bubuk kaldu|kaldu instan|vetsin|penyedap|garam sapi", "kaldu-bubuk"),
+    (r"^air (hangat|es|panas|dingin|mendidih|matang|untuk)|kaldu (ikan|daging|ayam|sapi|cair)(?!.*(bubuk|instan|blok))|air kaldu|(kulit dan )?kepala udang|karkas|sumsum|air kapur", "air"),
+    (r"unsalted butter|mentega tawar|roombutter", "butter"), (r"fruit salt", "soda-kue"),
+    (r"mi telur|mie telur|tang mien|tangmien", "mie-telur"), (r"mi instan|mie instan", "mie-telur"),
+    (r"pewarna", "pewarna"), (r"daun pisang", "daun-pisang"), (r"petis", "petis"), (r"kerupuk|krupuk|emping", "kerupuk"),
+    (r"acar udang|saeujeot", "ebi"), (r"abon", "abon"), (r"bakso ikan", "bakso-ikan"), (r"bakso", "bakso-sapi"), (r"sosis", "sosis"),
+    (r"telur asin", "telur-asin"), (r"telur bebek", "telur-bebek"), (r"telur puyuh", "telur-puyuh"), (r"\btelur ayam", "telur"),
+    (r"kecap ikan|nam pla|fish sauce", "kecap-ikan"),
+    (r"kambing", "daging-kambing"), (r"(sapi|daging) giling(?!.*ayam)", "sapi-giling"),
+    (r"tenggiri|ikan giling", "ikan-tenggiri"), (r"(filet|fillet).*(kakap|ikan|dori|gurame)|\bkakap\b", "ikan-segar"), (r"minyak ayam", "minyak"),
+    (r"pacar cina|sagu mutiara", "sagu-mutiara"), (r"kolang.?kaling", "kolang-kaling"), (r"jengkol", "jengkol"),
+    (r"(kelapa|cokelat|coklat).*compound|compound", "cokelat-batang"), (r"biskuit susu", "biskuit"), (r"mentega putih|shortening", "shortening"),
+    (r"alpukat", "alpukat"), (r"tape singkong", "tape-singkong"), (r"kulit tahu|kembang tahu", "kulit-tahu"),
+    (r"minyak zaitun|olive oil(?!/)", "minyak-zaitun"), (r"beras jagung", "jagung-manis"),
+    (r"agar.?agar", "agar-agar"), (r"jelly|nutrijel", "agar-agar-jelly"), (r"minuman bubuk", "susu-bubuk"), (r"hazelnut spread|selai cokelat", "selai-cokelat"), (r"hazelnut", "almond"),
+    (r"cheese spread|keju oles|selai keju", "keju"), (r"selai", None),
+    (r"keluwak|kluwe?a?k", "keluwak"), (r"kecombrang|honje", "kecombrang"), (r"corn ?flakes", "cornflakes"), (r"belimbing (wuluh|sayur)", "belimbing-wuluh"),
+    (r"andaliman|merica sichuan|lada szechuan", "andaliman"), (r"cuka apel|balsamic|rice vinegar", "cuka"),
+    (r"nasi (putih|merah|pera)|^nasi\b|piring nasi", "nasi"), (r"es krim|ice cream", "es-krim"),
+    (r"parsley kering|ketumbar kering|peterseli kering", "herba-kering"), (r"cabai merah kering", "cabai-kering"), (r"(cabai|cabe) merah bubuk", "cabai-bubuk"),
+    (r"jus anggur", "anggur"), (r"jus apel", "jus-apel"), (r"ginger ale|air soda", "soda-lemon"),
+]
+KHUSUS_DULU = [(re.compile(p), k) for p, k in KHUSUS_DULU]
+
 POLA = [
     (r"margarin pastry|pastry margarin|korsvet", "margarin"), (r"daun ketumbar|akar (daun )?ketumbar|cilantro|peterseli|parsley", "seledri"), (r"lokio|kucai", "daun-bawang"), (r"thousand island|salad dressing", "mayones"), (r"corn ?flakes|sereal", "oat"), (r"temu kunci", "kencur"), (r"\bmiso\b", "gochujang"), (r"\bcola\b|minuman soda|soft ?drink", "soda-lemon"), (r"\btofu\b", "tahu-sutra"), (r"ayam asap|smoked chicken", "ayam-fillet"), (r"saus spageti|italian sauce|saus italia|saus bolognese", "saus-tomat"), (r"minyak jintan", "jintan"), (r"smoked beef|beef slice|daging asap", "daging-sapi"), (r"lemak sapi", "shortening"), (r"\bsttp\b|tripoly|pengenyal", "baking-powder"), (r"bandeng|ikan gabus|\bgabus\b", "ikan-segar"), (r"kepala udang|kaldu udang|air kaldu", "air"), (r"bumbu spekuk|spekoek|bubuk kayu manis", "kayu-manis"), (r"cappuccino instan|kopi instan", "kopi-bubuk"), (r"sagu tani", "tapioka"), (r"gula batok", "gula-merah"), (r"jeruk kunci", "jeruk-nipis"), (r"tetelan", "daging-sapi"), (r"bengkuang", "buah-campur"), (r"kulit ikan|kulit tenggiri", "ikan-tenggiri"), (r"\bsuun\b", "bihun"), (r"lengkeng", "buah-kaleng"), (r"keju lembar|keju slice", "keju"),
     (r"daging has|has luar", "daging-sapi"), (r"saus inggris", "kecap-inggris"), (r"bumbu (rawon|opor|gulai|rendang|kare|kari)", "bumbu-kari"), (r"\bbabat\b|\bbabat\b", "daging-sapi"), (r"daun mengkudu|daun pepaya", "bayam"), (r"bunga bawang", "daun-bawang"), (r"kecombrang|honje", "lengkuas"), (r"oncom", "tempe"), (r"leunca", "terong"), (r"otak-otak", "ikan-tenggiri"), (r"sayuran campur|mixed vegetable", "wortel"),
@@ -269,6 +304,10 @@ POLA = [(re.compile(p), k) for p, k in POLA]
 def cari_key(nama):
     n = re.sub(r"\(.*?\)", " ", nama.lower())
     n = n.split(",")[0] if not re.match(r"^\s*(ayam|telur)", n) else n
+    for p, k in KHUSUS_DULU:
+        if p.search(n):
+            if k: return k
+            break
     for p, k in POLA:
         if p.search(n): return k
     return None
@@ -280,6 +319,9 @@ def ke_jumlah(key, q, sat, satuan_bahan):
         sat = {"butir": "butir", "buah": "buah", "pcs": "buah", "lembar": "lembar"}.get(satuan_bahan, "buah")
     khusus = KHUSUS.get(key, {})
     if sat in khusus: return q * khusus[sat]
+    if sat in ("sdm", "sdt") and satuan_bahan in ("gram", "ml"):
+        i = 0 if sat == "sdm" else 1
+        return q * ((15, 5) if satuan_bahan == "ml" else SENDOK.get(key, (12, 4)))[i]
     if satuan_bahan in ("gram", "ml"):
         if sat in UMUM: return q * UMUM[sat]
         if sat in ("bungkus",): return q * 10

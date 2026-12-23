@@ -104,7 +104,7 @@ const ATURAN: Aturan[] = [
     saran: "Minta nomor sertifikat halal RPH/RPU atau pemasok, simpan bukti belinya.",
   },
   {
-    pola: kata("cokelat", "coklat", "chocolate", "kakao", "cocoa", "meses", "compound", "susu", "milk", "skm", "yoghurt", "yogurt", "keju", "es krim", "ice cream", "matcha", "teh thai", "thai tea", "boba", "pearl", "jelly", "nata", "biskuit", "wafer", "roti", "bread", "tortilla", "kulit", "pastry", "mie", "mi", "bihun", "kwetiau", "makaroni", "pasta kering", "spaghetti", "tteok", "kerupuk", "tepung", "terigu", "tapioka", "aci", "maizena", "panir", "agar", "jeli", "santan instan", "santan kemasan", "kopi", "teh", "minuman", "soda", "cola", "tahu", "tempe", "oncom", "cincau", "tape", "gula halus", "minyak", "cuka", "instan", "kaleng", "sagu", "sereal", "oat", "granola", "nori", "bubuk rasa", "cendol jadi"),
+    pola: kata("cokelat", "coklat", "chocolate", "kakao", "cocoa", "meses", "compound", "susu", "milk", "skm", "yoghurt", "yogurt", "keju", "es krim", "ice cream", "matcha", "teh thai", "thai tea", "boba", "pearl", "jelly", "nata", "biskuit", "wafer", "roti", "bread", "tortilla", "kulit", "pastry", "mie", "mi", "bihun", "kwetiau", "makaroni", "pasta kering", "spaghetti", "tteok", "kerupuk", "tepung", "terigu", "tapioka", "aci", "maizena", "panir", "agar", "jeli", "santan instan", "santan kemasan", "kopi", "teh", "minuman", "soda", "cola", "tahu", "tempe", "oncom", "cincau", "tape", "gula halus", "minyak", "cuka", "instan", "kaleng", "sagu", "sereal", "cornflakes", "oat", "granola", "nori", "bubuk rasa", "cendol jadi"),
     tingkat: "kritis",
     alasan: "Produk olahan/kemasan: untuk self-declare, bahan olahan harus sudah bersertifikat halal.",
     saran: "Pastikan ada logo halal di kemasan dan catat nomor sertifikatnya.",
@@ -120,7 +120,7 @@ const ATURAN: Aturan[] = [
     pola: kata(
       "bawang", "cabai", "cabe", "jahe", "kunyit", "kencur", "lengkuas", "serai", "sereh", "daun", "seledri", "kemangi", "merica", "lada", "ketumbar", "jinten", "pala", "cengkih", "cengkeh", "kayu manis", "bunga lawang", "kapulaga", "kemiri", "asam jawa", "jeruk", "lemon", "nipis", "limau",
       "kol", "kubis", "wortel", "tauge", "timun", "mentimun", "tomat", "selada", "kentang", "singkong", "ubi", "talas", "kimpul", "labu", "jagung", "terong", "buncis", "kacang", "kedelai", "bayam", "kangkung", "sawi", "brokoli", "jamur", "pepaya", "nanas", "mangga", "pisang", "stroberi", "alpukat", "nangka", "durian", "kelapa", "melon", "semangka", "anggur", "apel", "jambu", "bengkuang", "buah", "sayur", "rempah", "wijen", "lawang", "rosela", "pandan", "pete", "jengkol",
-      "jintan", "adas", "herba kering", "oregano", "parsley", "thyme", "kenari", "walnut", "kismis", "chia", "paprika", "zukini", "asparagus", "rebung", "petai", "lobak", "blueberry", "kiwi", "sirsak",
+      "jintan", "adas", "herba kering", "oregano", "parsley", "thyme", "kenari", "walnut", "kismis", "chia", "paprika", "zukini", "asparagus", "rebung", "petai", "lobak", "blueberry", "kiwi", "sirsak", "keluwak", "kecombrang", "belimbing", "kolang kaling",
     ),
     tingkat: "aman",
     alasan: "Bahan nabati segar/kering tanpa campuran: tidak kritis.",

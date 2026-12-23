@@ -236,7 +236,7 @@ A: 200 ml air
 A: minyak goreng secukupnya, untuk menggoreng
 A: 4 liter air (kuah)
 A: 500 gram tetelan sapi (kuah)
-A: 40 gram garam (kuah)
+A: 30 gram garam (kuah)
 A: 10 gram penyedap rasa (kuah)
 A: 30 gram gula pasir (kuah)
 A: 35 gram kecap manis (kuah)
@@ -339,7 +339,7 @@ L: Seduh mi dan taoge sebentar, taruh di mangkuk, siram kuah, lalu beri udang, t
 A: 500 gram ikan tenggiri giling
 A: 350 ml air
 A: 2 butir telur
-A: 25 gram garam
+A: 15 gram garam
 A: 5 gram penyedap rasa
 A: 400 gram sagu tani (tapioka)
 A: 10 butir bawang merah (kuah)
@@ -350,7 +350,7 @@ A: 10 gram kunyit (kuah)
 A: 200 ml air (kuah)
 A: 2 lembar daun salam (kuah)
 A: 5 lembar daun jeruk (kuah)
-A: 25 gram garam (kuah)
+A: 20 gram garam (kuah)
 A: 30 gram gula pasir (kuah)
 A: 2000 ml santan encer (kuah)
 A: 200 ml susu evaporasi (kuah)
