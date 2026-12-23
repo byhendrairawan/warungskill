@@ -49,3 +49,16 @@ export async function buatLinkAkses(sv: SupabaseClient, email: string, asal: str
   if (ulang.error || !ulang.data.properties?.action_link) throw ulang.error ?? new Error("Link gagal dibuat");
   return ulang.data.properties.action_link;
 }
+
+/**
+ * Link "buat kata sandi" untuk pembeli yang baru bayar. Null bila akunnya sudah pernah dipakai masuk,
+ * supaya kode aktivasi tidak pernah bisa mengambil alih akun yang sudah berjalan.
+ */
+export async function buatLinkAktivasiBaru(sv: SupabaseClient, email: string, asal: string): Promise<string | null> {
+  const redirectTo = `${asal}/masuk/sandi`;
+  const undang = await sv.auth.admin.generateLink({ type: "invite", email, options: { redirectTo } });
+  if (!undang.error && undang.data.properties?.action_link) return undang.data.properties.action_link;
+  const ulang = await sv.auth.admin.generateLink({ type: "recovery", email, options: { redirectTo } });
+  if (ulang.error || !ulang.data.properties?.action_link) throw ulang.error ?? new Error("Link gagal dibuat");
+  return ulang.data.user?.last_sign_in_at ? null : ulang.data.properties.action_link;
+}

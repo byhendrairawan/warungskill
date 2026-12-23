@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: keamanan },
       // Foto resep jarang berubah: simpan di cache browser 1 hari (+7 hari sambil diperbarui di belakang)
       { source: "/resep/:file*.webp", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      // Gambar landing page di Scalev diambil dari sini
+      { source: "/lp/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       // Katalog resep: alamatnya memuat versi rilis (?v=), jadi aman disimpan lama
       { source: "/data/katalog.json", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // Service worker harus selalu dicek ulang agar pembaruan cepat sampai
