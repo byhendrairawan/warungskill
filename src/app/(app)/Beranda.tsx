@@ -8,11 +8,13 @@ import { hurufDepan } from "@/lib/nama";
 import { IkonLabelKemasan, IkonOjol } from "@/components/ikon";
 import { AngkaMuat } from "@/components/AngkaMuat";
 import { FotoResep } from "@/components/ui";
-import { ambil } from "@/lib/db";
+import { ambilSemua } from "@/lib/db";
+import { ingat, simpanIngatan } from "@/lib/ingat";
 import { laporGalat } from "@/lib/lapor";
 import { tglLokal } from "@/lib/menu";
 import { Store, Palette, Tags, UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, GraduationCap, ShoppingBasket, ShieldCheck, Plus, ClipboardList, Package, Lightbulb, FileBadge } from "lucide-react";
 import { bacaTarget } from "@/lib/target";
+import { PerluDikerjakan } from "./PerluDikerjakan";
 import { PasangApp } from "@/components/PasangApp";
 import { Tombol } from "@/components/dasar";
 
@@ -43,36 +45,49 @@ const PINTASAN = [
   { href: "/kelas", t: "Kelas", icon: GraduationCap },
 ];
 
-type Ringkas = { omzet: number; untung: number; porsi: number; untungKemarin: number };
+type Hari = { tgl: string; omzet: number; untung: number; porsi: number };
+const KOSONG_HARI = { omzet: 0, untung: 0, porsi: 0 };
+
+const namaHari = (t: string) => new Date(`${t}T00:00`).toLocaleDateString("id-ID", { weekday: "short" });
 
 /** Ringkasan jualan hari ini (dibanding kemarin) supaya pemilik langsung tahu usahanya jalan atau tidak */
 function HariIni() {
-  const [r, setR] = useState<Ringkas | null>(null);
+  const { user } = useAuth();
+  const uid = user?.id;
+  const [hari, setHari] = useState<Hari[] | null>(() => ingat<Hari[]>(uid, "beranda:7-hari"));
   const [gagal, setGagal] = useState(false);
   const [target, setTarget] = useState(0);
   useEffect(() => {
     setTarget(bacaTarget()?.untung ?? 0);
-    const kmrn = new Date();
-    kmrn.setDate(kmrn.getDate() - 1);
-    const hariIni = tglLokal();
-    ambil((sb) => sb.from("penjualan").select("tanggal,jumlah,harga,modal").gte("tanggal", tglLokal(kmrn)).lte("tanggal", hariIni))
+    const d: Hari[] = Array.from({ length: 7 }, (_, i) => {
+      const t = new Date();
+      t.setDate(t.getDate() - (6 - i));
+      return { tgl: tglLokal(t), ...KOSONG_HARI };
+    });
+    ambilSemua<{ tanggal: string; jumlah: number; harga: number; modal: number }>((sb) => sb.from("penjualan").select("tanggal,jumlah,harga,modal").gte("tanggal", d[0].tgl).lte("tanggal", d[6].tgl).order("tanggal").order("id"))
       .then((rows) => {
-        const x: Ringkas = { omzet: 0, untung: 0, porsi: 0, untungKemarin: 0 };
-        ((rows ?? []) as { tanggal: string; jumlah: number; harga: number; modal: number }[]).forEach((p) => {
-          const u = p.jumlah * (Number(p.harga) - Number(p.modal));
-          if (p.tanggal === hariIni) {
-            x.omzet += p.jumlah * Number(p.harga);
-            x.untung += u;
-            x.porsi += p.jumlah;
-          } else x.untungKemarin += u;
-        });
-        setR(x);
+        const peta = new Map(d.map((x) => [x.tgl, x]));
+        for (const p of rows) {
+          const x = peta.get(p.tanggal);
+          if (!x) continue;
+          x.omzet += p.jumlah * Number(p.harga);
+          x.untung += p.jumlah * (Number(p.harga) - Number(p.modal));
+          x.porsi += p.jumlah;
+        }
+        setHari(d);
+        simpanIngatan(uid, "beranda:7-hari", d);
       })
       .catch((e) => {
         laporGalat(e, "beranda:ringkasan");
         setGagal(true);
       });
-  }, []);
+  }, [uid]);
+  // Data yang diingat bisa berasal dari kemarin (app dibiarkan terbuka): cocokkan lewat tanggal, bukan urutan
+  const kemarin = new Date();
+  kemarin.setDate(kemarin.getDate() - 1);
+  const cariHari = (t: string) => hari?.find((x) => x.tgl === t) ?? { tgl: t, ...KOSONG_HARI };
+  const r = hari ? { ...cariHari(tglLokal()), untungKemarin: cariHari(tglLokal(kemarin)).untung } : null;
+  const maks = Math.max(0, ...(hari ?? []).map((h) => h.omzet));
 
   const tglTeks = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" });
   // Hari ini belum selesai, jadi "-96% dari kemarin" di pagi hari menyesatkan. Tampilkan angka kemarin apa adanya,
@@ -89,7 +104,7 @@ function HariIni() {
           Laporan<ChevronRight size={14} />
         </Link>
       </div>
-      {gagal ? (
+      {gagal && !r ? (
         <p className="relative mt-3 text-sm text-white/75">Ringkasan belum bisa dimuat. Catatanmu tetap aman.</p>
       ) : (
         <div className="relative mt-3 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-end gap-3">
@@ -110,6 +125,19 @@ function HariIni() {
             <div><dt className="text-white/70">Uang masuk</dt><dd className="text-sm font-bold">{r ? <AngkaMuat teks={rupiah(r.omzet)} maks={0.875} /> : "…"}</dd></div>
             <div><dt className="text-white/70">Terjual</dt><dd className="text-sm font-bold">{r ? `${angka(r.porsi)} porsi` : "…"}</dd></div>
           </dl>
+        </div>
+      )}
+      {hari && maks > 0 && (
+        <div role="img" aria-label={`Uang masuk 7 hari terakhir: ${hari.map((h) => `${namaHari(h.tgl)} ${rupiah(h.omzet)}`).join(", ")}`} className="mt-4 flex h-16 gap-[6px]">
+          {hari.map((h) => {
+            const ini = h.tgl === tglLokal();
+            return (
+              <span key={h.tgl} title={`${namaHari(h.tgl)}: ${rupiah(h.omzet)}`} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                <span className="flex w-full flex-1 items-end border-b border-white/20"><span className={`mx-auto block w-full max-w-6 rounded-t-[4px] ${ini ? "bg-kunyit-400" : "bg-white/35"}`} style={{ height: h.omzet > 0 ? `max(3px, ${(h.omzet / maks) * 100}%)` : 0 }} /></span>
+                <span className={`text-[length:min(.75rem,3.75vw)] leading-none ${ini ? "font-bold text-white" : "text-white/70"}`}>{namaHari(h.tgl)}</span>
+              </span>
+            );
+          })}
         </div>
       )}
       {r && target > 0 && (
@@ -168,6 +196,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           {/* Pemilik usaha membuka app untuk mencatat & melihat jualan: ringkasan hari ini paling atas */}
           <h1 className="sr-only">Beranda {profil?.nama_usaha || "WarungSkill"}</h1>
           <HariIni />
+          <PerluDikerjakan />
           <Link href="/resep" className="mt-4 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-teks-2 ring-1 ring-garis active:bg-kertas">
             <Search size={20} aria-hidden />
             <span className="flex-1 text-base font-medium">Cari {angka(jumlah)} resep siap jual…</span>

@@ -9,7 +9,14 @@ import { PerluMasuk } from "@/components/ui";
 import { keluarAkun, useLisensi } from "@/components/GerbangLisensi";
 import { PerangkatSaya } from "./PerangkatSaya";
 import { BATAS } from "@/lib/batas";
-import { Tags, Store, Heart, LogOut, UserCircle2, BellRing, Gift, ShieldCheck } from "lucide-react";
+import { hurufDepan } from "@/lib/nama";
+import { CadanganData } from "./CadanganData";
+import { Tags, Store, Heart, LogOut, UserCircle2, BellRing, Gift, ShieldCheck, ChevronRight, type LucideIcon } from "lucide-react";
+
+const BARIS = "flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left font-semibold active:bg-kertas";
+function Baris({ href, ikon: Ikon, children }: { href: string; ikon: LucideIcon; children: React.ReactNode }) {
+  return <Link href={href} className={BARIS}><Ikon size={20} className="shrink-0 text-brand-700" aria-hidden /><span className="min-w-0 flex-1">{children}</span><ChevronRight size={18} className="shrink-0 text-teks-3" aria-hidden /></Link>;
+}
 
 export default function Akun() {
   const { user, profil, simpanProfil } = useAuth();
@@ -26,6 +33,14 @@ export default function Akun() {
   return (
     <main>
       <Header judul="Akun & Usaha" kembali="/" />
+      <section aria-label="Profil" className="mb-4 flex items-center gap-3.5">
+        <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-600 text-2xl font-extrabold text-white">{hurufDepan(profil?.nama_usaha || profil?.nama || user.email || "W")}</span>
+        <div className="min-w-0">
+          <p className="line-clamp-2 text-lg leading-tight font-extrabold">{profil?.nama_usaha || profil?.nama || "Usahaku"}</p>
+          <p className="mt-0.5 text-sm text-teks-2 [overflow-wrap:anywhere]">{user.email}</p>
+        </div>
+      </section>
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-6">
       <form
         className="kartu space-y-3 p-4"
         onSubmit={async (e) => {
@@ -36,7 +51,7 @@ export default function Akun() {
           else setOk(true);
         }}
       >
-        <p className="text-sm text-teks-2 [overflow-wrap:anywhere]">{user.email}</p>
+        <h2 className="text-base font-extrabold">Profil usaha</h2>
         {([["nama", "Nama panggilan"], ["nama_usaha", "Nama usaha"], ["whatsapp", "Nomor WhatsApp"], ["kota", "Kota"]] as const).map(([k, l]) => (
           <div key={k}>
             <label htmlFor={`akun-${k}`} className="label">{l}</label>
@@ -46,16 +61,20 @@ export default function Akun() {
         {gagal && <div className="mt-2"><Kotak nada="bahaya">{gagal}</Kotak></div>}
         <button className="tombol w-full">{ok ? "Tersimpan" : "Simpan"}</button>
       </form>
-      <div className="kartu mt-4 divide-y divide-garis">
-        <Link href="/harga-bahan" className="flex items-center gap-3 p-4"><Tags size={20} />Harga bahan di kotaku</Link>
-        <Link href="/favorit" className="flex items-center gap-3 p-4"><Heart size={20} />Resep favorit</Link>
-        <Link href="/toko-saya" className="flex items-center gap-3 p-4"><Store size={20} />Toko online</Link>
-        <Link href="/akun/ajak-teman" className="flex items-center gap-3 p-4"><Gift size={20} />Ajak teman, dapat komisi</Link>
-        <Link href="/akun/pengingat" className="flex items-center gap-3 p-4"><BellRing size={20} />Pengingat & pasang app</Link>
-        {admin && <Link href="/admin" className="flex items-center gap-3 p-4 font-bold text-brand-700"><ShieldCheck size={20} />Admin pembeli</Link>}
-        <button onClick={async () => { await keluarAkun(); router.push("/masuk"); }} className="flex w-full items-center gap-3 p-4 text-bahaya"><LogOut size={20} />Keluar</button>
-      </div>
+      <div>
+      <nav aria-label="Akun" className="kartu mt-4 divide-y divide-garis overflow-hidden lg:mt-0">
+        <Baris href="/toko-saya" ikon={Store}>Toko online</Baris>
+        <Baris href="/harga-bahan" ikon={Tags}>Harga bahan di kotaku</Baris>
+        <Baris href="/favorit" ikon={Heart}>Resep favorit</Baris>
+        <Baris href="/akun/pengingat" ikon={BellRing}>Pengingat & pasang app</Baris>
+        <Baris href="/akun/ajak-teman" ikon={Gift}>Ajak teman, dapat komisi</Baris>
+        {admin && <Baris href="/admin" ikon={ShieldCheck}>Admin pembeli</Baris>}
+      </nav>
+      <CadanganData uid={user.id} usaha={profil?.nama_usaha ?? ""} />
       <PerangkatSaya />
+      <button onClick={async () => { await keluarAkun(); router.push("/masuk"); }} className="kartu mt-4 flex min-h-14 w-full items-center gap-3 px-4 font-semibold text-bahaya active:bg-bahaya-50"><LogOut size={20} aria-hidden />Keluar</button>
+      </div>
+      </div>
     </main>
   );
 }

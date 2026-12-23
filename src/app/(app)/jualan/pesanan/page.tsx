@@ -10,13 +10,14 @@ import { GagalMuat, LembarBawah, Memuat, NumInput, PerluMasuk } from "@/componen
 import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
+import { ingat, simpanIngatan } from "@/lib/ingat";
 import { laporGalat } from "@/lib/lapor";
 import { angka, rupiah } from "@/lib/hitung";
 import { sapaan } from "@/lib/nama";
 import { tglLokal, type Menu } from "@/lib/menu";
 import { linkWa } from "@/lib/wa";
 import { aturJadwal } from "@/lib/pengingat";
-import { antriJualan } from "@/lib/antrean";
+import { kirimTransaksi } from "@/lib/antrean";
 import {
   JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, totalPiutang, rekapMasak, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksPengingat, teksRekap, tglPanjang, totalItem,
   type ItemPesanan, type Kelompok, type Pesanan,
@@ -35,7 +36,7 @@ export default function HalamanPesanan() {
   const konfirmasi = useKonfirmasi();
   const toast = useToast();
   const { user, siap, profil } = useAuth();
-  const [daftar, setDaftar] = useState<Pesanan[] | null>(null);
+  const [daftar, setDaftar] = useState<Pesanan[] | null>(() => ingat<Pesanan[]>(user?.id, "pesanan"));
   const [menu, setMenu] = useState<Menu[]>([]);
   const [pelanggan, setPelanggan] = useState<Pelanggan[]>([]);
   const [belumAda, setBelumAda] = useState(false);
@@ -70,6 +71,9 @@ export default function HalamanPesanan() {
   useEffect(() => {
     if (user) muat();
   }, [user, muat]);
+  useEffect(() => {
+    if (daftar) simpanIngatan(user?.id, "pesanan", daftar);
+  }, [daftar, user]);
 
   // Pengingat di HP: sore sebelum hari ambil & pagi hari ambil
   useEffect(() => {
@@ -121,14 +125,14 @@ export default function HalamanPesanan() {
       const { data: kunci, error: eKunci } = await sb.from("pesanan").update({ status: "selesai", dicatat: true, ...(lunasSekarang ? { dibayar: p.total } : {}), updated_at: new Date().toISOString() }).eq("id", p.id).eq("dicatat", false).select("id");
       if (eKunci) throw eKunci;
       if (kunci?.length) {
-        const rows = p.items.filter((i) => i.jumlah > 0).map((i) => ({ menu_id: i.menu_id && menu.some((m) => m.id === i.menu_id) ? i.menu_id : null, nama_menu: i.nama.slice(0, 80), tanggal: tglLokal(), jumlah: i.jumlah, harga: i.harga, modal: i.modal }));
-        if (rows.length) {
-          const { error } = await antriJualan(async () => await sb.from("penjualan").insert(rows));
-          if (error) {
-            // Gagal mencatat jualan: kembalikan tanda supaya bisa dicoba lagi
-            await sb.from("pesanan").update({ status: p.status, dicatat: false, dibayar: p.dibayar }).eq("id", p.id);
-            throw error;
-          }
+        const items = p.items.filter((i) => i.jumlah > 0).map((i) => ({ ...i, menu_id: i.menu_id && (!menu.length || menu.some((m) => m.id === i.menu_id)) ? i.menu_id : null }));
+        try {
+          // Id transaksi = id pesanan, jadi kiriman ulang tidak mencatat jualan dua kali
+          if (items.length) await kirimTransaksi(sb, { id: p.id, tanggal: tglLokal(), waktu: new Date().toISOString(), items, metode: "pesanan", diterima: null });
+        } catch (e) {
+          // Gagal mencatat jualan: kembalikan tanda supaya bisa dicoba lagi
+          await sb.from("pesanan").update({ status: p.status, dicatat: false, dibayar: p.dibayar }).eq("id", p.id);
+          throw e;
         }
       } else {
         const { error } = await sb.from("pesanan").update({ status: "selesai", ...(lunasSekarang ? { dibayar: p.total } : {}), updated_at: new Date().toISOString() }).eq("id", p.id);
@@ -163,6 +167,7 @@ export default function HalamanPesanan() {
     <main>
       {judul}
       <TabJualan />
+      {galat && <div className="mb-3"><Kotak nada="peringatan" role="status">{galat} Yang tampil adalah data terakhir yang dimuat.</Kotak></div>}
 
       <section className="grid grid-cols-3 gap-2">
         <KartuStat label="Aktif" nilai={aktif.length} />

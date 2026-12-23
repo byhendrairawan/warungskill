@@ -92,7 +92,7 @@ button, a, [role="tab"] { -webkit-user-select: none; user-select: none; }
   .kartu-tekan { @apply transition active:scale-[.99] active:bg-kertas; }
   /* Nota: gaya struk warung untuk angka modal/jual/untung */
   .nota { @apply rounded-2xl bg-white px-4 py-3 shadow-lembut; background-image: radial-gradient(circle at 8px -2px, var(--color-krem) 6px, transparent 6.5px); background-size: 16px 8px; background-repeat: repeat-x; background-position: top; }
-  .nota-baris { @apply flex items-baseline justify-between gap-3 py-1.5 text-sm; }
+  .nota-baris { @apply flex flex-wrap items-baseline justify-between gap-x-3 py-1.5 text-sm; }
   .nota-garis { @apply my-1 border-t border-dashed border-tinta/25; }
   /* Satu gaya "terpilih" untuk chip/filter/tab: oranye solid, tanpa cahaya */
   .chip-aktif { @apply bg-brand-600 text-white ring-brand-600; }

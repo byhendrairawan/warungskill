@@ -13,7 +13,7 @@ import { bulatTakaran, cariDariBahan, faktorSkala } from "@/lib/resep-alat";
 import { ideDariModal } from "@/lib/ide-usaha";
 import { faktorWilayah, gabungHarga, tebakWilayah } from "@/lib/wilayah";
 import { bacaStruk, cocokkanBahan, cocokkanStruk } from "@/lib/struk";
-import { barisJualan, gabungTambah } from "@/lib/antrean";
+import { barisJualan, porsiPerMenu } from "@/lib/antrean";
 import { kodeSah, ringkasReferral, KOMISI_PER_TEMAN } from "@/lib/referral";
 import { jadwalAktif, jadwalCatatHarian, jatuhTempo } from "@/lib/pengingat";
 import type { ItemHpp } from "@/lib/hpp";
@@ -192,10 +192,8 @@ describe("antrean offline", () => {
     expect(rows).toEqual([{ menu_id: "a", nama_menu: "A", tanggal: "2026-12-05", jumlah: 3, harga: 5000, modal: 2000 }]);
   });
   it("menjumlahkan tambahan porsi untuk tanggal yang sama", () => {
-    const a = gabungTambah(undefined, "2026-12-05", { x: 2 }, [{ id: "x", nama: "X", harga: 1, modal: 0 }]);
-    const b = gabungTambah(a, "2026-12-05", { x: 3, y: -1 }, [{ id: "y", nama: "Y", harga: 2, modal: 0 }]);
-    expect(b.tambah).toEqual({ x: 5, y: -1 });
-    expect(b.menu.map((m) => m.id)).toEqual(["x", "y"]);
+    const i = (menu_id: string | null, jumlah: number) => ({ menu_id, nama: "X", jumlah, harga: 1, modal: 0 });
+    expect(porsiPerMenu([{ items: [i("x", 2)] }, { items: [i("x", 3), i("y", 1), i(null, 9)] }])).toEqual({ x: 5, y: 1 });
   });
 });
 
