@@ -170,3 +170,19 @@ it("tandaRefund dan catatan", () => {
   expect(tanpaCatatanRefund("[Refund] x")).toBeNull();
   expect(tambahCatatanRefund("x".repeat(500), "a", "b").length).toBe(500);
 });
+
+describe("event uji Scalev", () => {
+  const uji = JSON.stringify({ event: "business.test_event", unique_id: "ev-uji", timestamp: "2026-12-23T08:00:00Z", data: {} });
+  const minta = (teks: string, kunci: string) => POST(new Request("https://app.contoh.id/api/pembayaran", { method: "POST", body: teks, headers: { "x-scalev-hmac-sha256": createHmac("sha256", kunci).update(teks).digest("base64") } }));
+  it("tanda tangan cocok: tercatat, juga bila kunci di env berakhiran baris baru", async () => {
+    vi.stubEnv("SCALEV_SIGNING_SECRET", RAHASIA + "\n");
+    expect((await minta(uji, RAHASIA)).status).toBe(200);
+    expect(db.tabel.pembelian_log).toMatchObject([{ event: "business.test_event", hasil: "tes: tanda tangan cocok" }]);
+  });
+  it("kunci salah: event uji tetap 200 tetapi terlihat di log; event asli 401", async () => {
+    expect((await minta(uji, "salah")).status).toBe(200);
+    expect(db.tabel.pembelian_log).toHaveLength(0);
+    expect(vi.mocked(console.error).mock.calls.flat().join()).toContain("periksa SCALEV_SIGNING_SECRET");
+    expect((await minta(JSON.stringify({ event: "order.created", data: {} }), "salah")).status).toBe(401);
+  });
+});
