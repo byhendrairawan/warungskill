@@ -86,6 +86,7 @@ export default function BuatSandi() {
             <p className="font-bold">{pesan}</p>
             <p className="text-sm text-teks-2">Minta link baru dengan email yang kamu pakai saat membeli.</p>
             <Link href="/masuk?mode=lupa" className="tombol w-full">Minta link baru</Link>
+            <Link href="/akses" className="tombol-2 w-full">Baru membeli? Ambil akses</Link>
           </div>
         )}
         {tahap === "selesai" && (

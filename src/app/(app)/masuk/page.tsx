@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { db } from "@/lib/db";
 import { Header } from "@/components/Nav";
@@ -109,6 +110,7 @@ export default function Masuk() {
         >
           {mode === "masuk" ? "Lupa kata sandi / belum punya kata sandi?" : "Kembali ke halaman masuk"}
         </button>
+        <Link href="/akses" className="inline-flex min-h-11 w-full items-center justify-center text-sm font-bold text-brand-700">Sudah bayar? Ambil akses</Link>
       </div>
       {beli && (
         <a href={beli} target="_blank" rel="noopener" className="tombol-2 mt-4 w-full"><ShoppingBag size={18} /> Belum punya akses? Beli WarungSkill</a>

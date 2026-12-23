@@ -1,6 +1,8 @@
 // Alur bayar sampai akses dengan Supabase tiruan di memori: landing page → webhook Scalev → tombol buat kata sandi.
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { MASA_KODE_MS } from "@/lib/aktivasi";
+import { MASA_BUKTI_MS, bacaBuktiTersimpan } from "@/lib/bukti-beli";
 
 type Baris = Record<string, unknown>;
 const db = vi.hoisted(() => ({ tabel: {} as Record<string, Record<string, unknown>[]>, akun: new Map<string, { last_sign_in_at: string | null }>(), undangGagal: false }));
@@ -124,6 +126,38 @@ describe("bayar sampai akses", () => {
     expect((await cek("pendek")).status).toBe("tidak_dikenal");
     db.tabel.pembelian_log.find((b) => b.event === "aktivasi.daftar")!.dibuat = "2026-01-01T00:00:00Z";
     expect((await cek(kode)).status).toBe("tidak_dikenal");
+  });
+
+  const lewatLink = async (pesanan: string) => (await tukar(minta("/api/aktivasi", JSON.stringify({ pesanan })))).json();
+
+  it("halaman pembayaran hilang: link pesanan memberi tombol buat kata sandi setelah lunas", async () => {
+    const link = "https://kukinara.myscalev.com/o/slug_rahasia_pesanan_1";
+    await kirimWebhook(pesan("1"));
+    expect(await lewatLink(link)).toEqual({ status: "menunggu" });
+    await kirimWebhook(lunas("1"));
+    expect((await lewatLink(`Cek pesanan: ${link}/success ya kak`)).link).toContain("rina@gmail.com");
+    expect((await lewatLink("slug_rahasia_pesanan_1")).status).toBe("siap");
+  });
+
+  it("link pesanan tidak bisa mengambil alih: akun terpakai, produk lain, tebakan, email, nomor order, kedaluwarsa", async () => {
+    await kirimWebhook(pesan("1"));
+    await kirimWebhook(lunas("1"));
+    await kirimWebhook(pesan("3", "variant_LAIN", "lain@gmail.com"));
+    await kirimWebhook(lunas("3"));
+    for (const x of ["slug_rahasia_pesanan_3", "slug_rahasia_pesanan_9", "rina@gmail.com", "NO1", ""]) expect(await lewatLink(x)).toEqual({ status: "tidak_dikenal" });
+    db.akun.set("rina@gmail.com", { last_sign_in_at: "2026-12-23T00:00:00Z" });
+    expect(await lewatLink("slug_rahasia_pesanan_1")).toEqual({ status: "sudah" });
+    db.akun.set("rina@gmail.com", { last_sign_in_at: null });
+    db.tabel.pembelian_log.find((b) => b.event === "order.created")!.dibuat = "2026-01-01T00:00:00Z";
+    expect(await lewatLink("slug_rahasia_pesanan_1")).toEqual({ status: "tidak_dikenal" });
+  });
+
+  it("kode yang tersimpan di browser berlaku 7 hari", () => {
+    const t = Date.now();
+    expect(bacaBuktiTersimpan(JSON.stringify({ k: "abc", t }), t + MASA_BUKTI_MS - 1)).toBe("abc");
+    expect(bacaBuktiTersimpan(JSON.stringify({ k: "abc", t }), t + MASA_BUKTI_MS)).toBeNull();
+    expect(MASA_BUKTI_MS).toBe(MASA_KODE_MS);
+    for (const x of [null, "rusak", "{}", "3"]) expect(bacaBuktiTersimpan(x)).toBeNull();
   });
 
   it("pendaftaran menolak data rusak", async () => {
