@@ -1,6 +1,7 @@
 // Halaman Admin → kelola pembeli: daftar, tambah, cabut/aktifkan, reset perangkat, buat link aktivasi.
 import { asalApp, buatLinkAkses, cekAdmin, klienServis } from "@/lib/server-admin";
 import { normalEmail, normalWa } from "@/lib/lisensi";
+import { tanpaCatatanRefund } from "@/lib/scalev";
 
 export const dynamic = "force-dynamic";
 
@@ -65,7 +66,14 @@ export async function POST(req: Request) {
     return Response.json({ ok: true });
   }
   if (aksi === "cabut" || aksi === "aktifkan") {
-    const { error } = await sv.from("lisensi").update({ status: aksi === "cabut" ? "dicabut" : "aktif", diubah: new Date().toISOString() }).eq("email", email);
+    const ubah: Record<string, unknown> = { status: aksi === "cabut" ? "dicabut" : "aktif", diubah: new Date().toISOString() };
+    if (aksi === "aktifkan") {
+      // Tanda refund dihapus, supaya bila nanti dicabut admin tidak dianggap refund lagi
+      const { data: l, error: galatBaca } = await sv.from("lisensi").select("catatan").eq("email", email).maybeSingle();
+      if (galatBaca) return galat(galatBaca.message, 500);
+      ubah.catatan = tanpaCatatanRefund(l?.catatan ?? null);
+    }
+    const { error } = await sv.from("lisensi").update(ubah).eq("email", email);
     if (error) return galat(error.message, 500);
     return Response.json({ ok: true });
   }

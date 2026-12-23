@@ -206,7 +206,7 @@ function LayarTerkunci({ status, hasil, email, cekUlang }: { status: CtxLisensi[
       ikon={KeyRound}
       judul={dicabut ? "Akses akun ini sudah tidak aktif" : "Akun ini belum punya akses"}
       teks={dicabut
-        ? "Hubungi admin bila menurutmu ini keliru."
+        ? "Akses berhenti bila pesanannya dibatalkan atau dananya dikembalikan. Hubungi admin bila menurutmu ini keliru."
         : `Email ${email ?? ""} belum terdaftar sebagai pembeli. Bila kamu sudah membayar, pastikan memakai email yang sama dengan saat checkout, atau hubungi admin.`}
     >
       {!dicabut && beli && <a href={beli} className="tombol w-full" target="_blank" rel="noopener"><ShoppingBag size={18} /> Beli akses WarungSkill</a>}

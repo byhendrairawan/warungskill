@@ -32,6 +32,8 @@ export type EventScalev = {
   nama: string | null;
   wa: string | null;
   statusBayar: string | null;
+  /** status pesanan (data.status), mis. pending, completed, canceled, rts */
+  statusPesanan: string | null;
   varian: string[];
 };
 
@@ -53,11 +55,32 @@ export function bacaEventScalev(body: unknown): EventScalev {
     nama: teks(cust.name, 120) ?? teks(tujuan.name, 120),
     wa: normalWa(cust.phone) ?? normalWa(tujuan.phone),
     statusBayar: teks(d.payment_status, 30),
+    statusPesanan: teks(d.status, 30),
     varian,
   };
 }
 
 export const sudahDibayar = (s: string | null) => s === "paid" || s === "settled";
+
+/**
+ * Uang pembeli dikembalikan? Scalev tidak punya status "refund": penjual menandainya dengan membatalkan
+ * pesanan (canceled), retur (rts), atau mengembalikan status bayar ke unpaid.
+ * Status bayar "conflict" (nominal tidak cocok) sengaja tidak termasuk, karena bisa diselesaikan tanpa refund.
+ */
+export function tandaRefund(e: Pick<EventScalev, "event" | "statusBayar" | "statusPesanan">): string | null {
+  if (e.event === "order.status_changed" && e.statusPesanan === "canceled") return "pesanan dibatalkan";
+  if (e.event === "order.status_changed" && e.statusPesanan === "rts") return "pesanan diretur";
+  if (e.event === "order.payment_status_changed" && e.statusBayar === "unpaid") return "pembayaran dikembalikan";
+  return null;
+}
+
+/** Awal catatan lisensi yang dicabut karena refund. Dipakai untuk membedakannya dari yang dicabut admin. */
+export const CATATAN_REFUND = "[Refund]";
+export const tambahCatatanRefund = (lama: string | null, alasan: string, order: string) =>
+  `${CATATAN_REFUND} ${alasan}, order ${order}${lama ? `\n${tanpaCatatanRefund(lama) ?? ""}` : ""}`.trim().slice(0, 500);
+/** Buang baris catatan refund, sisakan catatan admin */
+export const tanpaCatatanRefund = (catatan: string | null) =>
+  (catatan ?? "").split("\n").filter((b) => !b.startsWith(CATATAN_REFUND)).join("\n").trim() || null;
 
 /** Daftar variant_unique_id produk app WarungSkill (env SCALEV_VARIANT_IDS, dipisah koma). */
 export function varianApp(env = process.env.SCALEV_VARIANT_IDS): Set<string> {
