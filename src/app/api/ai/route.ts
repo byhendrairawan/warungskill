@@ -171,6 +171,8 @@ Jangan menjanjikan penghasilan.`,
         .filter((p) => p && (p.role === "user" || p.role === "assistant") && typeof p.content === "string" && p.content.trim())
         .slice(-12)
         .map((p) => ({ role: p.role, content: p.content.slice(0, 2000) }));
+      // Potongan 12 pesan terakhir bisa dimulai dari jawaban AI; sebagian model menolaknya
+      while (pesan[0]?.role === "assistant") pesan.shift();
       if (!pesan.length || pesan[pesan.length - 1].role !== "user") return Response.json({ error: "Tulis pertanyaan dulu." }, { status: 400 });
       let system = DASAR;
       if (mode === "tanya-resep") {

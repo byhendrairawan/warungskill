@@ -4,8 +4,11 @@ import { laporGalat } from "@/lib/lapor";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { renderSVG } from "uqr";
 import { Header } from "@/components/Nav";
+import { useToast } from "@/components/Umpan";
 import { LembarBawah } from "@/components/ui";
 import { fotoResep } from "@/data/foto-resep";
+import { GAGAL_SALIN } from "@/components/Salin";
+import { salinTeks } from "@/lib/salin";
 import { useAuth } from "@/components/AuthProvider";
 import { db } from "@/lib/db";
 import { tanyaAI } from "@/lib/ai";
@@ -68,9 +71,15 @@ const keItem = (m: Menu): Item => ({ nama: m.nama, harga: Number(m.harga) || 0, 
 const bulat = (n: number, ke = 500) => Math.round(n / ke) * ke;
 
 function Salin({ teks, label = "Salin" }: { teks: string; label?: string }) {
+  const toast = useToast();
   const [ok, setOk] = useState(false);
+  const salin = async () => {
+    if (!(await salinTeks(teks))) return toast(GAGAL_SALIN, { jenis: "galat" });
+    setOk(true);
+    setTimeout(() => setOk(false), 1500);
+  };
   return (
-    <button type="button" className="tombol-2 min-h-11 px-4 py-2 text-sm" onClick={() => { navigator.clipboard?.writeText(teks); setOk(true); setTimeout(() => setOk(false), 1500); }}>
+    <button type="button" className="tombol-2 min-h-11 px-4 py-2 text-sm" onClick={salin}>
       {ok ? <Check size={16} className="text-sukses" /> : <Copy size={16} />}{ok ? "Tersalin" : label}
     </button>
   );
@@ -285,10 +294,10 @@ export default function Desain() {
   };
   const bagikanAtauUnduh = async (files: File[], bagikan: boolean) => {
     if (bagikan && navigator.share && navigator.canShare?.({ files })) {
-      navigator.clipboard?.writeText(caption).catch(() => {});
+      const tersalin = salinTeks(caption); // tanpa menunggu: menu bagikan harus dibuka langsung dari ketukan
       try {
         await navigator.share({ files, title: d.usaha, text: caption });
-        setPesan("Caption juga sudah disalin. Tinggal tempel saat posting.");
+        setPesan((await tersalin) ? "Caption juga sudah disalin. Tinggal tempel saat posting." : "Gambar dibagikan. Salin captionnya di bawah bila perlu.");
       } catch (e) {
         if ((e as Error).name !== "AbortError") throw e;
       }

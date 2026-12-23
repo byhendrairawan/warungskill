@@ -2,7 +2,7 @@
 // - Halaman: ambil dari jaringan dulu; bila sinyal lambat (lebih dari 3 detik) atau offline, pakai salinan terakhir.
 // - Berkas statis (JS/CSS/font/foto): ambil dari cache dulu, karena namanya berubah tiap rilis.
 // Tidak pernah menyimpan /api atau data akun (Supabase ada di domain lain dan tidak disentuh).
-const VERSI = "ws-v11";
+const VERSI = "ws-v12";
 const HALAMAN = `${VERSI}-halaman`;
 const STATIS = `${VERSI}-statis`;
 const AWAL = ["/", "/resep", "/hpp", "/jualan", "/jualan/pesanan", "/harga-bahan", "/manifest.webmanifest", "/icon.svg", "/ikon-192.png"];
@@ -30,6 +30,18 @@ async function rapikan() {
 }
 let tungguRapikan = null;
 
+// Alamat berisi token sekali pakai (buat kata sandi, habis bayar) tidak boleh tersimpan di cache
+const rahasia = (url) => url.pathname.startsWith("/masuk") || url.pathname.startsWith("/pembayaran") || /(token|code)/i.test(url.search);
+const MAKS_HALAMAN = 80;
+async function simpanHalaman(req, res) {
+  const c = await caches.open(HALAMAN);
+  await c.put(req, res);
+  const k = await c.keys();
+  // Halaman awal (AWAL) ditambahkan paling dulu saat pemasangan: jangan ikut terbuang
+  const buang = k.filter((r) => !AWAL.includes(new URL(r.url).pathname));
+  if (k.length > MAKS_HALAMAN) await Promise.all(buang.slice(0, k.length - MAKS_HALAMAN).map((r) => c.delete(r)));
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -54,7 +66,7 @@ self.addEventListener("fetch", (e) => {
 
   if (req.mode === "navigate" || req.headers.get("RSC") === "1") {
     const jaringan = fetch(req).then((res) => {
-      if (res.ok && req.mode === "navigate") { const salin = res.clone(); caches.open(HALAMAN).then((c) => c.put(req, salin)); }
+      if (res.ok && req.mode === "navigate" && !rahasia(url)) simpanHalaman(req, res.clone()).catch(() => {});
       return res;
     });
     const cadangan = () => caches.match(req).then((ada) => ada || (req.mode === "navigate" ? caches.match("/") : undefined));

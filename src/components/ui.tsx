@@ -176,7 +176,8 @@ export function NumInput({
         lain.onBlur?.(e);
       }}
       onChange={(e) => {
-        const t = e.target.value.replace(desimal ? /[^\d.,]/g : /[^\d.]/g, "");
+        // Tanpa desimal: "15.000,00" berarti 15.000. Koma hanya dibuang akan menjadikannya 1.500.000.
+        const t = desimal ? e.target.value.replace(/[^\d.,]/g, "") : e.target.value.split(",")[0].replace(/[^\d.]/g, "");
         setTeks(t);
         const n = bacaAngka(t);
         if (Number.isFinite(n)) onChange(Math.max(0, n));

@@ -8,6 +8,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import type { Resep } from "@/data/kategori";
 import { balikModal, hitungResep, rupiah, angka } from "@/lib/hitung";
+import { BATAS } from "@/lib/batas";
 import { db } from "@/lib/db";
 import Link from "next/link";
 import { Check, Share2, ShoppingBasket, Store } from "lucide-react";
@@ -44,9 +45,11 @@ export default function RencanaJualan({ r }: { r: Resep }) {
   };
 
   const jadikanMenu = async () => {
-    if (!user) return router.push("/masuk");
+    if (!user) return router.push(`/masuk?mode=masuk&lanjut=/resep/${r.slug}/rencana`);
     setSimpan("proses");
-    const { error } = await (await db()).from("menu").insert({ nama: r.nama, harga: hargaJual, modal: Math.round(h.hppPerPorsi), emoji: r.emoji, deskripsi: r.deskripsi });
+    const { error } = await db()
+      .then((sb) => sb.from("menu").insert({ nama: r.nama.slice(0, BATAS.menu.nama), harga: hargaJual, modal: Math.round(h.hppPerPorsi), emoji: r.emoji, deskripsi: r.deskripsi.slice(0, BATAS.menu.deskripsi) }))
+      .catch((e: unknown) => ({ error: e }));
     if (error) {
       setSimpan("");
       return toast(pesanGalat(error, "Gagal menambah menu"), { jenis: "galat" });
@@ -54,9 +57,23 @@ export default function RencanaJualan({ r }: { r: Resep }) {
     setSimpan("ok");
   };
 
+  const tombol = (
+    <>
+      <div className="grid grid-cols-2 gap-3">
+        <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teksWA())}`} target="_blank" rel="noreferrer"><Share2 size={18} />Kirim ke WA</a>
+        <button className="tombol" onClick={jadikanMenu} disabled={simpan !== ""}>
+          {simpan === "ok" ? <Check size={18} aria-hidden /> : <Store size={18} aria-hidden />}{simpan === "ok" ? "Sudah masuk menu" : simpan === "proses" ? "Menyimpan..." : "Jadikan menu jualan"}
+        </button>
+      </div>
+      {simpan === "ok" && <p className="mt-2 text-center text-sm font-semibold text-untung">Menu ditambahkan. Atur di Catat Jualan atau Toko Online.</p>}
+    </>
+  );
+
   return (
     <main>
       <Header judul="Rencana Jualan" kembali={`/resep/${r.slug}`} />
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
+      <div className="lg:sticky lg:top-6">
       <section className="nota">
         <p className="pt-1 text-sm text-teks-3">Rencana jualan</p>
         <h2 className="text-xl font-bold leading-tight">{r.nama}</h2>
@@ -66,19 +83,23 @@ export default function RencanaJualan({ r }: { r: Resep }) {
         <div className="nota-garis" />
         <div className="nota-baris text-base">
           <span className="font-bold">Balik modal</span>
-          <span className={`text-right font-extrabold ${Number.isFinite(bep) ? "" : "text-cabai-600"}`}>
+          <span className={`text-right font-extrabold ${Number.isFinite(bep) ? "" : "text-bahaya"}`}>
             {Number.isFinite(bep) ? `${angka(bep)} ${r.satuan}` : "Rugi"}
             <span className="block text-xs font-medium text-teks-3">{Number.isFinite(bep) ? `±${Math.ceil(bep / r.hasil)}x masak` : "Naikkan harga jual"}</span>
           </span>
         </div>
         <div className="border-t border-dashed border-tinta/25 pt-3 pb-1">
-          <label className="label">Harga jual per {r.satuan}</label>
-          <NumInput label={`Harga jual per ${r.satuan}`} desimal={false} value={hargaJual} onChange={setHargaJual} />
+          <label className="label" htmlFor="rj-harga">Harga jual per {r.satuan}</label>
+          <NumInput id="rj-harga" desimal={false} value={hargaJual} onChange={setHargaJual} />
           <p className="mt-1 text-xs text-teks-2">Harga pasaran {rupiah(r.hargaPasar[0])} sampai {rupiah(r.hargaPasar[1])}. HPP {rupiah(h.hppPerPorsi)}.</p>
         </div>
       </section>
 
-      <section className="kartu mt-4 p-4">
+      <div className="mt-4 hidden lg:block">{tombol}</div>
+      </div>
+
+      <div>
+      <section className="kartu mt-4 p-4 lg:mt-0">
         <h3 className="judul text-lg font-bold">Daftar belanja</h3>
         <ul className="mt-2 divide-y divide-garis text-sm">
           {h.belanja.map((b) => (
@@ -125,13 +146,9 @@ export default function RencanaJualan({ r }: { r: Resep }) {
         </ul>
       </section>
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <a className="tombol-2" href={`https://wa.me/?text=${encodeURIComponent(teksWA())}`} target="_blank" rel="noreferrer"><Share2 size={18} />Kirim ke WA</a>
-        <button className="tombol" onClick={jadikanMenu} disabled={simpan !== ""}>
-          {simpan === "ok" ? <Check size={18} aria-hidden /> : <Store size={18} aria-hidden />}{simpan === "ok" ? "Sudah masuk menu" : simpan === "proses" ? "Menyimpan..." : "Jadikan menu jualan"}
-        </button>
+      <div className="mt-4 lg:hidden">{tombol}</div>
       </div>
-      {simpan === "ok" && <p className="mt-2 text-center text-sm font-semibold text-untung">Menu ditambahkan. Atur di Catat Jualan atau Toko Online.</p>}
+      </div>
     </main>
   );
 }

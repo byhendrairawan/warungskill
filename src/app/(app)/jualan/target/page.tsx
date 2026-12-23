@@ -58,9 +58,10 @@ export default function HalamanTarget() {
       });
   }, [user]);
 
-  const h = hitungTarget(untung, menu, biaya, hari);
+  const hariJualan = Math.max(1, hari); // boleh kosong selama mengetik
+  const h = hitungTarget(untung, menu, biaya, hariJualan);
   const simpan = () => {
-    tulisTarget({ untung, biayaBulanan: biaya, hariJualan: hari });
+    tulisTarget({ untung, biayaBulanan: biaya, hariJualan });
     setTersimpan(true);
   };
   const ubahMenu = (i: number, p: Partial<MenuTarget>) => { setMenu(menu.map((m, k) => (k === i ? { ...m, ...p } : m))); setTersimpan(false); };
@@ -81,7 +82,7 @@ export default function HalamanTarget() {
           <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-brand-700">Ada biaya tetap bulanan? (sewa, gaji, listrik)</summary>
           <div className="grid grid-cols-2 gap-2">
             <label className="text-caption text-teks-2">Biaya per bulan<NumInput label="Biaya per bulan" desimal={false} className="input mt-1" value={biaya} placeholder="0" onChange={(n) => { setBiaya(n); setTersimpan(false); }} /></label>
-            <label className="text-caption text-teks-2">Hari jualan / bulan<NumInput label="Hari jualan per bulan" desimal={false} className="input mt-1" value={hari} onChange={(n) => { setHari(Math.min(31, Math.max(1, Math.round(n) || 1))); setTersimpan(false); }} /></label>
+            <label className="text-caption text-teks-2">Hari jualan / bulan<NumInput label="Hari jualan per bulan" desimal={false} className="input mt-1" value={hari} onChange={(n) => { setHari(Math.min(31, Math.round(n) || 0)); setTersimpan(false); }} /></label>
           </div>
           {h.biayaHarian > 0 && <p className="mt-1 text-caption text-teks-2">Biaya tetap per hari jualan: {rupiah(h.biayaHarian)}, ikut ditutup dari untung.</p>}
         </details>

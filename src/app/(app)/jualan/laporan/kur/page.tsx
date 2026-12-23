@@ -157,7 +157,7 @@ export default function LaporanKur() {
                   <td className="py-1 capitalize">{labelBulan(x.bulan)}</td>
                   <td className="pl-2 text-right tabular-nums">{rupiah(x.omzet)}</td>
                   <td className="pl-2 text-right tabular-nums">{rupiah(x.keluar)}</td>
-                  <td className={`text-right font-semibold tabular-nums ${x.laba < 0 ? "text-cabai-600" : ""}`}>{rupiah(x.laba)}</td>
+                  <td className={`text-right font-semibold tabular-nums ${x.laba < 0 ? "text-bahaya" : ""}`}>{rupiah(x.laba)}</td>
                 </tr>
               ))}
               <tr className="border-t border-tinta/40 font-bold"><td className="py-1">Jumlah</td><td className="pl-2 text-right">{rupiah(total.omzet)}</td><td className="pl-2 text-right">{rupiah(total.keluar)}</td><td className="pl-2 text-right">{rupiah(total.laba)}</td></tr>

@@ -49,7 +49,9 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
       const sb = await db();
       const { error } = await sb.storage.from("foto-menu").upload(path, blob, { contentType: "image/jpeg", upsert: false });
       if (error) throw error;
-      setF({ ...f, foto_url: sb.storage.from("foto-menu").getPublicUrl(path).data.publicUrl });
+      // Bentuk fungsi: nama/harga yang diketik selama mengunggah tidak boleh tertimpa
+      const foto_url = sb.storage.from("foto-menu").getPublicUrl(path).data.publicUrl;
+      setF((x) => ({ ...x, foto_url }));
     } catch (e) {
       setErr(pesanGalat(e, "Gagal unggah foto"));
     } finally {
@@ -83,7 +85,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
       <div className="flex gap-3">
         <label className="flex size-20 shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 overflow-hidden rounded-2xl bg-kertas text-teks-3 ring-1 ring-garis">
           {f.foto_url ? <img src={f.foto_url} alt="Foto menu, ketuk untuk ganti" className="size-full object-cover" /> : <><ImagePlus size={22} aria-hidden /><span className="text-caption font-semibold">{proses ? "Mengunggah" : "Foto"}</span></>}
-          <input type="file" accept="image/*" className="sr-only" aria-label="Pilih foto menu" onChange={(e) => e.target.files?.[0] && unggah(e.target.files[0])} />
+          <input type="file" accept="image/*" className="sr-only" aria-label="Pilih foto menu" onChange={(e) => { const b = e.target.files?.[0]; e.target.value = ""; if (b) unggah(b); }} />
         </label>
         <div className="flex-1 space-y-2">
           <Kolom label="Nama menu"><input className="input" placeholder="mis. Risol Mayo" maxLength={BATAS.menu.nama} value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} required /></Kolom>

@@ -1,48 +1,53 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Header } from "@/components/Nav";
 import type { Resep } from "@/data/kategori";
 import { bahanDenganHarga, angka } from "@/lib/hitung";
 import { ALAT_MAP } from "@/data/bahan";
+import { sisaDetik } from "@/lib/resep-alat";
 import { judulBagian } from "@/lib/takaran";
 import { useAuth } from "@/components/AuthProvider";
 import { Pause, Play, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
 
 function Timer({ menit }: { menit: number }) {
   const [sisa, setSisa] = useState(menit * 60);
-  const [jalan, setJalan] = useState(false);
-  const ref = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Yang disimpan adalah JAM SELESAI, bukan hitungan mundur: browser memperlambat atau menghentikan
+  // interval saat layar mati, jadi hitungan "kurangi 1 tiap detik" akan tertinggal jauh.
+  const [selesai, setSelesai] = useState<number | null>(null);
+  const jalan = selesai !== null;
   useEffect(() => {
     setSisa(menit * 60);
-    setJalan(false);
+    setSelesai(null);
   }, [menit]);
   useEffect(() => {
-    if (!jalan) return;
-    ref.current = setInterval(() => {
-      setSisa((s) => {
-        if (s <= 1) {
-          setJalan(false);
-          try {
-            navigator.vibrate?.([300, 150, 300]);
-          } catch {}
-          return 0;
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => {
-      if (ref.current) clearInterval(ref.current);
+    if (selesai === null) return;
+    const cek = () => {
+      const s = sisaDetik(selesai, Date.now());
+      setSisa(s);
+      if (s > 0) return;
+      setSelesai(null);
+      try {
+        navigator.vibrate?.([300, 150, 300]);
+      } catch {}
     };
-  }, [jalan]);
+    const t = setInterval(cek, 500);
+    document.addEventListener("visibilitychange", cek);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", cek);
+    };
+  }, [selesai]);
+  const mulaiJeda = () => setSelesai(jalan ? null : Date.now() + (sisa || menit * 60) * 1000);
   const mm = String(Math.floor(sisa / 60)).padStart(2, "0");
   const ss = String(sisa % 60).padStart(2, "0");
   return (
-    <div className={`mt-6 rounded-2xl p-5 text-center ${sisa === 0 ? "bg-cabai-500 text-white" : "bg-kunyit-100"}`}>
-      <p className="text-sm font-semibold">{sisa === 0 ? "Waktu habis!" : "Timer"}</p>
+    <div className={`mt-6 rounded-2xl p-5 text-center ${sisa === 0 ? "bg-bahaya text-white" : "bg-kunyit-100"}`}>
+      <p role="status" className="text-sm font-semibold">{sisa === 0 ? "Waktu habis!" : "Timer"}</p>
       <p className="font-mono text-5xl font-extrabold tabular-nums">{mm}:{ss}</p>
       <div className="mt-3 flex justify-center gap-3">
-        <button className="tombol" onClick={() => setJalan(!jalan)}>{jalan ? <><Pause size={18} />Jeda</> : <><Play size={18} />Mulai</>}</button>
-        <button className="tombol-2" onClick={() => { setSisa(menit * 60); setJalan(false); }}><RotateCcw size={18} />Ulang</button>
+        <button className="tombol" onClick={mulaiJeda}>{jalan ? <><Pause size={18} />Jeda</> : <><Play size={18} />Mulai</>}</button>
+        <button className="tombol-2" onClick={() => { setSisa(menit * 60); setSelesai(null); }}><RotateCcw size={18} />Ulang</button>
       </div>
     </div>
   );
@@ -54,9 +59,23 @@ export default function ModeMasak({ r }: { r: Resep }) {
   useEffect(() => {
     // Layar tetap menyala saat memasak
     let lock: { release: () => Promise<void> } | null = null;
+    let batal = false;
     const nav = navigator as Navigator & { wakeLock?: { request: (t: string) => Promise<{ release: () => Promise<void> }> } };
-    nav.wakeLock?.request("screen").then((l) => (lock = l)).catch(() => {});
-    return () => { lock?.release().catch(() => {}); };
+    // Kunci layar dilepas browser setiap kali app ditinggalkan, jadi diminta lagi saat kembali
+    const minta = () => {
+      if (document.visibilityState !== "visible") return;
+      nav.wakeLock?.request("screen").then((l) => {
+        if (batal) l.release().catch(() => {});
+        else lock = l;
+      }).catch(() => {});
+    };
+    minta();
+    document.addEventListener("visibilitychange", minta);
+    return () => {
+      batal = true;
+      document.removeEventListener("visibilitychange", minta);
+      lock?.release().catch(() => {});
+    };
   }, []);
   if (!r) return null;
   const total = r.langkah.length;
@@ -88,7 +107,7 @@ export default function ModeMasak({ r }: { r: Resep }) {
                   <li key={n} className="pt-3 font-bold text-teks-2">{b.nama}</li>
                 ) : (
                   <li key={n}>
-                    <label className="kartu flex items-center gap-3 p-3">
+                    <label className="kartu flex min-h-11 items-center gap-3 p-3">
                       <input type="checkbox" className="size-5 shrink-0 accent-brand-600" />
                       <span className="flex-1">{b.nama}</span>
                       {b.jumlah && <b>{b.jumlah}</b>}
@@ -108,12 +127,12 @@ export default function ModeMasak({ r }: { r: Resep }) {
           </>
         )}
       </div>
-      <div className="sticky bottom-[92px] -mx-4 mt-6 grid grid-cols-2 gap-3 bg-krem/95 px-4 py-2 backdrop-blur">
+      <div className="sticky bottom-[92px] -mx-4 lg:bottom-4 mt-6 grid grid-cols-2 gap-3 bg-krem px-4 py-2 after:absolute after:inset-x-0 after:top-full after:h-24 after:bg-krem lg:after:hidden">
         <button className="tombol-2" disabled={i === -1} onClick={() => setI(i - 1)}><ChevronLeft size={18} />Sebelumnya</button>
         {i < total - 1 ? (
           <button className="tombol" onClick={() => setI(i + 1)}>{i === -1 ? "Mulai masak" : "Berikutnya"}<ChevronRight size={18} /></button>
         ) : (
-          <a className="tombol" href={`/resep/${r.slug}`}>Selesai</a>
+          <Link className="tombol" href={`/resep/${r.slug}`}>Selesai</Link>
         )}
       </div>
     </main>

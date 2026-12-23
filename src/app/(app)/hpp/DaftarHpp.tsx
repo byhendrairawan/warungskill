@@ -120,7 +120,7 @@ export default function DaftarHpp() {
                 <Link href={`/hpp/${d.id}`} className="kartu kartu-tekan flex h-full flex-col gap-2 p-4">
                   <span className="flex items-start justify-between gap-3">
                     <span className="line-clamp-2 min-w-0 font-bold leading-snug">{d.nama || "Tanpa nama"}</span>
-                    <span className={`shrink-0 text-right font-extrabold leading-snug ${untung > 0 ? "text-untung" : "text-bahaya"}`}>{untung > 0 ? `Untung ${rupiah(untung)}` : `Rugi ${rupiah(-untung)}`}<span className="block text-caption font-semibold text-teks-3">per {d.satuan}{untung > 0 ? `, ${Math.round(margin * 100)}%` : ""}</span></span>
+                    <span className={`shrink-0 text-right font-extrabold leading-snug ${Math.round(untung) > 0 ? "text-untung" : Math.round(untung) < 0 ? "text-bahaya" : "text-teks-2"}`}>{Math.round(untung) > 0 ? `Untung ${rupiah(untung)}` : Math.round(untung) < 0 ? `Rugi ${rupiah(-untung)}` : "Impas"}<span className="block text-caption font-semibold text-teks-3">per {d.satuan}{untung > 0 ? `, ${Math.round(margin * 100)}%` : ""}</span></span>
                   </span>
                   <BilahModal modal={hpp} jual={jual} />
                   <span className="flex flex-wrap justify-between gap-x-3 text-caption text-teks-2"><span>Modal <b className="text-tinta">{rupiah(hpp)}</b></span><span>Jual <b className="text-tinta">{rupiah(jual)}</b></span></span>

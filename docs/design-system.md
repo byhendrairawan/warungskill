@@ -95,3 +95,11 @@ Tampilan harus tetap terbaca dengan nama menu panjang, omzet ratusan juta, HP 32
 ## Ikon
 
 Ikon umum tetap dari Lucide. Ikon yang tidak ada di sana digambar sendiri di `components/ikon.tsx` (motor ojol, label kemasan, jajanan): grid 24, garis 2, ujung bulat. Sumbernya `docs/ikon/icons.json`; periksa dengan `python3 -I .claude/skills/generate-icons/scripts/validate.py docs/ikon/icons.json --strict`, lalu lihat di ukuran 16 dan 24 px. Jangan pakai karakter seperti ✓ × + sebagai ikon.
+
+## Menyalin, galat, dan waktu
+
+- Menyalin teks: pakai `TombolSalin` (components/Salin.tsx) atau `salinTeks()` (lib/salin.ts). Jangan panggil `navigator.clipboard` langsung: tidak ada di browser Instagram/Facebook. Tulis "Tersalin" hanya bila hasilnya `true`.
+- `await db()` bisa melempar galat (sinyal putus saat kode diunduh). Bungkus dengan try/catch atau `.catch((e) => ({ error: e }))` supaya tombol tidak macet di "Menyimpan...".
+- Hitung mundur: simpan jam selesai, bukan mengurangi 1 tiap detik. Browser menghentikan interval saat layar mati.
+- Halaman server: gangguan database dilempar (tampil "Coba lagi"), hanya data yang benar-benar tidak ada yang memakai `notFound()`.
+- Alat dengan formulir dan hasil: di layar lebar formulir di kiri dan hasil di kanan; di HP hasil digulir ke layar begitu jadi.

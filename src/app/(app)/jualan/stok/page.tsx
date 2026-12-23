@@ -7,7 +7,7 @@ import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { GagalMuat, LembarBawah, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { BAHAN } from "@/data/bahan";
-import { ambil, db } from "@/lib/db";
+import { ambil, ambilSemua, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
 import { AngkaMuat } from "@/components/AngkaMuat";
@@ -41,14 +41,10 @@ export default function HalamanStok() {
   const muat = useCallback(async () => {
     setGalat("");
     try {
-      const sb = await db();
-      const { data, error } = await sb.from("stok_bahan").select("*").order("nama").limit(1000);
-      if (error) {
-        if (tabelBelumAda(error)) return setBelumAda(true);
-        throw error;
-      }
-      setDaftar((data as Stok[]).map((s) => ({ ...s, jumlah: Number(s.jumlah), batas: Number(s.batas) })));
+      const data = await ambilSemua<Stok>((sb) => sb.from("stok_bahan").select("*").order("nama").order("id"));
+      setDaftar(data.map((s) => ({ ...s, jumlah: Number(s.jumlah), batas: Number(s.batas) })));
     } catch (e) {
+      if (tabelBelumAda(e as { code?: string })) return setBelumAda(true);
       setGalat(pesanGalat(e, "Gagal memuat stok"));
     }
   }, []);

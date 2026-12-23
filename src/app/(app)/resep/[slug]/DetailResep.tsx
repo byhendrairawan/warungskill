@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
+import { useToast } from "@/components/Umpan";
 import { IkonLabelKemasan, IkonOjol } from "@/components/ikon";
 import { FotoResep, KartuResep, NumInput } from "@/components/ui";
 import { BilahModal } from "@/components/dasar";
@@ -20,6 +21,7 @@ import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clo
 
 export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip?: ResepKartu[]; sumber?: { slug: string; judul: string } }) {
   const { harga, user } = useAuth();
+  const toast = useToast();
   const [fav, setFav] = useState(false);
   const [tab, setTab] = useState<"bahan" | "langkah">("bahan");
   const [target, setTarget] = useState(r?.hasil ?? 1); // skala resep ke jumlah porsi tertentu
@@ -44,15 +46,15 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
   const video = videoUntukResep(r.nama);
 
   const toggleFav = async () => {
-    if (!user) return (window.location.href = "/masuk");
+    if (!user) return (window.location.href = `/masuk?mode=masuk&lanjut=/resep/${r.slug}`);
     const sebelum = fav;
     setFav(!sebelum);
     const { error } = await db()
       .then((sb) => (sebelum ? sb.from("favorit").delete().eq("resep_slug", r.slug) : sb.from("favorit").insert({ resep_slug: r.slug })))
       .catch((e: unknown) => ({ error: e }));
-    if (error) {
+    if (error && (error as { code?: string }).code !== "23505") { // 23505 = sudah tersimpan dari perangkat lain
       setFav(sebelum); // kembalikan bila gagal tersimpan
-      pesanGalat(error, "Gagal menyimpan favorit"); // laporkan bila bukan masalah sinyal
+      toast(pesanGalat(error, "Gagal menyimpan favorit"), { jenis: "galat" });
     }
   };
 

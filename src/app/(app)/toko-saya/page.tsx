@@ -10,6 +10,8 @@ import { ambil, db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { angka } from "@/lib/hitung";
 import { laporGalat } from "@/lib/lapor";
+import { nomorWa } from "@/lib/wa";
+import { salinTeks } from "@/lib/salin";
 import { teksDiAtas } from "@/lib/warna";
 import { BATAS } from "@/lib/batas";
 import { Copy, ExternalLink, MapPin, Share2, Store } from "lucide-react";
@@ -60,18 +62,15 @@ export default function TokoSaya() {
 
   const url = typeof window !== "undefined" ? `${window.location.origin}/toko/${t.slug}` : "";
 
-  const salinLink = () =>
-    Promise.resolve()
-      .then(() => navigator.clipboard.writeText(url)) // clipboard tidak ada di sebagian browser dalam app (Instagram, Facebook)
-      .then(() => toast("Link toko disalin"))
-      .catch(() => toast("Link tidak bisa disalin otomatis. Tekan lama tulisan linknya untuk menyalin.", { jenis: "galat" }));
+  const salinLink = async () =>
+    (await salinTeks(url)) ? toast("Link toko disalin") : toast("Link tidak bisa disalin otomatis. Tekan lama tulisan linknya untuk menyalin.", { jenis: "galat" });
 
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
     if (proses) return;
     setPesan("");
-    const wa = t.whatsapp.replace(/[^0-9]/g, "").replace(/^0/, "62");
-    if (!/^[0-9]{9,15}$/.test(wa)) return setPesan("Nomor WhatsApp tidak valid. Contoh: 081234567890");
+    const wa = nomorWa(t.whatsapp);
+    if (!wa) return setPesan("Nomor WhatsApp tidak valid. Contoh: 081234567890");
     const slug = keSlug(t.slug);
     if (slug.length < 3) return setPesan("Alamat link minimal 3 huruf/angka.");
     const row = { slug, nama: t.nama.trim().slice(0, BATAS.toko.nama), tagline: (t.tagline ?? "").slice(0, BATAS.toko.tagline), whatsapp: wa, area: (t.area ?? "").slice(0, BATAS.toko.area), cara_pesan: (t.cara_pesan ?? "").slice(0, BATAS.toko.cara_pesan), warna: t.warna, aktif: t.aktif };
@@ -110,17 +109,17 @@ export default function TokoSaya() {
       <form onSubmit={simpan} className="kartu space-y-3 p-4">
         <Kolom label="Nama toko"><input className="input" maxLength={BATAS.toko.nama} value={t.nama} required onChange={(e) => setT({ ...t, nama: e.target.value, slug: ada ? t.slug : keSlug(e.target.value) })} /></Kolom>
         <div>
-          <label className="label">Alamat link</label>
+          <label className="label" htmlFor="toko-slug">Alamat link</label>
           <div className="flex items-center rounded-2xl border border-black/10 bg-white pl-3 text-sm text-teks-3">
-            /toko/<input aria-label="Alamat link toko" className="min-h-11 w-full min-w-0 rounded-r-2xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
+            /toko/<input id="toko-slug" className="min-h-11 w-full min-w-0 rounded-r-2xl px-1 py-2.5 text-base text-tinta outline-none" value={t.slug} required minLength={3} onChange={(e) => setT({ ...t, slug: keSlug(e.target.value) })} />
           </div>
         </div>
         <Kolom label="Tagline"><input className="input" maxLength={BATAS.toko.tagline} value={t.tagline ?? ""} placeholder="mis. Risol & cireng, buka tiap sore" onChange={(e) => setT({ ...t, tagline: e.target.value })} /></Kolom>
         <Kolom label="Nomor WhatsApp penerima pesanan"><input className="input" inputMode="tel" required value={t.whatsapp} placeholder="08xxxxxxxxxx" onChange={(e) => setT({ ...t, whatsapp: e.target.value })} /></Kolom>
         <Kolom label="Area antar / kota"><input className="input" maxLength={BATAS.toko.area} value={t.area ?? ""} placeholder="mis. Bekasi Timur & sekitarnya" onChange={(e) => setT({ ...t, area: e.target.value })} /></Kolom>
         <Kolom label="Cara pesan & bayar"><textarea className="input" rows={2} maxLength={BATAS.toko.cara_pesan} value={t.cara_pesan ?? ""} onChange={(e) => setT({ ...t, cara_pesan: e.target.value })} /></Kolom>
-        <div>
-          <label className="label">Warna toko</label>
+        <div role="group" aria-labelledby="toko-warna">
+          <p id="toko-warna" className="label">Warna toko</p>
           <div className="flex flex-wrap gap-2.5">{WARNA.map((w) => <button type="button" key={w} aria-label={`Warna ${NAMA_WARNA[w] ?? w}`} aria-pressed={t.warna === w} onClick={() => setT({ ...t, warna: w })} className={`size-11 shrink-0 rounded-full ring-offset-2 ring-offset-white transition active:scale-90 ${t.warna === w ? "ring-[3px] ring-tinta" : ""}`} style={{ background: w }} />)}</div>
         </div>
         <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={t.aktif} onChange={(e) => setT({ ...t, aktif: e.target.checked })} />Toko buka (bisa dilihat pembeli)</label>

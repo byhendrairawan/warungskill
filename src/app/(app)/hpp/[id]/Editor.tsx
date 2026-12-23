@@ -9,6 +9,7 @@ import { useParams, useRouter } from "next/navigation";
 import type { ResepKartu } from "@/data/kategori";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
+import { BATAS } from "@/lib/batas";
 import { Stat, Memuat, GagalMuat, NumInput } from "@/components/ui";
 import { batasSusut, beratKotor, faktorSatuan, isiMencurigakan, isiTerlaluBesar, pilihanSatuanBeli, saranSusut, satuanBeliOtomatis } from "@/lib/satuan";
 import { BAHAN, BAHAN_MAP } from "@/data/bahan";
@@ -318,9 +319,10 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     toast("Salinan dibuat. Ubah isinya lalu tekan Simpan.");
   };
   const simpanKe = async () => {
+    if (!(d.porsi >= 1 && d.porsi <= 100_000)) return setStatus("Gagal menyimpan. Isi hasil sekali masak minimal 1.");
     const v = versi.current;
     const kunci = kunciDraf(d);
-    const row = { nama: d.nama || "Tanpa nama", porsi: d.porsi, satuan: d.satuan, items: d.items, target_margin: d.target_margin, harga_jual: jual, modal_alat: d.modal_alat, dari_resep: d.dari_resep, updated_at: new Date().toISOString() };
+    const row = { nama: d.nama || "Tanpa nama", porsi: Math.round(d.porsi), satuan: d.satuan, items: d.items, target_margin: d.target_margin, harga_jual: jual, modal_alat: d.modal_alat, dari_resep: d.dari_resep, updated_at: new Date().toISOString() };
     if (d.id) {
       const { error } = await (await db()).from("hpp").update(row).eq("id", d.id);
       if (error) return setStatus(pesanGalat(error));
@@ -361,7 +363,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     if (sibuk) return;
     setSibuk(true);
     const { error } = await db()
-      .then((sb) => sb.from("menu").insert({ nama: d.nama || "Menu baru", harga: jual, modal: Math.round(h.hpp) }))
+      .then((sb) => sb.from("menu").insert({ nama: d.nama.slice(0, BATAS.menu.nama) || "Menu baru", harga: jual, modal: Math.round(h.hpp) }))
       .catch((e: unknown) => ({ error: e }));
     setSibuk(false);
     if (error) setStatus(pesanGalat(error, "Gagal menambah menu"));
@@ -405,10 +407,10 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-6">
       <div className="min-w-0">
       <section className="kartu space-y-3 p-4">
-        <Kolom label="Nama menu"><input className="input" value={d.nama} placeholder="mis. Risol mayo" onChange={(e) => set({ nama: e.target.value })} /></Kolom>
+        <Kolom label="Nama menu"><input className="input" value={d.nama} maxLength={BATAS.hpp.nama} placeholder="mis. Risol mayo" onChange={(e) => set({ nama: e.target.value })} /></Kolom>
         <div className="grid grid-cols-2 gap-3">
-          <Kolom label="Hasil sekali masak" bantuan="Jumlah yang jadi dari 1x masak"><NumInput value={d.porsi} onChange={(n) => set({ porsi: n })} /></Kolom>
-          <Kolom label="Satuan jual" bantuan="pcs, porsi, cup, botol"><input className="input" value={d.satuan} onChange={(e) => set({ satuan: e.target.value })} placeholder="pcs" /></Kolom>
+          <Kolom label="Hasil sekali masak" bantuan="Jumlah yang jadi dari 1x masak"><NumInput desimal={false} value={d.porsi} onChange={(n) => set({ porsi: n })} /></Kolom>
+          <Kolom label="Satuan jual" bantuan="pcs, porsi, cup, botol"><input className="input" value={d.satuan} maxLength={BATAS.hpp.satuan} onChange={(e) => set({ satuan: e.target.value })} placeholder="pcs" /></Kolom>
         </div>
       </section>
 
@@ -459,8 +461,8 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
           <Stat label={`HPP per ${d.satuan}`} nilai={rupiah(h.hpp)} />
         </div>
         <div className="mt-3">
-          <label className="label">Target untung: {d.target_margin}% dari harga jual</label>
-          <input type="range" min={10} max={80} step={5} value={d.target_margin} onChange={(e) => set({ target_margin: Number(e.target.value), harga_jual: null })} aria-label="Target untung" className="h-11 w-full accent-brand-600" />
+          <label className="label" htmlFor="hpp-target">Target untung: {d.target_margin}% dari harga jual</label>
+          <input id="hpp-target" type="range" min={10} max={80} step={5} value={d.target_margin} onChange={(e) => set({ target_margin: Number(e.target.value), harga_jual: null })} className="h-11 w-full accent-brand-600" />
           <p className="text-sm">Harga jual saran: <b>{rupiah(saran)}</b></p>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-3">

@@ -1,6 +1,6 @@
 "use client";
 import { NumInput } from "@/components/ui";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useId } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -16,13 +16,14 @@ import { Users, Package, Share2 } from "lucide-react";
 const KOMISI_AWAL = 20;
 
 function Angka({ label, nilai, ubah, akhiran, petunjuk }: { label: string; nilai: number; ubah: (n: number) => void; akhiran?: string; petunjuk?: string }) {
+  const id = useId();
   return (
     <div>
-      <label className="label">{label}</label>
+      <label className="label" htmlFor={id}>{label}</label>
       <div className="flex">
         {!akhiran && <span className="grid place-items-center rounded-l-xl border border-r-0 border-garis bg-kertas px-2.5 text-sm text-teks-2">Rp</span>}
         <NumInput
-          label={label}
+          id={id}
           desimal={!!akhiran}
           className={`input ${akhiran ? "rounded-r-none" : "rounded-l-none"}`}
           value={nilai}
@@ -111,8 +112,8 @@ export default function HargaJual() {
 
       <section className="kartu space-y-3 p-4">
         <div>
-          <label className="label">Nama menu</label>
-          <input aria-label="Nama menu" className="input" value={nama} placeholder="mis. Risol mayo" onChange={(e) => setNama(e.target.value)} />
+          <label className="label" htmlFor="hj-nama">Nama menu</label>
+          <input id="hj-nama" className="input" value={nama} placeholder="mis. Risol mayo" onChange={(e) => setNama(e.target.value)} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Angka label="Modal (HPP) per porsi" nilai={hpp} ubah={setHpp} />

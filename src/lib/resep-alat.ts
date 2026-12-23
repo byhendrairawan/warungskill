@@ -36,3 +36,6 @@ export function cariDariBahan(resep: ResepKartu[], punya: Set<string>, maks = 30
   }
   return hasil.sort((a, b) => b.skor - a.skor || a.kurang.length - b.kurang.length || a.r.nama.localeCompare(b.r.nama)).slice(0, maks);
 }
+
+/** Detik tersisa sampai jam selesai (untuk timer masak yang tetap benar walau layar HP sempat mati) */
+export const sisaDetik = (selesai: number, kini: number) => Math.max(0, Math.ceil((selesai - kini) / 1000));

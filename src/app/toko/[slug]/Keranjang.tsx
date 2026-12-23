@@ -226,7 +226,7 @@ export default function Keranjang({ menu, wa, nama, warna, slug, qris }: { menu:
             {svgQr ? (
               <div className="mx-auto mt-3 w-64 max-w-full rounded-2xl border border-black/10 p-2" dangerouslySetInnerHTML={{ __html: svgQr }} />
             ) : (
-              <p className="mt-3 text-center text-sm text-cabai-600">QRIS gagal dibuat. Pilih cara bayar lain.</p>
+              <p className="mt-3 text-center text-sm text-bahaya">QRIS gagal dibuat. Pilih cara bayar lain.</p>
             )}
             <ol className="mt-3 list-decimal space-y-0.5 pl-5 text-sm text-teks-2">
               <li>Scan pakai aplikasi bank/e-wallet apa saja. Nominal sudah terisi.</li>

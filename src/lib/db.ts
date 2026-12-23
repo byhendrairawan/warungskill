@@ -40,6 +40,15 @@ export function adaSesi() {
   return typeof document !== "undefined" && /(^|; )sb-[^=]+-auth-token/.test(document.cookie);
 }
 
+/** Buang cookie sesi di perangkat ini (dipakai saat keluar akun tanpa sinyal) */
+export function hapusSesi() {
+  if (typeof document === "undefined") return;
+  for (const c of document.cookie.split("; ")) {
+    const nama = c.split("=")[0];
+    if (/^sb-.+-auth-token/.test(nama)) document.cookie = `${nama}=; path=/; max-age=0`;
+  }
+}
+
 type Hasil<T> = { data: T | null; error: unknown };
 
 /**
