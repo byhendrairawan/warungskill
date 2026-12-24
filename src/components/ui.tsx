@@ -3,8 +3,8 @@ import Link from "next/link";
 import { type ResepKartu } from "@/data/kategori";
 import { hitungResep, rupiah, type HargaOverride } from "@/lib/hitung";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { bacaAngka } from "@/lib/satuan";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ketikAngka, letakKursor, tampilAngka } from "@/lib/satuan";
 import { X, LockKeyhole, CheckCircle2, CloudOff, RotateCw, type LucideIcon } from "lucide-react";
 import { fotoResep } from "@/data/foto-resep";
 import { AngkaMuat } from "@/components/AngkaMuat";
@@ -152,13 +152,19 @@ export function NumInput({
   label?: string;
   desimal?: boolean;
 } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "inputMode" | "className" | "placeholder">) {
-  // Tampil dengan titik ribuan & koma desimal (200.000 / 0,5). bacaAngka membaca format yang sama.
-  const tampil = (n: number) => (Number.isFinite(n) && n !== 0 ? n.toLocaleString("id-ID", { maximumFractionDigits: 6 }) : "");
-  const [teks, setTeks] = useState(() => tampil(value));
+  const [teks, setTeks] = useState(() => tampilAngka(value));
+  // Kursor dipasang ulang setelah titik ribuan bergeser. `ketuk` naik tiap ketikan, juga saat teksnya kembali sama.
+  const kursor = useRef<{ el: HTMLInputElement; ke: number } | null>(null);
+  const [ketuk, setKetuk] = useState(0);
+  useLayoutEffect(() => {
+    const k = kursor.current;
+    kursor.current = null;
+    if (k && document.activeElement === k.el) k.el.setSelectionRange(k.ke, k.ke);
+  }, [ketuk]);
   // Nilai berubah dari luar (mis. pilih bahan katalog): ikuti, kecuali sedang mengetik angka yang sama
   useEffect(() => {
-    setTeks((t) => (bacaAngka(t) === value || (t === "" && !value) ? t : tampil(value)));
-  }, [value]);
+    setTeks((t) => (ketikAngka(t, desimal).nilai === value && (t !== "" || !value) ? t : tampilAngka(value)));
+  }, [value, desimal]);
   return (
     <input
       autoComplete="off"
@@ -169,18 +175,24 @@ export function NumInput({
       className={className}
       placeholder={placeholder}
       value={teks}
+      onFocus={(e) => {
+        // Desimal: titik ribuan dilepas selama mengetik, supaya "1.500" ditambah "0" tidak terbaca 1,5
+        if (desimal && /\.\d{3}/.test(teks)) setTeks(teks.replace(/\./g, ""));
+        lain.onFocus?.(e);
+      }}
       onBlur={(e) => {
-        // Rapikan tampilan setelah selesai mengetik: "200000" jadi "200.000"
-        const n = bacaAngka(teks);
-        if (Number.isFinite(n)) setTeks(tampil(Math.max(0, n)));
+        // Rapikan tampilan setelah selesai mengetik: "200000" jadi "200.000",
+        // memakai nilai yang benar-benar tersimpan: halaman boleh membatasi (mis. komisi paling besar 90%).
+        setTeks(tampilAngka(value));
         lain.onBlur?.(e);
       }}
       onChange={(e) => {
-        // Tanpa desimal: "15.000,00" berarti 15.000. Koma hanya dibuang akan menjadikannya 1.500.000.
-        const t = desimal ? e.target.value.replace(/[^\d.,]/g, "") : e.target.value.split(",")[0].replace(/[^\d.]/g, "");
-        setTeks(t);
-        const n = bacaAngka(t);
-        if (Number.isFinite(n)) onChange(Math.max(0, n));
+        const el = e.target;
+        const h = ketikAngka(el.value, desimal);
+        if (!desimal) kursor.current = { el, ke: letakKursor(h.teks, el.value.slice(0, el.selectionStart ?? el.value.length).replace(/\D/g, "").length) };
+        setTeks(h.teks);
+        setKetuk((n) => n + 1);
+        if (Number.isFinite(h.nilai)) onChange(h.nilai);
       }}
     />
   );

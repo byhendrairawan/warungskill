@@ -19,6 +19,10 @@ export function urutStok<T extends Pick<Stok, "nama" | "jumlah" | "batas">>(d: T
   return [...d].sort((a, b) => bobot[levelStok(a)] - bobot[levelStok(b)] || a.nama.localeCompare(b.nama));
 }
 
+/** Langkah tombol +/- menurut satuan: 1 kg sekaligus terlalu kasar untuk bahan yang dipakai per ons */
+export const langkahStok = (satuan: string) => (satuan === "gram" || satuan === "ml" ? 100 : satuan === "kg" || satuan === "liter" ? 0.5 : 1);
+export const bulatStok = (n: number) => Math.max(0, Math.round(n * 1000) / 1000);
+
 const kunci = (s: string) => s.trim().toLowerCase();
 
 /**

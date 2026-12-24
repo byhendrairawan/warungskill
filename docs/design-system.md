@@ -123,3 +123,16 @@ Warna bidang diganti dari induknya lewat `--ikon-isi` (menu gelap yang tidak akt
 - Hitung mundur: simpan jam selesai, bukan mengurangi 1 tiap detik. Browser menghentikan interval saat layar mati.
 - Halaman server: gangguan database dilempar (tampil "Coba lagi"), hanya data yang benar-benar tidak ada yang memakai `notFound()`.
 - Alat dengan formulir dan hasil: di layar lebar formulir di kiri dan hasil di kanan; di HP hasil digulir ke layar begitu jadi.
+
+## Isian, kartu, dan istilah
+
+- Isian angka memakai `NumInput`/`RupiahInput`. Titik ribuan muncul saat mengetik dan kursor tetap di tempatnya (`ketikAngka`, `letakKursor` di `lib/satuan.ts`). Jangan membuat `<input>` angka sendiri: "15.000" yang ditambah satu nol pernah terbaca 15.
+- Membulatkan ke atas atau ke bawah untuk uang lewat `bulatKeAtas` (`lib/hitung.ts`), supaya sisa pecahan komputer tidak menaikkan harga satu tingkat.
+- Mencari nomor WA lewat `cocokNomor` (`lib/wa.ts`): 0812, 62812, dan +62 812 dianggap sama.
+- Aksi pada kartu daftar yang lebih dari dua ditaruh di bilah bawah kartu, ikon di atas teks, lebar sama. Yang menutup pekerjaan (Selesai) berwarna dan paling kanan.
+- Baris daftar yang isinya bisa diubah: ketuk barisnya. Hapus ada di dalam formulir ubah, bukan di sebelah nama.
+- Mengubah urutan: tombol naik/turun dengan Simpan dan Batal (`lib/urutan-menu.ts`), bukan geser jari.
+- Istilah usaha (HPP, margin, balik modal, susut) memakai tombol `Istilah` dengan contoh angka. Isinya di `data/istilah.ts`.
+- Membuat menu dari HPP atau rencana lewat `jadikanMenu` (`lib/jadikan-menu.ts`): nama yang sama ditawari diperbarui, tidak dibuat kembar.
+- Timer masak disimpan di tingkat halaman, bukan di langkahnya, supaya tetap berjalan saat pindah langkah.
+- Gangguan sinyal saat memeriksa akun tidak boleh membuat pengguna tampak keluar.

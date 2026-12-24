@@ -11,6 +11,7 @@ import { pesanGalat } from "@/lib/galat";
 import { rupiah, angka, untungAtauRugi } from "@/lib/hitung";
 import { tglLokal, type Penjualan } from "@/lib/menu";
 import { bandingBulanLalu, csvLaporan, geserBulan, labelBulan, laporan, perHari, rentangBulan, type Pengeluaran } from "@/lib/keuangan";
+import { Istilah } from "@/components/Istilah";
 import { GrafikHarian } from "@/components/GrafikHarian";
 import { ingat, simpanIngatan } from "@/lib/ingat";
 import { laporGalat } from "@/lib/lapor";
@@ -30,6 +31,7 @@ export default function HalamanLaporan() {
   const diminta = useRef("");
 
   const [galat, setGalat] = useState("");
+  const [semuaMenu, setSemuaMenu] = useState(false);
 
   const muat = useCallback(async () => {
     diminta.current = bulan;
@@ -148,7 +150,8 @@ export default function HalamanLaporan() {
             )}
           </section>
 
-          <div className="mt-3 grid grid-cols-3 gap-2">
+          <Istilah kata={["omzet", "untungBersih", "hpp"]} className="mt-1" />
+          <div className="mt-1 grid grid-cols-3 gap-2">
             <KartuStat label="Porsi terjual" nilai={angka(r.terjual)} />
             <KartuStat label="Hari jualan" nilai={String(r.hariJualan)} />
             <KartuStat label="Rata-rata/hari" nilai={rupiah(r.rataHarian)} />
@@ -170,7 +173,7 @@ export default function HalamanLaporan() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-garis">
-                  {r.perMenu.slice(0, 10).map((m, i) => (
+                  {r.perMenu.slice(0, semuaMenu ? undefined : 10).map((m, i) => (
                     <tr key={m.nama}>
                       <td className="py-2.5 font-bold text-teks-3">{i + 1}</td>
                       <td className="truncate py-2.5 pr-2 font-semibold" title={m.nama}>{m.nama}</td>
@@ -182,7 +185,7 @@ export default function HalamanLaporan() {
                 </tbody>
               </table>
               <ol className="mt-1 divide-y divide-garis border-y border-garis md:hidden">
-                {r.perMenu.slice(0, 5).map((m, i) => (
+                {r.perMenu.slice(0, semuaMenu ? undefined : 5).map((m, i) => (
                   <li key={m.nama} className="flex items-center gap-3 py-2.5">
                     <span className="w-5 text-center text-sm font-bold text-teks-3">{i + 1}</span>
                     <div className="min-w-0 flex-1">
@@ -193,6 +196,9 @@ export default function HalamanLaporan() {
                   </li>
                 ))}
               </ol>
+              {!semuaMenu && r.perMenu.length > 5 && (
+                <Tombol varian="hantu" ukuran="sm" penuh className={`mt-1 ${r.perMenu.length > 10 ? "" : "md:hidden"}`} onClick={() => setSemuaMenu(true)}>Tampilkan semua {angka(r.perMenu.length)} menu</Tombol>
+              )}
               <Link href="/jualan/analisis" className="kartu kartu-tekan mt-3 flex items-center gap-3 px-4 py-3">
                 <IkonAndalan size={22} className="shrink-0 text-brand-700" aria-hidden />
                 <span className="flex-1 text-sm"><b className="block">Analisis menu: laris vs untung</b><span className="text-teks-2">Lihat menu andalan, yang perlu naik harga, dan saran tiap menu</span></span>

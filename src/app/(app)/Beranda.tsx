@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth, useChecklist } from "@/components/AuthProvider";
 import type { Kategori, ResepKartu } from "@/data/kategori";
 import { angka, hitungResep, rupiah } from "@/lib/hitung";
@@ -53,7 +53,24 @@ function HariIni() {
   const [hari, setHari] = useState<Hari[] | null>(() => ingat<Hari[]>(uid, "beranda:7-hari"));
   const [gagal, setGagal] = useState(false);
   const [target, setTarget] = useState(0);
+  // Muat ulang saat transaksi yang tertahan sudah terkirim, dan saat app dibuka lagi (bisa sudah berganti hari)
+  const [segar, setSegar] = useState(0);
+  const dimuat = useRef(0);
   useEffect(() => {
+    const lagi = () => setSegar((n) => n + 1);
+    const kembali = () => {
+      if (document.visibilityState === "visible" && Date.now() - dimuat.current > 60_000) lagi();
+    };
+    window.addEventListener("ws:jualan-terkirim", lagi);
+    document.addEventListener("visibilitychange", kembali);
+    return () => {
+      window.removeEventListener("ws:jualan-terkirim", lagi);
+      document.removeEventListener("visibilitychange", kembali);
+    };
+  }, []);
+  useEffect(() => {
+    let batal = false;
+    dimuat.current = Date.now();
     setTarget(bacaTarget()?.untung ?? 0);
     const d: Hari[] = Array.from({ length: 7 }, (_, i) => {
       const t = new Date();
@@ -62,6 +79,8 @@ function HariIni() {
     });
     ambilSemua<{ tanggal: string; jumlah: number; harga: number; modal: number }>((sb) => sb.from("penjualan").select("tanggal,jumlah,harga,modal").gte("tanggal", d[0].tgl).lte("tanggal", d[6].tgl).order("tanggal").order("id"))
       .then((rows) => {
+        if (batal) return;
+        setGagal(false);
         const peta = new Map(d.map((x) => [x.tgl, x]));
         for (const p of rows) {
           const x = peta.get(p.tanggal);
@@ -75,9 +94,12 @@ function HariIni() {
       })
       .catch((e) => {
         laporGalat(e, "beranda:ringkasan");
-        setGagal(true);
+        if (!batal) setGagal(true);
       });
-  }, [uid]);
+    return () => {
+      batal = true;
+    };
+  }, [uid, segar]);
   // Data yang diingat bisa berasal dari kemarin (app dibiarkan terbuka): cocokkan lewat tanggal, bukan urutan
   const kemarin = new Date();
   kemarin.setDate(kemarin.getDate() - 1);

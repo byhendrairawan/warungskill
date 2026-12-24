@@ -25,11 +25,16 @@ export function RiwayatKasir({ buka, tutup, daftar, tertunda, usaha, uid, beruba
   const [dihitung, setDihitung] = useState(0);
   const kunciLaci = `${LS_LACI}:${uid ?? ""}`;
   useEffect(() => {
+    if (!buka) return;
+    // Dibaca ulang tiap dibuka: app yang dibiarkan terbuka semalaman tidak memakai uang awal kemarin
+    let n = 0;
     try {
       const v = JSON.parse(localStorage.getItem(kunciLaci) ?? "null");
-      if (v?.tgl === tglLokal()) setUangAwal(Number(v.n) || 0);
+      if (v?.tgl === tglLokal()) n = Number(v.n) || 0;
     } catch {}
-  }, [kunciLaci]);
+    setUangAwal(n);
+    setDihitung(0);
+  }, [kunciLaci, buka]);
   const ubahUangAwal = (n: number) => {
     setUangAwal(n);
     try {

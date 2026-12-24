@@ -132,6 +132,31 @@ export default function HalamanPesanan() {
     toast(pesan);
   };
 
+  /** Pelunasan. Syarat "dibayar masih sama" mencegah pembayaran di HP lain tertimpa. */
+  const bayar = async (p: Pesanan, dari: number, jadi: number) => {
+    try {
+      const { data, error } = await (await db()).from("pesanan").update({ dibayar: jadi, updated_at: new Date().toISOString() }).eq("id", p.id).eq("dibayar", dari).select("id");
+      if (error) throw error;
+      if (!data?.length) {
+        muat();
+        toast("Pembayaran pesanan ini baru diubah dari perangkat lain. Angkanya dimuat ulang.", { jenis: "info" });
+        return false;
+      }
+      setDaftar((d) => d!.map((x) => (x.id === p.id ? { ...x, dibayar: jadi } : x)));
+      return true;
+    } catch (e) {
+      toast(pesanGalat(e), { jenis: "galat" });
+      return false;
+    }
+  };
+  const lunasi = async (p: Pesanan) => {
+    if (sibuk.current.has(p.id)) return;
+    sibuk.current.add(p.id);
+    const ok = await bayar(p, p.dibayar, p.total);
+    sibuk.current.delete(p.id);
+    if (ok) toast(`${rupiah(sisaBayar(p))} dari ${p.nama} diterima, lunas`, { aksi: { label: "Urungkan", jalankan: () => bayar(p, p.total, p.dibayar) } });
+  };
+
   /** Selesai: tandai selesai & masukkan ke catatan jualan hari ini (sekali saja) */
   const selesai = async (p: Pesanan, lunasSekarang = false) => {
     if (sibuk.current.has(p.id)) return; // ketuk dobel tidak boleh mencatat jualan dua kali
@@ -243,7 +268,7 @@ export default function HalamanPesanan() {
                 <section key={k} aria-label={JUDUL_KELOMPOK[k]} className={urutan || daftar.length > 4 || cari ? "mt-5" : ""}>
                   <h2 className={`text-base font-extrabold ${k === "terlambat" ? "text-bahaya" : ""}`}>{JUDUL_KELOMPOK[k]} <span className="text-sm font-semibold text-teks-3">({kelompok[k].length})</span></h2>
                   <ul className="mt-2 space-y-2">
-                    {isi.map((p) => <KartuPesanan key={p.id} p={p} usaha={profil?.nama_usaha ?? ""} buka={() => setForm(p)} lagi={() => setForm(salinPesanan(p, menu, tambahHari(hariIni, 1)))} lunas={() => ubah(p, { dibayar: p.total }, `Pesanan ${p.nama} lunas.`)} selesai={() => (sisaBayar(p) > 0 ? setTutupPesanan(p) : selesai(p))} />)}
+                    {isi.map((p) => <KartuPesanan key={p.id} p={p} usaha={profil?.nama_usaha ?? ""} buka={() => setForm(p)} lagi={() => setForm(salinPesanan(p, menu, tambahHari(hariIni, 1)))} lunas={() => lunasi(p)} selesai={() => (sisaBayar(p) > 0 ? setTutupPesanan(p) : selesai(p))} />)}
                   </ul>
                   {isi.length < kelompok[k].length && <Tombol varian="hantu" ukuran="sm" penuh className="mt-2" onClick={() => setSemuaSelesai(true)}>Tampilkan {kelompok[k].length - isi.length} pesanan lagi</Tombol>}
                 </section>
@@ -291,11 +316,15 @@ export default function HalamanPesanan() {
   );
 }
 
+/** Tombol di kaki kartu: ikon di atas, tulisan di bawah, lebarnya sama rata di semua kartu */
+const KELAS_AKSI = "flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-caption font-bold text-teks-2 active:bg-kertas";
+
 function KartuPesanan({ p, usaha, buka, lagi, lunas, selesai }: { p: Pesanan; usaha: string; buka: () => void; lagi: () => void; lunas: () => void; selesai: () => void }) {
   const sb = statusBayar(p);
   const sisa = sisaBayar(p);
   const aktif = p.status === "baru";
   const belumLunas = p.status === "selesai" && sisa > 0;
+  const dekat = p.ambil_tgl <= tambahHari(tglLokal(), 1); // diambil besok atau lebih awal: ingatkan, bukan konfirmasi
   return (
     <li className={`kartu p-3.5 ${aktif || belumLunas ? "" : "bg-white/60 text-teks-2 shadow-none ring-1 ring-garis"}`}>
       <div className="flex items-start gap-2">
@@ -309,28 +338,16 @@ function KartuPesanan({ p, usaha, buka, lagi, lunas, selesai }: { p: Pesanan; us
       <p className="mt-1.5 text-sm">{p.items.filter((i) => i.jumlah > 0).map((i) => `${i.nama} ×${angka(i.jumlah)}`).join(", ") || "-"}</p>
       {p.catatan && <p className="mt-1 text-caption text-teks-2">Catatan: {p.catatan}</p>}
       <p className="mt-1.5 text-sm">Total <b>{rupiah(p.total)}</b>{sb !== "lunas" && sb !== "belum" ? ` · DP ${rupiah(p.dibayar)}` : ""}{sisa > 0 && (aktif || belumLunas) ? <span className="font-semibold text-bahaya"> · sisa {rupiah(sisa)}</span> : ""}</p>
-      {belumLunas && (
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {p.wa && <a href={linkWa(p.wa, teksTagih(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><MessageCircle size={15} />Ingatkan bayar</a>}
-          <button type="button" onClick={lunas} className="chip text-caption"><Wallet size={15} />Terima pelunasan</button>
-          <Link href={`/jualan/pesanan/nota?id=${p.id}`} className="chip text-caption"><IkonStruk size={16} aria-hidden />Nota</Link>
-        </div>
-      )}
-      {!aktif && !belumLunas && (
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          <button type="button" onClick={lagi} className="chip text-caption"><RotateCcw size={15} aria-hidden />Pesan lagi</button>
-          {p.status === "selesai" && <Link href={`/jualan/pesanan/nota?id=${p.id}`} className="chip text-caption"><IkonStruk size={16} aria-hidden />Cetak nota</Link>}
-          {p.status === "selesai" && p.wa && <a href={linkWa(p.wa, teksNota(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><ReceiptText size={15} aria-hidden />Kirim nota</a>}
-        </div>
-      )}
-      {aktif && (
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {p.wa && <a href={linkWa(p.wa, p.ambil_tgl <= tambahHari(tglLokal(), 1) ? teksPengingat(p, usaha) : teksKonfirmasi(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><MessageCircle size={15} />{p.ambil_tgl <= tambahHari(tglLokal(), 1) ? "Ingatkan" : "Konfirmasi"}</a>}
-          {sisa > 0 && <button type="button" onClick={lunas} className="chip text-caption"><Wallet size={15} />Terima pelunasan</button>}
-          <Link href={`/jualan/pesanan/nota?id=${p.id}`} className="chip text-caption"><IkonStruk size={16} aria-hidden />Nota</Link>
-          <button type="button" onClick={selesai} className="chip bg-sukses text-caption text-white ring-sukses"><CheckCircle2 size={15} />Selesai</button>
-        </div>
-      )}
+      <div className="-mx-3.5 mt-3 -mb-3.5 flex divide-x divide-garis overflow-hidden rounded-b-[inherit] border-t border-garis">
+        {(aktif || belumLunas) && p.wa && (
+          <a href={linkWa(p.wa, belumLunas ? teksTagih(p, usaha) : dekat ? teksPengingat(p, usaha) : teksKonfirmasi(p, usaha))} target="_blank" rel="noreferrer" className={KELAS_AKSI} aria-label={`${belumLunas ? "Tagih" : dekat ? "Ingatkan" : "Konfirmasi"} ${p.nama} lewat WhatsApp`}><MessageCircle size={18} aria-hidden />{belumLunas ? "Tagih" : dekat ? "Ingatkan" : "Konfirmasi"}</a>
+        )}
+        {!aktif && !belumLunas && <button type="button" onClick={lagi} className={KELAS_AKSI}><RotateCcw size={18} aria-hidden />Pesan lagi</button>}
+        {p.status !== "batal" && <Link href={`/jualan/pesanan/nota?id=${p.id}`} className={KELAS_AKSI}><IkonStruk size={18} aria-hidden />Nota</Link>}
+        {p.status === "selesai" && !belumLunas && p.wa && <a href={linkWa(p.wa, teksNota(p, usaha))} target="_blank" rel="noreferrer" className={KELAS_AKSI}><ReceiptText size={18} aria-hidden />Kirim nota</a>}
+        {sisa > 0 && (aktif || belumLunas) && <button type="button" onClick={lunas} aria-label={`Lunas: terima pelunasan ${p.nama}`} className={KELAS_AKSI}><Wallet size={18} aria-hidden />Lunas</button>}
+        {aktif && <button type="button" onClick={selesai} className={`${KELAS_AKSI} bg-sukses text-white active:bg-sukses/90`}><CheckCircle2 size={18} aria-hidden />Selesai</button>}
+      </div>
     </li>
   );
 }
@@ -349,6 +366,15 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
   const [proses, setProses] = useState(false);
   const [err, setErr] = useState("");
   const total = totalItem(f.items);
+  // Pilihan "DP 50%" / "Lunas" ikut berubah bila isi pesanan ditambah sesudahnya
+  const [caraBayar, setCaraBayar] = useState<"dp" | "lunas" | null>(null);
+  const dibayar = caraBayar === "lunas" ? total : caraBayar === "dp" ? dpSetengah(total) : f.dibayar;
+  const [cariMenu, setCariMenu] = useState("");
+  const kataMenu = cariMenu.trim().toLowerCase();
+  // Yang sudah dipilih tetap terlihat walau tidak cocok dengan pencarian
+  const menuTampil = kataMenu ? menu.filter((m) => m.nama.toLowerCase().includes(kataMenu) || f.items.some((i) => i.menu_id === m.id)) : menu;
+  // Item bebas, dan menu yang sudah dihapus dari daftar menu: tetap dihitung di total, jadi harus terlihat dan bisa dibuang
+  const itemLain = f.items.filter((i) => !i.menu_id || !menu.some((m) => m.id === i.menu_id));
   const jumlahDari = (id: string) => f.items.find((i) => i.menu_id === id)?.jumlah ?? 0;
   const aturMenu = (m: Menu, n: number) => {
     const ada = f.items.some((i) => i.menu_id === m.id);
@@ -387,7 +413,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
       }
       const row = {
         pelanggan_id, nama: f.nama.trim(), wa: f.wa.replace(/[^\d+]/g, "") || null, ambil_tgl: f.ambil_tgl, ambil_jam: f.ambil_jam || null,
-        items: f.items, total, dibayar: Math.min(Math.max(0, f.dibayar), total), catatan: f.catatan.trim() || null, updated_at: new Date().toISOString(),
+        items: f.items, total, dibayar: Math.min(Math.max(0, dibayar), total), catatan: f.catatan.trim() || null, updated_at: new Date().toISOString(),
       };
       if (f.id) {
         const { error } = await sb.from("pesanan").update(row).eq("id", f.id);
@@ -420,8 +446,16 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
       <div>
         <p className="label">Isi pesanan</p>
         {menu.length === 0 && <p className="text-caption text-teks-2">Belum ada menu jualan. <Link href="/jualan/menu" className="font-bold underline">Tambah menu</Link> atau tulis item di bawah.</p>}
+        {menu.length > 8 && (
+          <label className="relative mb-2 block">
+            <span className="sr-only">Cari menu</span>
+            <Search size={16} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-teks-3" />
+            <input type="search" className="input rounded-full py-2 pl-9 text-sm" placeholder="Cari menu" value={cariMenu} onChange={(e) => setCariMenu(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") e.preventDefault(); }} />
+          </label>
+        )}
+        {kataMenu && menuTampil.length === 0 && <p className="mb-2 text-sm text-teks-2">Tidak ada menu bernama &quot;{cariMenu}&quot;.</p>}
         <ul className="space-y-1.5">
-          {menu.map((m) => {
+          {menuTampil.map((m) => {
             const n = jumlahDari(m.id);
             return (
               <li key={m.id} className={`flex items-center gap-2 rounded-2xl px-3 py-1.5 ${n ? "bg-brand-50" : "bg-white"}`}>
@@ -432,9 +466,9 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
               </li>
             );
           })}
-          {f.items.filter((i) => !i.menu_id).map((i, k) => (
+          {itemLain.map((i, k) => (
             <li key={`lain-${k}`} className="flex items-center gap-2 rounded-2xl bg-brand-50 px-3 py-2 text-sm">
-              <span className="min-w-0 flex-1 font-semibold">{i.nama} ×{i.jumlah}</span><span>{rupiah(i.harga * i.jumlah)}</span>
+              <span className="min-w-0 flex-1"><span className="font-semibold">{i.nama} ×{i.jumlah}</span>{i.menu_id && menu.length > 0 && <span className="block text-caption text-teks-2">Sudah tidak ada di menu</span>}</span><span>{rupiah(i.harga * i.jumlah)}</span>
               <button type="button" aria-label={`Hapus ${i.nama}`} onClick={() => setF({ ...f, items: f.items.filter((x) => x !== i) })} className="grid size-11 place-items-center rounded-full text-teks-3 hover:bg-bahaya-50 hover:text-bahaya"><Trash2 size={15} /></button>
             </li>
           ))}
@@ -450,12 +484,15 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
         <div className="flex items-baseline justify-between"><span className="text-sm">Total</span><b className="text-xl">{rupiah(total)}</b></div>
         <p className="label mt-2">Sudah dibayar</p>
         <div className="flex flex-wrap gap-1.5">
-          {[["Belum", 0], ["DP 50%", dpSetengah(total)], ["Lunas", total]].map(([t, v]) => (
-            <button key={t as string} type="button" aria-pressed={f.dibayar === v} onClick={() => setF({ ...f, dibayar: v as number })} className={`chip text-caption ${f.dibayar === v ? "chip-aktif" : "text-teks-2"}`}>{t}</button>
-          ))}
-          <NumInput label="Jumlah dibayar" desimal={false} className="input w-32 py-2 text-sm" value={f.dibayar} placeholder="Rp lain" onChange={(n) => setF({ ...f, dibayar: n })} />
+          {([["Belum", null, 0], ["DP 50%", "dp", dpSetengah(total)], ["Lunas", "lunas", total]] as const).map(([t, cara, v]) => {
+            const aktif = total > 0 ? dibayar === v : cara === null && !dibayar;
+            return <button key={t} type="button" disabled={total <= 0} aria-pressed={aktif} onClick={() => { setCaraBayar(cara); setF({ ...f, dibayar: v }); }} className={`chip text-caption disabled:opacity-50 ${aktif ? "chip-aktif" : "text-teks-2"}`}>{t}</button>;
+          })}
+          <NumInput label="Jumlah dibayar" desimal={false} className="input w-32 py-2 text-sm" value={dibayar} placeholder="Rp lain" onChange={(n) => { setCaraBayar(null); setF({ ...f, dibayar: n }); }} />
         </div>
-        {f.dibayar > 0 && f.dibayar < total && <p className="mt-1 text-caption text-teks-2">Sisa ditagih saat ambil: <b>{rupiah(total - f.dibayar)}</b></p>}
+        {total <= 0 && <p className="mt-1 text-caption text-teks-3">Pilih isi pesanan dulu.</p>}
+        {total > 0 && dibayar > total && <p role="status" className="mt-1 text-caption font-semibold text-peringatan">Lebih {rupiah(dibayar - total)} dari total. Yang dicatat {rupiah(total)}.</p>}
+        {dibayar > 0 && dibayar < total && <p className="mt-1 text-caption text-teks-2">Sisa ditagih saat ambil: <b>{rupiah(total - dibayar)}</b></p>}
       </div>
       <div><label htmlFor="po-catatan" className="label">Catatan (opsional)</label><input id="po-catatan" className="input" maxLength={BATAS.pesanan.catatan} value={f.catatan} placeholder="mis. tidak pedas, diantar" onChange={(e) => setF({ ...f, catatan: e.target.value })} /></div>
       {err && <Kotak nada="bahaya">{err}</Kotak>}

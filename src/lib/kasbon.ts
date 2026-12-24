@@ -11,15 +11,26 @@ export type OrangKasbon = { kunci: string; nama: string; wa: string | null; pela
 /** Kelompokkan catatan yang belum lunas per orang; utang terbesar di atas, catatan terlama lebih dulu. */
 export function kelompokKasbon(daftar: Pesanan[]): OrangKasbon[] {
   const m = new Map<string, OrangKasbon>();
+  const namaKunci = (p: Pesanan) => p.nama.trim().replace(/\s+/g, " ").toLowerCase();
+  // Catatan tanpa pelanggan (daftar pelanggan sedang gagal dimuat, atau ditulis lewat jalan lain) ikut ke
+  // pelanggan yang namanya sama, selama hanya ada satu. Kalau ada dua "Bu Ani", jangan menebak.
+  const idNama = new Map<string, Set<string>>();
+  for (const p of daftar) if (p.pelanggan_id) idNama.set(namaKunci(p), (idNama.get(namaKunci(p)) ?? new Set()).add(p.pelanggan_id));
+  const kunciOrang = (p: Pesanan) => {
+    if (p.pelanggan_id) return p.pelanggan_id;
+    const ada = idNama.get(namaKunci(p));
+    return ada?.size === 1 ? [...ada][0] : `nama:${namaKunci(p)}`;
+  };
   for (const p of daftar) {
     const sisa = sisaBayar(p);
     if (p.status !== "selesai" || sisa <= 0) continue;
-    const kunci = p.pelanggan_id ?? `nama:${p.nama.trim().toLowerCase()}`;
+    const kunci = kunciOrang(p);
     const o = m.get(kunci) ?? { kunci, nama: p.nama.trim(), wa: null, pelanggan_id: p.pelanggan_id, catatan: [], sisa: 0, tertua: p.ambil_tgl };
     o.catatan.push(p);
     o.sisa += sisa;
     if (p.ambil_tgl < o.tertua) o.tertua = p.ambil_tgl;
     o.wa ??= p.wa;
+    o.pelanggan_id ??= p.pelanggan_id;
     m.set(kunci, o);
   }
   for (const o of m.values()) o.catatan.sort((a, b) => a.ambil_tgl.localeCompare(b.ambil_tgl) || a.id.localeCompare(b.id));

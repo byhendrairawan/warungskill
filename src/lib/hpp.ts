@@ -37,6 +37,10 @@ export function biayaItem(i: ItemHpp) {
   return (beratKotor(i.pakai, i.susut) / i.isiBeli) * i.hargaBeli;
 }
 
+/** Hasil sekali masak berubah: kemasan yang tadinya satu per porsi ikut berubah, yang jumlahnya diatur sendiri tidak. */
+export const kemasanIkutPorsi = (items: ItemHpp[], dari: number, jadi: number): ItemHpp[] =>
+  dari > 0 && jadi > 0 && dari !== jadi ? items.map((i) => (i.jenis === "kemasan" && i.pakai === dari ? { ...i, pakai: jadi } : i)) : items;
+
 /** Status modal (food cost %) terhadap harga jual. Patokan umum usaha kuliner kecil: modal 30–45% harga jual
  * (HPP di sini sudah termasuk gas, tenaga & kemasan, jadi sedikit di atas patokan restoran 25–35%). */
 export function statusModal(hpp: number, jual: number) {

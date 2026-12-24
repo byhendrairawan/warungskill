@@ -55,3 +55,14 @@ export function teksStruk(t: Pick<Transaksi, "waktu" | "items" | "total" | "meto
     "Terima kasih sudah belanja 🙏",
   ].join("\n");
 }
+
+/**
+ * Tombol "uang diterima" yang masuk akal untuk satu total: uang pas, lalu lembaran atau gabungan lembaran
+ * berikutnya. Rp115.000 -> pas, 120.000, 150.000, 200.000.
+ */
+export function pilihanUang(total: number): number[] {
+  const atas = [10_000, 20_000, 50_000, 100_000]
+    .filter((k) => k !== 20_000 || total < 20_000)
+    .map((k) => (Math.floor(total / k) + 1) * k);
+  return [...new Set([total, ...atas.sort((a, b) => a - b)])].slice(0, 4);
+}

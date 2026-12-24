@@ -1,6 +1,6 @@
 "use client";
 import { NumInput } from "@/components/ui";
-import { useToast } from "@/components/Umpan";
+import { useKonfirmasi, useToast } from "@/components/Umpan";
 import { pesanGalat } from "@/lib/galat";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -8,13 +8,14 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import type { Resep } from "@/data/kategori";
 import { balikModal, hitungResep, rupiah, angka } from "@/lib/hitung";
-import { BATAS } from "@/lib/batas";
+import { jadikanMenu as buatMenu } from "@/lib/jadikan-menu";
 import { db } from "@/lib/db";
 import Link from "next/link";
 import { Check, Share2, ShoppingBasket, Store } from "lucide-react";
 
 export default function RencanaJualan({ r }: { r: Resep }) {
   const toast = useToast();
+  const konfirmasi = useKonfirmasi();
   const { harga, user } = useAuth();
   const router = useRouter();
   const [belumPunya, setBelumPunya] = useState<Set<string>>(new Set());
@@ -33,7 +34,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
       `*Rencana Jualan: ${r.nama}*`,
       `Modal mulai: ${rupiah(modalMulai)}`,
       `Untung per ${r.satuan}: ${rupiah(h.untungPerPorsi)} (jual ${rupiah(hargaJual)})`,
-      `Balik modal setelah ±${bep} ${r.satuan} laku`,
+      Number.isFinite(bep) ? `Balik modal setelah ±${angka(bep)} ${r.satuan} laku` : "Harga jual masih di bawah modal",
       "",
       "*Daftar belanja:*",
       ...baris,
@@ -47,14 +48,13 @@ export default function RencanaJualan({ r }: { r: Resep }) {
   const jadikanMenu = async () => {
     if (!user) return router.push(`/masuk?mode=masuk&lanjut=/resep/${r.slug}/rencana`);
     setSimpan("proses");
-    const { error } = await db()
-      .then((sb) => sb.from("menu").insert({ nama: r.nama.slice(0, BATAS.menu.nama), harga: hargaJual, modal: Math.round(h.hppPerPorsi), emoji: r.emoji, deskripsi: r.deskripsi.slice(0, BATAS.menu.deskripsi) }))
-      .catch((e: unknown) => ({ error: e }));
-    if (error) {
+    try {
+      const hasil = await buatMenu(await db(), { nama: r.nama, harga: hargaJual, modal: Math.round(h.hppPerPorsi), emoji: r.emoji, deskripsi: r.deskripsi }, konfirmasi);
+      setSimpan(hasil ? "ok" : "");
+    } catch (e) {
       setSimpan("");
-      return toast(pesanGalat(error, "Gagal menambah menu"), { jenis: "galat" });
+      toast(pesanGalat(e, "Gagal menambah menu"), { jenis: "galat" });
     }
-    setSimpan("ok");
   };
 
   const tombol = (
@@ -65,7 +65,7 @@ export default function RencanaJualan({ r }: { r: Resep }) {
           {simpan === "ok" ? <Check size={18} aria-hidden /> : <Store size={18} aria-hidden />}{simpan === "ok" ? "Sudah masuk menu" : simpan === "proses" ? "Menyimpan..." : "Jadikan menu jualan"}
         </button>
       </div>
-      {simpan === "ok" && <p className="mt-2 text-center text-sm font-semibold text-untung">Menu ditambahkan. Atur di Catat Jualan atau Toko Online.</p>}
+      {simpan === "ok" && <p className="mt-2 text-center text-sm font-semibold text-untung">Tersimpan di menu jualan. Atur di Catat Jualan atau Toko Online.</p>}
     </>
   );
 
