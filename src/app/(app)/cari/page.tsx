@@ -13,6 +13,7 @@ import { ambilSemua } from "@/lib/db";
 import { angka, hitungResep, rupiah } from "@/lib/hitung";
 import { ingat, simpanIngatan } from "@/lib/ingat";
 import { useKatalog } from "@/lib/katalog";
+import { nomorWa } from "@/lib/wa";
 
 type Milik = { menu: { id: string; nama: string; harga: number }[]; hpp: { id: string; nama: string; harga_jual: number | null }[]; pelanggan: { id: string; nama: string; wa: string | null }[] };
 const KOSONG: Milik = { menu: [], hpp: [], pelanggan: [] };
@@ -56,7 +57,7 @@ export default function HalamanCari() {
         alat: cariDi(kata, SEMUA_ALAT, (a) => [a.t, `${a.d} ${a.kata ?? ""}`]),
         menu: cariDi(kata, milik.menu, (m) => [m.nama]),
         hpp: cariDi(kata, milik.hpp, (m) => [m.nama]),
-        pelanggan: cariDi(kata, milik.pelanggan, (p) => [p.nama, p.wa ?? ""]),
+        pelanggan: cariDi(kata, milik.pelanggan, (p) => [p.nama, `${p.wa ?? ""} ${nomorWa(p.wa)} ${nomorWa(p.wa).replace(/^62/, "0")}`]),
         resep: cariDi(kata, resep ?? [], (r) => [r.nama, r.asal], 6),
       },
     [kata, milik, resep],

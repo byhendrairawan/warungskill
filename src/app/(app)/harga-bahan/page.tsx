@@ -1,5 +1,5 @@
 "use client";
-import { Kotak } from "@/components/dasar";
+import { Kotak, Tombol } from "@/components/dasar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -11,8 +11,7 @@ import { laporGalat } from "@/lib/lapor";
 import type { ItemHpp } from "@/lib/hpp";
 import { Search, RotateCcw, Check, MapPin, ChevronRight } from "lucide-react";
 import { IkonStruk } from "@/components/ikon";
-import { LembarBawah } from "@/components/ui";
-import { bacaAngka } from "@/lib/satuan";
+import { LembarBawah, NumInput } from "@/components/ui";
 import { WILAYAH, faktorWilayah, hargaWilayah, tebakWilayah } from "@/lib/wilayah";
 import { cocokkanStruk, type CocokStruk } from "@/lib/struk";
 
@@ -91,32 +90,22 @@ export default function HargaBahan() {
           return (
             <li key={b.key} className={`kartu flex items-center gap-3 p-3 ${ov ? "ring-2 ring-peringatan" : ""}`}>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{b.nama}</p>
+                <p className="line-clamp-2 font-semibold leading-snug">{b.nama}</p>
                 <p className="text-caption text-teks-2">per {b.kemasanBeli}{ov ? ` · bawaan ${rupiah(bawaan)}` : ""}</p>
                 {baru === b.key && <p role="status" className="mt-0.5 flex items-center gap-1 text-caption font-semibold text-sukses"><Check size={12} strokeWidth={3} /> Tersimpan, resep ikut dihitung ulang</p>}
               </div>
               <label className="relative">
                 <span className="sr-only">Harga {b.nama} per {b.kemasanBeli}</span>
                 <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-teks-3">Rp</span>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  enterKeyHint="done"
-                  className="input w-28 py-2 pl-8 text-right"
-                  defaultValue={nilai ? nilai.toLocaleString("id-ID") : ""}
-                  key={nilai}
-                  onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
-                  onBlur={async (e) => {
-                    const v = bacaAngka(e.target.value);
-                    if (v > 0 && v !== nilai) {
-                      const g = await setHarga(b.key, b.isiBeli, v);
-                      setGalat(g ?? "");
-                      if (g) return;
-                      setBaru(b.key);
-                      setDiubah(b.key);
-                      setTimeout(() => setBaru((k) => (k === b.key ? null : k)), 2000);
-                    }
+                <KolomHarga
+                  nilai={nilai}
+                  simpan={async (v) => {
+                    const g = await setHarga(b.key, b.isiBeli, v);
+                    setGalat(g ?? "");
+                    if (g) return;
+                    setBaru(b.key);
+                    setDiubah(b.key);
+                    setTimeout(() => setBaru((k) => (k === b.key ? null : k)), 2000);
                   }}
                 />
               </label>
@@ -158,12 +147,32 @@ export default function HargaBahan() {
   );
 }
 
+/** Harga satu bahan: disimpan setelah selesai mengetik. Kolom yang dikosongkan kembali ke harga terakhir. */
+function KolomHarga({ nilai, simpan }: { nilai: number; simpan: (v: number) => void }) {
+  const [v, setV] = useState(nilai);
+  useEffect(() => {
+    setV(nilai);
+  }, [nilai]);
+  return (
+    <NumInput
+      desimal={false}
+      enterKeyHint="done"
+      className="input w-28 py-2 pl-8 text-right"
+      value={v}
+      onChange={setV}
+      onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
+      onBlur={() => { if (v > 0 && v !== nilai) simpan(v); else setV(nilai); }}
+    />
+  );
+}
+
 /** Tempel teks struk belanja, cocokkan ke katalog, lalu simpan harga yang dicentang */
 function LembarStruk({ buka, tutup, simpan }: { buka: boolean; tutup: () => void; simpan: (d: CocokStruk[]) => Promise<string | null> }) {
   const [teks, setTeks] = useState("");
   const [hasil, setHasil] = useState<CocokStruk[] | null>(null);
   const [pilih, setPilih] = useState<Set<number>>(new Set());
   const [status, setStatus] = useState("");
+  const [proses, setProses] = useState(false);
   const baca = () => {
     const h = cocokkanStruk(teks, BAHAN);
     setHasil(h);
@@ -171,18 +180,20 @@ function LembarStruk({ buka, tutup, simpan }: { buka: boolean; tutup: () => void
     setStatus(h.length ? "" : "Belum ada baris barang + harga yang terbaca. Pastikan tiap barang satu baris, harga di akhir baris.");
   };
   const kirim = async () => {
-    if (!hasil) return;
+    if (!hasil || proses) return;
     const d = hasil.filter((x, i) => pilih.has(i) && x.bahan && x.hargaPerKemasan);
     if (!d.length) return setStatus("Centang minimal satu bahan.");
-    setStatus("Menyimpan...");
+    setStatus("");
+    setProses(true);
     const g = await simpan(d);
+    setProses(false);
     if (g) return setStatus(g);
     setStatus(`${d.length} harga bahan diperbarui. Semua hitungan resep ikut berubah.`);
     setHasil(null);
     setTeks("");
   };
   return (
-    <LembarBawah buka={buka} tutup={tutup} judul="Perbarui harga dari struk" kaki={hasil ? <button className="tombol w-full" onClick={kirim}>Simpan {pilih.size} harga</button> : <button className="tombol w-full" onClick={baca} disabled={!teks.trim()}>Baca struk</button>}>
+    <LembarBawah buka={buka} tutup={tutup} judul="Perbarui harga dari struk" kaki={hasil ? <Tombol penuh memuat={proses} onClick={kirim}>{proses ? "Menyimpan..." : `Simpan ${pilih.size} harga`}</Tombol> : <Tombol penuh onClick={baca} disabled={!teks.trim()}>Baca struk</Tombol>}>
         <p className="text-sm text-teks-2">Tempel teks struk (di HP: buka foto struk di Galeri / Google Lens, tekan &quot;Salin teks&quot;) atau ketik: satu barang per baris, harga di akhir. Contoh: <i>Segitiga Biru 1kg 14.500</i></p>
         {!hasil ? (
           <textarea aria-label="Teks struk belanja" className="input mt-3 min-h-40 font-mono text-sm" value={teks} onChange={(e) => setTeks(e.target.value)} placeholder={"Tepung terigu 1kg 14.500\nTelur 1kg 29.000\nMinyak goreng 2L 38.000"} />

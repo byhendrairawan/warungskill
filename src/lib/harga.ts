@@ -1,9 +1,10 @@
 // Rumus harga jual turunan: aplikasi pesan-antar, reseller/titip jual, dan paket hemat.
+import { bulatKeAtas } from "@/lib/hitung";
 
 /** Bulatkan ke atas ke kelipatan (default Rp500) supaya tidak rugi receh */
-export const bulatAtas = (n: number, k = 500) => Math.ceil(Math.max(0, n) / k) * k;
+export const bulatAtas = (n: number, k = 500) => bulatKeAtas(n, k);
 /** Bulatkan ke bawah ke kelipatan (default Rp500), dipakai untuk harga paket */
-export const bulatBawah = (n: number, k = 500) => Math.floor(Math.max(0, n) / k) * k;
+export const bulatBawah = (n: number, k = 500) => Math.floor(Math.max(0, n) / k + 1e-7) * k;
 
 const persen = (p: number) => Math.min(Math.max(p, 0), 90) / 100;
 

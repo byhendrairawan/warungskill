@@ -87,7 +87,7 @@ export default function HargaJual() {
     `Harga ecer: ${rupiah(jual)}`,
     `Harga di GoFood/GrabFood/ShopeeFood: ${rupiah(oj.harga)}`,
     `Harga reseller: ${rupiah(rs.harga)} (jual lagi ${rupiah(jual)})`,
-    `Paket isi ${isi}: ${rupiah(pk.harga)} (hemat ${rupiah(pk.hemat)})`,
+    `Paket isi ${Math.max(1, isi)}: ${rupiah(pk.harga)} (hemat ${rupiah(pk.hemat)})`,
     "Dihitung dengan WarungSkill",
   ].join("\n");
 
@@ -116,7 +116,7 @@ export default function HargaJual() {
           <input id="hj-nama" className="input" value={nama} placeholder="mis. Risol mayo" onChange={(e) => setNama(e.target.value)} />
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Angka label="Modal (HPP) per porsi" nilai={hpp} ubah={setHpp} />
+          <Angka label="Modal per porsi (HPP)" nilai={hpp} ubah={setHpp} />
           <Angka label="Harga jual langsung" nilai={jual} ubah={setJual} />
         </div>
         {siap ? (

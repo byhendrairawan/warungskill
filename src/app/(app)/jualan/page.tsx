@@ -16,7 +16,7 @@ import { AksiJudul, Kosong, Kotak, Segmen, Tombol } from "@/components/dasar";
 import { useKonfirmasi } from "@/components/Umpan";
 import { HARI_KOSONG, bacaMenuCache, gabungHari, galatJaringan, idBaru, kirimHari, kirimTransaksi, muatHari, porsiPerMenu, simpanMenuCache, tambahTertunda, tertundaUntuk, type CatatanHari, type CatatanTertunda } from "@/lib/antrean";
 import { ingat, simpanIngatan } from "@/lib/ingat";
-import { LABEL_METODE, METODE_KASIR, teksStruk, totalTransaksi, type Metode, type Transaksi } from "@/lib/transaksi";
+import { LABEL_METODE, METODE_KASIR, pilihanUang, teksStruk, totalTransaksi, type Metode, type Transaksi } from "@/lib/transaksi";
 import { bacaTarget } from "@/lib/target";
 import { RiwayatKasir } from "./RiwayatKasir";
 import { LembarQris } from "./LembarQris";
@@ -222,9 +222,10 @@ export default function CatatJualan() {
 
   const menungguKirim = [...tertunda, ...terbang.filter((t) => t.tanggal === tgl)];
   const porsiMenunggu = porsiPerMenu(menungguKirim);
-  const q = (id: string) => (qty[id] ?? 0) + (porsiMenunggu[id] ?? 0);
+  // Kasir hanya menghitung yang benar-benar tercatat; angka rekap yang belum disimpan bukan penjualan
+  const q = (id: string) => (hariServer.qty[id] ?? 0) + (porsiMenunggu[id] ?? 0);
   // Yang sudah tercatat dihitung dengan harga saat terjual; hanya selisih yang memakai harga sekarang
-  const total = gabungHari(gabungHari(hariServer, menungguKirim.flatMap((t) => t.items)), menu.map((m) => ({ menu_id: m.id, jumlah: (qty[m.id] ?? 0) - (hariServer.qty[m.id] ?? 0), harga: Number(m.harga), modal: Number(m.modal) })));
+  const total = gabungHari(gabungHari(hariServer, menungguKirim.flatMap((t) => t.items)), mode === "kasir" ? [] : menu.map((m) => ({ menu_id: m.id, jumlah: (qty[m.id] ?? 0) - (hariServer.qty[m.id] ?? 0), harga: Number(m.harga), modal: Number(m.modal) })));
   const { omzet, modal } = total;
 
   const siapSimpan = tglSiap === tgl;
@@ -310,6 +311,7 @@ export default function CatatJualan() {
   const tambahKeranjang = (id: string, n: number) => {
     setStatusRaw(null);
     setTerakhir(null);
+    setDiterima((d) => (d === totalKeranjang ? 0 : d)); // "Uang pas" untuk total lama tidak berlaku lagi
     ubahKeranjang((k) => ({ ...k, [id]: Math.max(0, (k[id] ?? 0) + n) }));
   };
 
@@ -333,7 +335,7 @@ export default function CatatJualan() {
   const jumlahTertunda = tertunda.reduce((s, t) => s + t.items.reduce((a, i) => a + i.jumlah, 0), 0);
   const kembalianTerakhir = terakhir?.diterima ? terakhir.diterima - totalTransaksi(terakhir.items) : 0;
   const menuTampil = cari.trim() ? menu.filter((m) => m.nama.toLowerCase().includes(cari.trim().toLowerCase())) : menu;
-  const tombolUang = Array.from(new Set([totalKeranjang, ...[10000, 20000, 50000, 100000].filter((x) => x > totalKeranjang)])).slice(0, 4);
+  const tombolUang = pilihanUang(totalKeranjang);
 
   const porsiHari = total.porsi;
   const jumlahTrx = (trx ?? []).filter((t) => !t.dibatalkan).length + menungguKirim.filter((t) => !trx?.some((y) => y.id === t.id)).length;
@@ -454,6 +456,10 @@ export default function CatatJualan() {
                   {tombolUang.map((u) => (
                     <button key={u} type="button" aria-pressed={diterima === u} onClick={() => setDiterima(u)} className={`min-h-11 rounded-full px-3.5 text-sm font-bold transition ${diterima === u ? "bg-white text-tinta" : "bg-white/10 text-white active:bg-white/20"}`}>{u === totalKeranjang ? "Uang pas" : rupiah(u)}</button>
                   ))}
+                  <label className="flex min-h-11 min-w-36 flex-1 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-sm font-bold ring-white focus-within:ring-2">
+                    <span aria-hidden className="text-white/75">Rp</span>
+                    <NumInput label="Uang diterima lainnya" desimal={false} enterKeyHint="done" className="w-full min-w-0 bg-transparent text-white outline-none placeholder:font-semibold placeholder:text-white/70" placeholder="Jumlah lain" value={tombolUang.includes(diterima) ? 0 : diterima} onChange={setDiterima} />
+                  </label>
                 </div>}
                 <button type="button" onClick={() => (dariCache || !navigator.onLine ? setStatus("Kasbon butuh internet, supaya utangnya tidak hilang.", "galat") : setLembar("kasbon"))} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-bold ring-1 ring-white/25 active:bg-white/10"><IkonBukuKasbon size={20} aria-hidden />Bayar nanti (kasbon)</button>
                 {metode === "tunai" && diterima > 0 && <p className="mt-2 text-sm">Kembalian: <b className={kembalian < 0 ? "text-[#FFB3B5]" : "text-kunyit-400"}>{kembalian < 0 ? `kurang ${rupiah(-kembalian)}` : rupiah(kembalian)}</b></p>}
@@ -516,12 +522,20 @@ export default function CatatJualan() {
             </div>
           </section>
 
+          {menu.length > 12 && (
+            <label className="relative mt-4 block">
+              <span className="sr-only">Cari menu</span>
+              <Search size={18} aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-teks-3" />
+              <input type="search" enterKeyHint="search" className="input rounded-full pl-10" placeholder="Cari menu" value={cari} onChange={(e) => setCari(e.target.value)} />
+            </label>
+          )}
+          {menuTampil.length === 0 && <p className="mt-4 text-center text-sm text-teks-2">Tidak ada menu bernama &quot;{cari}&quot;.</p>}
           <ul className="mt-4 space-y-2">
-            {menu.map((m) => (
+            {menuTampil.map((m) => (
               <li key={m.id} className="kartu flex items-center gap-3 p-3">
                 <FotoMenu m={m} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold">{m.nama}</p>
+                  <p className="line-clamp-2 font-semibold leading-snug">{m.nama}</p>
                   <p className="text-caption text-teks-2">{rupiah(m.harga)} · {m.harga < m.modal ? `rugi ${rupiah(m.modal - m.harga)}` : `untung ${rupiah(m.harga - m.modal)}`}{porsiMenunggu[m.id] ? ` · +${porsiMenunggu[m.id]} di HP` : ""}</p>
                 </div>
                 <div className="flex items-center gap-1">

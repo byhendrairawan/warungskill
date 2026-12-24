@@ -16,7 +16,7 @@ import { ingat, simpanIngatan } from "@/lib/ingat";
 import { tglLokal } from "@/lib/menu";
 import { faktorSatuan, pilihanSatuanBeli, satuanBeliOtomatis } from "@/lib/satuan";
 import type { ItemHpp } from "@/lib/hpp";
-import { kurangiSetelahMasak, levelStok, teksBelanjaStok, urutStok, type Level, type Stok } from "@/lib/stok";
+import { bulatStok, kurangiSetelahMasak, langkahStok, levelStok, teksBelanjaStok, urutStok, type Level, type Stok } from "@/lib/stok";
 import { linkWa } from "@/lib/wa";
 import { Plus, Minus, Search, Share2, Trash2 } from "lucide-react";
 import { IkonKeranjangPasar, IkonTopiKoki, IkonToples } from "@/components/ikon";
@@ -24,8 +24,6 @@ import { IkonKeranjangPasar, IkonTopiKoki, IkonToples } from "@/components/ikon"
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs", "pak", "kg", "liter"];
 const NADA: Record<Level, "bahaya" | "peringatan" | "sukses"> = { habis: "bahaya", menipis: "peringatan", aman: "sukses" };
 const LABEL: Record<Level, string> = { habis: "Habis", menipis: "Menipis", aman: "Aman" };
-/** Langkah tombol +/- menurut satuan */
-const langkah = (s: string) => (s === "gram" || s === "ml" ? 100 : 1);
 
 export default function HalamanStok() {
   const toast = useToast();
@@ -81,7 +79,7 @@ export default function HalamanStok() {
   // Ketukan +/- beruntun langsung tampil, tapi baru disimpan 0,7 detik setelah ketukan terakhir:
   // lebih hemat kuota & urutan simpan tidak bisa tertukar (angka akhir selalu benar).
   const ubahJumlah = (s: Stok, jumlah: number) => {
-    const j = Math.max(0, Math.round(jumlah * 100) / 100);
+    const j = bulatStok(jumlah);
     const asal = tunda.current.get(s.id)?.asal ?? s;
     clearTimeout(tunda.current.get(s.id)?.t);
     setDaftar((d) => d!.map((x) => (x.id === s.id ? { ...x, jumlah: j } : x)));
@@ -148,22 +146,21 @@ export default function HalamanStok() {
         <ul className={`mt-4 space-y-2 ${daftar.length > 6 ? "lg:mt-3" : "lg:mt-0"}`}>
           {tampil.map((s) => {
             const lv = levelStok(s);
-            const st = langkah(s.satuan);
+            const st = langkahStok(s.satuan);
             return (
-              <li key={s.id} className="kartu flex flex-wrap items-center justify-end gap-x-3 gap-y-2 p-3">
+              <li key={s.id} className="kartu p-3">
+                <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
                 <button type="button" onClick={() => bukaLembar(() => setForm(s))} className="min-h-11 min-w-32 flex-1 text-left" aria-label={`Ubah ${s.nama}, ${LABEL[lv]}`}>
                   <span className="line-clamp-2 font-semibold leading-snug">{s.nama}</span>
-                  <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-caption text-teks-2">
-                    <Lencana nada={NADA[lv]}>{LABEL[lv]}</Lencana>
-                    {s.batas > 0 ? `batas ${angka(s.batas)} ${s.satuan}` : "tanpa batas"}
-                  </span>
+                  <span className="mt-1 block"><Lencana nada={NADA[lv]}>{LABEL[lv]}</Lencana></span>
                 </button>
                 <div className="flex items-center gap-1">
-                  <button type="button" aria-label={`Kurangi ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah - st)} className="grid size-11 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={15} /></button>
+                  <button type="button" aria-label={`Kurangi ${s.nama} ${angka(st, 1)} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah - st)} className="grid size-11 place-items-center rounded-full bg-kertas active:scale-90"><Minus size={15} /></button>
                   <span className="w-20 text-center text-sm leading-tight"><b className="block"><AngkaMuat teks={angka(s.jumlah, 2)} maks={1} /></b><span className="text-caption text-teks-3">{s.satuan}</span></span>
-                  <button type="button" aria-label={`Tambah ${s.nama} ${st} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah + st)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={15} /></button>
+                  <button type="button" aria-label={`Tambah ${s.nama} ${angka(st, 1)} ${s.satuan}`} onClick={() => ubahJumlah(s, s.jumlah + st)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white active:scale-90"><Plus size={15} /></button>
                 </div>
-                {s.batas > 0 && <BilahStok s={s} lv={lv} />}
+                </div>
+                {s.batas > 0 && <div className="mt-2.5 flex items-center gap-3"><BilahStok s={s} lv={lv} /><span className="shrink-0 text-caption text-teks-2">Batas {angka(s.batas, 2)} {s.satuan}</span></div>}
               </li>
             );
           })}
@@ -213,7 +210,7 @@ const WARNA_BILAH: Record<Level, string> = { habis: "bg-bahaya", menipis: "bg-ku
 /** Isi stok dibanding batas minimum. Garis tegak = batasnya, jadi terlihat berapa jauh lagi sebelum harus belanja. */
 function BilahStok({ s, lv }: { s: Stok; lv: Level }) {
   return (
-    <span aria-hidden className="relative block h-1.5 w-full rounded-full bg-kertas">
+    <span aria-hidden className="relative block h-1.5 min-w-0 flex-1 rounded-full bg-kertas">
       <span className={`block h-full origin-left rounded-full transition-transform duration-300 ${WARNA_BILAH[lv]}`} style={{ transform: `scaleX(${Math.min(1, s.jumlah / (s.batas * 3))})` }} />
       <span className="absolute -top-0.5 left-1/3 h-2.5 w-0.5 rounded-full bg-teks-3" />
     </span>
@@ -326,9 +323,9 @@ function FormStok({ awal, ada, selesai }: { awal: Partial<Stok>; ada: Stok[]; se
       <div className="grid grid-cols-3 gap-2">
         <Kolom label="Jumlah"><NumInput className="input px-3" value={f.jumlah} onChange={(n) => setF({ ...f, jumlah: n })} /></Kolom>
         <div><label htmlFor="st-sat" className="label">Satuan</label><select id="st-sat" className="input px-2" value={f.satuan} onChange={(e) => setF({ ...f, satuan: e.target.value })}>{SATUAN.map((s) => <option key={s}>{s}</option>)}</select></div>
-        <Kolom label="Batas min."><NumInput className="input px-3" value={f.batas} onChange={(n) => setF({ ...f, batas: n })} /></Kolom>
+        <Kolom label="Batas"><NumInput className="input px-3" value={f.batas} onChange={(n) => setF({ ...f, batas: n })} /></Kolom>
       </div>
-      <p className="text-caption text-teks-3">Batas minimum: begitu stok sampai angka ini, bahan ditandai &quot;Menipis&quot;.</p>
+      <p className="text-caption text-teks-3">Begitu stok sampai angka Batas, bahan ditandai &quot;Menipis&quot; supaya kamu ingat belanja.</p>
       {err && <Kotak nada="bahaya">{err}</Kotak>}
       <Tombol type="submit" penuh memuat={proses}>{proses ? "Menyimpan..." : "Simpan"}</Tombol>
       {awal.id && (

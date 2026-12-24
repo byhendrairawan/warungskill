@@ -7,10 +7,11 @@ export type Statistik = { n: number; total: number; terakhir: string };
 /** Dianggap lama tidak pesan setelah sekian hari sejak pesanan terakhir */
 export const HARI_LAMA = 30;
 
-export function ringkasBelanja(ps: { pelanggan_id: string | null; total: number; ambil_tgl: string }[]) {
+export function ringkasBelanja(ps: { pelanggan_id: string | null; total: number; ambil_tgl: string; catatan?: string | null }[]) {
   const s: Record<string, Statistik> = {};
   for (const p of ps) {
-    if (!p.pelanggan_id) continue;
+    // Utang pindahan dari buku tulis bukan pesanan baru
+    if (!p.pelanggan_id || p.catatan === "Utang lama") continue;
     const x = (s[p.pelanggan_id] ??= { n: 0, total: 0, terakhir: "" });
     x.n++;
     x.total += Number(p.total) || 0;

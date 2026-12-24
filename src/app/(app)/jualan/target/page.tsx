@@ -4,6 +4,7 @@ import { Chip, Tombol } from "@/components/dasar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { Istilah } from "@/components/Istilah";
 import { Header } from "@/components/Nav";
 import { ambil, ambilSemua } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
@@ -106,8 +107,8 @@ export default function HalamanTarget() {
           <h2 className="font-extrabold">Pembagian per menu</h2>
           <p className="text-caption text-teks-2">{dariMenu ? "Mengikuti menu yang paling laku 30 hari terakhir." : "Dibagi rata antar menu."}</p>
           <ul className="mt-2 divide-y divide-garis">
-            {h.perMenu.map((m) => (
-              <li key={m.nama} className="flex items-baseline justify-between gap-3 py-2 text-sm"><span className="min-w-0 flex-1 font-semibold">{m.nama}</span><span className="shrink-0 text-right"><b className="text-base">{angka(m.porsi)}</b> porsi <span className={`block text-caption ${Math.round(m.untung) < 0 ? "text-bahaya" : "text-untung"}`}>{untungAtauRugi(m.untung)}</span></span></li>
+            {h.perMenu.map((m, i) => (
+              <li key={i} className="flex items-baseline justify-between gap-3 py-2 text-sm"><span className="min-w-0 flex-1 font-semibold">{m.nama}</span><span className="shrink-0 text-right"><b className="text-base">{angka(m.porsi)}</b> porsi <span className={`block text-caption ${Math.round(m.untung) < 0 ? "text-bahaya" : "text-untung"}`}>{untungAtauRugi(m.untung)}</span></span></li>
             ))}
           </ul>
         </section>
@@ -121,7 +122,7 @@ export default function HalamanTarget() {
             <li key={i} className="rounded-2xl bg-kertas/60 p-2">
               <div className="flex gap-2">
                 <input aria-label="Nama menu" className="input flex-1 py-2" value={m.nama} onChange={(e) => ubahMenu(i, { nama: e.target.value })} />
-                {menu.length > 1 && <button type="button" aria-label={`Hapus ${m.nama}`} onClick={() => setMenu(menu.filter((_, k) => k !== i))} className="grid size-11 place-items-center rounded-lg text-teks-3"><Trash2 size={16} /></button>}
+                {menu.length > 1 && <button type="button" aria-label={`Hapus ${m.nama}`} onClick={() => { setMenu(menu.filter((_, k) => k !== i)); setTersimpan(false); }} className="grid size-11 place-items-center rounded-lg text-teks-3"><Trash2 size={16} /></button>}
               </div>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <label className="text-caption text-teks-2">Harga jual<NumInput label="Harga jual" desimal={false} className="input mt-0.5 py-2" value={m.harga} onChange={(n) => ubahMenu(i, { harga: n })} /></label>
@@ -130,10 +131,11 @@ export default function HalamanTarget() {
             </li>
           ))}
         </ul>
-        <button type="button" onClick={() => setMenu([...menu, { nama: `Menu ${menu.length + 1}`, harga: 0, modal: 0 }])} className="mt-2 -ml-2 flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-bold text-brand-700"><Plus size={16} />Tambah menu</button>
+        <button type="button" onClick={() => { setMenu([...menu, { nama: `Menu ${menu.length + 1}`, harga: 0, modal: 0 }]); setTersimpan(false); }} className="mt-2 -ml-2 flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-bold text-brand-700"><Plus size={16} />Tambah menu</button>
       </section>
 
-      <Tombol penuh className="mt-4" ikon={tersimpan ? Check : Target} onClick={simpan}>{tersimpan ? "Target tersimpan" : "Pasang sebagai target harian"}</Tombol>
+      <Istilah kata={["untungBersih", "omzet", "biayaTetap", "hpp"]} className="mt-2" />
+      <Tombol penuh className="mt-2" ikon={tersimpan ? Check : Target} onClick={simpan}>{tersimpan ? "Target tersimpan" : "Pasang sebagai target harian"}</Tombol>
       <p className="mt-2 text-center text-caption text-teks-3">Kemajuan target tampil di Beranda dan di mode Kasir.</p>
     </main>
   );

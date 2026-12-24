@@ -1,6 +1,7 @@
 // Pesanan pre-order (PO): status bayar DP/lunas, rekap masak per tanggal, pesan WA pengingat.
 import { rupiah } from "@/lib/hitung";
 import { sapaan } from "@/lib/nama";
+import { cocokNomor } from "@/lib/wa";
 
 export type ItemPesanan = { menu_id: string | null; nama: string; jumlah: number; harga: number; modal: number };
 
@@ -133,6 +134,7 @@ export function salinPesanan(p: Pesanan, menu: { id: string; nama: string; harga
 /** Cari di nama pemesan, nomor WA, isi pesanan, dan catatan. Semua kata harus ada. */
 export function cocokCari(p: Pesanan, q: string) {
   const isi = [p.nama, p.wa ?? "", p.catatan ?? "", ...p.items.map((i) => i.nama)].join(" ").toLowerCase();
+  if (cocokNomor(q, p.wa)) return true; // 0812… dan 62812… nomor yang sama
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((k) => isi.includes(k));
 }
 

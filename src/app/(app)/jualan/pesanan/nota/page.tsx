@@ -95,14 +95,14 @@ export default function HalamanNota() {
           {!nota && <><dt className="text-teks-2">Berlaku</dt><dd>sampai {tglLengkap(berlakuSampai(hariIni, HARI_BERLAKU, p.ambil_tgl))}</dd></>}
         </dl>
         <table className="mt-4 w-full border-collapse">
-          <thead><tr className="border-y border-tinta/40 text-left"><th className="py-1.5 font-bold">Barang</th><th className="pl-2 text-right font-bold">Jumlah</th><th className="pl-2 text-right font-bold max-[430px]:hidden print:table-cell">Harga</th><th className="pl-2 text-right font-bold">Subtotal</th></tr></thead>
+          <thead><tr className="border-y border-tinta/40 text-left"><th className="py-1.5 font-bold">Barang</th><th className="pl-2 text-right max-[360px]:pl-1 print:pl-2 font-bold">Jumlah</th><th className="pl-2 text-right max-[360px]:pl-1 print:pl-2 font-bold max-[430px]:hidden print:table-cell">Harga</th><th className="pl-2 text-right max-[360px]:pl-1 print:pl-2 font-bold">Subtotal</th></tr></thead>
           <tbody>
             {items.map((i, k) => (
               <tr key={k} className="border-b border-garis align-top">
                 <td className="py-1.5 [overflow-wrap:anywhere]">{i.nama}<span className="block text-caption whitespace-nowrap text-teks-2 min-[431px]:hidden print:hidden">@ {rupiah(i.harga)}</span></td>
-                <td className="py-1.5 pl-2 text-right tabular-nums">{angka(i.jumlah)}</td>
-                <td className="py-1.5 pl-2 text-right whitespace-nowrap tabular-nums max-[430px]:hidden print:table-cell">{rupiah(i.harga)}</td>
-                <td className="py-1.5 pl-2 text-right whitespace-nowrap tabular-nums">{rupiah(i.jumlah * i.harga)}</td>
+                <td className="py-1.5 pl-2 text-right max-[360px]:pl-1 print:pl-2 tabular-nums">{angka(i.jumlah)}</td>
+                <td className="py-1.5 pl-2 text-right max-[360px]:pl-1 print:pl-2 whitespace-nowrap tabular-nums max-[430px]:hidden print:table-cell">{rupiah(i.harga)}</td>
+                <td className="py-1.5 pl-2 text-right max-[360px]:pl-1 print:pl-2 whitespace-nowrap tabular-nums">{rupiah(i.jumlah * i.harga)}</td>
               </tr>
             ))}
           </tbody>

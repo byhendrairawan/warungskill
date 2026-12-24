@@ -61,7 +61,20 @@ function tulisLS(k: string, v: unknown) {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profil, setProfil] = useState<Profil | null>(null);
-  const [harga, setHargaState] = useState<HargaOverride>({});
+  const [harga, setHargaLayar] = useState<HargaOverride>({});
+  // Harga terbaru untuk perubahan beruntun (menyimpan satu struk = belasan setHarga berturut-turut): `harga` di
+  // dalam fungsi masih nilai saat layar terakhir digambar, jadi tiap simpanan akan menimpa yang sebelumnya.
+  const hargaKini = useRef<HargaOverride>({});
+  const setHargaState = useCallback((h: HargaOverride) => {
+    hargaKini.current = h;
+    setHargaLayar(h);
+  }, []);
+  const kembalikanHarga = (key: string, lama: HargaOverride[string] | undefined) => {
+    const h = { ...hargaKini.current };
+    if (lama) h[key] = lama;
+    else delete h[key];
+    setHargaState(h);
+  };
   const [wilayah, setWilayahState] = useState<string | null>(null);
   useEffect(() => {
     setWilayahState(bacaLS<string | null>(LS_WILAYAH, null));
@@ -125,7 +138,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setSiap(true);
     }
-  }, []);
+  }, [setHargaState]);
 
   // Supabase mengirim SIGNED_IN lagi setiap app dibuka kembali dari latar belakang (mis. habis menyalin nomor
   // dari WhatsApp). Untuk akun yang sama itu bukan kabar baru: memuat ulang akan menghapus isian yang sedang
@@ -161,9 +174,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           } catch {}
           if (batal) return;
           if (awal) pakai(awal);
-          const u = (await sb.auth.getUser()).data.user;
+          const { data, error } = await sb.auth.getUser();
           if (batal) return;
-          pakai(u);
+          // Tanpa sinyal, getUser tidak melempar galat melainkan menjawab "tidak ada akun". Itu bukan berarti
+          // keluar: sesi di perangkat tetap dipakai supaya kasir jalan terus.
+          if (awal && error && (error.name === "AuthRetryableFetchError" || galatJaringan(error))) return;
+          pakai(data.user);
         })
         .catch(() => {
           if (!batal && !awal) pakai(null);
@@ -203,8 +219,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   /** Mengembalikan pesan galat bila gagal tersimpan (harga di layar dikembalikan), atau null. */
   const setHarga = async (key: string, isiBeli: number, hargaBeli: number) => {
-    const lama = harga;
-    const ov = { ...harga, [key]: { isiBeli, hargaBeli } };
+    const lama = hargaKini.current[key];
+    const ov = { ...hargaKini.current, [key]: { isiBeli, hargaBeli } };
     setHargaState(ov);
     if (!user) {
       tulisLS(LS_HARGA, ov);
@@ -215,14 +231,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (error) throw error;
       return null;
     } catch (e) {
-      setHargaState(lama);
+      kembalikanHarga(key, lama);
       return pesanGalat(e);
     }
   };
 
   const resetHarga = async (key: string) => {
-    const lama = harga;
-    const ov = { ...harga };
+    const lama = hargaKini.current[key];
+    const ov = { ...hargaKini.current };
     delete ov[key];
     setHargaState(ov);
     if (!user) {
@@ -234,7 +250,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (error) throw error;
       return null;
     } catch (e) {
-      setHargaState(lama);
+      kembalikanHarga(key, lama);
       return pesanGalat(e);
     }
   };

@@ -22,6 +22,8 @@ export default function HalamanPengeluaran() {
   const [daftar, setDaftar] = useState<Pengeluaran[] | null>(null);
   const [belumAda, setBelumAda] = useState(false);
   const [f, setF] = useState({ tanggal: tglLokal(), kategori: "bahan" as KategoriKeluar, jumlah: 0, keterangan: "" });
+  const [ubahId, setUbahId] = useState<string | null>(null); // catatan yang sedang diubah lewat formulir di atas
+  const refForm = useRef<HTMLFormElement>(null);
   const [galatIsi, setGalatIsi] = useState(""); // galat isian: tampil di bawah kolom Jumlah
   const [galatSimpan, setGalatSimpan] = useState("");
   const [proses, setProses] = useState(false);
@@ -66,14 +68,31 @@ export default function HalamanPengeluaran() {
     setGalatIsi("");
     setGalatSimpan("");
     const { error } = await db()
-      .then((sb) => sb.from("pengeluaran").insert({ tanggal: f.tanggal, kategori: f.kategori, jumlah: Math.round(f.jumlah), keterangan: f.keterangan.trim().slice(0, 120) || null }))
+      .then((sb) => {
+        const baris = { tanggal: f.tanggal, kategori: f.kategori, jumlah: Math.round(f.jumlah), keterangan: f.keterangan.trim().slice(0, 120) || null };
+        return ubahId ? sb.from("pengeluaran").update(baris).eq("id", ubahId) : sb.from("pengeluaran").insert(baris);
+      })
       .catch((e: unknown) => ({ error: e }));
     setProses(false);
     if (error) return setGalatSimpan(pesanGalat(error));
-    toast(`Pengeluaran ${rupiah(Math.round(f.jumlah))} tercatat`);
-    setF({ ...f, jumlah: 0, keterangan: "" });
+    toast(ubahId ? "Perubahan tersimpan" : `Pengeluaran ${rupiah(Math.round(f.jumlah))} tercatat`);
+    setF({ ...f, jumlah: 0, keterangan: "", ...(ubahId ? { tanggal: tglLokal() } : {}) });
+    setUbahId(null);
     if (f.tanggal.slice(0, 7) !== bulan) setBulan(f.tanggal.slice(0, 7));
     else muat();
+  };
+
+  const mulaiUbah = (x: Pengeluaran) => {
+    setUbahId(x.id);
+    setF({ tanggal: x.tanggal, kategori: x.kategori as KategoriKeluar, jumlah: Number(x.jumlah), keterangan: x.keterangan ?? "" });
+    setGalatIsi("");
+    setGalatSimpan("");
+    refForm.current?.scrollIntoView({ block: "center" });
+    refForm.current?.querySelector<HTMLInputElement>("#jumlah-keluar")?.focus({ preventScroll: true });
+  };
+  const batalUbah = () => {
+    setUbahId(null);
+    setF({ ...f, tanggal: tglLokal(), jumlah: 0, keterangan: "" });
   };
 
   const hapus = async (x: Pengeluaran) => {
@@ -82,6 +101,7 @@ export default function HalamanPengeluaran() {
       .then((sb) => sb.from("pengeluaran").delete().eq("id", x.id))
       .catch((e: unknown) => ({ error: e }));
     if (error) return toast(pesanGalat(error, "Gagal menghapus"), { jenis: "galat" });
+    if (ubahId === x.id) batalUbah();
     muat();
     toast("Pengeluaran dihapus", {
       aksi: {
@@ -104,7 +124,8 @@ export default function HalamanPengeluaran() {
       <Header judul="Pengeluaran" />
       <TabJualan />
 
-      <form onSubmit={simpan} className="kartu space-y-3 p-4">
+      <form ref={refForm} onSubmit={simpan} className={`kartu space-y-3 p-4 ${ubahId ? "ring-2 ring-brand-200" : ""}`}>
+        {ubahId && <p role="status" className="text-base font-extrabold">Ubah catatan pengeluaran</p>}
         <fieldset>
           <legend className="label">Untuk apa?</legend>
           <div className="flex flex-wrap gap-2">
@@ -125,7 +146,14 @@ export default function HalamanPengeluaran() {
           <input id="ket-keluar" className="input" maxLength={120} placeholder="mis. tepung 5 kg di pasar" value={f.keterangan} onChange={(e) => setF({ ...f, keterangan: e.target.value })} />
         </Kolom>
         {galatSimpan && <Kotak nada="bahaya">{galatSimpan}</Kotak>}
-        <Tombol type="submit" penuh ikon={Plus} memuat={proses}>{proses ? "Menyimpan..." : "Catat pengeluaran"}</Tombol>
+        {ubahId ? (
+          <div className="grid grid-cols-2 gap-3">
+            <Tombol varian="kedua" onClick={batalUbah}>Batal</Tombol>
+            <Tombol type="submit" memuat={proses}>Simpan</Tombol>
+          </div>
+        ) : (
+          <Tombol type="submit" penuh ikon={Plus} memuat={proses}>{proses ? "Menyimpan..." : "Catat pengeluaran"}</Tombol>
+        )}
       </form>
 
       <section className="mt-6">
@@ -150,12 +178,14 @@ export default function HalamanPengeluaran() {
               <p className="text-caption font-semibold text-teks-3">{new Date(`${tgl}T00:00:00`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short" })}</p>
               <ul className="mt-1 divide-y divide-garis border-y border-garis">
                 {isi.map((x) => (
-                  <li key={x.id} className="flex items-center gap-3 py-2.5">
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold">{namaKategori(x.kategori)}</p>
-                      {x.keterangan && <p className="truncate text-caption text-teks-2">{x.keterangan}</p>}
-                    </div>
-                    <p className="font-bold tabular-nums">{rupiah(Number(x.jumlah))}</p>
+                  <li key={x.id} className="flex items-center gap-1">
+                    <button type="button" onClick={() => mulaiUbah(x)} aria-label={`Ubah ${namaKategori(x.kategori)} ${rupiah(Number(x.jumlah))}`} className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2.5 text-left active:bg-kertas">
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold">{namaKategori(x.kategori)}</span>
+                        {x.keterangan && <span className="line-clamp-2 text-caption text-teks-2 [overflow-wrap:anywhere]">{x.keterangan}</span>}
+                      </span>
+                      <span className="shrink-0 font-bold tabular-nums">{rupiah(Number(x.jumlah))}</span>
+                    </button>
                     <button onClick={() => hapus(x)} aria-label={`Hapus ${namaKategori(x.kategori)} ${rupiah(Number(x.jumlah))}`} className="grid size-11 place-items-center rounded-full text-teks-3 hover:bg-bahaya-50 hover:text-bahaya"><Trash2 size={18} /></button>
                   </li>
                 ))}

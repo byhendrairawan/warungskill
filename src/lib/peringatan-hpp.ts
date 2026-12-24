@@ -1,7 +1,7 @@
 // Peringatan HPP: membandingkan harga bahan yang tersimpan di hitungan HPP dengan harga bahan terbaru
 // (harga pasar yang diubah pengguna di halaman Harga Bahan, atau harga bawaan katalog yang diperbarui).
 import { BAHAN } from "@/data/bahan";
-import { bahanDenganHarga, type HargaOverride } from "@/lib/hitung";
+import { bahanDenganHarga, bulatKeAtas, type HargaOverride } from "@/lib/hitung";
 import { hitungHpp, type DataHpp, type ItemHpp } from "@/lib/hpp";
 
 const KATALOG = new Map(BAHAN.map((b) => [b.nama.trim().toLowerCase(), b.key]));
@@ -73,4 +73,4 @@ export function perbaruiHarga(d: DataHpp, ov: HargaOverride): DataHpp {
 /** Naik di atas 0 Rupiah per porsi = perlu perhatian; turun cukup diinformasikan. */
 export const perluPerhatian = (c: CekHpp) => c.berubah.length > 0 && c.selisih >= 1;
 
-const bulat500 = (n: number) => Math.ceil(n / 500) * 500;
+const bulat500 = (n: number) => bulatKeAtas(n, 500);

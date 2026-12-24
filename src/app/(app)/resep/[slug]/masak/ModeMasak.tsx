@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Header } from "@/components/Nav";
 import type { Resep } from "@/data/kategori";
@@ -8,46 +8,59 @@ import { ALAT_MAP } from "@/data/bahan";
 import { sisaDetik } from "@/lib/resep-alat";
 import { judulBagian } from "@/lib/takaran";
 import { useAuth } from "@/components/AuthProvider";
-import { Pause, Play, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
+import { Pause, Play, RotateCcw, ChevronLeft, ChevronRight, Timer as IkonTimer } from "lucide-react";
 
-function Timer({ menit }: { menit: number }) {
-  const [sisa, setSisa] = useState(menit * 60);
-  // Yang disimpan adalah JAM SELESAI, bukan hitungan mundur: browser memperlambat atau menghentikan
-  // interval saat layar mati, jadi hitungan "kurangi 1 tiap detik" akan tertinggal jauh.
-  const [selesai, setSelesai] = useState<number | null>(null);
-  const jalan = selesai !== null;
+type Waktu = { sisa: number; selesai: number | null };
+
+/** Bunyi "tit-tit-tit" tanpa berkas suara. AudioContext harus dibuat saat tombol ditekan, kalau tidak HP membisukannya. */
+function useAlarm() {
+  const ctx = useRef<AudioContext | null>(null);
   useEffect(() => {
-    setSisa(menit * 60);
-    setSelesai(null);
-  }, [menit]);
-  useEffect(() => {
-    if (selesai === null) return;
-    const cek = () => {
-      const s = sisaDetik(selesai, Date.now());
-      setSisa(s);
-      if (s > 0) return;
-      setSelesai(null);
-      try {
-        navigator.vibrate?.([300, 150, 300]);
-      } catch {}
-    };
-    const t = setInterval(cek, 500);
-    document.addEventListener("visibilitychange", cek);
     return () => {
-      clearInterval(t);
-      document.removeEventListener("visibilitychange", cek);
+      ctx.current?.close().catch(() => {});
     };
-  }, [selesai]);
-  const mulaiJeda = () => setSelesai(jalan ? null : Date.now() + (sisa || menit * 60) * 1000);
-  const mm = String(Math.floor(sisa / 60)).padStart(2, "0");
-  const ss = String(sisa % 60).padStart(2, "0");
+  }, []);
+  const siapkan = () => {
+    try {
+      ctx.current ??= new AudioContext();
+      if (ctx.current.state === "suspended") void ctx.current.resume();
+    } catch {}
+  };
+  const bunyi = () => {
+    try {
+      navigator.vibrate?.([300, 150, 300, 150, 300]);
+    } catch {}
+    const c = ctx.current;
+    if (!c) return;
+    if (c.state === "suspended") void c.resume().catch(() => {});
+    for (let n = 0; n < 6; n++) {
+      const t = c.currentTime + n * 0.4;
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.4, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      o.connect(g).connect(c.destination);
+      o.start(t);
+      o.stop(t + 0.27);
+    }
+  };
+  return { siapkan, bunyi };
+}
+
+const jamMenit = (d: number) => `${String(Math.floor(d / 60)).padStart(2, "0")}:${String(d % 60).padStart(2, "0")}`;
+
+function Timer({ menit, w, atur }: { menit: number; w: Waktu; atur: (w: Waktu) => void }) {
+  const jalan = w.selesai !== null;
+  const habis = w.sisa === 0;
   return (
-    <div className={`mt-6 rounded-2xl p-5 text-center ${sisa === 0 ? "bg-bahaya text-white" : "bg-kunyit-100"}`}>
-      <p role="status" className="text-sm font-semibold">{sisa === 0 ? "Waktu habis!" : "Timer"}</p>
-      <p className="font-mono text-5xl font-extrabold tabular-nums">{mm}:{ss}</p>
+    <div className={`mt-6 rounded-2xl p-5 text-center ${habis ? "bg-bahaya text-white" : "bg-kunyit-100"}`}>
+      <p role="status" className="text-sm font-semibold">{habis ? "Waktu habis!" : jalan ? "Timer berjalan" : `Timer ${menit} menit`}</p>
+      <p className="font-mono text-5xl font-extrabold tabular-nums">{jamMenit(w.sisa)}</p>
       <div className="mt-3 flex justify-center gap-3">
-        <button className="tombol" onClick={mulaiJeda}>{jalan ? <><Pause size={18} />Jeda</> : <><Play size={18} />Mulai</>}</button>
-        <button className="tombol-2" onClick={() => { setSisa(menit * 60); setSelesai(null); }}><RotateCcw size={18} />Ulang</button>
+        {!habis && <button className="tombol" onClick={() => atur(jalan ? { ...w, selesai: null } : { ...w, selesai: Date.now() + w.sisa * 1000 })}>{jalan ? <><Pause size={18} aria-hidden />Jeda</> : <><Play size={18} aria-hidden />Mulai timer</>}</button>}
+        {(habis || w.sisa < menit * 60) && <button className="tombol-2" onClick={() => atur({ sisa: menit * 60, selesai: null })}><RotateCcw size={18} aria-hidden />Ulang</button>}
       </div>
     </div>
   );
@@ -55,7 +68,49 @@ function Timer({ menit }: { menit: number }) {
 
 export default function ModeMasak({ r }: { r: Resep }) {
   const { harga } = useAuth();
-  const [i, setI] = useState(-1); // -1 = siapkan bahan
+  const [i, setLangkah] = useState(-1); // -1 = siapkan bahan
+  const [sudah, setSudah] = useState<Set<number>>(new Set()); // bahan yang sudah disiapkan
+  const atas = useRef<HTMLDivElement>(null);
+  const setI = (n: number) => {
+    setLangkah(n);
+    window.scrollTo({ top: 0 });
+    atas.current?.focus({ preventScroll: true }); // pembaca layar ikut pindah ke langkah baru
+  };
+  // Timer milik halaman, bukan milik langkah: merebus tetap berjalan sambil menyiapkan langkah berikutnya.
+  // Yang disimpan adalah JAM SELESAI, bukan hitungan mundur: browser memperlambat atau menghentikan
+  // interval saat layar mati, jadi hitungan "kurangi 1 tiap detik" akan tertinggal jauh.
+  const [waktu, setWaktu] = useState<Record<number, Waktu>>({});
+  const alarm = useAlarm();
+  const bunyikan = useRef(alarm.bunyi);
+  bunyikan.current = alarm.bunyi;
+  const kini = useRef(waktu);
+  kini.current = waktu;
+  const adaJalan = Object.values(waktu).some((w) => w.selesai !== null);
+  useEffect(() => {
+    if (!adaJalan) return;
+    const cek = () => {
+      let habis = false;
+      const baru = Object.fromEntries(Object.entries(kini.current).map(([n, w]) => {
+        if (w.selesai === null) return [n, w];
+        const sisa = sisaDetik(w.selesai, Date.now());
+        if (sisa === 0) habis = true;
+        return [n, { sisa, selesai: sisa ? w.selesai : null }];
+      }));
+      kini.current = baru;
+      setWaktu(baru);
+      if (habis) bunyikan.current();
+    };
+    const t = setInterval(cek, 500);
+    document.addEventListener("visibilitychange", cek);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", cek);
+    };
+  }, [adaJalan]);
+  const aturWaktu = (n: number, w: Waktu) => {
+    if (w.selesai !== null) alarm.siapkan();
+    setWaktu((d) => ({ ...d, [n]: w }));
+  };
   useEffect(() => {
     // Layar tetap menyala saat memasak
     let lock: { release: () => Promise<void> } | null = null;
@@ -88,6 +143,8 @@ export default function ModeMasak({ r }: { r: Resep }) {
         return b ? [{ nama: b.nama, jumlah: `${angka(q)} ${b.satuan}` }] : [];
       });
 
+  const timerLain = Object.entries(waktu).map(([n, w]) => ({ n: Number(n), w })).filter(({ n, w }) => n !== i && (w.selesai !== null || w.sisa === 0));
+
   return (
     <main className="flex min-h-[80dvh] flex-col">
       <Header judul={`Masak: ${r.nama}`} kembali={`/resep/${r.slug}`} />
@@ -96,7 +153,14 @@ export default function ModeMasak({ r }: { r: Resep }) {
           <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= i ? "bg-brand-600" : "bg-black/10"}`} />
         ))}
       </div>
-      <div className="flex-1 pt-6">
+      {timerLain.map(({ n, w }) => (
+        <button key={n} type="button" onClick={() => setI(n)} className={`mt-3 flex min-h-12 w-full items-center gap-2 rounded-2xl px-4 text-left text-sm font-bold ${w.sisa === 0 ? "bg-bahaya text-white" : "bg-kunyit-100"}`}>
+          <IkonTimer size={18} aria-hidden className="shrink-0" />
+          <span className="flex-1">{w.sisa === 0 ? `Waktu langkah ${n + 1} habis!` : `Timer langkah ${n + 1}`}</span>
+          <span className="font-mono text-base tabular-nums">{jamMenit(w.sisa)}</span>
+        </button>
+      ))}
+      <div ref={atas} tabIndex={-1} className="flex-1 pt-6 outline-none">
         {i === -1 ? (
           <>
             <p className="text-sm font-bold text-brand-600">Siapkan dulu</p>
@@ -108,8 +172,8 @@ export default function ModeMasak({ r }: { r: Resep }) {
                 ) : (
                   <li key={n}>
                     <label className="kartu flex min-h-11 items-center gap-3 p-3">
-                      <input type="checkbox" className="size-5 shrink-0 accent-brand-600" />
-                      <span className="flex-1">{b.nama}</span>
+                      <input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={sudah.has(n)} onChange={() => setSudah((s) => { const b = new Set(s); if (!b.delete(n)) b.add(n); return b; })} />
+                      <span className={`flex-1 ${sudah.has(n) ? "text-teks-3 line-through" : ""}`}>{b.nama}</span>
                       {b.jumlah && <b>{b.jumlah}</b>}
                     </label>
                   </li>
@@ -123,7 +187,7 @@ export default function ModeMasak({ r }: { r: Resep }) {
           <>
             <p className="text-sm font-bold text-brand-600">Langkah {i + 1} dari {total}</p>
             <p className="mt-2 text-2xl font-semibold leading-snug">{l.t}</p>
-            {l.menit ? <Timer menit={l.menit} /> : null}
+            {l.menit ? <Timer menit={l.menit} w={waktu[i] ?? { sisa: l.menit * 60, selesai: null }} atur={(w) => aturWaktu(i, w)} /> : null}
           </>
         )}
       </div>

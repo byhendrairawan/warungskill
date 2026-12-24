@@ -52,17 +52,20 @@ export function hitungResep(r: ResepKartu, ov?: HargaOverride, hargaJual = r.har
   };
 }
 
+/** Bulatkan ke atas ke kelipatan k. Sisa pecahan komputer (30.550 / 0,94 = 32.500,000000004) tidak boleh menambah satu kelipatan. */
+export const bulatKeAtas = (n: number, k: number) => Math.ceil(Math.max(0, n) / k - 1e-7) * k || 0;
+
 /** Balik modal: berapa porsi harus laku untuk menutup modal awal */
 export function balikModal(modal: number, untungPerPorsi: number) {
   if (untungPerPorsi <= 0) return Infinity;
-  return Math.ceil(modal / untungPerPorsi);
+  return Math.ceil(modal / untungPerPorsi - 1e-9);
 }
 
 /** Harga jual saran dari HPP + target margin (% dari harga jual), dibulatkan ke 500 */
 export function hargaSaran(hpp: number, marginPersen: number) {
   const m = Math.min(Math.max(marginPersen, 0), 90) / 100;
   const raw = hpp / (1 - m);
-  return Math.ceil(raw / 500) * 500;
+  return bulatKeAtas(raw, 500);
 }
 
 /** 5000 jadi "Rp5.000", -5000 jadi "−Rp5.000" (minus di depan, dan tidak pernah "Rp-0"). */

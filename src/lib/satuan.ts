@@ -106,6 +106,32 @@ export function bacaAngka(teks: string): number {
   return Number.isFinite(n) ? n : NaN;
 }
 
+/** Angka untuk ditampilkan di kolom isian: 200.000 / 0,5. Nol tampil kosong supaya langsung bisa diketik. */
+export const tampilAngka = (n: number) => (Number.isFinite(n) && n !== 0 ? n.toLocaleString("id-ID", { maximumFractionDigits: 6 }) : "");
+
+/**
+ * Teks di kolom isian setelah satu ketukan.
+ * - Angka bulat (uang, porsi): titik selalu hanya pemisah ribuan, jadi "15.0000" adalah 150.000 dan
+ *   "15.00" (habis menghapus satu angka) adalah 1.500. Titiknya dipasang ulang saat itu juga.
+ * - Angka desimal: teks dibiarkan apa adanya selama mengetik ("0," belum selesai).
+ */
+export function ketikAngka(teks: string, desimal: boolean): { teks: string; nilai: number } {
+  if (desimal) {
+    const t = teks.replace(/[^\d.,]/g, "");
+    return { teks: t, nilai: Math.max(0, bacaAngka(t)) };
+  }
+  // "15.000,00" berarti 15.000: bagian setelah koma dibuang, bukan disambung
+  const d = teks.split(",")[0].replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12);
+  return { teks: d.replace(/\B(?=(\d{3})+$)/g, "."), nilai: Number(d) };
+}
+
+/** Letak kursor setelah titik ribuan dipasang ulang: tetap di belakang angka yang sama */
+export function letakKursor(teks: string, angkaDiKiri: number) {
+  let i = 0;
+  for (let n = 0; i < teks.length && n < angkaDiKiri; i++) if (teks[i] !== ".") n++;
+  return i;
+}
+
 /** Satuan tampilan yang wajar untuk isi kemasan: 1000 gram → kg, 2000 ml → liter. */
 export function satuanBeliOtomatis(satuan: string, isi: number): string | undefined {
   if (!(isi >= 1000) || isi % 1000 !== 0) return undefined;

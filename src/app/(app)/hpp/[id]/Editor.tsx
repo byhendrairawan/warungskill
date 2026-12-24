@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { ResepKartu } from "@/data/kategori";
 import { useAuth } from "@/components/AuthProvider";
+import { Istilah } from "@/components/Istilah";
 import { Header } from "@/components/Nav";
 import { BATAS } from "@/lib/batas";
 import { Stat, Memuat, GagalMuat, NumInput } from "@/components/ui";
@@ -16,7 +17,8 @@ import { BAHAN, BAHAN_MAP } from "@/data/bahan";
 import { bahanDenganHarga } from "@/lib/hitung";
 import { ambil, db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
-import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, statusModal, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
+import { jadikanMenu as buatMenu } from "@/lib/jadikan-menu";
+import { biayaItem, dariResep, hitungHpp, HPP_KOSONG, kemasanIkutPorsi, statusModal, uid, type DataHpp, type ItemHpp } from "@/lib/hpp";
 import { bacaDraf, hapusDraf, kunciDraf, simpanDraf } from "@/lib/draf-hpp";
 import Link from "next/link";
 import { PeringatanHpp } from "@/components/PeringatanHpp";
@@ -194,6 +196,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     return () => window.removeEventListener("beforeunload", cegah);
   }, [kotor]);
 
+  const porsiAwal = useRef(0); // hasil sekali masak sebelum diketik ulang
   const uidAkun = user?.id ?? null;
   const versi = useRef(0); // bertambah tiap perubahan, supaya ketikan saat "Menyimpan..." tidak dianggap ikut tersimpan
   const [drafDipulihkan, setDrafDipulihkan] = useState<DataHpp | null>(null); // isi sebelum draf dipakai, untuk "Buang draf"
@@ -362,12 +365,15 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
     if (!user) return router.push("/masuk");
     if (sibuk) return;
     setSibuk(true);
-    const { error } = await db()
-      .then((sb) => sb.from("menu").insert({ nama: d.nama.slice(0, BATAS.menu.nama) || "Menu baru", harga: jual, modal: Math.round(h.hpp) }))
-      .catch((e: unknown) => ({ error: e }));
-    setSibuk(false);
-    if (error) setStatus(pesanGalat(error, "Gagal menambah menu"));
-    else toast(`${d.nama || "Menu baru"} ditambahkan ke menu jualan`, { jenis: "sukses", aksi: { label: "Lihat", jalankan: () => router.push("/jualan/menu") } });
+    try {
+      const nama = d.nama.trim() || "Menu baru";
+      const hasil = await buatMenu(await db(), { nama, harga: jual, modal: Math.round(h.hpp) }, konfirmasi);
+      if (hasil) toast(hasil === "baru" ? `${nama} ditambahkan ke menu jualan` : `Harga dan modal ${nama} di menu jualan diperbarui`, { jenis: "sukses", aksi: { label: "Lihat", jalankan: () => router.push("/jualan/menu") } });
+    } catch (e) {
+      setStatus(pesanGalat(e, "Gagal menambah menu"));
+    } finally {
+      setSibuk(false);
+    }
   };
 
   const teks = [
@@ -409,7 +415,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       <section className="kartu space-y-3 p-4">
         <Kolom label="Nama menu"><input className="input" value={d.nama} maxLength={BATAS.hpp.nama} placeholder="mis. Risol mayo" onChange={(e) => set({ nama: e.target.value })} /></Kolom>
         <div className="grid grid-cols-2 gap-3">
-          <Kolom label="Hasil sekali masak" bantuan="Jumlah yang jadi dari 1x masak"><NumInput desimal={false} value={d.porsi} onChange={(n) => set({ porsi: n })} /></Kolom>
+          <Kolom label="Hasil sekali masak" bantuan="Jumlah yang jadi dari 1x masak"><NumInput desimal={false} value={d.porsi} onChange={(n) => set({ porsi: n })} onFocus={() => { porsiAwal.current = d.porsi; }} onBlur={() => { const items = kemasanIkutPorsi(d.items, porsiAwal.current, d.porsi); if (items !== d.items) set({ items }); }} /></Kolom>
           <Kolom label="Satuan jual" bantuan="pcs, porsi, cup, botol"><input className="input" value={d.satuan} maxLength={BATAS.hpp.satuan} onChange={(e) => set({ satuan: e.target.value })} placeholder="pcs" /></Kolom>
         </div>
       </section>
@@ -454,11 +460,11 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       </div>
       <div className="min-w-0 xl:sticky xl:top-6">
       <section className="nota mt-6 pb-4 xl:mt-0">
-        <h2 className="judul pt-2 text-lg">Hasil hitungan</h2>
+        <div className="flex items-center justify-between gap-2 pt-1"><h2 className="judul text-lg">Hasil hitungan</h2><Istilah kata={["hpp", "margin", "balikModal", "susut"]} className="mr-0" /></div>
         <div className="my-2 hidden xl:block"><BilahModal modal={h.hpp} jual={jual} tebal /></div>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Stat label="Modal sekali masak" nilai={rupiah(h.total)} />
-          <Stat label={`HPP per ${d.satuan}`} nilai={rupiah(h.hpp)} />
+          <Stat label={`Modal per ${d.satuan} (HPP)`} nilai={rupiah(h.hpp)} />
         </div>
         <div className="mt-3">
           <label className="label" htmlFor="hpp-target">Target untung: {d.target_margin}% dari harga jual</label>

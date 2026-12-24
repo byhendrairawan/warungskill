@@ -16,7 +16,7 @@ import { tglLokal } from "@/lib/menu";
 import { HARI_LAMA, lamaTidakPesan, menuKesukaan, ringkasBelanja, type Pelanggan, type Statistik } from "@/lib/pelanggan";
 import { LABEL_BAYAR, statusBayar, type Pesanan } from "@/lib/pesanan";
 import { hurufDepan, sapaan } from "@/lib/nama";
-import { isiTemplat, linkWa, nomorWa } from "@/lib/wa";
+import { cocokNomor, isiTemplat, linkWa, nomorWa } from "@/lib/wa";
 import { Plus, Search, MessageCircle, Pencil, Check, ChevronRight, ClipboardList, Trash2 } from "lucide-react";
 import { IkonLangganan, IkonToa } from "@/components/ikon";
 
@@ -53,7 +53,7 @@ export default function HalamanPelanggan() {
       const [orang, ps] = await Promise.all([
         ambilSemua<Pelanggan>((k) => k.from("pelanggan").select("*").order("nama").order("id")),
         // Riwayat belanja dari pesanan PO: pelengkap, daftar tetap tampil bila gagal
-        ambilSemua<{ pelanggan_id: string; total: number; ambil_tgl: string }>((k) => k.from("pesanan").select("pelanggan_id,total,ambil_tgl").not("pelanggan_id", "is", null).neq("status", "batal").order("id")).catch((e) => {
+        ambilSemua<{ pelanggan_id: string; total: number; ambil_tgl: string; catatan: string | null }>((k) => k.from("pesanan").select("pelanggan_id,total,ambil_tgl,catatan").not("pelanggan_id", "is", null).neq("status", "batal").order("id")).catch((e) => {
           laporGalat(e, "pelanggan:pesanan");
           return null;
         }),
@@ -88,7 +88,7 @@ export default function HalamanPelanggan() {
   const semuaTag = useMemo(() => [...new Set((daftar ?? []).map((p) => p.tag?.trim()).filter(Boolean) as string[])].sort(), [daftar]);
   const hariIni = tglLokal();
   const jumlahLama = (daftar ?? []).filter((p) => lamaTidakPesan(stat[p.id], hariIni)).length;
-  const tampil = (daftar ?? []).filter((p) => (!tag || p.tag === tag) && (!lama || lamaTidakPesan(stat[p.id], hariIni)) && (!q || p.nama.toLowerCase().includes(q.toLowerCase()) || (p.wa ?? "").includes(q)));
+  const tampil = (daftar ?? []).filter((p) => (!tag || p.tag === tag) && (!lama || lamaTidakPesan(stat[p.id], hariIni)) && (!q.trim() || p.nama.toLowerCase().includes(q.trim().toLowerCase()) || cocokNomor(q, p.wa)));
 
   if (siap && !user) return <main><Header judul="Pelanggan" /><TabJualan /><PerluMasuk pesan="Masuk untuk menyimpan daftar pelanggan" ikon={IkonLangganan} manfaat={["Nomor WA pelanggan rapi di satu tempat", "Kirim promo personal sekali ketuk", "Tahu siapa pelanggan paling setia"]} /></main>;
   if (belumAda) return <main><Header judul="Pelanggan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
