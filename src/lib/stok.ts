@@ -71,8 +71,8 @@ export function kurangiSetelahMasak(stok: Stok[], items: ItemHpp[], kali: number
     const ada = perubahan.find((p) => p.id === s.id);
     if (ada) {
       ada.jadi = jadi;
-      ada.keluar += keluar;
-    } else perubahan.push({ id: s.id, nama: s.nama, dari, jadi, keluar, satuan: s.satuan });
+      ada.keluar = bulatStok(ada.keluar + keluar);
+    } else perubahan.push({ id: s.id, nama: s.nama, dari, jadi, keluar: bulatStok(keluar), satuan: s.satuan });
   }
   return { perubahan, tidakCocok };
 }
