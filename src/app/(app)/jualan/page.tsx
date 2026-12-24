@@ -14,7 +14,7 @@ import { tglLokal, type Menu, type Penjualan } from "@/lib/menu";
 import { Minus, Plus, Settings2, Save, CalendarDays, ListOrdered, CloudOff, Check, X, CheckCircle2, AlertTriangle, ChevronDown, ChevronRight, QrCode, MessageCircle, Search } from "lucide-react";
 import { AksiJudul, Kosong, Kotak, Segmen, Tombol } from "@/components/dasar";
 import { useKonfirmasi } from "@/components/Umpan";
-import { HARI_KOSONG, bacaMenuCache, gabungHari, galatJaringan, idBaru, kirimHari, kirimTransaksi, muatHari, porsiPerMenu, simpanMenuCache, tambahTertunda, tertundaUntuk, type CatatanHari, type CatatanTertunda } from "@/lib/antrean";
+import { HARI_KOSONG, bacaMenuCache, gabungHari, galatJaringan, idBaru, kirimHari, kirimTransaksi, menuBerubah, muatHari, porsiPerMenu, simpanMenuCache, tambahTertunda, tertundaUntuk, type CatatanHari, type CatatanTertunda } from "@/lib/antrean";
 import { ingat, simpanIngatan } from "@/lib/ingat";
 import { LABEL_METODE, METODE_KASIR, pilihanUang, teksStruk, totalTransaksi, type Metode, type Transaksi } from "@/lib/transaksi";
 import { bacaTarget } from "@/lib/target";
@@ -234,7 +234,8 @@ export default function CatatJualan() {
     setMenyimpan(true);
     setStatusRaw(null);
     try {
-      await kirimHari(await db(), tgl, qty, menu);
+      const berubah = menuBerubah(menu, qty, hariServer.qty);
+      if (berubah.length) await kirimHari(await db(), tgl, qty, berubah);
       terkini.current = { ...terkini.current, kotor: false };
       setKotor(false);
       setUlang((n) => n + 1);
@@ -301,11 +302,12 @@ export default function CatatJualan() {
     setLembar("");
     kosongkan();
     setTerakhir({ id: h.id, tanggal: h.tanggal, waktu: h.waktu, items: h.items, metode: "pesanan", diterima: null, uid });
-    if (tglTerakhir.current === h.tanggal) {
+    // Yang masih menunggu sinyal dihitung lewat antrean, jangan dua kali
+    if (!h.antre && tglTerakhir.current === h.tanggal) {
       setHariServer((x) => gabungHari(x, h.items));
       setQtyRaw((k) => gabungHari({ ...HARI_KOSONG, qty: k }, h.items).qty);
     }
-    setStatus(`Kasbon ${h.nama} ${rupiah(h.sisa)} tercatat`, "sukses");
+    setStatus(`Kasbon ${h.nama} ${rupiah(h.sisa)} tercatat${h.antre ? ". Jualannya dikirim otomatis begitu sinyal kembali" : ""}`, h.antre ? "info" : "sukses");
     setUlang((n) => n + 1);
   };
   const tambahKeranjang = (id: string, n: number) => {
@@ -563,7 +565,7 @@ export default function CatatJualan() {
       )}
       <RiwayatKasir buka={lembar === "riwayat"} tutup={() => setLembar("")} daftar={trx ?? []} tertunda={menungguKirim} usaha={profil?.nama_usaha ?? ""} uid={uid} berubah={() => { setUlang((n) => n + 1); muat(); }} />
       <LembarQris buka={lembar === "qris"} tutup={() => setLembar("")} total={totalKeranjang} uid={uid} lunas={selesaiTransaksi} />
-      <LembarKasbon buka={lembar === "kasbon"} tutup={() => setLembar("")} items={isiKeranjang} selesai={selesaiKasbon} />
+      <LembarKasbon uid={uid} buka={lembar === "kasbon"} tutup={() => setLembar("")} items={isiKeranjang} selesai={selesaiKasbon} />
     </main>
   );
 }

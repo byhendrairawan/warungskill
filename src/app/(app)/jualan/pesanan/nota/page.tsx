@@ -25,16 +25,18 @@ export default function HalamanNota() {
   const [jenis, setJenis] = useState<JenisNota>("nota");
   const [isian, setIsian] = useState<Isian>({ alamat: "", bayar: "" });
   useEffect(() => {
+    if (!user) return;
     try {
       const v = JSON.parse(localStorage.getItem(LS) ?? "null");
-      if (v) setIsian({ alamat: String(v.alamat ?? ""), bayar: String(v.bayar ?? "") });
+      // HP yang dipakai bergantian: rekening akun lain jangan ikut tercetak
+      if (v && (!v.uid || v.uid === user.id)) setIsian({ alamat: String(v.alamat ?? ""), bayar: String(v.bayar ?? "") });
     } catch {}
-  }, []);
+  }, [user]);
   const ubah = (q: Partial<Isian>) => {
     const baru = { ...isian, ...q };
     setIsian(baru);
     try {
-      localStorage.setItem(LS, JSON.stringify(baru));
+      localStorage.setItem(LS, JSON.stringify({ ...baru, uid: user?.id }));
     } catch {}
   };
   useEffect(() => {

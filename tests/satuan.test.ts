@@ -81,8 +81,8 @@ describe("stok setelah masak", () => {
   it("mengonversi kg ↔ gram dan memotong berat kotor", () => {
     const r = kurangiSetelahMasak([s("Ayam", 5, "kg"), s("Minyak goreng", 2, "liter")], [item({ susut: 30 }), item({ nama: "Minyak goreng", pakai: 250, satuan: "ml" })], 2);
     expect(r.perubahan).toEqual([
-      { id: "Ayam", nama: "Ayam", dari: 5, jadi: 3, satuan: "kg" },
-      { id: "Minyak goreng", nama: "Minyak goreng", dari: 2, jadi: 1.5, satuan: "liter" },
+      { id: "Ayam", nama: "Ayam", dari: 5, jadi: 3, keluar: 2, satuan: "kg" },
+      { id: "Minyak goreng", nama: "Minyak goreng", dari: 2, jadi: 1.5, keluar: 0.5, satuan: "liter" },
     ]);
     expect(r.tidakCocok).toEqual([]);
   });

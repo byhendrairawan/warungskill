@@ -6,6 +6,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { GagalMuat, LembarBawah, Memuat, PerluMasuk } from "@/components/ui";
+import { idBaru } from "@/lib/antrean";
 import { ambil, ambilSemua, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
@@ -235,6 +236,7 @@ function DetailPelanggan({ p, s, hariIni, ubah }: { p: Pelanggan; s?: Statistik;
 
 function FormPelanggan({ awal, semuaTag, selesai }: { awal: Partial<Pelanggan>; semuaTag: string[]; selesai: (p: Pelanggan, hapus?: boolean) => void }) {
   const konfirmasi = useKonfirmasi();
+  const [idCalon] = useState(idBaru); // tetap sama saat dicoba ulang, jadi tidak tersimpan dua kali
   const [f, setF] = useState({ nama: awal.nama ?? "", wa: awal.wa ?? "", catatan: awal.catatan ?? "", tag: awal.tag ?? "" });
   const [err, setErr] = useState("");
   const [proses, setProses] = useState(false);
@@ -246,7 +248,7 @@ function FormPelanggan({ awal, semuaTag, selesai }: { awal: Partial<Pelanggan>; 
     const row = { nama: f.nama.trim(), wa: f.wa.replace(/[^\d+]/g, "") || null, catatan: f.catatan.trim() || null, tag: f.tag.trim() || null };
     try {
       const sb = await db();
-      const { data, error } = awal.id ? await sb.from("pelanggan").update(row).eq("id", awal.id).select("*").single() : await sb.from("pelanggan").insert(row).select("*").single();
+      const { data, error } = awal.id ? await sb.from("pelanggan").update(row).eq("id", awal.id).select("*").single() : await sb.from("pelanggan").upsert({ ...row, id: idCalon }).select("*").single();
       if (error) throw error;
       selesai(data as Pelanggan);
     } catch (e) {

@@ -6,6 +6,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { idBaru } from "@/lib/antrean";
 import { ambilSemua, db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
@@ -23,6 +24,7 @@ export default function HalamanPengeluaran() {
   const [belumAda, setBelumAda] = useState(false);
   const [f, setF] = useState({ tanggal: tglLokal(), kategori: "bahan" as KategoriKeluar, jumlah: 0, keterangan: "" });
   const [ubahId, setUbahId] = useState<string | null>(null); // catatan yang sedang diubah lewat formulir di atas
+  const idCalon = useRef(""); // id catatan baru, tetap sama saat dicoba ulang supaya tidak tercatat dua kali
   const refForm = useRef<HTMLFormElement>(null);
   const [galatIsi, setGalatIsi] = useState(""); // galat isian: tampil di bawah kolom Jumlah
   const [galatSimpan, setGalatSimpan] = useState("");
@@ -63,18 +65,21 @@ export default function HalamanPengeluaran() {
 
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (proses) return;
     if (f.jumlah <= 0) return setGalatIsi("Isi jumlah uang yang keluar dulu");
     setProses(true);
+    idCalon.current ||= idBaru();
     setGalatIsi("");
     setGalatSimpan("");
     const { error } = await db()
       .then((sb) => {
         const baris = { tanggal: f.tanggal, kategori: f.kategori, jumlah: Math.round(f.jumlah), keterangan: f.keterangan.trim().slice(0, 120) || null };
-        return ubahId ? sb.from("pengeluaran").update(baris).eq("id", ubahId) : sb.from("pengeluaran").insert(baris);
+        return ubahId ? sb.from("pengeluaran").update(baris).eq("id", ubahId) : sb.from("pengeluaran").upsert({ ...baris, id: idCalon.current });
       })
       .catch((e: unknown) => ({ error: e }));
     setProses(false);
     if (error) return setGalatSimpan(pesanGalat(error));
+    if (!ubahId) idCalon.current = "";
     toast(ubahId ? "Perubahan tersimpan" : `Pengeluaran ${rupiah(Math.round(f.jumlah))} tercatat`);
     setF({ ...f, jumlah: 0, keterangan: "", ...(ubahId ? { tanggal: tglLokal() } : {}) });
     setUbahId(null);
@@ -108,7 +113,7 @@ export default function HalamanPengeluaran() {
         label: "Urungkan",
         jalankan: async () => {
           const { error: e } = await db()
-            .then((sb) => sb.from("pengeluaran").insert({ tanggal: x.tanggal, kategori: x.kategori, jumlah: Number(x.jumlah), keterangan: x.keterangan }))
+            .then((sb) => sb.from("pengeluaran").upsert({ id: x.id, tanggal: x.tanggal, kategori: x.kategori, jumlah: Number(x.jumlah), keterangan: x.keterangan }))
             .catch((e: unknown) => ({ error: e }));
           if (e) return toast(pesanGalat(e, "Gagal mengembalikan"), { jenis: "galat" });
           muat();

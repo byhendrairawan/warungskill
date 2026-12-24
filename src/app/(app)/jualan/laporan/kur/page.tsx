@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { Kotak } from "@/components/dasar";
 import { Header } from "@/components/Nav";
 import { GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
 import { ambilSemua } from "@/lib/db";
@@ -41,15 +42,20 @@ export default function LaporanKur() {
   const bulan = daftarBulan(bulanAkhir, n);
 
   useEffect(() => {
-    try { setP({ ...KOSONG, ...JSON.parse(localStorage.getItem(LS) ?? "{}") }); } catch {}
-  }, []);
+    if (!user) return;
+    // HP yang dipakai bergantian: identitas usaha akun lain jangan ikut tampil
+    try {
+      const { uid, ...isi } = JSON.parse(localStorage.getItem(LS) ?? "{}");
+      if (!uid || uid === user.id) setP((x) => ({ ...KOSONG, ...isi, pemilik: isi.pemilik || x.pemilik, hp: isi.hp || x.hp, alamat: isi.alamat || x.alamat }));
+    } catch {}
+  }, [user]);
   useEffect(() => {
     if (profil) setP((x) => ({ ...x, pemilik: x.pemilik || profil.nama || "", hp: x.hp || profil.whatsapp || "", alamat: x.alamat || profil.kota || "" }));
   }, [profil]);
   const ubah = (q: Partial<Profil>) => {
     const baru = { ...p, ...q };
     setP(baru);
-    try { localStorage.setItem(LS, JSON.stringify(baru)); } catch {}
+    try { localStorage.setItem(LS, JSON.stringify({ ...baru, uid: user?.id })); } catch {}
   };
 
   useEffect(() => {
@@ -80,6 +86,9 @@ export default function LaporanKur() {
   const maks = Math.max(1, ...b.map((x) => x.omzet));
   const r = data ? laporan(data.jual, data.keluar) : null;
   const rekap = data ? rekapKeluar(data.keluar) : [];
+  const jumlahRekap = rekap.reduce((s, x) => s + x.jumlah, 0);
+  const taksiran = b.filter((x) => x.taksiran);
+  const tanpaModal = taksiran.some((x) => x.keluar <= 0);
   const usaha = profil?.nama_usaha || "Usaha saya";
   const hariIni = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
   const isian = (k: keyof Profil, label: string, ph?: string) => (
@@ -114,6 +123,13 @@ export default function LaporanKur() {
             <div className="flex flex-wrap gap-2">{[12, 24, 36].map((x) => <button key={x} className={`chip ${tenor === x ? "chip-aktif" : ""}`} onClick={() => setTenor(x)}>{x} bulan</button>)}</div>
           </div>
         </section>
+        {taksiran.length > 0 && (
+          <div className="mt-4">
+            <Kotak nada="peringatan" role="status" judul={`Pengeluaran ${taksiran.length} bulan belum dicatat`}>
+              {tanpaModal ? "Modal menunya juga kosong, jadi laba di laporan ini terlalu tinggi." : "Laporan memakai perkiraan modal bahan, belum termasuk gas, sewa, dan gaji."} Lengkapi dulu di <Link href="/jualan/pengeluaran" className="font-bold underline">Pengeluaran</Link> sebelum dibawa ke bank.
+            </Kotak>
+          </div>
+        )}
         <button className="tombol mt-4 w-full" onClick={() => window.print()} disabled={!data}><Printer size={18} />Simpan PDF / cetak</button>
         <p className="mt-1 text-center text-xs text-teks-3">Di HP: pilih “Simpan sebagai PDF” pada pilihan printer.</p>
         <h2 className="mt-6 flex items-center gap-2 text-lg font-extrabold"><FileText size={20} className="text-brand-700" />Pratinjau laporan</h2>
@@ -156,13 +172,14 @@ export default function LaporanKur() {
                 <tr key={x.bulan} className="border-b border-tinta/10">
                   <td className="py-1 capitalize">{labelBulan(x.bulan)}</td>
                   <td className="pl-2 text-right tabular-nums">{rupiah(x.omzet)}</td>
-                  <td className="pl-2 text-right tabular-nums">{rupiah(x.keluar)}</td>
+                  <td className="pl-2 text-right tabular-nums">{rupiah(x.keluar)}{x.taksiran ? "*" : ""}</td>
                   <td className={`text-right font-semibold tabular-nums ${x.laba < 0 ? "text-bahaya" : ""}`}>{rupiah(x.laba)}</td>
                 </tr>
               ))}
               <tr className="border-t border-tinta/40 font-bold"><td className="py-1">Jumlah</td><td className="pl-2 text-right">{rupiah(total.omzet)}</td><td className="pl-2 text-right">{rupiah(total.keluar)}</td><td className="pl-2 text-right">{rupiah(total.laba)}</td></tr>
             </tbody>
           </table></div>
+          {taksiran.length > 0 && <p className="mt-1 text-caption text-teks-2">* Pengeluaran bulan ini tidak dicatat, jadi diisi perkiraan modal bahan dari porsi yang terjual.</p>}
           <div className="mt-3 flex h-24 items-end gap-1.5" aria-hidden>
             {b.map((x) => (
               <div key={x.bulan} className="flex flex-1 flex-col items-center gap-0.5">
@@ -180,7 +197,7 @@ export default function LaporanKur() {
             <>
               <h3 className="mt-4 font-extrabold">D. Rincian pengeluaran</h3>
               <table className="mt-1 w-full"><tbody>
-                {rekap.map((x) => <tr key={x.k}><td className="py-0.5 text-teks-2">{x.t}</td><td className="text-right tabular-nums">{rupiah(x.jumlah)}</td><td className="w-14 text-right text-teks-3">{angka((x.jumlah / Math.max(1, total.keluar)) * 100)}%</td></tr>)}
+                {rekap.map((x) => <tr key={x.k}><td className="py-0.5 text-teks-2">{x.t}</td><td className="text-right tabular-nums">{rupiah(x.jumlah)}</td><td className="w-14 text-right text-teks-3">{angka((x.jumlah / Math.max(1, jumlahRekap)) * 100)}%</td></tr>)}
               </tbody></table>
             </>
           )}

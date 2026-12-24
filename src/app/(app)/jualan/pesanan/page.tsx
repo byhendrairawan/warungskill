@@ -18,7 +18,8 @@ import { sapaan } from "@/lib/nama";
 import { tglLokal, type Menu } from "@/lib/menu";
 import { linkWa } from "@/lib/wa";
 import { aturJadwal } from "@/lib/pengingat";
-import { kirimTransaksi } from "@/lib/antrean";
+import { idBaru } from "@/lib/antrean";
+import { selesaikanPesanan } from "@/lib/tutup-pesanan";
 import {
   JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, totalPiutang, rekapMasak, salinPesanan, cocokCari, dpSetengah, masihDiurus, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksNota, teksPengingat, teksRekap, tglPanjang, totalItem,
   type ItemPesanan, type Kelompok, type Pesanan,
@@ -123,13 +124,9 @@ export default function HalamanPesanan() {
   if (galat && !daftar) return <main><Header judul="Pesanan PO" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pesanan PO" /><TabJualan /><Memuat /></main>;
 
-  const ubah = async (p: Pesanan, perubahan: Partial<Pesanan>, pesan: string) => {
-    const { error } = await db()
-      .then((sb) => sb.from("pesanan").update({ ...perubahan, updated_at: new Date().toISOString() }).eq("id", p.id))
-      .catch((e: unknown) => ({ error: e }));
-    if (error) return toast(pesanGalat(error), { jenis: "galat" });
-    setDaftar((d) => d!.map((x) => (x.id === p.id ? { ...x, ...perubahan } : x)));
-    toast(pesan);
+  const berubahDiLain = () => {
+    muat();
+    toast("Pesanan ini baru diubah dari perangkat lain. Datanya dimuat ulang.", { jenis: "info" });
   };
 
   /** Pelunasan. Syarat "dibayar masih sama" mencegah pembayaran di HP lain tertimpa. */
@@ -162,27 +159,11 @@ export default function HalamanPesanan() {
     if (sibuk.current.has(p.id)) return; // ketuk dobel tidak boleh mencatat jualan dua kali
     sibuk.current.add(p.id);
     try {
-      const sb = await db();
-      // Tandai "dicatat" dulu, dengan syarat belum pernah dicatat: kalau HP lain / ketukan lain sudah
-      // mencatatnya, baris tidak berubah dan jualan tidak ditambahkan lagi.
-      const { data: kunci, error: eKunci } = await sb.from("pesanan").update({ status: "selesai", dicatat: true, ...(lunasSekarang ? { dibayar: p.total } : {}), updated_at: new Date().toISOString() }).eq("id", p.id).eq("dicatat", false).select("id");
-      if (eKunci) throw eKunci;
-      if (kunci?.length) {
-        const items = p.items.filter((i) => i.jumlah > 0).map((i) => ({ ...i, menu_id: i.menu_id && (!menu.length || menu.some((m) => m.id === i.menu_id)) ? i.menu_id : null }));
-        try {
-          // Id transaksi = id pesanan, jadi kiriman ulang tidak mencatat jualan dua kali
-          if (items.length) await kirimTransaksi(sb, { id: p.id, tanggal: tglLokal(), waktu: new Date().toISOString(), items, metode: "pesanan", diterima: null });
-        } catch (e) {
-          // Gagal mencatat jualan: kembalikan tanda supaya bisa dicoba lagi
-          await sb.from("pesanan").update({ status: p.status, dicatat: false, dibayar: p.dibayar }).eq("id", p.id);
-          throw e;
-        }
-      } else {
-        const { error } = await sb.from("pesanan").update({ status: "selesai", ...(lunasSekarang ? { dibayar: p.total } : {}), updated_at: new Date().toISOString() }).eq("id", p.id);
-        if (error) throw error;
-      }
-      const sisa = lunasSekarang ? 0 : sisaBayar(p);
-      setDaftar((d) => d!.map((x) => (x.id === p.id ? { ...x, status: "selesai", dicatat: true, ...(lunasSekarang ? { dibayar: p.total } : {}) } : x)));
+      const h = await selesaikanPesanan(await db(), p, { lunas: lunasSekarang, tanggal: tglLokal(), uid: user?.id, menuAda: menu.map((m) => m.id) });
+      if (h.hasil === "berubah") return berubahDiLain();
+      setDaftar((d) => d!.map((x) => (x.id === p.id ? h.pesanan : x)));
+      if (h.hasil === "antre") return toast(`Pesanan ${p.nama} selesai. Sinyal putus, jualannya dikirim otomatis nanti.`, { jenis: "info" });
+      const sisa = sisaBayar(h.pesanan);
       toast(sisa > 0 ? `Pesanan ${p.nama} selesai. Sisa ${rupiah(sisa)} dicatat sebagai belum lunas.` : `Pesanan ${p.nama} selesai dan masuk catatan jualan hari ini`);
     } catch (e) {
       toast(pesanGalat(e), { jenis: "galat" });
@@ -205,7 +186,16 @@ export default function HalamanPesanan() {
   const batalkan = async (p: Pesanan) => {
     if (!(await konfirmasi({ judul: `Batalkan pesanan ${p.nama}?`, isi: p.dibayar > 0 ? `Pesanan ini sudah dibayar ${rupiah(p.dibayar)}. Ingat mengembalikan uangnya bila perlu.` : undefined, aksi: "Batalkan pesanan", bahaya: true }))) return;
     setForm(null);
-    ubah(p, { status: "batal" }, `Pesanan ${p.nama} dibatalkan`);
+    try {
+      // Hanya bila masih aktif: pesanan yang sudah diselesaikan di HP lain jualannya sudah tercatat
+      const { data, error } = await (await db()).from("pesanan").update({ status: "batal", updated_at: new Date().toISOString() }).eq("id", p.id).eq("status", "baru").select("id");
+      if (error) throw error;
+      if (!data?.length) return berubahDiLain();
+      setDaftar((d) => d!.map((x) => (x.id === p.id ? { ...x, status: "batal" } : x)));
+      toast(`Pesanan ${p.nama} dibatalkan`);
+    } catch (e) {
+      toast(pesanGalat(e), { jenis: "galat" });
+    }
   };
 
   const urutTgl = Array.from({ length: 7 }, (_, i) => tambahHari(hariIni, i));
@@ -299,6 +289,7 @@ export default function HalamanPesanan() {
             key={form.id ?? "baru"}
             awal={form}
             batalkan={form.id && form.status === "baru" ? () => batalkan(form as Pesanan) : undefined}
+            muatUlang={muat}
             menu={menu}
             pelanggan={pelanggan}
             hapus={form.id ? () => hapus(form as Pesanan) : undefined}
@@ -352,8 +343,9 @@ function KartuPesanan({ p, usaha, buka, lagi, lunas, selesai }: { p: Pesanan; us
   );
 }
 
-function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangganBaru }: {
+function FormPesanan({ awal, muatUlang, menu, pelanggan, selesai, hapus, batalkan, pelangganBaru }: {
   awal: Omit<Pesanan, "id"> & { id?: string };
+  muatUlang: () => void;
   menu: Menu[];
   pelanggan: Pelanggan[];
   selesai: (p: Pesanan, baru: boolean) => void;
@@ -362,6 +354,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
   pelangganBaru: (p: Pelanggan) => void;
 }) {
   const [f, setF] = useState({ ...awal, wa: awal.wa ?? "", ambil_jam: awal.ambil_jam ?? "", catatan: awal.catatan ?? "" });
+  const [idCalon] = useState(idBaru); // tetap sama saat dicoba ulang, jadi pesanan baru tidak tersimpan dua kali
   const [lain, setLain] = useState({ nama: "", harga: 0 });
   const [proses, setProses] = useState(false);
   const [err, setErr] = useState("");
@@ -416,11 +409,16 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
         items: f.items, total, dibayar: Math.min(Math.max(0, dibayar), total), catatan: f.catatan.trim() || null, updated_at: new Date().toISOString(),
       };
       if (f.id) {
-        const { error } = await sb.from("pesanan").update(row).eq("id", f.id);
+        // Syarat "dibayar dan status masih sama": pelunasan atau penyelesaian di HP lain tidak boleh tertimpa
+        const { data, error } = await sb.from("pesanan").update(row).eq("id", f.id).eq("dibayar", awal.dibayar).eq("status", awal.status).select("id");
         if (error) throw error;
+        if (!data?.length) {
+          muatUlang();
+          return setErr("Pesanan ini baru diubah dari perangkat lain. Tutup lalu buka lagi untuk melihat isi terbarunya.");
+        }
         selesai({ ...(f as Pesanan), ...row }, false);
       } else {
-        const { data, error } = await sb.from("pesanan").insert({ ...row, status: "baru" }).select("*").single();
+        const { data, error } = await sb.from("pesanan").upsert({ ...row, id: idCalon, status: "baru" }).select("*").single();
         if (error) throw error;
         selesai({ ...(data as Pesanan), total: Number(data.total), dibayar: Number(data.dibayar) }, true);
       }
@@ -495,6 +493,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
         {dibayar > 0 && dibayar < total && <p className="mt-1 text-caption text-teks-2">Sisa ditagih saat ambil: <b>{rupiah(total - dibayar)}</b></p>}
       </div>
       <div><label htmlFor="po-catatan" className="label">Catatan (opsional)</label><input id="po-catatan" className="input" maxLength={BATAS.pesanan.catatan} value={f.catatan} placeholder="mis. tidak pedas, diantar" onChange={(e) => setF({ ...f, catatan: e.target.value })} /></div>
+      {f.id && f.dicatat && <Kotak nada="info">Jualannya sudah tercatat. Mengubah isi pesanan tidak mengubah catatan jualan; sesuaikan lewat <Link href="/jualan" className="font-bold underline">Rekap harian</Link>.</Kotak>}
       {err && <Kotak nada="bahaya">{err}</Kotak>}
       <Tombol type="submit" penuh memuat={proses}>{proses ? "Menyimpan..." : f.id ? "Simpan perubahan" : "Simpan pesanan"}</Tombol>
       {hapus && (
