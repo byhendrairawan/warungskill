@@ -1,7 +1,7 @@
 // Buku kasbon: siapa saja yang masih punya sisa bayar. Datanya dari tabel pesanan (status selesai, belum lunas),
 // jadi kasbon dari kasir dan PO yang belum dilunasi terkumpul di satu tempat.
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { kirimTransaksi, type CatatanTertunda } from "@/lib/antrean";
+import { kirimAtauAntre, type CatatanTertunda } from "@/lib/antrean";
 import { angka, rupiah } from "@/lib/hitung";
 import { sapaan } from "@/lib/nama";
 import { sisaBayar, tglPanjang, totalItem, type Pesanan } from "@/lib/pesanan";
@@ -74,14 +74,15 @@ export const barisKasbon = (x: Pick<CatatanTertunda, "id" | "tanggal" | "items">
 };
 
 /**
- * Catat kasbon dari kasir: utangnya dulu, baru jualannya. Bila jualan gagal, utangnya dihapus lagi supaya
- * keduanya selalu sejalan. Aman diulang dengan id yang sama.
+ * Catat kasbon dari kasir: utangnya dulu, baru jualannya. Bila sinyal putus di tengah, jualannya menunggu di HP
+ * ("antre"). Bila jualannya ditolak, utangnya dihapus lagi supaya keduanya selalu sejalan.
+ * Aman diulang dengan id yang sama: isian terakhir yang berlaku.
  */
-export async function catatKasbon(sb: SupabaseClient, x: Omit<CatatanTertunda, "uid" | "metode" | "diterima">, orang: { nama: string; wa: string | null; pelanggan_id: string | null }, dibayar: number) {
-  const { error } = await sb.from("pesanan").insert(barisKasbon(x, orang, dibayar));
-  if (error && error.code !== "23505") throw error;
+export async function catatKasbon(sb: SupabaseClient, x: Omit<CatatanTertunda, "metode" | "diterima">, orang: { nama: string; wa: string | null; pelanggan_id: string | null }, dibayar: number) {
+  const { error } = await sb.from("pesanan").upsert(barisKasbon(x, orang, dibayar));
+  if (error) throw error;
   try {
-    await kirimTransaksi(sb, { ...x, metode: "pesanan", diterima: null });
+    return await kirimAtauAntre(sb, { ...x, metode: "pesanan", diterima: null });
   } catch (e) {
     await sb.from("pesanan").delete().eq("id", x.id);
     throw e;

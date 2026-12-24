@@ -51,12 +51,15 @@ export async function POST(req: Request) {
   if (aksi === "simpan") {
     const wa = b.whatsapp ? normalWa(b.whatsapp) : null;
     if (b.whatsapp && !wa) return galat("Nomor WA tidak valid. Contoh: 08123456789");
+    // Email yang sudah ada: kolom yang dikosongkan admin tidak menghapus data pembeli yang tersimpan
+    const { data: ada, error: galatBaca } = await sv.from("lisensi").select("nama,whatsapp,catatan").eq("email", email).maybeSingle();
+    if (galatBaca) return galat(galatBaca.message, 500);
     const { error } = await sv.from("lisensi").upsert(
       {
         email,
-        nama: String(b.nama ?? "").trim().slice(0, 120) || null,
-        whatsapp: wa,
-        catatan: String(b.catatan ?? "").trim().slice(0, 500) || null,
+        nama: String(b.nama ?? "").trim().slice(0, 120) || ada?.nama || null,
+        whatsapp: wa || ada?.whatsapp || null,
+        catatan: String(b.catatan ?? "").trim().slice(0, 500) || tanpaCatatanRefund(ada?.catatan ?? null),
         status: "aktif",
         diubah: new Date().toISOString(),
       },

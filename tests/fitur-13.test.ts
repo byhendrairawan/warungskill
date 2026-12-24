@@ -93,7 +93,7 @@ describe("stok", () => {
   it("mengurangi stok setelah masak hanya untuk nama & satuan yang cocok", () => {
     const item = (nama: string, pakai: number, satuan = "gram", jenis: ItemHpp["jenis"] = "bahan"): ItemHpp => ({ id: nama, nama, jenis, pakai, satuan, isiBeli: 1000, hargaBeli: 1 });
     const r = kurangiSetelahMasak([s("Tepung terigu serbaguna", 2000, 500), s("Telur ayam", 10, 4, "butir")], [item("tepung terigu serbaguna", 500), item("Telur ayam", 3, "gram"), item("Gula", 100), item("Gas", 1, "", "lain")], 3);
-    expect(r.perubahan).toEqual([{ id: "Tepung terigu serbaguna", nama: "Tepung terigu serbaguna", dari: 2000, jadi: 500, satuan: "gram" }]);
+    expect(r.perubahan).toEqual([{ id: "Tepung terigu serbaguna", nama: "Tepung terigu serbaguna", dari: 2000, jadi: 500, keluar: 1500, satuan: "gram" }]);
     expect(r.tidakCocok).toEqual(["Telur ayam", "Gula"]);
     expect(kurangiSetelahMasak([s("Gula", 100, 0)], [item("Gula", 80)], 2).perubahan[0].jadi).toBe(0);
   });

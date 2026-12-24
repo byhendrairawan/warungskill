@@ -1,6 +1,6 @@
 "use client";
 import { Kotak, Tombol } from "@/components/dasar";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -25,8 +25,9 @@ export default function Akun() {
   const [ok, setOk] = useState(false);
   const [gagal, setGagal] = useState("");
   const [proses, setProses] = useState(false);
+  const diketik = useRef(false); // isian yang belum tersimpan jangan diganti data dari server
   useEffect(() => {
-    if (profil) setF({ nama: profil.nama ?? "", nama_usaha: profil.nama_usaha ?? "", whatsapp: profil.whatsapp ?? "", kota: profil.kota ?? "" });
+    if (profil && !diketik.current) setF({ nama: profil.nama ?? "", nama_usaha: profil.nama_usaha ?? "", whatsapp: profil.whatsapp ?? "", kota: profil.kota ?? "" });
   }, [profil]);
   if (!user) return <main><Header judul="Akun" kembali="/" /><PerluMasuk pesan="Masuk untuk mengatur profil usaha" ikon={UserCircle2} manfaat={["Nama usaha & nomor WA tampil di desain promosi", "Harga bahan kotamu tersimpan di akun", "Semua data hanya bisa dilihat olehmu"]} /></main>;
 
@@ -51,14 +52,17 @@ export default function Akun() {
           const g = await simpanProfil({ ...f, whatsapp: f.whatsapp.replace(/[^\d+]/g, "") });
           setProses(false);
           if (g) setGagal(g);
-          else setOk(true);
+          else {
+            diketik.current = false;
+            setOk(true);
+          }
         }}
       >
         <h2 className="text-base font-extrabold">Profil usaha</h2>
         {([["nama", "Nama panggilan"], ["nama_usaha", "Nama usaha"], ["whatsapp", "Nomor WhatsApp"], ["kota", "Kota"]] as const).map(([k, l]) => (
           <div key={k}>
             <label htmlFor={`akun-${k}`} className="label">{l}</label>
-            <input id={`akun-${k}`} className="input" maxLength={BATAS.profil[k]} value={f[k]} onChange={(e) => { setF({ ...f, [k]: e.target.value }); setOk(false); }} inputMode={k === "whatsapp" ? "tel" : undefined} placeholder={k === "whatsapp" ? "08123456789" : undefined} autoComplete={k === "whatsapp" ? "tel" : k === "nama" ? "nickname" : k === "kota" ? "address-level2" : "organization"} />
+            <input id={`akun-${k}`} className="input" maxLength={BATAS.profil[k]} value={f[k]} onChange={(e) => { diketik.current = true; setF({ ...f, [k]: e.target.value }); setOk(false); }} inputMode={k === "whatsapp" ? "tel" : undefined} placeholder={k === "whatsapp" ? "08123456789" : undefined} autoComplete={k === "whatsapp" ? "tel" : k === "nama" ? "nickname" : k === "kota" ? "address-level2" : "organization"} />
           </div>
         ))}
         {gagal && <div className="mt-2"><Kotak nada="bahaya">{gagal}</Kotak></div>}

@@ -108,11 +108,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [siap, setSiap] = useState(false);
   const [galatProfil, setGalatProfil] = useState(false); // profil gagal dimuat (mis. sinyal putus)
 
+  const [galatHarga, setGalatHarga] = useState(false); // harga bahan gagal dimuat: yang tampil bukan harga pengguna
+  const putaran = useRef(0);
+
   const muat = useCallback(async (u: User | null) => {
+    const urutan = ++putaran.current;
     if (!u) {
       setProfil(null);
       setHargaState(bacaLS(LS_HARGA, {}));
       setGalatProfil(false);
+      setGalatHarga(false);
       setSiap(true);
       return;
     }
@@ -122,16 +127,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         sb.from("profiles").select("*").eq("id", u.id).maybeSingle(),
         sb.from("harga_bahan").select("bahan_key,isi_beli,harga_beli"),
       ]);
+      if (urutan !== putaran.current) return; // akun sudah berganti selama menunggu
       if (rp.error) throw rp.error;
       setProfil((rp.data as Profil) ?? { id: u.id, nama: null, nama_usaha: null, whatsapp: null, kota: null, checklist: {} });
       setGalatProfil(false);
-      if (rh.error) laporGalat(rh.error, "muat-harga-bahan");
+      setGalatHarga(!!rh.error);
+      if (rh.error) {
+        laporGalat(rh.error, "muat-harga-bahan");
+        return; // harga yang sudah tampil jangan dikosongkan
+      }
       const ov: HargaOverride = {};
       (rh.data ?? []).forEach((r: { bahan_key: string; isi_beli: number; harga_beli: number }) => {
         ov[r.bahan_key] = { isiBeli: Number(r.isi_beli), hargaBeli: Number(r.harga_beli) };
       });
       setHargaState(ov);
     } catch (e) {
+      if (urutan !== putaran.current) return;
       // Jangan tampilkan profil kosong seolah-olah benar: nanti tersimpan menimpa data asli.
       laporGalat(e, "muat-profil");
       setGalatProfil(true);
@@ -197,6 +208,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [muat]);
 
+  // Data akun gagal dimuat (sinyal putus saat app dibuka): coba lagi sendiri begitu internet atau app kembali
+  const adaGalat = galatProfil || galatHarga;
+  useEffect(() => {
+    if (!adaGalat || !user) return;
+    const coba = () => document.visibilityState === "visible" && navigator.onLine && void muat(user);
+    window.addEventListener("online", coba);
+    document.addEventListener("visibilitychange", coba);
+    return () => {
+      window.removeEventListener("online", coba);
+      document.removeEventListener("visibilitychange", coba);
+    };
+  }, [adaGalat, user, muat]);
+
   const simpanProfil = async (p: Partial<Profil>) => {
     if (!user) {
       if (p.checklist) tulisLS(LS_CHECK, p.checklist);
@@ -257,7 +281,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthCtx.Provider
-      value={{ user, profil, siap, harga: hargaGabung, hargaSendiri: harga, wilayah, setWilayah, galatProfil, muatUlang: () => muat(user), simpanProfil, setHarga, resetHarga }}
+      value={{ user, profil, siap, harga: hargaGabung, hargaSendiri: harga, wilayah, setWilayah, galatProfil: adaGalat, muatUlang: () => muat(user), simpanProfil, setHarga, resetHarga }}
     >
       {children}
     </AuthCtx.Provider>

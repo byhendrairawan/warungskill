@@ -148,11 +148,29 @@ export function kirimTransaksi(sb: SupabaseClient, x: Omit<CatatanTertunda, "uid
   });
 }
 
+/**
+ * Catat transaksi yang pasangannya di tabel lain sudah tersimpan (pesanan selesai, kasbon). Bila sinyal putus,
+ * jualannya masuk antrean HP dan dikirim otomatis nanti. Hanya melempar galat bila ditolak server atau HP penuh.
+ */
+export async function kirimAtauAntre(sb: SupabaseClient, x: CatatanTertunda): Promise<"terkirim" | "antre"> {
+  try {
+    await kirimTransaksi(sb, x);
+    return "terkirim";
+  } catch (e) {
+    if (!galatJaringan(e) || !tambahTertunda(x)) throw e;
+    if (typeof window !== "undefined" && navigator.onLine) window.dispatchEvent(new Event("ws:sinkron-jualan"));
+    return "antre";
+  }
+}
+
 /** Baris penjualan dari satu transaksi, dengan id tetap (pure, untuk diuji) */
 export const barisTransaksi = (x: Pick<CatatanTertunda, "id" | "tanggal" | "items">) =>
   x.items
     .filter((i) => i.jumlah > 0)
     .map((i, n) => ({ id: x.id.slice(0, -4) + ((parseInt(x.id.slice(-4), 16) + n) % 65536).toString(16).padStart(4, "0"), menu_id: i.menu_id, nama_menu: i.nama.slice(0, 80), tanggal: x.tanggal, jumlah: i.jumlah, harga: i.harga, modal: i.modal }));
+
+/** Menu yang angkanya diubah di rekap. Yang tidak disentuh tidak dikirim, supaya jualan dari HP lain tidak tertimpa. */
+export const menuBerubah = <T extends { id: string }>(menu: T[], qty: Record<string, number>, server: Record<string, number>) => menu.filter((m) => (qty[m.id] ?? 0) !== (server[m.id] ?? 0));
 
 /** Rekap harian: samakan total porsi tiap menu di satu tanggal dengan angka yang diketik. */
 export const kirimHari = (sb: SupabaseClient, tgl: string, qty: Record<string, number>, menu: MenuRingkas[]) =>

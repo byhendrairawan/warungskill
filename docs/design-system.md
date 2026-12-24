@@ -136,3 +136,14 @@ Warna bidang diganti dari induknya lewat `--ikon-isi` (menu gelap yang tidak akt
 - Membuat menu dari HPP atau rencana lewat `jadikanMenu` (`lib/jadikan-menu.ts`): nama yang sama ditawari diperbarui, tidak dibuat kembar.
 - Timer masak disimpan di tingkat halaman, bukan di langkahnya, supaya tetap berjalan saat pindah langkah.
 - Gangguan sinyal saat memeriksa akun tidak boleh membuat pengguna tampak keluar.
+
+## Dua HP, satu akun, dan sinyal putus
+
+- **Simpan baru = id dari HP.** Buat id dengan `idBaru()` sebelum percobaan pertama, kirim lewat `upsert`, ganti id hanya setelah berhasil. `insert` polos membuat catatan dobel bila jawaban server hilang di jalan.
+- **Ubah = pakai syarat nilai lama.** `.eq("dibayar", lama)`, `.eq("status", "baru")`, lalu `.select("id")`. Tidak ada baris yang berubah berarti HP lain sudah mengubahnya: muat ulang dan beri tahu, jangan timpa.
+- **Rekap harian hanya mengirim menu yang angkanya diubah** (`menuBerubah`).
+- **Stok diubah lewat `ubahStok`** (selisih, bukan angka akhir).
+- **Pesanan selesai lewat `selesaikanPesanan`, kasbon lewat `catatKasbon`.** Keduanya memakai `kirimAtauAntre`: bila sinyal putus, jualannya menunggu di antrean HP dan tidak dibatalkan.
+- **Data akun gagal dimuat** ditampilkan `GalatAkun` dan dicoba lagi otomatis. Jangan mengosongkan data yang sudah tampil.
+- **Isian identitas di localStorage** (KUR, nota) menyimpan `uid`, supaya tidak tampil di akun lain pada HP yang sama.
+- **Laporan KUR**: bulan yang ada jualannya tapi tanpa pengeluaran memakai modal HPP sebagai taksiran, diberi tanda bintang.

@@ -9,6 +9,7 @@ import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { GagalMuat, LembarBawah, Memuat, PerluMasuk } from "@/components/ui";
 import { useToast } from "@/components/Umpan";
 import { BATAS } from "@/lib/batas";
+import { idBaru } from "@/lib/antrean";
 import { ambilSemua, db } from "@/lib/db";
 import { pesanGalat } from "@/lib/galat";
 import { angka, rupiah } from "@/lib/hitung";
@@ -194,6 +195,7 @@ function Rincian({ o, usaha, terbayar, muatUlang }: { o: OrangKasbon; usaha: str
 
 /** Pindahan dari buku tulis: hanya utangnya, tidak menambah catatan jualan */
 function FormUtangLama({ selesai }: { selesai: (p: Pesanan) => void }) {
+  const [idCalon] = useState(idBaru); // tetap sama saat dicoba ulang, jadi utangnya tidak tercatat dua kali
   const [f, setF] = useState({ nama: "", wa: "", jumlah: 0, tgl: tglLokal() });
   const [galat, setGalat] = useState("");
   const [proses, setProses] = useState(false);
@@ -208,12 +210,13 @@ function FormUtangLama({ selesai }: { selesai: (p: Pesanan) => void }) {
       const sb = await db();
       const nama = f.nama.trim();
       const wa = f.wa.replace(/[^\d+]/g, "") || null;
-      // Nama yang sudah ada di daftar pelanggan disambungkan, supaya tidak muncul sebagai dua orang
-      const { data: ada } = await sb.from("pelanggan").select("id,nama,wa").ilike("nama", nama.replace(/[\\%_]/g, "\\$&")).limit(1);
-      const kenal = (ada as { id: string; wa: string | null }[] | null)?.[0];
+      // Nama yang sudah ada di daftar pelanggan disambungkan, supaya tidak muncul sebagai dua orang.
+      // Kalau ada dua orang bernama sama, jangan menebak.
+      const { data: ada } = await sb.from("pelanggan").select("id,nama,wa").ilike("nama", nama.replace(/[\\%_]/g, "\\$&")).limit(2);
+      const kenal = ada?.length === 1 ? (ada[0] as { id: string; wa: string | null }) : undefined;
       const { data, error } = await sb
         .from("pesanan")
-        .insert({ pelanggan_id: kenal?.id ?? null, nama, wa: wa ?? kenal?.wa ?? null, ambil_tgl: f.tgl, ambil_jam: null, items: [{ menu_id: null, nama: "Utang lama", jumlah: 1, harga: f.jumlah, modal: 0 }], total: f.jumlah, dibayar: 0, status: "selesai", catatan: "Utang lama", dicatat: true })
+        .upsert({ id: idCalon, pelanggan_id: kenal?.id ?? null, nama, wa: wa ?? kenal?.wa ?? null, ambil_tgl: f.tgl, ambil_jam: null, items: [{ menu_id: null, nama: "Utang lama", jumlah: 1, harga: f.jumlah, modal: 0 }], total: f.jumlah, dibayar: 0, status: "selesai", catatan: "Utang lama", dicatat: true })
         .select("*")
         .single();
       if (error) throw error;

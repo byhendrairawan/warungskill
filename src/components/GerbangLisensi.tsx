@@ -10,6 +10,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Logo, LogoIkon } from "@/components/Logo";
 import { adaSesi, db, hapusSesi } from "@/lib/db";
 import { galatJaringan, idBaru } from "@/lib/antrean";
+import { aturJadwal } from "@/lib/pengingat";
 import { laporGalat } from "@/lib/lapor";
 import {
   LINK_BELI, LS_LISENSI, LS_PERANGKAT, WA_ADMIN, cacheMasihBerlaku, namaPerangkat,
@@ -54,6 +55,7 @@ export function hapusCacheLisensi() {
 export async function keluarAkun() {
   hapusCacheLisensi();
   lupakanSemua();
+  aturJadwal("po-", []); // pengingat berisi nama pelanggan; dibuat lagi saat halaman Pesanan dibuka
   try {
     const sb = await db();
     try {

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { FotoMenu, GagalMuat, Memuat, PerluMasuk } from "@/components/ui";
+import { idBaru } from "@/lib/antrean";
 import { ambil, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
@@ -29,6 +30,7 @@ const KOSONG = { nama: "", harga: 0, modal: 0, deskripsi: "", emoji: "", foto_ur
 
 function Form({ awal, onSelesai, onBatal, onHapus }: { awal: Partial<Menu>; onSelesai: () => void; onBatal: () => void; onHapus?: () => void }) {
   const { user } = useAuth();
+  const [idCalon] = useState(idBaru); // tetap sama saat dicoba ulang, jadi menu tidak tersimpan dua kali
   const [f, setF] = useState({ ...KOSONG, ...awal });
   const [proses, setProses] = useState(false);
   const [unggahan, setUnggahan] = useState(false);
@@ -73,7 +75,7 @@ function Form({ awal, onSelesai, onBatal, onHapus }: { awal: Partial<Menu>; onSe
     const row = { nama: f.nama.trim().slice(0, BATAS.menu.nama), harga: f.harga, modal: f.modal, deskripsi: (f.deskripsi ?? "").slice(0, BATAS.menu.deskripsi), emoji: (f.emoji ?? "").slice(0, 8), foto_url: f.foto_url, tampil_toko: f.tampil_toko };
     try {
       const sb = await db();
-      const { error } = awal.id ? await sb.from("menu").update(row).eq("id", awal.id) : await sb.from("menu").insert({ ...row, ...(awal.urutan ? { urutan: awal.urutan } : {}) });
+      const { error } = awal.id ? await sb.from("menu").update(row).eq("id", awal.id) : await sb.from("menu").upsert({ ...row, id: idCalon, ...(awal.urutan ? { urutan: awal.urutan } : {}) });
       if (error) throw error;
       toast(awal.id ? `${row.nama} diperbarui` : `${row.nama} ditambahkan ke menu`, { jenis: "sukses" });
       onSelesai();

@@ -7,8 +7,8 @@ import { bagiBayar, barisKasbon, catatKasbon, kelompokKasbon, teksTagihKasbon, t
 import { berlakuSampai, nomorNota, statusNota } from "@/lib/nota";
 import { dpSetengah, masihDiurus, statusBayar, type Pesanan } from "@/lib/pesanan";
 
-vi.mock("@/lib/antrean", () => ({ kirimTransaksi: vi.fn() }));
-import { kirimTransaksi } from "@/lib/antrean";
+vi.mock("@/lib/antrean", () => ({ kirimAtauAntre: vi.fn() }));
+import { kirimAtauAntre } from "@/lib/antrean";
 
 const pesanan = (x: Partial<Pesanan>): Pesanan => ({ id: "a", pelanggan_id: null, nama: "Bu Rina", wa: null, ambil_tgl: "2026-12-01", ambil_jam: null, items: [], total: 10000, dibayar: 0, status: "selesai", catatan: null, ...x }) as Pesanan;
 
@@ -64,22 +64,23 @@ describe("kasbon", () => {
   const orang = { nama: "Bu Rina", wa: null, pelanggan_id: null };
   const sbTiruan = (error: { code: string } | null = null) => {
     const jejak: string[] = [];
-    return { jejak, sb: { from: () => ({ insert: async () => (jejak.push("insert"), { error }), delete: () => ({ eq: async () => (jejak.push("delete"), {}) }) }) } as never };
+    return { jejak, sb: { from: () => ({ upsert: async () => (jejak.push("upsert"), { error }), delete: () => ({ eq: async () => (jejak.push("delete"), {}) }) }) } as never };
   };
   it("barisnya langsung selesai dan sudah tercatat, bayar tidak melebihi total", () => {
     expect(barisKasbon(x, orang, 99999)).toMatchObject({ total: 20000, dibayar: 20000, status: "selesai", dicatat: true });
   });
   it("jualan gagal: utangnya dibatalkan lagi", async () => {
-    vi.mocked(kirimTransaksi).mockRejectedValueOnce(new Error("putus"));
+    vi.mocked(kirimAtauAntre).mockRejectedValueOnce(new Error("putus"));
     const { sb, jejak } = sbTiruan();
     await expect(catatKasbon(sb, x, orang, 0)).rejects.toThrow("putus");
-    expect(jejak).toEqual(["insert", "delete"]);
+    expect(jejak).toEqual(["upsert", "delete"]);
   });
   it("aman diulang dengan id yang sama", async () => {
-    vi.mocked(kirimTransaksi).mockResolvedValueOnce(undefined as never);
-    const { sb, jejak } = sbTiruan({ code: "23505" });
+    vi.mocked(kirimAtauAntre).mockResolvedValue("terkirim");
+    const { sb, jejak } = sbTiruan();
     await catatKasbon(sb, x, orang, 0);
-    expect(jejak).toEqual(["insert"]);
+    await catatKasbon(sb, x, orang, 0);
+    expect(jejak).toEqual(["upsert", "upsert"]);
   });
 });
 

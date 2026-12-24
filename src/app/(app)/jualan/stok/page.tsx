@@ -7,6 +7,7 @@ import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
 import { GagalMuat, LembarBawah, Memuat, NumInput, PerluMasuk } from "@/components/ui";
 import { BAHAN } from "@/data/bahan";
+import { idBaru } from "@/lib/antrean";
 import { ambil, ambilSemua, db } from "@/lib/db";
 import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
@@ -16,7 +17,7 @@ import { ingat, simpanIngatan } from "@/lib/ingat";
 import { tglLokal } from "@/lib/menu";
 import { faktorSatuan, pilihanSatuanBeli, satuanBeliOtomatis } from "@/lib/satuan";
 import type { ItemHpp } from "@/lib/hpp";
-import { bulatStok, kurangiSetelahMasak, langkahStok, levelStok, teksBelanjaStok, urutStok, type Level, type Stok } from "@/lib/stok";
+import { bulatStok, kurangiSetelahMasak, langkahStok, levelStok, teksBelanjaStok, ubahStok, urutStok, type Level, type Stok } from "@/lib/stok";
 import { linkWa } from "@/lib/wa";
 import { Plus, Minus, Search, Share2, Trash2 } from "lucide-react";
 import { IkonKeranjangPasar, IkonTopiKoki, IkonToples } from "@/components/ikon";
@@ -85,12 +86,15 @@ export default function HalamanStok() {
     setDaftar((d) => d!.map((x) => (x.id === s.id ? { ...x, jumlah: j } : x)));
     const kirim = async () => {
       tunda.current.delete(s.id);
-      const { error } = await db()
-        .then((sb) => sb.from("stok_bahan").update({ jumlah: j, updated_at: new Date().toISOString() }).eq("id", s.id))
-        .catch((e: unknown) => ({ error: e }));
-      if (error) {
+      if (j === asal.jumlah) return;
+      try {
+        const jadi = await ubahStok(await db(), s.id, asal.jumlah, j - asal.jumlah);
+        // Bisa berbeda dari yang tampil bila HP lain juga mengubahnya
+        if (jadi !== j && !tunda.current.has(s.id)) setDaftar((d) => d!.map((x) => (x.id === s.id ? { ...x, jumlah: jadi } : x)));
+      } catch (e) {
         setDaftar((d) => d!.map((x) => (x.id === s.id ? { ...x, jumlah: asal.jumlah } : x)));
-        toast(pesanGalat(error), { jenis: "galat" });
+        toast(pesanGalat(e), { jenis: "galat" });
+        if (!tunda.current.size) muat(); // jawabannya mungkin hilang di jalan: pakai angka server, jangan menebak
       }
     };
     tunda.current.set(s.id, { t: setTimeout(kirim, 700), asal, kirim });
@@ -189,6 +193,7 @@ export default function HalamanStok() {
         {masak && (
           <KurangiMasak
             stok={daftar}
+            tersimpan={(x) => gabung([x])}
             selesai={(baru, pesan) => {
               gabung(baru);
               toast(pesan);
@@ -225,7 +230,7 @@ function CatatBelanja({ stok, tersimpan, selesai }: { stok: Stok[]; tersimpan: (
   const [err, setErr] = useState("");
   const [proses, setProses] = useState(false);
   // Bila gagal di tengah jalan, "Simpan" berikutnya melanjutkan, tidak menambah dua kali
-  const sudah = useRef({ bahan: new Set<string>(), uang: false });
+  const sudah = useRef({ bahan: new Set<string>(), dicoba: new Set<string>(), uang: false, idUang: "" });
   const satuanDari = (s: Stok) => isi[s.id]?.satuan ?? satuanBeliOtomatis(s.satuan, 1000) ?? s.satuan;
   const dibeli = daftar.filter((s) => (isi[s.id]?.n ?? 0) > 0);
 
@@ -239,14 +244,15 @@ function CatatBelanja({ stok, tersimpan, selesai }: { stok: Stok[]; tersimpan: (
       const sb = await db();
       for (const s of dibeli) {
         if (sudah.current.bahan.has(s.id)) continue;
-        const jumlah = Math.round((s.jumlah + isi[s.id].n * faktorSatuan(s.satuan, satuanDari(s))) * 1000) / 1000;
-        const { error } = await sb.from("stok_bahan").update({ jumlah, updated_at: new Date().toISOString() }).eq("id", s.id);
-        if (error) throw error;
+        const ulang = sudah.current.dicoba.has(s.id);
+        sudah.current.dicoba.add(s.id);
+        const jumlah = await ubahStok(sb, s.id, s.jumlah, isi[s.id].n * faktorSatuan(s.satuan, satuanDari(s)), ulang);
         sudah.current.bahan.add(s.id);
         tersimpan({ ...s, jumlah });
       }
       if (uang > 0 && !sudah.current.uang) {
-        const { error } = await sb.from("pengeluaran").insert({ tanggal: tglLokal(), kategori: "bahan", jumlah: Math.round(uang), keterangan: `Belanja ${dibeli.map((s) => s.nama).join(", ")}`.slice(0, 120) });
+        sudah.current.idUang ||= idBaru();
+        const { error } = await sb.from("pengeluaran").upsert({ id: sudah.current.idUang, tanggal: tglLokal(), kategori: "bahan", jumlah: Math.round(uang), keterangan: `Belanja ${dibeli.map((s) => s.nama).join(", ")}`.slice(0, 120) });
         if (error) throw error;
         sudah.current.uang = true;
       }
@@ -263,7 +269,7 @@ function CatatBelanja({ stok, tersimpan, selesai }: { stok: Stok[]; tersimpan: (
       <ul className="divide-y divide-garis">
         {daftar.map((s) => {
           const lv = levelStok(s);
-          const terkunci = sudah.current.bahan.has(s.id);
+          const terkunci = sudah.current.dicoba.has(s.id);
           return (
             <li key={s.id} className="flex items-center gap-2 py-2">
               <span className="min-w-0 flex-1">
@@ -289,6 +295,7 @@ function CatatBelanja({ stok, tersimpan, selesai }: { stok: Stok[]; tersimpan: (
 
 function FormStok({ awal, ada, selesai }: { awal: Partial<Stok>; ada: Stok[]; selesai: (s: Stok, hapus?: boolean) => void }) {
   const konfirmasi = useKonfirmasi();
+  const [idCalon] = useState(idBaru); // tetap sama saat dicoba ulang, jadi bahan tidak tersimpan dua kali
   const [f, setF] = useState({ nama: awal.nama ?? "", satuan: awal.satuan ?? "gram", jumlah: awal.jumlah ?? 0, batas: awal.batas ?? 0 });
   const [err, setErr] = useState("");
   const [proses, setProses] = useState(false);
@@ -302,11 +309,13 @@ function FormStok({ awal, ada, selesai }: { awal: Partial<Stok>; ada: Stok[]; se
     if (!f.nama.trim()) return setErr("Isi nama bahan.");
     const kembar = ada.find((x) => x.id !== awal.id && x.nama.trim().toLowerCase() === f.nama.trim().toLowerCase());
     if (kembar) return setErr(`${kembar.nama} sudah ada di stok. Ubah jumlahnya di daftar, supaya tidak tercatat dua kali.`);
-    const row = { nama: f.nama.trim(), satuan: f.satuan, jumlah: Math.max(0, f.jumlah || 0), batas: Math.max(0, f.batas || 0), updated_at: new Date().toISOString() };
+    const row = { nama: f.nama.trim(), satuan: f.satuan, batas: Math.max(0, f.batas || 0), updated_at: new Date().toISOString() };
+    const jumlah = Math.max(0, f.jumlah || 0);
     setProses(true);
     try {
       const sb = await db();
-      const { data, error } = awal.id ? await sb.from("stok_bahan").update(row).eq("id", awal.id).select("*").single() : await sb.from("stok_bahan").insert(row).select("*").single();
+      // Jumlah yang tidak disentuh tidak dikirim, supaya hitungan dari HP lain tidak tertimpa
+      const { data, error } = awal.id ? await sb.from("stok_bahan").update(f.jumlah === awal.jumlah ? row : { ...row, jumlah }).eq("id", awal.id).select("*").single() : await sb.from("stok_bahan").upsert({ ...row, jumlah, id: idCalon }).select("*").single();
       if (error) throw error;
       selesai({ ...(data as Stok), jumlah: Number(data.jumlah), batas: Number(data.batas) });
     } catch (e) {
@@ -340,10 +349,14 @@ function FormStok({ awal, ada, selesai }: { awal: Partial<Stok>; ada: Stok[]; se
   );
 }
 
-function KurangiMasak({ stok, selesai }: { stok: Stok[]; selesai: (baru: Stok[], pesan: string) => void }) {
+function KurangiMasak({ stok, tersimpan, selesai }: { stok: Stok[]; tersimpan: (s: Stok) => void; selesai: (baru: Stok[], pesan: string) => void }) {
   const [hpp, setHpp] = useState<{ id: string; nama: string; items: ItemHpp[] }[] | null>(null);
   const [pilih, setPilih] = useState("");
   const [kali, setKali] = useState(1);
+  const beres = useRef(new Map<string, number>());
+  const dicoba = useRef(new Set<string>());
+  // Gagal di tengah jalan: pilihan dikunci supaya percobaan ulang melanjutkan hitungan yang sama
+  const [terkunci, setTerkunci] = useState(false);
   const [err, setErr] = useState("");
   const [proses, setProses] = useState(false);
   useEffect(() => {
@@ -362,28 +375,32 @@ function KurangiMasak({ stok, selesai }: { stok: Stok[]; selesai: (baru: Stok[],
     try {
       const sb = await db();
       for (const p of hasil.perubahan) {
-        const { error } = await sb.from("stok_bahan").update({ jumlah: p.jadi, updated_at: new Date().toISOString() }).eq("id", p.id);
-        if (error) throw error;
+        if (beres.current.has(p.id)) continue; // sudah tersimpan sebelum gagal di tengah jalan
+        const ulang = dicoba.current.has(p.id);
+        dicoba.current.add(p.id);
+        beres.current.set(p.id, await ubahStok(sb, p.id, p.dari, -p.keluar, ulang));
+        tersimpan({ ...stok.find((s) => s.id === p.id)!, jumlah: beres.current.get(p.id)! });
       }
     } catch (e) {
       setProses(false);
-      return setErr(pesanGalat(e));
+      setTerkunci(dicoba.current.size > 0);
+      return setErr(`${pesanGalat(e)}${beres.current.size ? " Bahan yang sudah tersimpan tidak akan dikurangi dua kali." : ""}`);
     }
-    selesai(hasil.perubahan.map((p) => ({ ...stok.find((s) => s.id === p.id)!, jumlah: p.jadi })), `Stok ${hasil.perubahan.length} bahan dikurangi untuk ${kali}x masak ${h!.nama}.`);
+    selesai(hasil.perubahan.map((p) => ({ ...stok.find((s) => s.id === p.id)!, jumlah: beres.current.get(p.id) ?? p.jadi })), `Stok ${hasil.perubahan.length} bahan dikurangi untuk ${kali}x masak ${h!.nama}.`);
   };
   return (
     <div className="mt-2 space-y-3">
       <div><label htmlFor="km-hpp" className="label">Menu yang dimasak</label>
-        <select id="km-hpp" className="input" value={pilih} onChange={(e) => setPilih(e.target.value)}>
+        <select id="km-hpp" className="input" disabled={terkunci} value={pilih} onChange={(e) => setPilih(e.target.value)}>
           <option value="">Pilih hitungan HPP…</option>
           {hpp.map((x) => <option key={x.id} value={x.id}>{x.nama}</option>)}
         </select>
       </div>
       <div className="flex items-center gap-2">
         <span className="label mb-0 flex-1">Berapa kali masak?</span>
-        <button type="button" aria-label="Kurangi" onClick={() => setKali((k) => Math.max(1, k - 1))} className="grid size-11 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
+        <button type="button" aria-label="Kurangi" disabled={terkunci} onClick={() => setKali((k) => Math.max(1, k - 1))} className="grid size-11 place-items-center rounded-full bg-kertas"><Minus size={15} /></button>
         <span className="w-8 text-center text-lg font-extrabold">{kali}</span>
-        <button type="button" aria-label="Tambah" onClick={() => setKali((k) => k + 1)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
+        <button type="button" aria-label="Tambah" disabled={terkunci} onClick={() => setKali((k) => k + 1)} className="grid size-11 place-items-center rounded-full bg-brand-600 text-white"><Plus size={15} /></button>
       </div>
       {hasil && (
         <div className="rounded-2xl bg-white p-3 ring-1 ring-garis">

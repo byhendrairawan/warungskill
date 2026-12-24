@@ -1,4 +1,5 @@
 // Stok bahan: peringatan hampir habis dan pengurangan stok setelah masak.
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { angka } from "@/lib/hitung";
 import type { ItemHpp } from "@/lib/hpp";
 import { beratKotor, konversi } from "@/lib/satuan";
@@ -23,6 +24,28 @@ export function urutStok<T extends Pick<Stok, "nama" | "jumlah" | "batas">>(d: T
 export const langkahStok = (satuan: string) => (satuan === "gram" || satuan === "ml" ? 100 : satuan === "kg" || satuan === "liter" ? 0.5 : 1);
 export const bulatStok = (n: number) => Math.max(0, Math.round(n * 1000) / 1000);
 
+/**
+ * Tambah atau kurangi stok sebesar `selisih`, dihitung dari angka terbaru di server. Bila HP lain sempat mengubahnya,
+ * selisihnya dipasang di atas angka baru, tidak menimpanya. Mengembalikan jumlah akhir.
+ * `ulang` = percobaan sebelumnya gagal tanpa kepastian: bila server sudah di angka tujuan, tidak ditambah lagi.
+ */
+export async function ubahStok(sb: SupabaseClient, id: string, dari: number, selisih: number, ulang = false): Promise<number> {
+  const tujuan = bulatStok(dari + selisih);
+  let lama = dari;
+  for (let n = 0; n < 4; n++) {
+    const jadi = bulatStok(lama + selisih);
+    const { data, error } = await sb.from("stok_bahan").update({ jumlah: jadi, updated_at: new Date().toISOString() }).eq("id", id).eq("jumlah", lama).select("id");
+    if (error) throw error;
+    if (data?.length) return jadi;
+    const { data: kini, error: g } = await sb.from("stok_bahan").select("jumlah").eq("id", id).maybeSingle();
+    if (g) throw g;
+    if (!kini) throw new Error("Bahan ini sudah dihapus dari perangkat lain.");
+    lama = Number(kini.jumlah);
+    if (ulang && lama === tujuan) return lama;
+  }
+  throw new Error("Stok sedang diubah dari perangkat lain. Coba lagi.");
+}
+
 const kunci = (s: string) => s.trim().toLowerCase();
 
 /**
@@ -32,7 +55,7 @@ const kunci = (s: string) => s.trim().toLowerCase();
  * Satuan yang tidak bisa dikonversi (gram vs ml) dilaporkan supaya pengguna tahu.
  */
 export function kurangiSetelahMasak(stok: Stok[], items: ItemHpp[], kali: number) {
-  const perubahan: { id: string; nama: string; dari: number; jadi: number; satuan: string }[] = [];
+  const perubahan: { id: string; nama: string; dari: number; jadi: number; /** yang dipakai, bisa lebih besar dari stok yang tercatat */ keluar: number; satuan: string }[] = [];
   const tidakCocok: string[] = [];
   const peta = new Map(stok.map((s) => [kunci(s.nama), s]));
   for (const i of items) {
@@ -46,8 +69,10 @@ export function kurangiSetelahMasak(stok: Stok[], items: ItemHpp[], kali: number
     const dari = perubahan.find((p) => p.id === s.id)?.jadi ?? s.jumlah;
     const jadi = Math.max(0, Math.round((dari - keluar) * 1000) / 1000);
     const ada = perubahan.find((p) => p.id === s.id);
-    if (ada) ada.jadi = jadi;
-    else perubahan.push({ id: s.id, nama: s.nama, dari, jadi, satuan: s.satuan });
+    if (ada) {
+      ada.jadi = jadi;
+      ada.keluar += keluar;
+    } else perubahan.push({ id: s.id, nama: s.nama, dari, jadi, keluar, satuan: s.satuan });
   }
   return { perubahan, tidakCocok };
 }

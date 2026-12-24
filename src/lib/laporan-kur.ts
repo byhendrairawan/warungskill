@@ -2,7 +2,7 @@
 import type { Penjualan } from "@/lib/menu";
 import { geserBulan, KATEGORI_KELUAR, type Pengeluaran } from "@/lib/keuangan";
 
-export type Bulanan = { bulan: string; omzet: number; keluar: number; laba: number; porsi: number; hariJualan: number };
+export type Bulanan = { bulan: string; omzet: number; keluar: number; laba: number; porsi: number; hariJualan: number; /** pengeluaran bulan ini tidak dicatat, jadi diisi modal HPP porsi yang terjual */ taksiran?: boolean };
 
 /** Daftar bulan "YYYY-MM" mundur dari bulan akhir, urut lama → baru. */
 export const daftarBulan = (akhir: string, n: number) => Array.from({ length: n }, (_, i) => geserBulan(akhir, i - n + 1));
@@ -12,8 +12,11 @@ export function ringkasBulanan(jual: Penjualan[], keluar: Pengeluaran[], bulan: 
     const j = jual.filter((r) => r.tanggal.startsWith(b));
     const k = keluar.filter((r) => r.tanggal.startsWith(b));
     const omzet = j.reduce((s, r) => s + r.jumlah * Number(r.harga), 0);
-    const kel = k.reduce((s, r) => s + Number(r.jumlah), 0);
-    return { bulan: b, omzet, keluar: kel, laba: omzet - kel, porsi: j.reduce((s, r) => s + r.jumlah, 0), hariJualan: new Set(j.filter((r) => r.jumlah > 0).map((r) => r.tanggal)).size };
+    const dicatat = k.reduce((s, r) => s + Number(r.jumlah), 0);
+    // Ada jualan tapi pengeluaran kosong: tanpa taksiran, seluruh omzet terbaca sebagai laba dan plafonnya terlalu tinggi
+    const taksiran = omzet > 0 && dicatat === 0;
+    const kel = taksiran ? j.reduce((s, r) => s + r.jumlah * Number(r.modal), 0) : dicatat;
+    return { bulan: b, omzet, keluar: kel, laba: omzet - kel, porsi: j.reduce((s, r) => s + r.jumlah, 0), hariJualan: new Set(j.filter((r) => r.jumlah > 0).map((r) => r.tanggal)).size, taksiran };
   });
 }
 

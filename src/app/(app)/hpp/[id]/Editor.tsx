@@ -15,6 +15,7 @@ import { Stat, Memuat, GagalMuat, NumInput } from "@/components/ui";
 import { batasSusut, beratKotor, faktorSatuan, isiMencurigakan, isiTerlaluBesar, pilihanSatuanBeli, saranSusut, satuanBeliOtomatis } from "@/lib/satuan";
 import { BAHAN, BAHAN_MAP } from "@/data/bahan";
 import { bahanDenganHarga } from "@/lib/hitung";
+import { idBaru } from "@/lib/antrean";
 import { ambil, db } from "@/lib/db";
 import { balikModal, hargaSaran, rupiah, angka } from "@/lib/hitung";
 import { jadikanMenu as buatMenu } from "@/lib/jadikan-menu";
@@ -199,6 +200,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
   const porsiAwal = useRef(0); // hasil sekali masak sebelum diketik ulang
   const uidAkun = user?.id ?? null;
   const versi = useRef(0); // bertambah tiap perubahan, supaya ketikan saat "Menyimpan..." tidak dianggap ikut tersimpan
+  const idCalon = useRef(""); // id hitungan baru yang belum berhasil disimpan
   const [drafDipulihkan, setDrafDipulihkan] = useState<DataHpp | null>(null); // isi sebelum draf dipakai, untuk "Buang draf"
   const pakai = (asli: DataHpp, sejak = 0) => {
     const draf = bacaDraf(kunciDraf(asli), uidAkun, sejak);
@@ -339,8 +341,10 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       }
       setStatus(beres ? "Tersimpan" : "");
     } else {
-      const { data, error } = await (await db()).from("hpp").insert(row).select("id").single();
+      idCalon.current ||= idBaru(); // tetap sama saat dicoba ulang, jadi hitungan tidak tersimpan dua kali
+      const { data, error } = await (await db()).from("hpp").upsert({ ...row, id: idCalon.current }).select("id").single();
       if (error) return setStatus(pesanGalat(error));
+      idCalon.current = "";
       hapusDraf(kunci);
       const beres = beresSimpan(v, kunci);
       setD((x) => ({ ...x!, id: data.id }));
