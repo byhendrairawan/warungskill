@@ -7,7 +7,8 @@ import { Sampul } from "@/components/Sampul";
 import { useAuth } from "@/components/AuthProvider";
 import { catatTonton } from "@/lib/tontonan";
 import { LABEL_JENIS, urlBuka, urlGambar, urlPratinjau, urlUnduh, type Materi } from "@/data/materi-tipe";
-import { ChevronLeft, ChevronRight, ExternalLink, Download, GraduationCap, Loader2, Play, BookOpen, Headphones, List } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Download, Loader2, Play, BookOpen, Headphones, List } from "lucide-react";
+import { IkonKelas } from "@/components/ikon";
 
 type Props = { kelas: { slug: string; judul: string }; m: Materi; seb?: Materi; ber?: Materi; ke: number; dari: number };
 
@@ -38,7 +39,7 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
     return (
       <main>
         <Header judul={kelas.judul} kembali={kembali} />
-        <PerluMasuk pesan="Masuk untuk membuka materi kelas" ikon={GraduationCap} manfaat={["Video praktik, ebook resep, dan materi bisnis", "Masuk dengan email yang dipakai saat membeli"]} />
+        <PerluMasuk pesan="Masuk untuk membuka materi kelas" ikon={IkonKelas} manfaat={["Video praktik, ebook resep, dan materi bisnis", "Masuk dengan email yang dipakai saat membeli"]} />
       </main>
     );
 

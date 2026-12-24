@@ -9,7 +9,8 @@ import type { ResepKartu } from "@/data/kategori";
 import { BAHAN, BAHAN_MAP } from "@/data/bahan";
 import { hitungResep, rupiah } from "@/lib/hitung";
 import { BAHAN_DASAR, cariDariBahan } from "@/lib/resep-alat";
-import { Check, Plus, Refrigerator, X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
+import { IkonKulkas } from "@/components/ikon";
 
 const LS = "ws_bahan_rumah";
 
@@ -93,7 +94,7 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
       <section aria-live="polite" aria-label="Resep yang bisa dibuat" className="mt-5">
         {punya.size === 0 ? (
           <div className="kartu flex flex-col items-center gap-2 p-6 text-center">
-            <Refrigerator size={32} className="text-brand-700" aria-hidden />
+            <IkonKulkas size={32} className="text-brand-700" aria-hidden />
             <p className="text-sm text-teks-2">Pilih minimal satu bahan untuk melihat resep yang bisa langsung dibuat.</p>
           </div>
         ) : hasil.length === 0 ? (

@@ -1,4 +1,5 @@
 // Laporan keuangan bulanan dari catatan jualan & pengeluaran.
+import { selCsv } from "@/lib/csv";
 import type { Penjualan } from "@/lib/menu";
 
 export const KATEGORI_KELUAR = [
@@ -80,17 +81,13 @@ export function laporan(jual: Penjualan[], keluar: Pengeluaran[]) {
 
 /** CSV sederhana untuk dibuka di Excel / Google Sheets */
 export function csvLaporan(jual: Penjualan[], keluar: Pengeluaran[]) {
-  const sel = (v: string | number) => {
-    const s = String(v);
-    return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
   const baris: (string | number)[][] = [["Tanggal", "Jenis", "Keterangan", "Jumlah", "Uang masuk", "Uang keluar"]];
   const semua = [
     ...jual.map((r) => ({ t: r.tanggal, row: [r.tanggal, "Jualan", r.nama_menu, r.jumlah, r.jumlah * Number(r.harga), 0] })),
     ...keluar.map((r) => ({ t: r.tanggal, row: [r.tanggal, namaKategori(r.kategori), r.keterangan ?? "", 1, 0, Number(r.jumlah)] })),
   ].sort((a, b) => a.t.localeCompare(b.t));
   for (const x of semua) baris.push(x.row);
-  return "﻿" + baris.map((r) => r.map(sel).join(",")).join("\n");
+  return "﻿" + baris.map((r) => r.map(selCsv).join(",")).join("\n");
 }
 
 export type TitikHari = { tanggal: string; omzet: number; untung: number };

@@ -10,7 +10,8 @@ import { pesanGalat } from "@/lib/galat";
 import { angka, rupiah } from "@/lib/hitung";
 import type { Penjualan } from "@/lib/menu";
 import { analisisMenu, rentangHari, KELOMPOK, type Kelompok } from "@/lib/analisis-menu";
-import { ChartScatter, Share2, Info, ChevronRight } from "lucide-react";
+import { Share2, Info, ChevronRight } from "lucide-react";
+import { IkonAndalan } from "@/components/ikon";
 
 const PERIODE = [
   { n: 7, t: "7 hari" },
@@ -45,7 +46,7 @@ export default function AnalisisMenu() {
     return (
       <main>
         <Header judul="Analisis Menu" kembali="/jualan/laporan" />
-        <PerluMasuk pesan="Masuk untuk melihat menu mana yang paling laris dan paling untung" ikon={ChartScatter} manfaat={["Menu andalan vs menu yang membebani", "Saran harga & promosi tiap menu", "Dihitung dari catatan jualanmu sendiri"]} />
+        <PerluMasuk pesan="Masuk untuk melihat menu mana yang paling laris dan paling untung" ikon={IkonAndalan} manfaat={["Menu andalan vs menu yang membebani", "Saran harga & promosi tiap menu", "Dihitung dari catatan jualanmu sendiri"]} />
       </main>
     );
 

@@ -14,7 +14,8 @@ import { nomorWa } from "@/lib/wa";
 import { salinTeks } from "@/lib/salin";
 import { teksDiAtas } from "@/lib/warna";
 import { BATAS } from "@/lib/batas";
-import { Copy, ExternalLink, MapPin, Share2, Store } from "lucide-react";
+import { Copy, ExternalLink, MapPin, Share2 } from "lucide-react";
+import { IkonTokoPonsel } from "@/components/ikon";
 import { QrisPenjual } from "@/components/QrisPenjual";
 
 type Toko = { slug: string; nama: string; tagline: string; whatsapp: string; area: string; cara_pesan: string; warna: string; aktif: boolean; qris?: string | null };
@@ -56,7 +57,7 @@ export default function TokoSaya() {
       .catch((e) => setGalatMuat(pesanGalat(e, "Gagal memuat data toko")));
   }, [user, siap, profil, ulang]);
 
-  if (siap && !user) return <main><Header judul="Toko Online" /><PerluMasuk pesan="Buka toko online gratis, pesanan langsung ke WhatsApp" ikon={Store} manfaat={["Link toko sendiri untuk dibagikan ke pelanggan", "Pembeli pilih menu, pesanan masuk ke WA-mu", "Tanpa biaya bulanan dan tanpa potongan"]} /></main>;
+  if (siap && !user) return <main><Header judul="Toko Online" /><PerluMasuk pesan="Buka toko online gratis, pesanan langsung ke WhatsApp" ikon={IkonTokoPonsel} manfaat={["Link toko sendiri untuk dibagikan ke pelanggan", "Pembeli pilih menu, pesanan masuk ke WA-mu", "Tanpa biaya bulanan dan tanpa potongan"]} /></main>;
   if (galatMuat) return <main><Header judul="Toko Online" /><GagalMuat pesan={galatMuat} onUlang={() => setUlang((n) => n + 1)} /></main>;
   if (!t) return <main><Header judul="Toko Online" /><Memuat /></main>;
 

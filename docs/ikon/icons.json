@@ -1,9 +1,9 @@
 {
  "name": "ikon-warungskill",
  "package": "ikon-warungskill",
- "description": "Uniform rounded line (1.5 to 2). Pairs with line sets; dense UI, toolbars.",
+ "description": "Ikon khas WarungSkill: garis 2 ujung bulat, satu bidang kunyit yang bergeser seperti cetak sablon.",
  "style": {
-  "name": "outline",
+  "name": "cetak-geser",
   "grid": 24,
   "live": 20,
   "paint": "stroke",
@@ -20,35 +20,39 @@
   "tones": {
    "line": {
     "fallbackOpacity": 1
+   },
+   "isi": {
+    "fallback": "#FFC83D",
+    "fallbackOpacity": 1
    }
   },
   "palette": {
    "light": {
     "default": {
-     "line": "#5E6676"
+     "line": "#9E3A08",
+     "isi": "#FFC83D"
     },
     "hover": {
-     "line": "#2F3542"
+     "line": "#2B1A12",
+     "isi": "#FFC83D"
     },
     "active": {
-     "line": "#3D4FE0"
+     "line": "#C94A0A",
+     "isi": "#FFC83D"
     },
     "disabled": {
-     "line": "#B4BAC6"
+     "line": "#756861",
+     "isi": "#F1E2D6"
     }
    },
    "dark": {
     "default": {
-     "line": "#A7AFBE"
-    },
-    "hover": {
-     "line": "#E2E5EB"
+     "line": "#E6D6CB",
+     "isi": "#6B4A3A"
     },
     "active": {
-     "line": "#B3BEFF"
-    },
-    "disabled": {
-     "line": "#5A6273"
+     "line": "#FFFFFF",
+     "isi": "#FFC83D"
     }
    }
   },
@@ -61,22 +65,788 @@
   "context": {
    "font": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
    "radius": 10,
-   "brand": "#3D4FE0",
+   "brand": "#C94A0A",
    "onBrand": "#FFFFFF",
-   "surface": "#FFFFFF",
-   "sidebar": "#F4F5F8",
-   "text": "#1B1F27",
-   "border": "#E3E6EC",
-   "surfaceDark": "#12151C",
-   "sidebarDark": "#181C25",
-   "textDark": "#E6E8EE",
-   "borderDark": "#2A303C"
-  }
+   "surface": "#FFFAF5",
+   "sidebar": "#FFF1E6",
+   "text": "#2B1A12",
+   "border": "#F1E2D6",
+   "surfaceDark": "#2B1A12",
+   "sidebarDark": "#2B1A12",
+   "textDark": "#FFFFFF",
+   "borderDark": "#4A3227"
+  },
+  "rationale": [
+   {
+    "decision": "Bidang warna bergeser 1 satuan dari garisnya",
+    "because": "Meniru cetak sablon spanduk warung yang sedikit meleset; ciri yang sama di semua ikon",
+    "source": "docs/design-system.md"
+   }
+  ]
  },
  "icons": [
   {
-   "name": "ojol",
+   "name": "warung",
+   "label": "Beranda",
+   "note": "Warung dengan tenda bergelombang",
    "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M5.5 4.5h15l1.5 5.5h-18z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 3.5h14L21 9H3z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 9a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 15v6h14v-6"
+    }
+   ]
+  },
+  {
+   "name": "buku-resep",
+   "label": "Resep",
+   "note": "Buku resep dengan mangkuk di sampulnya",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M8.5 17h11.5v5h-11.5a2.5 2.5 0 0 1 0-5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 18.5v-13A2.5 2.5 0 0 1 7.5 3H19v18H7.5a2.5 2.5 0 0 1 0-5H19"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 8h6a3 3 0 0 1-6 0z"
+    }
+   ]
+  },
+  {
+   "name": "hitung-hpp",
+   "label": "HPP",
+   "note": "Kalkulator dan koin modal",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 17.5,
+     "cy": 17.5,
+     "r": 4.25
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 21h-3A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3h8A2.5 2.5 0 0 1 17 5.5V9"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 7.5h5"
+    },
+    {
+     "tone": "line",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 8.5,
+     "cy": 12,
+     "r": 1.2
+    },
+    {
+     "tone": "line",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 8.5,
+     "cy": 16,
+     "r": 1.2
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 16.5,
+     "cy": 16.5,
+     "r": 4.25
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16.5 15.7v1.6"
+    }
+   ]
+  },
+  {
+   "name": "kasir",
+   "label": "Jualan",
+   "note": "Mesin kasir dengan laci",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M4 16.5h18v3.5a1.5 1.5 0 0 1-1.5 1.5h-15a1.5 1.5 0 0 1-1.5-1.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 9.5h14l2 6V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 15.5h18"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11.5 3h7v3.5h-7z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15 6.5v3"
+    },
+    {
+     "tone": "line",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 8,
+     "cy": 12.5,
+     "r": 1.2
+    },
+    {
+     "tone": "line",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12.5,
+     "r": 1.2
+    },
+    {
+     "tone": "line",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 16,
+     "cy": 12.5,
+     "r": 1.2
+    }
+   ]
+  },
+  {
+   "name": "cobek",
+   "label": "Alat",
+   "note": "Cobek dan ulekan",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M4.5 12.5h17a8.5 7 0 0 1-17 0z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 11.5h18c0 4-3 6.5-6.5 6.5h-5C6 18 3 15.5 3 11.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 21h8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.2 11.5l4.3-7.4a1.9 1.9 0 0 1 3.3 1.9l-3.2 5.5"
+    }
+   ]
+  },
+  {
+   "name": "nota-pesanan",
+   "label": "Pesanan",
+   "note": "Nota pesanan di papan jepit",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M6 14h14v5.5a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2z"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 5,
+     "y": 4.5,
+     "width": 14,
+     "height": 16.5,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 3h6v3.5H9z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 12.5l1.5 1.5 3-3.2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 17.5h6"
+    }
+   ]
+  },
+  {
+   "name": "toples",
+   "label": "Stok bahan",
+   "note": "Toples bahan yang isinya tinggal sebagian",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M6 14.5h14v5a2.5 2.5 0 0 1-2.5 2.5h-9a2.5 2.5 0 0 1-2.5-2.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 3h11v3.5h-11z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 6.5L5 9.5v9A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-9l-2-3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 13.5h14"
+    }
+   ]
+  },
+  {
+   "name": "langganan",
+   "label": "Pelanggan",
+   "note": "Dua pelanggan",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M4 21.5a6 6 0 0 1 12 0z"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 9,
+     "cy": 7.5,
+     "r": 3.75
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 20.5a6 6 0 0 1 12 0z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.5 4a3.75 3.75 0 0 1 0 7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17.5 14.8a6 6 0 0 1 3.5 5.7"
+    }
+   ]
+  },
+  {
+   "name": "buku-kasbon",
+   "label": "Kasbon",
+   "note": "Buku utang bergaris dengan pensil",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M8 4h9v5.5h-9z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 21H8.5A2.5 2.5 0 0 1 6 18.5v-13A2.5 2.5 0 0 1 8.5 3H18v7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 8H8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 12.5H8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3.5 17H8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 8h2.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 21v-2.8l4.8-4.8 2.2 2.2-4.7 4.7z"
+    }
+   ]
+  },
+  {
+   "name": "struk",
+   "label": "Nota & struk",
+   "note": "Struk bergerigi",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M6 12h14v7.5l-2.33 1.7-2.33-1.7-2.34 1.7-2.33-1.7-2.33 1.7-2.34-1.7z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5 3h14v18l-2.33-2-2.33 2L12 19l-2.33 2-2.33-2L5 21z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 7.5h6"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 12h2.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14.8 12h.2"
+    }
+   ]
+  },
+  {
+   "name": "dompet-keluar",
+   "label": "Pengeluaran",
+   "note": "Dompet dengan uang keluar",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M4 12h16v7.5a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M19 11.5V19a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 18.5V8.5A2.5 2.5 0 0 1 5.5 6H11"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 11h16"
+    },
+    {
+     "tone": "line",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 14.8,
+     "cy": 16,
+     "r": 1.2
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15 8l5.5-5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 3h4.5v4.5"
+    }
+   ]
+  },
+  {
+   "name": "papan-menu",
+   "label": "Menu jualan",
+   "note": "Papan menu gantung",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "rect",
+     "x": 5,
+     "y": 9.5,
+     "width": 15.8,
+     "height": 12,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 4,
+     "y": 8.5,
+     "width": 16,
+     "height": 12.5,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 8.5L12 3l5 5.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 13h5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 17h3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 13h.2"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 17h.2"
+    }
+   ]
+  },
+  {
+   "name": "tumpeng",
+   "label": "Target",
+   "note": "Tumpeng dengan bendera di puncak",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M10 14h6l3 6h-12z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 8.5L6 19h12z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 19.5h18"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 8.5V3l4.5 1.8L12 6.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.2 13.8c1.8 1.2 3.8 1.2 5.6 0"
+    }
+   ]
+  },
+  {
+   "name": "andalan",
+   "label": "Analisis menu",
+   "note": "Piring saji dengan bintang",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M5 17a8 8 0 0 1 16 0z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 16a8 8 0 0 1 16 0z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 20h18"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 8V6"
+    },
+    {
+     "tone": "line",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 12,
+     "cy": 4.2,
+     "r": 1.2
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 13.5a4 4 0 0 1 2-2"
+    }
+   ]
+  },
+  {
+   "name": "laporan",
+   "label": "Laporan",
+   "note": "Grafik batang yang naik",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "rect",
+     "x": 16.5,
+     "y": 5,
+     "width": 5,
+     "height": 16.5,
+     "rx": 1
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3.5,
+     "y": 13,
+     "width": 4.5,
+     "height": 8,
+     "rx": 1
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 9.75,
+     "y": 8.5,
+     "width": 4.5,
+     "height": 12.5,
+     "rx": 1
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 16,
+     "y": 3.5,
+     "width": 4.5,
+     "height": 17.5,
+     "rx": 1
+    }
+   ]
+  },
+  {
+   "name": "toko-ponsel",
+   "label": "Toko online",
+   "note": "Ponsel dengan tenda warung",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M5.5 7h15v3.5h-15z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 13v5.5A2.5 2.5 0 0 0 9 21h6a2.5 2.5 0 0 0 2.5-2.5V13"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M6.5 5.5A2.5 2.5 0 0 1 9 3h6a2.5 2.5 0 0 1 2.5 2.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 6.5h16v3a2.67 2.67 0 0 1-5.33 0 2.67 2.67 0 0 1-5.34 0 2.67 2.67 0 0 1-5.33 0z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11 17.5h2"
+    }
+   ]
+  },
+  {
+   "name": "poster",
+   "label": "Studio promosi",
+   "note": "Poster promo dengan lingkaran harga",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 13,
+     "cy": 10.5,
+     "r": 3.5
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 4.5,
+     "y": 3,
+     "width": 15,
+     "height": 18,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 9.5,
+     "r": 3
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 17h7"
+    }
+   ]
+  },
+  {
+   "name": "toa",
+   "label": "Caption",
+   "note": "Pengeras suara pasar",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M9 9l9-4.5v14l-9-4z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 8l9-4.5v14L8 13.5H5.5A2.5 2.5 0 0 1 3 11v-.5A2.5 2.5 0 0 1 5.5 8z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7.5 13.5l1.5 7h3l-1-5.7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M20.5 9v3.5"
+    }
+   ]
+  },
+  {
+   "name": "kalender-sobek",
+   "label": "Kalender konten",
+   "note": "Kalender sobek",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M5 5.5h16v5h-16z"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 4,
+     "y": 4.5,
+     "width": 16,
+     "height": 16.5,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M4 9.5h16"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 3v3.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M15.5 3v3.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 15.2l2 2 4-4"
+    }
+   ]
+  },
+  {
+   "name": "papan-nama",
+   "label": "Nama usaha",
+   "note": "Papan nama yang sedang ditulis",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M4 6h14v7h-14z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M11 13.5H5.5A2.5 2.5 0 0 1 3 11V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V8"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 8.7h6"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 13.5V21"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12.5 20.5v-3l6-6 2.5 2.5-6 6z"
+    }
+   ]
+  },
+  {
+   "name": "ojol",
+   "label": "Harga ojol",
+   "note": "Motor dengan boks antar",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "rect",
+     "x": 4,
+     "y": 4.5,
+     "width": 7.3,
+     "height": 6.3,
+     "rx": 1.5
+    },
     {
      "tone": "line",
      "type": "rect",
@@ -113,8 +883,164 @@
    ]
   },
   {
-   "name": "label-kemasan",
+   "name": "label-harga",
+   "label": "Harga bahan",
+   "note": "Label harga bertali",
    "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M10 8h9.5a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-9.5l-5.5-5.7z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 7h9.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-6-6z"
+    },
+    {
+     "tone": "line",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 9.3,
+     "cy": 13,
+     "r": 1.2
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.3 13C8 8 10 4.5 14 3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 13h3.5"
+    }
+   ]
+  },
+  {
+   "name": "ide",
+   "label": "Ide usaha",
+   "note": "Bohlam warung yang menggantung",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M7 13a6 6 0 0 1 12 0c0 2.5-2 3.5-2.5 5.5h-7c-.5-2-2.5-3-2.5-5.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 3v3"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 17.5C8 15.5 6 14.5 6 12a6 6 0 0 1 12 0c0 2.5-2 3.5-2.5 5.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10 21h4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 5.5l1 .7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M21 5.5l-1 .7"
+    }
+   ]
+  },
+  {
+   "name": "keranjang-pasar",
+   "label": "Belanja",
+   "note": "Keranjang anyaman pasar",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M5 11.5h16l-1.3 6h-13.4z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M3 10.5h18L19 21H5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 10.5a5 5 0 0 1 10 0"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 14.5v2.5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14.5 14.5v2.5"
+    }
+   ]
+  },
+  {
+   "name": "kulkas",
+   "label": "Masak dari bahan",
+   "note": "Kulkas dua pintu",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M6.5 11h13v8.5a2.5 2.5 0 0 1-2.5 2.5h-8a2.5 2.5 0 0 1-2.5-2.5z"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 5.5,
+     "y": 3,
+     "width": 13,
+     "height": 18,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5.5 10h13"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 6v1"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 13.5v3"
+    }
+   ]
+  },
+  {
+   "name": "label-kemasan",
+   "label": "Label kemasan",
+   "note": "Kemasan berdiri dengan label",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "rect",
+     "x": 9.5,
+     "y": 11.5,
+     "width": 7,
+     "height": 7,
+     "rx": 1
+    },
     {
      "tone": "line",
      "type": "path",
@@ -138,7 +1064,33 @@
   },
   {
    "name": "jajanan",
+   "label": "Jajanan",
+   "note": "Tusukan bakso",
    "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 9.1,
+     "cy": 16.9,
+     "r": 2.5
+    },
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 13,
+     "cy": 13,
+     "r": 2.5
+    },
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 16.9,
+     "cy": 9.1,
+     "r": 2.5
+    },
     {
      "tone": "line",
      "type": "path",
@@ -169,6 +1121,198 @@
      "tone": "line",
      "type": "path",
      "d": "M17.9 6.1L21 3"
+    }
+   ]
+  },
+  {
+   "name": "izin",
+   "label": "Izin usaha",
+   "note": "Surat izin berstempel",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 17,
+     "cy": 16.5,
+     "r": 3.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9.5 21h-3A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5V9"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 7.5h7"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 12h2"
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 16,
+     "cy": 14.5,
+     "r": 3.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M14 17.5V21l2-1.2 2 1.2v-3.5"
+    }
+   ]
+  },
+  {
+   "name": "cek-halal",
+   "label": "Cek halal",
+   "note": "Piring dengan tanda centang",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 13,
+     "cy": 13,
+     "r": 6
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 12,
+     "cy": 12,
+     "r": 9
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.3 12.2l2.6 2.6 4.8-5.2"
+    }
+   ]
+  },
+  {
+   "name": "mentor",
+   "label": "Mentor",
+   "note": "Dua gelembung percakapan",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "rect",
+     "x": 4,
+     "y": 4.5,
+     "width": 12.8,
+     "height": 9.3,
+     "rx": 2.3
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M5.5 3.5h8A2.5 2.5 0 0 1 16 6v4.5a2.5 2.5 0 0 1-2.5 2.5H8l-3.5 3V13A2 2 0 0 1 3 11V6a2.5 2.5 0 0 1 2.5-2.5z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M19 9.5a2 2 0 0 1 2 2V16a2.5 2.5 0 0 1-1.5 2.3V21l-3.5-2.5h-4"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7.5 8.3h4"
+    }
+   ]
+  },
+  {
+   "name": "topi-koki",
+   "label": "Tanya resep",
+   "note": "Topi koki",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M8 17h10v4.5h-10z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 21v-7.5a3.6 3.6 0 0 1-.6-6.6A6 6.1 0 0 1 17.6 6.9a3.6 3.6 0 0 1-.6 6.6V21z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 16.5h10"
+    }
+   ]
+  },
+  {
+   "name": "kelas",
+   "label": "Kelas",
+   "note": "Papan tulis dengan tombol putar",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "rect",
+     "x": 4,
+     "y": 5,
+     "width": 17.8,
+     "height": 11.8,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 3,
+     "y": 4,
+     "width": 18,
+     "height": 12,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.5 8v4l3.5-2z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8 21l2-5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 21l-2-5"
+    }
+   ]
+  },
+  {
+   "name": "video",
+   "label": "Video",
+   "note": "Layar video tegak",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M7 14h12v5.5a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1-2.5-2.5z"
+    },
+    {
+     "tone": "line",
+     "type": "rect",
+     "x": 5.5,
+     "y": 3,
+     "width": 13,
+     "height": 18,
+     "rx": 2.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M10.5 8.5v6l4.5-3z"
     }
    ]
   }

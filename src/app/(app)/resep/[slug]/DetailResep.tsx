@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { useToast } from "@/components/Umpan";
-import { IkonLabelKemasan, IkonOjol } from "@/components/ikon";
+import { IkonCekHalal, IkonLabelKemasan, IkonOjol, IkonVideo } from "@/components/ikon";
 import { FotoResep, KartuResep, NumInput } from "@/components/ui";
 import { BilahModal } from "@/components/dasar";
 import { catatanResep, catatDilihat, MAKS_CATATAN, simpanCatatanResep } from "@/lib/jejak-resep";
@@ -17,7 +17,7 @@ import { pesanGalat } from "@/lib/galat";
 import { bulatTakaran, faktorSkala } from "@/lib/resep-alat";
 import { jamTunggu, judulBagian, skalaTakaran } from "@/lib/takaran";
 import { videoUntukResep } from "@/data/video-singkat";
-import { Minus, Plus, PlayCircle, ChefHat, ClipboardList, Calculator, Heart, Clock, MessagesSquare, ShieldCheck, BookOpen, ChevronRight } from "lucide-react";
+import { Minus, Plus, ChefHat, ClipboardList, Calculator, Heart, Clock, MessagesSquare, BookOpen, ChevronRight } from "lucide-react";
 
 export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip?: ResepKartu[]; sumber?: { slug: string; judul: string } }) {
   const { harga, user } = useAuth();
@@ -230,7 +230,7 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
 
       {!r.nonHalal && (
         <Link href={`/alat/halal?resep=${r.slug}`} className="kartu kartu-tekan mt-7 flex items-center gap-3 px-4 py-3">
-          <ShieldCheck size={22} className="shrink-0 text-brand-700" aria-hidden />
+          <IkonCekHalal size={22} className="shrink-0 text-brand-700" aria-hidden />
           <span className="flex-1 text-sm"><b className="block">Mau urus sertifikat halal?</b><span className="text-teks-2">Cek bahan yang perlu logo halal & syarat self-declare</span></span>
         </Link>
       )}
@@ -245,7 +245,7 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
             {video.video.map((v) => (
               <li key={v.id}>
                 <Link href={`/kelas/${v.kelas}/${v.id}`} className="kartu-tekan flex min-h-14 items-center gap-3 px-4 py-2.5">
-                  <PlayCircle size={22} className="shrink-0 text-brand-700" aria-hidden />
+                  <IkonVideo size={22} className="shrink-0 text-brand-700" aria-hidden />
                   <span className="min-w-0 flex-1 truncate text-sm font-semibold">{v.judul.replace(/^\d+\.\s*/, "")}</span>
                   <ChevronRight size={16} className="shrink-0 text-teks-3" />
                 </Link>

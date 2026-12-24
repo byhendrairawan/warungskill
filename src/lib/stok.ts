@@ -1,4 +1,5 @@
 // Stok bahan: peringatan hampir habis dan pengurangan stok setelah masak.
+import { angka } from "@/lib/hitung";
 import type { ItemHpp } from "@/lib/hpp";
 import { beratKotor, konversi } from "@/lib/satuan";
 
@@ -49,5 +50,5 @@ export function kurangiSetelahMasak(stok: Stok[], items: ItemHpp[], kali: number
 
 export function teksBelanjaStok(d: Stok[]) {
   const perlu = urutStok(d).filter((s) => levelStok(s) !== "aman");
-  return ["*Bahan yang perlu dibeli*", ...perlu.map((s) => `• ${s.nama} (sisa ${s.jumlah} ${s.satuan}${s.batas ? `, batas ${s.batas}` : ""})`), "", "Dibuat dengan WarungSkill"].join("\n");
+  return ["*Bahan yang perlu dibeli*", ...perlu.map((s) => `• ${s.nama} (sisa ${angka(s.jumlah, 2)} ${s.satuan}${s.batas ? `, batas ${angka(s.batas, 2)}` : ""})`), "", "Dibuat dengan WarungSkill"].join("\n");
 }

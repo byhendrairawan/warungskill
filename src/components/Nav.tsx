@@ -3,16 +3,17 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { adaHalamanSebelumnya, catatHalaman } from "@/lib/riwayat";
 import { useEffect, useState } from "react";
-import { Home, BookOpen, Calculator, Wallet, Toolbox, GraduationCap, Store, Heart, Tags, UserRound, ShieldCheck } from "lucide-react";
+import { Heart, Search, ShieldCheck, UserRound, type LucideIcon } from "lucide-react";
+import { IkonBukuResep, IkonCobek, IkonHitungHpp, IkonKasir, IkonKelas, IkonLabelHarga, IkonTokoPonsel, IkonWarung } from "@/components/ikon";
 import { useLisensi } from "@/components/GerbangLisensi";
 import { Logo } from "@/components/Logo";
 
 const ITEMS = [
-  { href: "/", label: "Beranda", icon: Home },
-  { href: "/resep", label: "Resep", icon: BookOpen },
-  { href: "/hpp", label: "HPP", icon: Calculator },
-  { href: "/jualan", label: "Jualan", icon: Wallet },
-  { href: "/alat", label: "Alat", icon: Toolbox },
+  { href: "/", label: "Beranda", icon: IkonWarung },
+  { href: "/resep", label: "Resep", icon: IkonBukuResep },
+  { href: "/hpp", label: "HPP", icon: IkonHitungHpp },
+  { href: "/jualan", label: "Jualan", icon: IkonKasir },
+  { href: "/alat", label: "Alat", icon: IkonCobek },
 ];
 
 export function BottomNav() {
@@ -39,7 +40,7 @@ export function BottomNav() {
                 aria-current={aktif ? "page" : undefined}
                 className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[length:min(var(--text-caption),15px)] font-bold transition-[color,transform] duration-200 active:scale-90 ${aktif ? "text-white" : "text-nav-redup hover:text-white"}`}
               >
-                <Icon size={22} strokeWidth={aktif ? 2.4 : 2} aria-hidden className={`transition-transform duration-300 ${aktif ? "-translate-y-px" : ""}`} />
+                <Icon size={25} aria-hidden className={`transition-transform duration-300 ${aktif ? "-translate-y-px" : "[--ikon-isi:var(--color-nav-isi)]"}`} />
                 {label}
               </Link>
             </li>
@@ -52,9 +53,10 @@ export function BottomNav() {
 
 
 const LAINNYA = [
-  { href: "/kelas", label: "Kelas & video", icon: GraduationCap },
-  { href: "/toko-saya", label: "Toko online", icon: Store },
-  { href: "/harga-bahan", label: "Harga bahan", icon: Tags },
+  { href: "/cari", label: "Cari", icon: Search },
+  { href: "/kelas", label: "Kelas & video", icon: IkonKelas },
+  { href: "/toko-saya", label: "Toko online", icon: IkonTokoPonsel },
+  { href: "/harga-bahan", label: "Harga bahan", icon: IkonLabelHarga },
   { href: "/favorit", label: "Resep favorit", icon: Heart },
   { href: "/akun", label: "Akun", icon: UserRound },
 ];
@@ -68,7 +70,7 @@ export function SideNav() {
   const path = usePathname();
   const { admin } = useLisensi();
   const lainnya = admin ? [...LAINNYA, { href: "/admin", label: "Admin pembeli", icon: ShieldCheck }] : LAINNYA;
-  const tautan = (href: string, label: string, Icon: typeof Home) => {
+  const tautan = (href: string, label: string, Icon: LucideIcon) => {
     const aktif = cocok(path, href);
     return (
       <li key={href}>
@@ -77,7 +79,7 @@ export function SideNav() {
           aria-current={aktif ? "page" : undefined}
           className={`flex min-h-11 items-center gap-3 rounded-2xl px-3 text-sm font-bold transition-colors ${aktif ? "bg-brand-600 text-white" : "text-nav-redup hover:bg-white/10 hover:text-white"}`}
         >
-          <Icon size={20} strokeWidth={aktif ? 2.4 : 2} aria-hidden />
+          <Icon size={23} aria-hidden className={aktif ? undefined : "[--ikon-isi:var(--color-nav-isi)]"} />
           {label}
         </Link>
       </li>

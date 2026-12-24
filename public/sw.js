@@ -2,7 +2,7 @@
 // - Halaman: ambil dari jaringan dulu; bila sinyal lambat (lebih dari 3 detik) atau offline, pakai salinan terakhir.
 // - Berkas statis (JS/CSS/font/foto): ambil dari cache dulu, karena namanya berubah tiap rilis.
 // Tidak pernah menyimpan /api atau data akun (Supabase ada di domain lain dan tidak disentuh).
-const VERSI = "ws-v13";
+const VERSI = "ws-v14";
 const HALAMAN = `${VERSI}-halaman`;
 const STATIS = `${VERSI}-statis`;
 const AWAL = ["/", "/resep", "/hpp", "/jualan", "/jualan/pesanan", "/harga-bahan", "/manifest.webmanifest", "/icon.svg", "/ikon-192.png"];

@@ -2,6 +2,7 @@
 import { useKonfirmasi, useToast } from "@/components/Umpan";
 import { AksiJudul, KartuStat, Kosong, Kotak, Lencana, Tombol } from "@/components/dasar";
 import Link from "next/link";
+import { IkonNotaPesanan, IkonStruk, IkonTopiKoki } from "@/components/ikon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
@@ -19,10 +20,10 @@ import { linkWa } from "@/lib/wa";
 import { aturJadwal } from "@/lib/pengingat";
 import { kirimTransaksi } from "@/lib/antrean";
 import {
-  JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, totalPiutang, rekapMasak, salinPesanan, cocokCari, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksNota, teksPengingat, teksRekap, tglPanjang, totalItem,
+  JUDUL_KELOMPOK, LABEL_BAYAR, kelompokPesanan, totalPiutang, rekapMasak, salinPesanan, cocokCari, dpSetengah, masihDiurus, sisaBayar, statusBayar, tambahHari, teksKonfirmasi, teksNota, teksPengingat, teksRekap, tglPanjang, totalItem,
   type ItemPesanan, type Kelompok, type Pesanan,
 } from "@/lib/pesanan";
-import { ClipboardList, Plus, Minus, MessageCircle, CheckCircle2, Pencil, ChefHat, Share2, Clock, Wallet, Trash2, Search, RotateCcw, ReceiptText } from "lucide-react";
+import { Plus, Minus, MessageCircle, CheckCircle2, Pencil, Share2, Clock, Wallet, Trash2, Search, RotateCcw, ReceiptText } from "lucide-react";
 
 type Pelanggan = { id: string; nama: string; wa: string | null };
 
@@ -54,24 +55,22 @@ export default function HalamanPesanan() {
 
   const muat = useCallback(async () => {
     setGalat("");
-    const sb = await db().catch(() => null);
-    if (!sb) return setGalat("Gagal memuat. Periksa internet.");
     const dari = tambahHari(tglLokal(), -30);
-    const [{ data, error }, lama] = await Promise.all([
-      sb.from("pesanan").select("*").gte("ambil_tgl", dari).order("ambil_tgl").order("ambil_jam", { nullsFirst: false }).order("created_at"),
-      // Pesanan selesai yang lebih lama dari 30 hari tapi belum lunas tetap dimuat supaya tagihannya tidak hilang
-      ambilSemua<Pesanan>((k) => k.from("pesanan").select("*").eq("status", "selesai").lt("ambil_tgl", dari).order("ambil_tgl", { ascending: false }).order("id")).catch((e) => {
-        laporGalat(e, "pesanan:lama");
-        return [];
-      }),
-    ]);
-    if (error) {
-      if (tabelBelumAda(error)) return setBelumAda(true);
-      return setGalat(pesanGalat(error, "Gagal memuat pesanan"));
-    }
     const rapikan = (p: Pesanan) => ({ ...p, total: Number(p.total), dibayar: Number(p.dibayar), items: Array.isArray(p.items) ? p.items : [] });
-    const belumLunasLama = lama.map(rapikan).filter((p) => p.ambil_tgl < dari && sisaBayar(p) > 0).reverse();
-    setDaftar([...belumLunasLama, ...(data as Pesanan[]).map(rapikan)]);
+    try {
+      const [kini, lama] = await Promise.all([
+        ambilSemua<Pesanan>((k) => k.from("pesanan").select("*").gte("ambil_tgl", dari).order("ambil_tgl").order("ambil_jam", { nullsFirst: false }).order("created_at").order("id")),
+        // Lebih lama dari 30 hari: hanya yang masih perlu diurus, yaitu belum diselesaikan atau belum lunas
+        ambilSemua<Pesanan>((k) => k.from("pesanan").select("*").in("status", ["baru", "selesai"]).lt("ambil_tgl", dari).order("ambil_tgl").order("id")).catch((e) => {
+          laporGalat(e, "pesanan:lama");
+          return [];
+        }),
+      ]);
+      setDaftar([...lama.map(rapikan).filter((p) => p.ambil_tgl < dari && masihDiurus(p)), ...kini.map(rapikan)]);
+    } catch (e) {
+      if (tabelBelumAda(e as { code?: string })) return setBelumAda(true);
+      return setGalat(pesanGalat(e, "Gagal memuat pesanan"));
+    }
     ambil((s) => s.from("menu").select("*").order("urutan").order("created_at")).then((m) => setMenu((m as Menu[]) ?? [])).catch((e) => laporGalat(e, "pesanan:menu"));
     ambilSemua<Pelanggan>((s) => s.from("pelanggan").select("id,nama,wa").order("nama").order("id"))
       .then(setPelanggan)
@@ -119,7 +118,7 @@ export default function HalamanPesanan() {
   const rekap = useMemo(() => rekapMasak((daftar ?? []).filter((p) => p.status === "baru"), tglRekap), [daftar, tglRekap]);
 
   const judul = <Header judul="Pesanan PO" kanan={<AksiJudul utama ikon={Plus} onClick={() => setForm(KOSONG())}>Baru</AksiJudul>} />;
-  if (siap && !user) return <main><Header judul="Pesanan PO" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pesanan PO" ikon={ClipboardList} manfaat={["DP & pelunasan tercatat rapi", "Rekap masak otomatis per tanggal", "Kirim pengingat ambil ke pelanggan lewat WA"]} /></main>;
+  if (siap && !user) return <main><Header judul="Pesanan PO" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pesanan PO" ikon={IkonNotaPesanan} manfaat={["DP & pelunasan tercatat rapi", "Rekap masak otomatis per tanggal", "Kirim pengingat ambil ke pelanggan lewat WA"]} /></main>;
   if (belumAda) return <main><Header judul="Pesanan PO" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Pesanan PO" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pesanan PO" /><TabJualan /><Memuat /></main>;
@@ -168,7 +167,7 @@ export default function HalamanPesanan() {
   };
 
   const hapus = async (p: Pesanan) => {
-    if (!(await konfirmasi({ judul: `Hapus pesanan ${p.nama}?`, aksi: "Hapus", bahaya: true }))) return;
+    if (!(await konfirmasi({ judul: `Hapus pesanan ${p.nama}?`, isi: p.dicatat ? "Jualannya sudah masuk catatan dan tidak ikut terhapus. Kurangi lewat Rekap harian bila perlu." : undefined, aksi: "Hapus", bahaya: true }))) return;
     const { error } = await db()
       .then((sb) => sb.from("pesanan").delete().eq("id", p.id))
       .catch((e: unknown) => ({ error: e }));
@@ -203,7 +202,7 @@ export default function HalamanPesanan() {
       <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-6">
       <section aria-labelledby="judul-rekap" className="kartu p-4 lg:sticky lg:top-6 lg:order-2">
         <div className="flex items-center justify-between">
-          <h2 id="judul-rekap" className="flex items-center gap-2 font-extrabold"><ChefHat size={18} className="text-brand-700" />Rekap masak</h2>
+          <h2 id="judul-rekap" className="flex items-center gap-2 font-extrabold"><IkonTopiKoki size={18} className="text-brand-700" />Rekap masak</h2>
           {rekap.length > 0 && <a href={linkWa("", teksRekap(rekap, tglRekap))} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-1 text-sm font-bold text-brand-700"><Share2 size={16} />Kirim</a>}
         </div>
         <div className="gulir-x -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 pb-1">
@@ -229,7 +228,7 @@ export default function HalamanPesanan() {
 
       <div className="mt-4 min-w-0 lg:mt-0">
         {daftar.length === 0 ? (
-          <Kosong ikon={ClipboardList} judul="Belum ada pesanan" teks="Catat pesanan PO dari WhatsApp di sini: tanggal ambil, DP, dan isinya. Rekap masak dibuat otomatis." aksi={<Tombol ikon={Plus} onClick={() => setForm(KOSONG())}>Catat pesanan pertama</Tombol>} />
+          <Kosong ikon={IkonNotaPesanan} judul="Belum ada pesanan" teks="Catat pesanan PO dari WhatsApp di sini: tanggal ambil, DP, dan isinya. Rekap masak dibuat otomatis." aksi={<Tombol ikon={Plus} onClick={() => setForm(KOSONG())}>Catat pesanan pertama</Tombol>} />
         ) : (
           <>
             {(daftar.length > 4 || cari) && (
@@ -314,11 +313,13 @@ function KartuPesanan({ p, usaha, buka, lagi, lunas, selesai }: { p: Pesanan; us
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {p.wa && <a href={linkWa(p.wa, teksTagih(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><MessageCircle size={15} />Ingatkan bayar</a>}
           <button type="button" onClick={lunas} className="chip text-caption"><Wallet size={15} />Terima pelunasan</button>
+          <Link href={`/jualan/pesanan/nota?id=${p.id}`} className="chip text-caption"><IkonStruk size={16} aria-hidden />Nota</Link>
         </div>
       )}
       {!aktif && !belumLunas && (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           <button type="button" onClick={lagi} className="chip text-caption"><RotateCcw size={15} aria-hidden />Pesan lagi</button>
+          {p.status === "selesai" && <Link href={`/jualan/pesanan/nota?id=${p.id}`} className="chip text-caption"><IkonStruk size={16} aria-hidden />Cetak nota</Link>}
           {p.status === "selesai" && p.wa && <a href={linkWa(p.wa, teksNota(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><ReceiptText size={15} aria-hidden />Kirim nota</a>}
         </div>
       )}
@@ -326,6 +327,7 @@ function KartuPesanan({ p, usaha, buka, lagi, lunas, selesai }: { p: Pesanan; us
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {p.wa && <a href={linkWa(p.wa, p.ambil_tgl <= tambahHari(tglLokal(), 1) ? teksPengingat(p, usaha) : teksKonfirmasi(p, usaha))} target="_blank" rel="noreferrer" className="chip text-caption"><MessageCircle size={15} />{p.ambil_tgl <= tambahHari(tglLokal(), 1) ? "Ingatkan" : "Konfirmasi"}</a>}
           {sisa > 0 && <button type="button" onClick={lunas} className="chip text-caption"><Wallet size={15} />Terima pelunasan</button>}
+          <Link href={`/jualan/pesanan/nota?id=${p.id}`} className="chip text-caption"><IkonStruk size={16} aria-hidden />Nota</Link>
           <button type="button" onClick={selesai} className="chip bg-sukses text-caption text-white ring-sukses"><CheckCircle2 size={15} />Selesai</button>
         </div>
       )}
@@ -376,7 +378,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
       let pelanggan_id = f.pelanggan_id;
       // Pemesan baru otomatis masuk daftar pelanggan (bila fitur pelanggan sudah aktif)
       if (!pelanggan_id) {
-        const { data, error } = await sb.from("pelanggan").insert({ nama: f.nama.trim().slice(0, 80), wa: f.wa.trim() || null }).select("id,nama,wa").single();
+        const { data, error } = await sb.from("pelanggan").insert({ nama: f.nama.trim().slice(0, 80), wa: f.wa.replace(/[^\d+]/g, "") || null }).select("id,nama,wa").single();
         if (!error && data) {
           pelanggan_id = data.id;
           setF((x) => ({ ...x, pelanggan_id: data.id })); // bila simpan pesanan gagal, coba lagi tidak membuat pelanggan dobel
@@ -448,7 +450,7 @@ function FormPesanan({ awal, menu, pelanggan, selesai, hapus, batalkan, pelangga
         <div className="flex items-baseline justify-between"><span className="text-sm">Total</span><b className="text-xl">{rupiah(total)}</b></div>
         <p className="label mt-2">Sudah dibayar</p>
         <div className="flex flex-wrap gap-1.5">
-          {[["Belum", 0], ["DP 50%", Math.round(total / 2 / 500) * 500], ["Lunas", total]].map(([t, v]) => (
+          {[["Belum", 0], ["DP 50%", dpSetengah(total)], ["Lunas", total]].map(([t, v]) => (
             <button key={t as string} type="button" aria-pressed={f.dibayar === v} onClick={() => setF({ ...f, dibayar: v as number })} className={`chip text-caption ${f.dibayar === v ? "chip-aktif" : "text-teks-2"}`}>{t}</button>
           ))}
           <NumInput label="Jumlah dibayar" desimal={false} className="input w-32 py-2 text-sm" value={f.dibayar} placeholder="Rp lain" onChange={(n) => setF({ ...f, dibayar: n })} />

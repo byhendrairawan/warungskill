@@ -11,7 +11,7 @@ import { laporGalat } from "@/lib/lapor";
 import { AngkaMuat } from "@/components/AngkaMuat";
 import { angka, rupiah } from "@/lib/hitung";
 import { tglLokal, type Menu, type Penjualan } from "@/lib/menu";
-import { Minus, Plus, Settings2, Save, Wallet, CalendarDays, Store, ListOrdered, CloudOff, Check, X, CheckCircle2, AlertTriangle, UtensilsCrossed, ReceiptText, ChevronDown, ChevronRight, QrCode, MessageCircle, Search } from "lucide-react";
+import { Minus, Plus, Settings2, Save, CalendarDays, ListOrdered, CloudOff, Check, X, CheckCircle2, AlertTriangle, ChevronDown, ChevronRight, QrCode, MessageCircle, Search } from "lucide-react";
 import { AksiJudul, Kosong, Kotak, Segmen, Tombol } from "@/components/dasar";
 import { useKonfirmasi } from "@/components/Umpan";
 import { HARI_KOSONG, bacaMenuCache, gabungHari, galatJaringan, idBaru, kirimHari, kirimTransaksi, muatHari, porsiPerMenu, simpanMenuCache, tambahTertunda, tertundaUntuk, type CatatanHari, type CatatanTertunda } from "@/lib/antrean";
@@ -20,6 +20,8 @@ import { LABEL_METODE, METODE_KASIR, teksStruk, totalTransaksi, type Metode, typ
 import { bacaTarget } from "@/lib/target";
 import { RiwayatKasir } from "./RiwayatKasir";
 import { LembarQris } from "./LembarQris";
+import { LembarKasbon, type HasilKasbon } from "./LembarKasbon";
+import { IkonBukuKasbon, IkonKasir, IkonPapanMenu, IkonStruk } from "@/components/ikon";
 import { UbinMenu } from "./UbinMenu";
 
 const SS_KERANJANG = "ws_keranjang_kasir";
@@ -61,7 +63,7 @@ export default function CatatJualan() {
   const jumlahTerbang = useRef(0);
   // null = belum tahu / tabel riwayat belum dipasang di database: pintu ke riwayat disembunyikan
   const [trx, setTrx] = useState<Transaksi[] | null>(null);
-  const [lembar, setLembar] = useState<"" | "riwayat" | "qris">("");
+  const [lembar, setLembar] = useState<"" | "riwayat" | "qris" | "kasbon">("");
   const [terakhir, setTerakhir] = useState<CatatanTertunda | null>(null);
   const [cari, setCari] = useState("");
   const [rinci, setRinci] = useState(false); // HP: pilihan bayar dibuka seperlunya supaya menu tidak tertutup panel
@@ -214,7 +216,7 @@ export default function CatatJualan() {
     return () => window.removeEventListener("beforeunload", tahan);
   }, [kotor]);
 
-  if (siap && !user) return <main><Header judul="Catat Jualan" /><PerluMasuk pesan="Masuk untuk mencatat jualan harian" ikon={Wallet} manfaat={["Untung harian dihitung otomatis", "Lihat menu paling laku", "Catat dalam beberapa ketukan, cocok di dapur"]} /></main>;
+  if (siap && !user) return <main><Header judul="Catat Jualan" /><PerluMasuk pesan="Masuk untuk mencatat jualan harian" ikon={IkonKasir} manfaat={["Untung harian dihitung otomatis", "Lihat menu paling laku", "Catat dalam beberapa ketukan, cocok di dapur"]} /></main>;
   if (galat) return <main><Header judul="Catat Jualan" /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!menu) return <main><Header judul="Catat Jualan" /><Memuat /></main>;
 
@@ -293,6 +295,18 @@ export default function CatatJualan() {
       setTerbang((t) => t.filter((y) => y.id !== x.id));
     }
   };
+  // Kasbon sudah tersimpan di server saat lembarnya menutup, jadi di sini tinggal menyamakan angka di layar
+  const selesaiKasbon = (h: HasilKasbon) => {
+    setLembar("");
+    kosongkan();
+    setTerakhir({ id: h.id, tanggal: h.tanggal, waktu: h.waktu, items: h.items, metode: "pesanan", diterima: null, uid });
+    if (tglTerakhir.current === h.tanggal) {
+      setHariServer((x) => gabungHari(x, h.items));
+      setQtyRaw((k) => gabungHari({ ...HARI_KOSONG, qty: k }, h.items).qty);
+    }
+    setStatus(`Kasbon ${h.nama} ${rupiah(h.sisa)} tercatat`, "sukses");
+    setUlang((n) => n + 1);
+  };
   const tambahKeranjang = (id: string, n: number) => {
     setStatusRaw(null);
     setTerakhir(null);
@@ -346,11 +360,11 @@ export default function CatatJualan() {
       )}
 
       <div className="mb-4">
-        <Segmen label="Cara mencatat" pilihan={[{ k: "kasir", t: "Kasir cepat", ikon: Store }, { k: "rekap", t: "Rekap harian", ikon: ListOrdered }]} nilai={mode} ubah={gantiMode} />
+        <Segmen label="Cara mencatat" pilihan={[{ k: "kasir", t: "Kasir cepat", ikon: IkonKasir }, { k: "rekap", t: "Rekap harian", ikon: ListOrdered }]} nilai={mode} ubah={gantiMode} />
       </div>
 
       {menu.length === 0 ? (
-        <Kosong ikon={UtensilsCrossed} judul="Belum ada menu jualan" teks={<>Tambahkan menu dan harganya dulu, atau buka resep lalu tekan &quot;Jadikan menu jualan&quot;.</>} aksi={<Tombol href="/jualan/menu" ikon={Plus}>Tambah menu</Tombol>} />
+        <Kosong ikon={IkonPapanMenu} judul="Belum ada menu jualan" teks={<>Tambahkan menu dan harganya dulu, atau buka resep lalu tekan &quot;Jadikan menu jualan&quot;.</>} aksi={<Tombol href="/jualan/menu" ikon={Plus}>Tambah menu</Tombol>} />
       ) : mode === "kasir" ? (
         <>
           <section aria-label="Ringkasan hari ini" className="kartu">
@@ -374,7 +388,7 @@ export default function CatatJualan() {
             <p className="-mt-3 px-4 pb-3.5 text-sm text-teks-2">Uang masuk {rupiah(omzet)} · {angka(porsiHari)} porsi</p>
             {trx && (
               <button type="button" onClick={() => setLembar("riwayat")} className="flex min-h-12 w-full items-center gap-2 border-t border-garis px-4 text-left text-sm font-bold active:bg-kertas">
-                <ReceiptText size={18} aria-hidden className="shrink-0 text-brand-700" />
+                <IkonStruk size={18} aria-hidden className="shrink-0 text-brand-700" />
                 <span className="flex-1">{jumlahTrx > 0 ? `${angka(jumlahTrx)} transaksi hari ini` : "Riwayat transaksi"}</span>
                 <span className="font-semibold text-teks-2">Tutup kasir</span>
                 <ChevronRight size={16} aria-hidden className="shrink-0 text-teks-3" />
@@ -441,6 +455,7 @@ export default function CatatJualan() {
                     <button key={u} type="button" aria-pressed={diterima === u} onClick={() => setDiterima(u)} className={`min-h-11 rounded-full px-3.5 text-sm font-bold transition ${diterima === u ? "bg-white text-tinta" : "bg-white/10 text-white active:bg-white/20"}`}>{u === totalKeranjang ? "Uang pas" : rupiah(u)}</button>
                   ))}
                 </div>}
+                <button type="button" onClick={() => (dariCache || !navigator.onLine ? setStatus("Kasbon butuh internet, supaya utangnya tidak hilang.", "galat") : setLembar("kasbon"))} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-bold ring-1 ring-white/25 active:bg-white/10"><IkonBukuKasbon size={20} aria-hidden />Bayar nanti (kasbon)</button>
                 {metode === "tunai" && diterima > 0 && <p className="mt-2 text-sm">Kembalian: <b className={kembalian < 0 ? "text-[#FFB3B5]" : "text-kunyit-400"}>{kembalian < 0 ? `kurang ${rupiah(-kembalian)}` : rupiah(kembalian)}</b></p>}
                 </div>
                 <div className="mt-3 flex gap-2">
@@ -459,7 +474,7 @@ export default function CatatJualan() {
             <div className="flex items-end justify-between gap-2">
               <div>
                 <h2 id="judul-7hari" className="text-sm font-bold">7 hari terakhir</h2>
-                <p className="text-caption text-teks-2">{totalU7 < 0 ? "Rugi" : "Untung"} bersih {rupiah(Math.abs(totalU7))}</p>
+                <p className="text-caption text-teks-2">{totalU7 < 0 ? "Rugi" : "Untung"} {rupiah(Math.abs(totalU7))}</p>
               </div>
               <div className="flex gap-3 text-caption text-teks-2">
                 <span className="flex items-center gap-1"><i className="size-2.5 rounded-sm bg-brand-200" />Uang masuk</span>
@@ -534,6 +549,7 @@ export default function CatatJualan() {
       )}
       <RiwayatKasir buka={lembar === "riwayat"} tutup={() => setLembar("")} daftar={trx ?? []} tertunda={menungguKirim} usaha={profil?.nama_usaha ?? ""} uid={uid} berubah={() => { setUlang((n) => n + 1); muat(); }} />
       <LembarQris buka={lembar === "qris"} tutup={() => setLembar("")} total={totalKeranjang} uid={uid} lunas={selesaiTransaksi} />
+      <LembarKasbon buka={lembar === "kasbon"} tutup={() => setLembar("")} items={isiKeranjang} selesai={selesaiKasbon} />
     </main>
   );
 }

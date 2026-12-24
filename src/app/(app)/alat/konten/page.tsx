@@ -6,7 +6,7 @@ import { PerluMasuk } from "@/components/ui";
 import { TombolSalin } from "@/components/Salin";
 import { useAuth } from "@/components/AuthProvider";
 import { tanyaAI } from "@/lib/ai";
-import { Megaphone } from "lucide-react";
+import { IkonToa } from "@/components/ikon";
 
 type Hasil = { caption: string[]; hook: { hook: string; alur: string }[]; hashtag: string[] };
 const PLATFORM = ["Instagram", "TikTok", "Status WhatsApp", "Facebook"];
@@ -23,7 +23,7 @@ export default function Konten() {
   }, [h]);
   const [proses, setProses] = useState(false);
   const [err, setErr] = useState("");
-  if (siap && !user) return <main><Header judul="Caption & Ide Video" kembali="/alat" /><PerluMasuk pesan="Masuk untuk bikin caption & ide video" ikon={Megaphone} manfaat={["3 caption siap salin", "3 ide video pendek beserta alurnya", "Hashtag untuk jualan makanan"]} /></main>;
+  if (siap && !user) return <main><Header judul="Caption & Ide Video" kembali="/alat" /><PerluMasuk pesan="Masuk untuk bikin caption & ide video" ikon={IkonToa} manfaat={["3 caption siap salin", "3 ide video pendek beserta alurnya", "Hashtag untuk jualan makanan"]} /></main>;
 
   const buat = async (e: React.FormEvent) => {
     e.preventDefault();

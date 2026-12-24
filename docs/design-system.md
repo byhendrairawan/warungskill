@@ -55,7 +55,7 @@ Yang sengaja tidak dipakai lagi (dibersihkan Desember 2026):
 - **Bulatan cahaya kabur, gradasi latar, ikon raksasa miring** di belakang kartu. Panel gelap/oranye cukup warna rata.
 - **Garis warna di tepi kartu** dan legenda warna-warni. Tulis nama jenisnya.
 - **Ikon bintang kilau (`Sparkles`)** untuk AI. Tulis "pakai AI" supaya jelas.
-- **Grid ubin seragam** untuk daftar alat. Pakai baris daftar yang dikelompokkan menurut pekerjaan.
+- **Grid ubin seragam** untuk daftar alat. Pakai baris daftar yang dikelompokkan menurut pekerjaan. Satu pengecualian: peluncur 8 alat di Beranda (4 kolom, ikon khas 32 px langsung di atas kartu, tanpa kotak warna).
 - **Kalimat pengisi** di bawah judul. Subjudul hanya bila menambah informasi.
 - **Emoji di tampilan app.** Di caption/pesan untuk pembeli paling banyak satu.
 - **Klaim yang belum tentu benar** di teks siap pakai: "best seller", "tanpa pengawet", "favorit pelanggan", "bikin nagih". Contoh ulasan harus terlihat sebagai tempat kosong, bukan ulasan karangan.
@@ -94,7 +94,27 @@ Tampilan harus tetap terbaca dengan nama menu panjang, omzet ratusan juta, HP 32
 
 ## Ikon
 
-Ikon umum tetap dari Lucide. Ikon yang tidak ada di sana digambar sendiri di `components/ikon.tsx` (motor ojol, label kemasan, jajanan): grid 24, garis 2, ujung bulat. Sumbernya `docs/ikon/icons.json`; periksa dengan `python3 -I .claude/skills/generate-icons/scripts/validate.py docs/ikon/icons.json --strict`, lalu lihat di ukuran 16 dan 24 px. Jangan pakai karakter seperti ✓ × + sebagai ikon.
+Dua kelompok, jangan dicampur untuk hal yang sama:
+
+- **Ikon khas** (`components/ikon.tsx`, 33 buah) untuk nama fitur: menu bawah, Alat, menu usaha, keadaan kosong. Bentuknya dari warung (etalase bergelombang, buku kasbon, cobek, tumpeng, toples). Garis 2 di grid 24 ditambah satu bidang kunyit yang bergeser 1 satuan, seperti cetak sablon spanduk. Pakai di 18 px ke atas.
+- **Lucide** untuk aksi umum: panah, tambah, tutup, cari, bagikan, dan ikon di dalam tombol.
+
+`ikon.tsx` dibuat otomatis, jangan diubah langsung. Ubah `docs/ikon/icons.json`, lalu:
+
+```
+python3 -I .claude/skills/generate-icons/scripts/validate.py docs/ikon/icons.json --strict
+node scripts/ikon-khas.mjs
+```
+
+Warna bidang diganti dari induknya lewat `--ikon-isi` (menu gelap yang tidak aktif memakai `--color-nav-isi`). Jangan pakai karakter seperti ✓ × + sebagai ikon.
+
+## Kasbon, nota, dan pencarian
+
+- Kasbon = baris `pesanan` berstatus selesai yang belum lunas, tidak ada tabel baru. Dari kasir selalu lewat `catatKasbon` (`lib/kasbon.ts`): utang dan jualannya dicatat bersama atau tidak sama sekali.
+- Uang masuk dihitung di hari barang diambil. Pelunasan hanya mengubah `dibayar`, tidak pernah menulis penjualan.
+- Ubah `dibayar` dengan syarat nilai lamanya masih sama (`.eq("dibayar", dari)`), supaya dua HP tidak mencatat pembayaran yang sama.
+- Alat atau halaman baru didaftarkan di `data/alat.ts`, lengkap dengan `kata` (sebutan sehari-hari). Halaman Alat, menu Lainnya, dan Cari membacanya dari sana.
+- Isi CSV dari ketikan pengguna lewat `selCsv` (`lib/csv.ts`), supaya tidak dibaca Excel sebagai rumus.
 
 ## Menyalin, galat, dan waktu
 

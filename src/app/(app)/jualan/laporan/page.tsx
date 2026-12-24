@@ -15,7 +15,8 @@ import { GrafikHarian } from "@/components/GrafikHarian";
 import { ingat, simpanIngatan } from "@/lib/ingat";
 import { laporGalat } from "@/lib/lapor";
 import { LABEL_METODE, ringkasMetode, type Metode, type Transaksi } from "@/lib/transaksi";
-import { BarChart3, ChevronLeft, ChevronRight, Download, Landmark, Share2, ChartScatter, TrendingUp, TrendingDown } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Landmark, Share2, TrendingUp, TrendingDown } from "lucide-react";
+import { IkonAndalan, IkonLaporan } from "@/components/ikon";
 
 type Isi = { jual: Penjualan[]; keluar: Pengeluaran[]; keluarSiap: boolean };
 type Tambahan = { bulan: string; lalu: Pick<Penjualan, "tanggal" | "jumlah" | "harga" | "modal">[]; trx: Pick<Transaksi, "metode" | "total" | "dibatalkan">[] };
@@ -69,7 +70,7 @@ export default function HalamanLaporan() {
     if (uid) muat();
   }, [uid, muat]);
 
-  if (siap && !user) return <main><Header judul="Laporan" /><TabJualan /><PerluMasuk pesan="Masuk untuk melihat laporan untung rugi" ikon={BarChart3} manfaat={["Untung bersih tiap bulan", "Menu paling laku dan paling untung", "Unduh untuk Excel atau Google Sheets"]} /></main>;
+  if (siap && !user) return <main><Header judul="Laporan" /><TabJualan /><PerluMasuk pesan="Masuk untuk melihat laporan untung rugi" ikon={IkonLaporan} manfaat={["Untung bersih tiap bulan", "Menu paling laku dan paling untung", "Unduh untuk Excel atau Google Sheets"]} /></main>;
 
   const bulanIni = tglLokal().slice(0, 7);
   const pemilih = (
@@ -114,7 +115,7 @@ export default function HalamanLaporan() {
       {pemilih}
 
       {data.jual.length === 0 && !adaKeluar ? (
-        <div className="mt-4"><Kosong ikon={BarChart3} judul="Belum ada catatan di bulan ini" teks="Laporan terisi otomatis dari catatan jualan dan pengeluaran." aksi={<Tombol href="/jualan">Catat jualan hari ini</Tombol>} /></div>
+        <div className="mt-4"><Kosong ikon={IkonLaporan} judul="Belum ada catatan di bulan ini" teks="Laporan terisi otomatis dari catatan jualan dan pengeluaran." aksi={<Tombol href="/jualan">Catat jualan hari ini</Tombol>} /></div>
       ) : (
         <>
           {/* Layar lebar: ringkasan di kiri, tabel menu di kanan */}
@@ -193,7 +194,7 @@ export default function HalamanLaporan() {
                 ))}
               </ol>
               <Link href="/jualan/analisis" className="kartu kartu-tekan mt-3 flex items-center gap-3 px-4 py-3">
-                <ChartScatter size={22} className="shrink-0 text-brand-700" aria-hidden />
+                <IkonAndalan size={22} className="shrink-0 text-brand-700" aria-hidden />
                 <span className="flex-1 text-sm"><b className="block">Analisis menu: laris vs untung</b><span className="text-teks-2">Lihat menu andalan, yang perlu naik harga, dan saran tiap menu</span></span>
               </Link>
             </section>

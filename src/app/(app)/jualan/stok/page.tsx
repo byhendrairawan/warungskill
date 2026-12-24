@@ -18,7 +18,8 @@ import { faktorSatuan, pilihanSatuanBeli, satuanBeliOtomatis } from "@/lib/satua
 import type { ItemHpp } from "@/lib/hpp";
 import { kurangiSetelahMasak, levelStok, teksBelanjaStok, urutStok, type Level, type Stok } from "@/lib/stok";
 import { linkWa } from "@/lib/wa";
-import { Package, Plus, Minus, ChefHat, Search, Share2, ShoppingBasket, Trash2 } from "lucide-react";
+import { Plus, Minus, Search, Share2, Trash2 } from "lucide-react";
+import { IkonKeranjangPasar, IkonTopiKoki, IkonToples } from "@/components/ikon";
 
 const SATUAN = ["gram", "ml", "butir", "buah", "lembar", "pcs", "pak", "kg", "liter"];
 const NADA: Record<Level, "bahaya" | "peringatan" | "sukses"> = { habis: "bahaya", menipis: "peringatan", aman: "sukses" };
@@ -69,7 +70,7 @@ export default function HalamanStok() {
     };
   }, [kirimTertunda]);
 
-  if (siap && !user) return <main><Header judul="Stok Bahan" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat stok bahan" ikon={Package} manfaat={["Peringatan saat bahan hampir habis", "Stok berkurang otomatis setelah masak", "Daftar belanja langsung ke WA"]} /></main>;
+  if (siap && !user) return <main><Header judul="Stok Bahan" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat stok bahan" ikon={IkonToples} manfaat={["Peringatan saat bahan hampir habis", "Stok berkurang otomatis setelah masak", "Daftar belanja langsung ke WA"]} /></main>;
   if (belumAda) return <main><Header judul="Stok Bahan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Stok Bahan" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Stok Bahan" /><TabJualan /><Memuat /></main>;
@@ -121,11 +122,11 @@ export default function HalamanStok() {
       {daftar.length > 0 && (
         <div className={`kartu divide-y divide-garis overflow-hidden ${perlu.length ? "mt-3" : ""}`}>
           <button type="button" onClick={() => bukaLembar(() => setBelanja(true))} className="flex w-full items-center gap-3 p-3.5 text-left active:bg-kertas">
-            <ShoppingBasket size={22} className="shrink-0 text-brand-700" aria-hidden />
+            <IkonKeranjangPasar size={22} className="shrink-0 text-brand-700" aria-hidden />
             <span className="flex-1"><span className="block font-bold">Habis belanja? Tambah stok</span><span className="block text-caption text-teks-2">Uang belanja bisa sekalian dicatat</span></span>
           </button>
           <button type="button" onClick={() => bukaLembar(() => setMasak(true))} className="flex w-full items-center gap-3 p-3.5 text-left active:bg-kertas">
-            <ChefHat size={22} className="shrink-0 text-brand-700" aria-hidden />
+            <IkonTopiKoki size={22} className="shrink-0 text-brand-700" aria-hidden />
             <span className="flex-1"><span className="block font-bold">Habis masak? Kurangi stok</span><span className="block text-caption text-teks-2">Pilih hitungan HPP dan berapa kali masak</span></span>
           </button>
         </div>
@@ -134,7 +135,7 @@ export default function HalamanStok() {
 
       <div className="min-w-0">
       {daftar.length === 0 ? (
-        <div className="mt-4"><Kosong ikon={Package} judul="Belum ada stok tercatat" teks="Catat bahan yang kamu simpan dan batas minimumnya. Begitu stok di bawah batas, app memberi peringatan." aksi={<Tombol ikon={Plus} onClick={() => setForm({ satuan: "gram" })}>Tambah bahan</Tombol>} /></div>
+        <div className="mt-4"><Kosong ikon={IkonToples} judul="Belum ada stok tercatat" teks="Catat bahan yang kamu simpan dan batas minimumnya. Begitu stok di bawah batas, app memberi peringatan." aksi={<Tombol ikon={Plus} onClick={() => setForm({ satuan: "gram" })}>Tambah bahan</Tombol>} /></div>
       ) : (
         <>
         {daftar.length > 6 && (
