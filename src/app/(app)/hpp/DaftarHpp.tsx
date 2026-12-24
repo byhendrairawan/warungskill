@@ -13,7 +13,8 @@ import { angka, rupiah } from "@/lib/hitung";
 import { ingat, simpanIngatan } from "@/lib/ingat";
 import { useKatalog } from "@/lib/katalog";
 import { cekHargaBerubah, perluPerhatian } from "@/lib/peringatan-hpp";
-import { Calculator, ChevronDown, ChevronRight, PencilLine, Plus, Search, TrendingUp } from "lucide-react";
+import { ChevronDown, ChevronRight, PencilLine, Plus, Search, TrendingUp } from "lucide-react";
+import { IkonHitungHpp } from "@/components/ikon";
 
 type Tersimpan = DataHpp & { id: string; updated_at: string };
 const URUTAN = { baru: "Terbaru", tipis: "Untung paling tipis", nama: "Nama A-Z" } as const;
@@ -110,7 +111,7 @@ export default function DaftarHpp() {
         ) : list === null ? (
           <Memuat />
         ) : !adaIsi ? (
-          <Kosong ikon={Calculator} judul={user ? "Belum ada hitungan" : "Hitunganmu belum tersimpan"} teks={user ? "Mulai dari resep baru, atau salin resep bawaan di bawah lalu ubah harganya." : "Masuk supaya hitunganmu tersimpan di akun dan bisa dibuka lagi."} aksi={user ? undefined : <Tombol href="/masuk?mode=masuk&lanjut=/hpp" varian="kedua">Masuk</Tombol>} />
+          <Kosong ikon={IkonHitungHpp} judul={user ? "Belum ada hitungan" : "Hitunganmu belum tersimpan"} teks={user ? "Mulai dari resep baru, atau salin resep bawaan di bawah lalu ubah harganya." : "Masuk supaya hitunganmu tersimpan di akun dan bisa dibuka lagi."} aksi={user ? undefined : <Tombol href="/masuk?mode=masuk&lanjut=/hpp" varian="kedua">Masuk</Tombol>} />
         ) : tampil.length === 0 ? (
           <p className="py-4 text-center text-sm text-teks-2">Tidak ada hitungan bernama &quot;{cari}&quot;. <button type="button" className="min-h-11 font-bold text-brand-700 underline" onClick={() => setCari("")}>Hapus pencarian</button></p>
         ) : (

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Ban, MessageCircle, ReceiptText, Share2 } from "lucide-react";
+import { Ban, MessageCircle, Share2 } from "lucide-react";
+import { IkonStruk } from "@/components/ikon";
 import { Kosong, Kotak, Kolom, Lencana, RupiahInput, Segmen } from "@/components/dasar";
 import { LembarBawah } from "@/components/ui";
 import { useKonfirmasi } from "@/components/Umpan";
@@ -79,7 +80,7 @@ export function RiwayatKasir({ buka, tutup, daftar, tertunda, usaha, uid, beruba
       {galat && <div className="mt-3"><Kotak nada="bahaya">{galat}</Kotak></div>}
       {bagian === "transaksi" ? (
         semua.length === 0 ? (
-          <div className="mt-4"><Kosong ikon={ReceiptText} judul="Belum ada transaksi hari ini" teks="Transaksi dari mode Kasir cepat muncul di sini." /></div>
+          <div className="mt-4"><Kosong ikon={IkonStruk} judul="Belum ada transaksi hari ini" teks="Transaksi dari mode Kasir cepat muncul di sini." /></div>
         ) : (
           <ul className="mt-3 space-y-2">
             {semua.map((t) => (
@@ -125,7 +126,7 @@ export function RiwayatKasir({ buka, tutup, daftar, tertunda, usaha, uid, beruba
             <span className="text-lg font-extrabold tabular-nums">{rupiah(laci.seharusnya)}</span>
             {dihitung > 0 && <span className={`w-full text-sm font-bold ${laci.selisih < 0 ? "text-bahaya" : laci.selisih === 0 ? "text-sukses" : "text-peringatan"}`}>{laci.selisih === 0 ? "Uang di laci pas." : laci.selisih > 0 ? `Uang lebih ${rupiah(laci.selisih)}. Cek transaksi yang belum dicatat.` : `Uang kurang ${rupiah(-laci.selisih)}. Cek kembalian atau uang yang dipakai belanja.`}</span>}
           </div>
-          <p className="text-caption text-teks-2">Pembayaran Pesanan PO tidak dihitung sebagai uang laci, karena bisa lewat transfer atau DP.</p>
+          <p className="text-caption text-teks-2">Pesanan PO dan kasbon tidak dihitung sebagai uang laci, karena bisa lewat transfer atau DP.</p>
           <a href={bukaWa(teksTutup)} target="_blank" rel="noreferrer" className="tombol-2 w-full"><Share2 size={18} aria-hidden />Kirim ringkasan ke WhatsApp</a>
         </div>
       )}

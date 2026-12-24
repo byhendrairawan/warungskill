@@ -2,7 +2,7 @@
 import { rupiah } from "@/lib/hitung";
 
 export type ItemTransaksi = { menu_id: string | null; nama: string; jumlah: number; harga: number; modal: number };
-/** "pesanan" = berasal dari Pesanan PO yang ditandai selesai */
+/** "pesanan" = Pesanan PO yang ditandai selesai, atau kasbon dari kasir. Pembayarannya dicatat di tabel pesanan */
 export type Metode = "tunai" | "qris" | "transfer" | "pesanan";
 export type Transaksi = {
   id: string;
@@ -15,7 +15,7 @@ export type Transaksi = {
   dibatalkan: string | null;
 };
 
-export const LABEL_METODE: Record<Metode, string> = { tunai: "Tunai", qris: "QRIS", transfer: "Transfer", pesanan: "Pesanan PO" };
+export const LABEL_METODE: Record<Metode, string> = { tunai: "Tunai", qris: "QRIS", transfer: "Transfer", pesanan: "PO & kasbon" };
 export const METODE_KASIR = ["tunai", "qris", "transfer"] as const satisfies readonly Metode[];
 
 export const totalTransaksi = (items: Pick<ItemTransaksi, "jumlah" | "harga">[]) => items.reduce((s, i) => s + i.jumlah * Number(i.harga), 0);
@@ -49,7 +49,8 @@ export function teksStruk(t: Pick<Transaksi, "waktu" | "items" | "total" | "meto
     ...t.items.map((i) => `${i.jumlah}x ${i.nama}: ${rupiah(i.jumlah * i.harga)}`),
     "",
     `*Total ${rupiah(t.total)}*`,
-    `Bayar: ${LABEL_METODE[t.metode]}${kembali ? ` ${rupiah(t.diterima!)}, kembali ${rupiah(kembali)}` : ""}`,
+    // Pembayaran PO & kasbon dicatat terpisah, jadi struknya tidak menyebut cara bayar
+    ...(t.metode === "pesanan" ? [] : [`Bayar: ${LABEL_METODE[t.metode]}${kembali ? ` ${rupiah(t.diterima!)}, kembali ${rupiah(kembali)}` : ""}`]),
     "",
     "Terima kasih sudah belanja 🙏",
   ].join("\n");

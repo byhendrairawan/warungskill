@@ -25,11 +25,20 @@ export type StatusBayar = "belum" | "dp" | "lunas";
 export const totalItem = (items: ItemPesanan[]) => items.reduce((s, i) => s + Math.max(0, i.jumlah) * Math.max(0, i.harga), 0);
 
 export function statusBayar(p: Pick<Pesanan, "total" | "dibayar">): StatusBayar {
-  if (p.dibayar <= 0) return "belum";
-  return p.dibayar >= p.total ? "lunas" : "dp";
+  if (p.dibayar >= p.total) return "lunas"; // termasuk pesanan gratis (total 0)
+  return p.dibayar > 0 ? "dp" : "belum";
 }
 
 export const sisaBayar = (p: Pick<Pesanan, "total" | "dibayar">) => Math.max(0, Number(p.total) - Number(p.dibayar));
+
+/** DP separuh harga, dibulatkan ke Rp500. Nominal kecil tidak boleh membulat sampai jadi lunas. */
+export const dpSetengah = (total: number) => {
+  const bulat = Math.round(total / 2 / 500) * 500;
+  return bulat > 0 && bulat < total ? bulat : Math.round(total / 2);
+};
+
+/** Pesanan lama yang tetap harus tampil: belum diselesaikan, atau sudah diambil tapi belum lunas */
+export const masihDiurus = (p: Pick<Pesanan, "status" | "total" | "dibayar">) => p.status === "baru" || (p.status === "selesai" && sisaBayar(p) > 0);
 
 export const LABEL_BAYAR: Record<StatusBayar, string> = { belum: "Belum bayar", dp: "DP", lunas: "Lunas" };
 

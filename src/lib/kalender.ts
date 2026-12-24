@@ -1,3 +1,5 @@
+import { selCsv } from "@/lib/csv";
+
 // Kalender konten 30 hari: rencana posting harian untuk jualan makanan rumahan, tanpa AI.
 // Momen musiman (hari besar, gajian, akhir pekan) otomatis disisipkan, lengkap dengan hitung mundur.
 
@@ -162,8 +164,7 @@ export function buatKalender({ awal, hari = 30, menu, usaha }: { awal: string; h
 
 /** CSV untuk Google Sheets/Excel */
 export function csvKalender(k: HariKonten[]) {
-  const sel = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-  return "﻿" + [["Tanggal", "Hari", "Jenis", "Format", "Judul", "Ide", "Caption"], ...k.map((x) => [x.tanggal, x.hari, PILAR[x.pilar].nama, x.format, x.judul, x.ide, x.caption])].map((r) => r.map(sel).join(",")).join("\n");
+  return "﻿" + [["Tanggal", "Hari", "Jenis", "Format", "Judul", "Ide", "Caption"], ...k.map((x) => [x.tanggal, x.hari, PILAR[x.pilar].nama, x.format, x.judul, x.ide, x.caption])].map((r) => r.map(selCsv).join(",")).join("\n");
 }
 
 export type IsiPaket = { menu: string; jumlah: number };

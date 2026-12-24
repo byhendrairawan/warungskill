@@ -7,7 +7,8 @@ import { GambarDrive } from "@/components/GambarDrive";
 import { ProgresKelas } from "@/components/ProgresKelas";
 import { KELAS } from "@/data/materi";
 import { LABEL_JENIS, hitungJenis, urlGambar, type JenisMateri } from "@/data/materi-tipe";
-import { ChevronRight, BookOpen } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { IkonBukuResep } from "@/components/ikon";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,7 +38,7 @@ export default async function HalamanSatuKelas({ params }: Props) {
       <ProgresKelas ids={semua.map((m) => m.id)} />
       {k.kelompok === "resep" && (
         <Link href={`/resep?ebook=${k.slug}`} className="mb-5 flex items-center gap-3 rounded-2xl bg-brand-100 p-4 active:bg-brand-200">
-          <BookOpen size={22} className="shrink-0 text-brand-700" aria-hidden />
+          <IkonBukuResep size={22} className="shrink-0 text-brand-700" aria-hidden />
           <span className="flex-1 text-sm">
             <span className="block font-extrabold">Lihat resepnya + hitungan HPP</span>
             Resep dari ebook ini sudah masuk ke menu Resep

@@ -1,7 +1,7 @@
 "use client";
 import { useKonfirmasi, useToast } from "@/components/Umpan";
 import { AksiJudul, KartuStat, Kosong, Kotak, Lencana, Tombol, kelasTombol } from "@/components/dasar";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { TabJualan, tabelBelumAda } from "@/components/TabJualan";
@@ -17,7 +17,8 @@ import { HARI_LAMA, lamaTidakPesan, menuKesukaan, ringkasBelanja, type Pelanggan
 import { LABEL_BAYAR, statusBayar, type Pesanan } from "@/lib/pesanan";
 import { hurufDepan, sapaan } from "@/lib/nama";
 import { isiTemplat, linkWa, nomorWa } from "@/lib/wa";
-import { Users, Plus, Search, Megaphone, MessageCircle, Pencil, Check, ChevronRight, ClipboardList, Trash2 } from "lucide-react";
+import { Plus, Search, MessageCircle, Pencil, Check, ChevronRight, ClipboardList, Trash2 } from "lucide-react";
+import { IkonLangganan, IkonToa } from "@/components/ikon";
 
 const TEMPLAT_KANGEN = { t: "Lama tidak pesan", isi: "Halo Kak {nama}, sudah lama tidak pesan nih. Minggu ini kami buka pesanan lagi, mau dibuatkan seperti biasa?" };
 const TEMPLAT = [
@@ -73,12 +74,23 @@ export default function HalamanPelanggan() {
     simpanIngatan(user?.id, "pelanggan:stat", stat);
   }, [daftar, stat, user]);
 
+  // Dari halaman Cari: /jualan/pelanggan?lihat=<id> langsung membuka orangnya, sekali saja
+  const sudahLihat = useRef(false);
+  useEffect(() => {
+    if (!daftar || sudahLihat.current) return;
+    const id = new URLSearchParams(window.location.search).get("lihat");
+    const p = id && daftar.find((x) => x.id === id);
+    if (!p) return;
+    sudahLihat.current = true;
+    setDetail(p);
+  }, [daftar]);
+
   const semuaTag = useMemo(() => [...new Set((daftar ?? []).map((p) => p.tag?.trim()).filter(Boolean) as string[])].sort(), [daftar]);
   const hariIni = tglLokal();
   const jumlahLama = (daftar ?? []).filter((p) => lamaTidakPesan(stat[p.id], hariIni)).length;
   const tampil = (daftar ?? []).filter((p) => (!tag || p.tag === tag) && (!lama || lamaTidakPesan(stat[p.id], hariIni)) && (!q || p.nama.toLowerCase().includes(q.toLowerCase()) || (p.wa ?? "").includes(q)));
 
-  if (siap && !user) return <main><Header judul="Pelanggan" /><TabJualan /><PerluMasuk pesan="Masuk untuk menyimpan daftar pelanggan" ikon={Users} manfaat={["Nomor WA pelanggan rapi di satu tempat", "Kirim promo personal sekali ketuk", "Tahu siapa pelanggan paling setia"]} /></main>;
+  if (siap && !user) return <main><Header judul="Pelanggan" /><TabJualan /><PerluMasuk pesan="Masuk untuk menyimpan daftar pelanggan" ikon={IkonLangganan} manfaat={["Nomor WA pelanggan rapi di satu tempat", "Kirim promo personal sekali ketuk", "Tahu siapa pelanggan paling setia"]} /></main>;
   if (belumAda) return <main><Header judul="Pelanggan" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Pelanggan" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pelanggan" /><TabJualan /><Memuat /></main>;
@@ -95,7 +107,7 @@ export default function HalamanPelanggan() {
       <div className="lg:sticky lg:top-6 lg:order-2">
       {daftar.length > 0 && (
         <button type="button" onClick={() => setPromo(true)} className="flex w-full items-center gap-3 rounded-2xl bg-brand-900 p-4 text-left text-white active:scale-[.99]">
-          <Megaphone size={22} className="shrink-0 text-kunyit-400" aria-hidden />
+          <IkonToa size={22} className="shrink-0 text-kunyit-400" aria-hidden />
           <span className="flex-1"><span className="block font-extrabold">Kirim promo lewat WA</span><span className="block text-caption text-white/80">Ke {adaWa.length} pelanggan, nama terisi otomatis{lama ? " yang lama tidak pesan" : tag ? ` bertanda "${tag}"` : ""}</span></span>
         </button>
       )}
@@ -132,7 +144,7 @@ export default function HalamanPelanggan() {
       )}
 
       {daftar.length === 0 ? (
-        <div className="mt-4"><Kosong ikon={Users} judul="Belum ada pelanggan" teks="Pemesan dari menu Pesanan PO otomatis masuk ke sini. Kamu juga bisa menambah sendiri." aksi={<Tombol ikon={Plus} onClick={() => setForm({})}>Tambah pelanggan</Tombol>} /></div>
+        <div className="mt-4"><Kosong ikon={IkonLangganan} judul="Belum ada pelanggan" teks="Pemesan dari menu Pesanan PO otomatis masuk ke sini. Kamu juga bisa menambah sendiri." aksi={<Tombol ikon={Plus} onClick={() => setForm({})}>Tambah pelanggan</Tombol>} /></div>
       ) : (
         <ul className="kartu mt-3 divide-y divide-garis overflow-hidden">
           {tampil.slice(0, batasTampil).map((p) => (

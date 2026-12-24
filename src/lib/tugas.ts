@@ -27,7 +27,7 @@ export function hitungTugas(pesanan: Pick<Pesanan, "ambil_tgl" | "status" | "tot
   const sisa = totalPiutang(utang);
   if (sisa > 0) {
     const n = utang.filter((p) => p.dibayar < p.total).length;
-    t.push({ k: "piutang", judul: `${rupiah(sisa)} belum dibayar`, isi: `Dari ${angka(n)} pesanan yang sudah diambil`, href: "/jualan/pesanan" });
+    t.push({ k: "piutang", judul: `${rupiah(sisa)} belum dibayar`, isi: `${angka(n)} catatan kasbon dan pesanan yang sudah diambil`, href: "/jualan/kasbon" });
   }
   return t;
 }

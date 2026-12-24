@@ -10,7 +10,8 @@ import { PerangkatSaya } from "./PerangkatSaya";
 import { BATAS } from "@/lib/batas";
 import { hurufDepan } from "@/lib/nama";
 import { CadanganData } from "./CadanganData";
-import { Tags, Store, Heart, LogOut, UserCircle2, BellRing, Gift, ShieldCheck, ChevronRight, type LucideIcon } from "lucide-react";
+import { Heart, LogOut, UserCircle2, BellRing, Gift, ShieldCheck, ChevronRight, type LucideIcon } from "lucide-react";
+import { IkonLabelHarga, IkonTokoPonsel } from "@/components/ikon";
 
 const BARIS = "flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left font-semibold active:bg-kertas";
 function Baris({ href, ikon: Ikon, children }: { href: string; ikon: LucideIcon; children: React.ReactNode }) {
@@ -65,8 +66,8 @@ export default function Akun() {
       </form>
       <div>
       <nav aria-label="Akun" className="kartu mt-4 divide-y divide-garis overflow-hidden lg:mt-0">
-        <Baris href="/toko-saya" ikon={Store}>Toko online</Baris>
-        <Baris href="/harga-bahan" ikon={Tags}>Harga bahan di kotaku</Baris>
+        <Baris href="/toko-saya" ikon={IkonTokoPonsel}>Toko online</Baris>
+        <Baris href="/harga-bahan" ikon={IkonLabelHarga}>Harga bahan di kotaku</Baris>
         <Baris href="/favorit" ikon={Heart}>Resep favorit</Baris>
         <Baris href="/akun/pengingat" ikon={BellRing}>Pengingat & pasang app</Baris>
         <Baris href="/akun/ajak-teman" ikon={Gift}>Ajak teman, dapat komisi</Baris>

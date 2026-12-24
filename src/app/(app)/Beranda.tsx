@@ -5,14 +5,14 @@ import { useAuth, useChecklist } from "@/components/AuthProvider";
 import type { Kategori, ResepKartu } from "@/data/kategori";
 import { angka, hitungResep, rupiah } from "@/lib/hitung";
 import { hurufDepan } from "@/lib/nama";
-import { IkonLabelKemasan, IkonOjol } from "@/components/ikon";
+import { IkonBukuKasbon, IkonHitungHpp, IkonKelas, IkonKeranjangPasar, IkonNotaPesanan, IkonOjol, IkonPoster, IkonTokoPonsel, IkonToples } from "@/components/ikon";
 import { AngkaMuat } from "@/components/AngkaMuat";
 import { FotoResep } from "@/components/ui";
 import { ambilSemua } from "@/lib/db";
 import { ingat, simpanIngatan } from "@/lib/ingat";
 import { laporGalat } from "@/lib/lapor";
 import { tglLokal } from "@/lib/menu";
-import { Store, Palette, Tags, UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, GraduationCap, ShoppingBasket, ShieldCheck, Plus, ClipboardList, Package, Lightbulb, FileBadge } from "lucide-react";
+import { UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, Plus } from "lucide-react";
 import { bacaTarget } from "@/lib/target";
 import { PerluDikerjakan } from "./PerluDikerjakan";
 import { PasangApp } from "@/components/PasangApp";
@@ -29,20 +29,16 @@ const LANGKAH = [
   { k: "pesanan", t: "Terima pesanan pertama & catat jualan", href: "/jualan" },
 ];
 
-// Pintasan ke alat yang TIDAK ada di menu bawah (Resep, HPP, Jualan, Alat sudah di sana)
-const PINTASAN = [
-  { href: "/jualan/pesanan", t: "Pesanan PO", icon: ClipboardList },
-  { href: "/jualan/stok", t: "Stok bahan", icon: Package },
-  { href: "/toko-saya", t: "Toko online", icon: Store },
-  { href: "/alat/desain", t: "Desain promosi", icon: Palette },
-  { href: "/alat/ide-usaha", t: "Ide usaha", icon: Lightbulb },
-  { href: "/alat/izin", t: "Izin usaha", icon: FileBadge },
+// Peluncur: alat yang TIDAK ada di menu bawah (Resep, HPP, Jualan, Alat sudah di sana)
+const PELUNCUR = [
+  { href: "/jualan/pesanan", t: "Pesanan", icon: IkonNotaPesanan },
+  { href: "/jualan/kasbon", t: "Kasbon", icon: IkonBukuKasbon },
+  { href: "/jualan/stok", t: "Stok", icon: IkonToples },
+  { href: "/toko-saya", t: "Toko", icon: IkonTokoPonsel },
+  { href: "/alat/desain", t: "Promosi", icon: IkonPoster },
   { href: "/alat/harga-jual", t: "Harga ojol", icon: IkonOjol },
-  { href: "/alat/label", t: "Label kemasan", icon: IkonLabelKemasan },
-  { href: "/alat/belanja", t: "Belanja", icon: ShoppingBasket },
-  { href: "/harga-bahan", t: "Harga bahan", icon: Tags },
-  { href: "/alat/halal", t: "Cek halal", icon: ShieldCheck },
-  { href: "/kelas", t: "Kelas", icon: GraduationCap },
+  { href: "/alat/belanja", t: "Belanja", icon: IkonKeranjangPasar },
+  { href: "/kelas", t: "Kelas", icon: IkonKelas },
 ];
 
 type Hari = { tgl: string; omzet: number; untung: number; porsi: number };
@@ -109,7 +105,7 @@ function HariIni() {
       ) : (
         <div className="relative mt-3 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-end gap-3">
           <div>
-            <p className="text-caption text-white/70">Untung bersih</p>
+            <p className="text-caption text-white/70">Untung hari ini</p>
             {r ? <p className="text-angka font-extrabold leading-none tracking-tight text-kunyit-400"><AngkaMuat teks={rupiah(r.untung)} maks={1.5} /></p> : <p className="mt-1 h-7 w-32 animate-pulse rounded-lg bg-white/15" />}
             {r && r.untungKemarin > 0 && (
               lewatKemarin ? (
@@ -197,9 +193,9 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           <h1 className="sr-only">Beranda {profil?.nama_usaha || "WarungSkill"}</h1>
           <HariIni />
           <PerluDikerjakan />
-          <Link href="/resep" className="mt-4 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-teks-2 ring-1 ring-garis active:bg-kertas">
+          <Link href="/cari" className="mt-4 flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-5 text-teks-2 ring-1 ring-garis active:bg-kertas">
             <Search size={20} aria-hidden />
-            <span className="flex-1 text-base font-medium">Cari {angka(jumlah)} resep siap jual…</span>
+            <span className="flex-1 text-base font-medium">Cari resep, alat, pelanggan</span>
           </Link>
         </>
       ) : (
@@ -223,7 +219,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
             <Tombol href="/resep" varian="kedua" className="flex-1">Lihat resep</Tombol>
           </div>
           <Link href="/hpp" className="mt-4 flex items-center gap-3.5 rounded-2xl bg-brand-100 p-4 active:bg-brand-200">
-            <TrendingUp size={24} className="shrink-0 text-brand-700" aria-hidden />
+            <IkonHitungHpp size={30} className="shrink-0 text-brand-700" aria-hidden />
             <span className="flex-1">
               <span className="block text-base font-extrabold">Hitung modal resepmu sendiri</span>
               <span className="block text-caption text-teks-2">Tahu harga jual yang pas sebelum mulai jualan</span>
@@ -236,24 +232,27 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
       <PasangApp />
       </div>
 
-      <section aria-labelledby="judul-kategori" className="mt-6 lg:col-span-2 lg:row-start-3">
-        <h2 id="judul-kategori" className="text-lg font-extrabold">Resep per kategori</h2>
-        <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
-          {wakil.map(({ k, t, r }) => (
-            <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5 text-center text-caption font-bold leading-tight">
-              <FotoResep r={r!} className="size-[68px] rounded-3xl shadow-lembut" />
+      <section aria-labelledby="judul-pintasan" className="mt-6 lg:col-start-1 lg:row-start-2">
+        <div className="flex items-center justify-between">
+          <h2 id="judul-pintasan" className="text-lg font-extrabold">Alat</h2>
+          <Link href="/alat" className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">Semua alat</Link>
+        </div>
+        <nav aria-label="Alat" className="kartu grid grid-cols-4 gap-y-1 px-1 py-2">
+          {PELUNCUR.map(({ href, t, icon: Icon }) => (
+            <Link key={href} href={href} className="flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl px-0.5 text-center text-[length:min(.8125rem,3.9vw)] leading-tight font-bold transition-transform active:scale-95 active:bg-kertas">
+              <Icon size={32} strokeWidth={1.8} className="shrink-0 text-brand-700" aria-hidden />
               {t}
             </Link>
           ))}
         </nav>
       </section>
 
-      <section aria-labelledby="judul-pintasan" className="mt-6 lg:col-start-1 lg:row-start-2">
-        <h2 id="judul-pintasan" className="text-lg font-extrabold">Alat</h2>
-        <nav aria-label="Alat" className="kartu mt-2 grid grid-cols-2 gap-x-2 px-2 py-1.5">
-          {PINTASAN.map(({ href, t, icon: Icon }) => (
-            <Link key={href} href={href} className="flex min-h-11 items-center gap-3 rounded-xl px-2 text-sm font-semibold active:bg-kertas">
-              <Icon size={20} strokeWidth={1.9} className="shrink-0 text-brand-700" aria-hidden />
+      <section aria-labelledby="judul-kategori" className="mt-6 lg:col-span-2 lg:row-start-3">
+        <h2 id="judul-kategori" className="text-lg font-extrabold">Resep per kategori</h2>
+        <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
+          {wakil.map(({ k, t, r }) => (
+            <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5 text-center text-caption font-bold leading-tight">
+              <FotoResep r={r!} className="size-[68px] rounded-3xl shadow-lembut" />
               {t}
             </Link>
           ))}

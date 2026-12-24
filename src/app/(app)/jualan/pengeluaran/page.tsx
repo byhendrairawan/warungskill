@@ -11,7 +11,8 @@ import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
 import { tglLokal } from "@/lib/menu";
 import { KATEGORI_KELUAR, geserBulan, labelBulan, namaKategori, rentangBulan, type KategoriKeluar, type Pengeluaran } from "@/lib/keuangan";
-import { ChevronLeft, ChevronRight, Plus, Receipt, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Trash2 } from "lucide-react";
+import { IkonDompetKeluar } from "@/components/ikon";
 
 export default function HalamanPengeluaran() {
   const konfirmasi = useKonfirmasi();
@@ -49,7 +50,7 @@ export default function HalamanPengeluaran() {
     if (user) muat();
   }, [user, muat]);
 
-  if (siap && !user) return <main><Header judul="Pengeluaran" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pengeluaran usaha" ikon={Receipt} manfaat={["Tahu ke mana saja uang usaha keluar", "Untung bersih bulanan dihitung otomatis", "Unduh laporan untuk Excel atau Google Sheets"]} /></main>;
+  if (siap && !user) return <main><Header judul="Pengeluaran" /><TabJualan /><PerluMasuk pesan="Masuk untuk mencatat pengeluaran usaha" ikon={IkonDompetKeluar} manfaat={["Tahu ke mana saja uang usaha keluar", "Untung bersih bulanan dihitung otomatis", "Unduh laporan untuk Excel atau Google Sheets"]} /></main>;
   if (belumAda) return <main><Header judul="Pengeluaran" /><TabJualan /><div className="kartu p-5"><p className="font-semibold">Fitur ini sedang disiapkan</p><p className="mt-1 text-sm text-teks-2">Coba lagi beberapa saat lagi.</p></div></main>;
   if (galat && !daftar) return <main><Header judul="Pengeluaran" /><TabJualan /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!daftar) return <main><Header judul="Pengeluaran" /><TabJualan /><Memuat /></main>;
@@ -142,7 +143,7 @@ export default function HalamanPengeluaran() {
         ) : pindah ? (
           <Memuat />
         ) : daftar.length === 0 ? (
-          <div className="mt-4"><Kosong ikon={Receipt} judul="Belum ada pengeluaran bulan ini" teks="Catat setiap belanja bahan, gas, atau sewa supaya untung bersihmu kelihatan jelas." /></div>
+          <div className="mt-4"><Kosong ikon={IkonDompetKeluar} judul="Belum ada pengeluaran bulan ini" teks="Catat setiap belanja bahan, gas, atau sewa supaya untung bersihmu kelihatan jelas." /></div>
         ) : (
           Object.entries(perTanggal).map(([tgl, isi]) => (
             <div key={tgl} className="mt-4">

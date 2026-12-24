@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useTontonan } from "@/lib/tontonan";
-import { PlayCircle, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { IkonVideo } from "@/components/ikon";
 
 /** Bilah kemajuan satu kelas: berapa materi yang sudah dibuka di HP ini */
 export function ProgresKelas({ ids }: { ids: string[] }) {
@@ -25,7 +26,7 @@ export function LanjutkanBelajar() {
   if (!terakhir) return null;
   return (
     <Link href={`/kelas/${terakhir.kelas}/${terakhir.id}`} prefetch={false} className="kartu kartu-tekan mb-6 flex items-center gap-3 p-3.5">
-      <PlayCircle size={26} aria-hidden className="shrink-0 text-untung" />
+      <IkonVideo size={26} aria-hidden className="shrink-0 text-untung" />
       <span className="min-w-0 flex-1">
         <span className="block text-caption font-bold text-untung">Lanjutkan belajar</span>
         <span className="block truncate font-extrabold">{terakhir.judul}</span>

@@ -9,7 +9,8 @@ import { angka, hitungResep } from "@/lib/hitung";
 import { resepDilihat } from "@/lib/jejak-resep";
 import { fotoResep } from "@/data/foto-resep";
 import { BAHAN_MAP } from "@/data/bahan";
-import { ArrowUpDown, Search, X, SlidersHorizontal, Check, Globe, ChevronRight, BookOpen, Refrigerator, Heart } from "lucide-react";
+import { ArrowUpDown, Search, X, SlidersHorizontal, Check, Globe, ChevronRight, BookOpen, Heart } from "lucide-react";
+import { IkonKulkas } from "@/components/ikon";
 import Link from "next/link";
 import { Kosong, Tombol } from "@/components/dasar";
 
@@ -56,6 +57,8 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
     const sp = new URLSearchParams(window.location.search);
     const e = sp.get("ebook");
     if (e && Object.hasOwn(ebook, e)) setBuku(e);
+    const cari = sp.get("q"); // dari halaman Cari: "Lihat semua resep"
+    if (cari) setQ(cari.slice(0, 80));
     const k = sp.get("kategori");
     if (!k) return;
     if (k in KATEGORI) setKat(k as Kategori);
@@ -177,7 +180,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
         judul="Resep siap jual"
         kanan={
           <span className="flex gap-1.5">
-            <Link href="/resep/dari-bahan" aria-label="Cari resep dari bahan di rumah" className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold ring-1 ring-garis active:bg-kertas"><Refrigerator size={18} aria-hidden /><span className="hidden min-[400px]:inline">Bahan di rumah</span></Link>
+            <Link href="/resep/dari-bahan" aria-label="Cari resep dari bahan di rumah" className="flex min-h-11 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-bold ring-1 ring-garis active:bg-kertas"><IkonKulkas size={18} aria-hidden /><span className="hidden min-[400px]:inline">Bahan di rumah</span></Link>
             <Link href="/favorit" aria-label="Resep favorit" className="grid size-11 place-items-center rounded-full bg-white ring-1 ring-garis active:bg-kertas"><Heart size={19} aria-hidden /></Link>
           </span>
         }

@@ -9,7 +9,8 @@ import { rupiah } from "@/lib/hitung";
 import { ambil } from "@/lib/db";
 import { laporGalat } from "@/lib/lapor";
 import type { ItemHpp } from "@/lib/hpp";
-import { Search, RotateCcw, Check, MapPin, ReceiptText, ChevronRight } from "lucide-react";
+import { Search, RotateCcw, Check, MapPin, ChevronRight } from "lucide-react";
+import { IkonStruk } from "@/components/ikon";
 import { LembarBawah } from "@/components/ui";
 import { bacaAngka } from "@/lib/satuan";
 import { WILAYAH, faktorWilayah, hargaWilayah, tebakWilayah } from "@/lib/wilayah";
@@ -54,7 +55,7 @@ export default function HargaBahan() {
           <span className="min-w-0 flex-1 leading-tight"><span className="block text-caption text-teks-2">Wilayah harga</span><span className="block truncate text-sm font-bold">{w.nama}{faktor !== 1 ? ` (+${Math.round((faktor - 1) * 100)}%)` : ""}</span></span>
         </button>
         <button type="button" onClick={() => setLembarStruk(true)} className="kartu kartu-tekan flex items-center gap-2.5 p-3 text-left">
-          <ReceiptText size={22} className="shrink-0 text-brand-700" aria-hidden />
+          <IkonStruk size={22} className="shrink-0 text-brand-700" aria-hidden />
           <span className="min-w-0 flex-1 leading-tight"><span className="block text-caption text-teks-2">Perbarui dari</span><span className="block text-sm font-bold">Struk belanja</span></span>
         </button>
       </div>

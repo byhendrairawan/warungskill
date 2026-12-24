@@ -9,7 +9,8 @@ import type { ResepKartu } from "@/data/kategori";
 import { ALAT } from "@/data/bahan";
 import { rupiah, angka } from "@/lib/hitung";
 import { ideDariModal } from "@/lib/ide-usaha";
-import { MessagesSquare, Wallet } from "lucide-react";
+import { MessagesSquare } from "lucide-react";
+import { IkonIde } from "@/components/ikon";
 
 const MODAL = [300000, 500000, 1000000, 2000000];
 const ALAT_UMUM = ["kompor", "tabung-gas", "wajan", "panci", "baskom", "spatula", "saringan", "teflon"];
@@ -57,7 +58,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
       <section aria-live="polite" className="mt-5">
         {ide.length === 0 ? (
           <div className="kartu flex flex-col items-center gap-2 p-6 text-center">
-            <Wallet size={30} className="text-brand-700" aria-hidden />
+            <IkonIde size={30} className="text-brand-700" aria-hidden />
             <p className="text-sm text-teks-2">Belum ada menu yang muat di modal {rupiah(modal)}. Coba naikkan modal atau centang alat yang sudah kamu punya.</p>
           </div>
         ) : (

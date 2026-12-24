@@ -30,6 +30,7 @@
 
   /* ===== Design system WarungSkill (Desember 2026) =====
      Teks: 3 tingkat warna solid (bukan transparansi) supaya kontras pasti >= 4,5:1 di putih & krem. */
+  --color-nav-isi: #6B4A3A; /* bidang ikon menu yang tidak aktif */
   --color-nav-redup: #E6D6CB; /* teks menu tidak aktif di latar gelap brand-900 */
   --color-teks-2: #60524B; /* teks pendukung, 7,5:1 */
   --color-teks-3: #756861; /* keterangan kecil, 5,4:1 */
@@ -82,6 +83,10 @@ button, a, [role="tab"] { -webkit-user-select: none; user-select: none; }
 .halaman-muncul { animation: muncul .22s cubic-bezier(.2, .8, .2, 1) both; }
 .kilau { background: linear-gradient(100deg, var(--color-kertas) 30%, #fff 50%, var(--color-kertas) 70%) 0 0 / 200% 100%; animation: kilau 1.3s ease-in-out infinite; }
 .gerak-halus { transition-timing-function: cubic-bezier(.2, .8, .2, 1); }
+
+/* Ikon khas (components/ikon.tsx): garis mengikuti warna teks, satu bidang berwarna kunyit */
+.ikon-isi { fill: var(--ikon-isi, var(--color-kunyit-400)); stroke: none; }
+.ikon-titik { fill: currentColor; stroke: none; }
 
 @layer components {
   .kartu { @apply rounded-2xl bg-white shadow-lembut; }

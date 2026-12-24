@@ -10,7 +10,8 @@ import { BATAS } from "@/lib/batas";
 import { pesanGalat } from "@/lib/galat";
 import { rupiah } from "@/lib/hitung";
 import type { Menu } from "@/lib/menu";
-import { Plus, Trash2, ImagePlus, Pencil, Wallet, UtensilsCrossed } from "lucide-react";
+import { Plus, Trash2, ImagePlus, Pencil } from "lucide-react";
+import { IkonPapanMenu } from "@/components/ikon";
 
 /** Perkecil foto ke maks 1080px & JPEG agar hemat kuota dan cepat dibuka pembeli */
 async function kecilkanFoto(file: File): Promise<Blob> {
@@ -62,6 +63,7 @@ function Form({ awal, onSelesai, onBatal }: { awal: Partial<Menu>; onSelesai: ()
   const simpan = async (e: React.FormEvent) => {
     e.preventDefault();
     setProses(true);
+    if (!f.nama.trim()) { setProses(false); return setErr("Isi nama menu dulu."); }
     if (!(f.harga > 0)) { setProses(false); return setErr("Isi harga jual dulu."); }
     if (f.modal < 0) { setProses(false); return setErr("Modal tidak boleh minus."); }
     const row = { nama: f.nama.trim().slice(0, BATAS.menu.nama), harga: f.harga, modal: f.modal, deskripsi: (f.deskripsi ?? "").slice(0, BATAS.menu.deskripsi), emoji: (f.emoji ?? "").slice(0, 8), foto_url: f.foto_url, tampil_toko: f.tampil_toko };
@@ -136,7 +138,7 @@ export default function KelolaMenu() {
     }
   };
 
-  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Masuk untuk mengatur menu jualan" ikon={Wallet} manfaat={["Simpan menu beserta harga dan modalnya", "Dipakai otomatis saat catat jualan & di toko online"]} /></main>;
+  if (siap && !user) return <main><Header judul="Menu Jualan" kembali="/jualan" /><PerluMasuk pesan="Masuk untuk mengatur menu jualan" ikon={IkonPapanMenu} manfaat={["Simpan menu beserta harga dan modalnya", "Dipakai otomatis saat catat jualan & di toko online"]} /></main>;
   if (galat && !menu) return <main><Header judul="Menu Jualan" kembali="/jualan" /><GagalMuat pesan={galat} onUlang={muat} /></main>;
   if (!menu) return <main><Header judul="Menu Jualan" kembali="/jualan" /><Memuat /></main>;
 
@@ -163,7 +165,7 @@ export default function KelolaMenu() {
           ),
         )}
       </ul>
-      {menu.length === 0 && edit === null && <Kosong ikon={UtensilsCrossed} judul="Belum ada menu" teks={<>Tambahkan menu dan harganya, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</>} aksi={<Tombol ikon={Plus} onClick={() => setEdit("baru")}>Tambah menu</Tombol>} />}
+      {menu.length === 0 && edit === null && <Kosong ikon={IkonPapanMenu} judul="Belum ada menu" teks={<>Tambahkan menu dan harganya, atau buka resep lalu pilih &quot;Jadikan menu jualan&quot;.</>} aksi={<Tombol ikon={Plus} onClick={() => setEdit("baru")}>Tambah menu</Tombol>} />}
     </main>
   );
 }

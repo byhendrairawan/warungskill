@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChevronRight, ClipboardList, Package, Wallet, type LucideIcon } from "lucide-react";
+import { ChevronRight, type LucideIcon } from "lucide-react";
+import { IkonBukuKasbon, IkonNotaPesanan, IkonToples } from "@/components/ikon";
 import { useAuth } from "@/components/AuthProvider";
 import { tabelBelumAda } from "@/components/TabJualan";
 import { ambil } from "@/lib/db";
@@ -13,7 +14,7 @@ import type { Pesanan } from "@/lib/pesanan";
 import type { Stok } from "@/lib/stok";
 import { hitungTugas, type Tugas } from "@/lib/tugas";
 
-const IKON: Record<Tugas["k"], LucideIcon> = { pesanan: ClipboardList, stok: Package, piutang: Wallet };
+const IKON: Record<Tugas["k"], LucideIcon> = { pesanan: IkonNotaPesanan, stok: IkonToples, piutang: IkonBukuKasbon };
 
 /** Hal yang menunggu hari ini: pesanan yang harus siap, bahan hampir habis, tagihan. Tidak tampil bila tidak ada. */
 export function PerluDikerjakan() {
@@ -30,7 +31,7 @@ export function PerluDikerjakan() {
       return null;
     };
     Promise.all([
-      ambil((sb) => sb.from("pesanan").select("ambil_tgl,status,total,dibayar").neq("status", "batal").or(`status.eq.baru,ambil_tgl.gte.${tglLokal(new Date(Date.now() - 90 * 864e5))}`).order("ambil_tgl", { ascending: false }).limit(1000)).catch(lewati),
+      ambil((sb) => sb.from("pesanan").select("ambil_tgl,status,total,dibayar").neq("status", "batal").or(`status.eq.baru,ambil_tgl.gte.${tglLokal(new Date(Date.now() - 365 * 864e5))}`).order("ambil_tgl", { ascending: false }).limit(1000)).catch(lewati),
       ambil((sb) => sb.from("stok_bahan").select("nama,jumlah,batas").limit(1000)).catch(lewati),
     ]).then(([p, s]) => {
       if (batal || gagal) return; // jangan mengganti daftar dengan data yang tidak lengkap
@@ -52,7 +53,7 @@ export function PerluDikerjakan() {
           return (
             <li key={t.k}>
               <Link href={t.href} className="flex min-h-14 items-center gap-3 px-4 py-2 active:bg-kertas">
-                <Ikon size={20} aria-hidden className={`shrink-0 ${t.mendesak ? "text-bahaya" : "text-brand-700"}`} />
+                <Ikon size={26} strokeWidth={1.9} aria-hidden className={`shrink-0 ${t.mendesak ? "text-bahaya" : "text-brand-700"}`} />
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold">{t.judul}</span>
                   <span className={`line-clamp-1 text-caption ${t.mendesak ? "font-semibold text-bahaya" : "text-teks-2"}`}>{t.isi}</span>

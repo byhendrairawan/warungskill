@@ -9,8 +9,8 @@ import { laporGalat } from "@/lib/lapor";
 import { rupiah } from "@/lib/hitung";
 import { hargaOjol, hargaPaket, hargaReseller, untungDiOjol } from "@/lib/harga";
 import type { Menu } from "@/lib/menu";
-import { IkonOjol } from "@/components/ikon";
-import { Users, Package, Share2 } from "lucide-react";
+import { IkonLabelKemasan, IkonLangganan, IkonOjol } from "@/components/ikon";
+import { Share2 } from "lucide-react";
 
 // Komisi aplikasi berubah-ubah dan beda per kota & program; ini titik awal yang bisa diubah sendiri.
 const KOMISI_AWAL = 20;
@@ -149,7 +149,7 @@ export default function HargaJual() {
           </section>
 
           <section className="mt-7">
-            <h2 className="flex items-center gap-2 text-lg font-bold"><Users size={20} strokeWidth={1.75} className="text-brand-700" />Harga reseller & titip jual</h2>
+            <h2 className="flex items-center gap-2 text-lg font-bold"><IkonLangganan size={20} strokeWidth={1.75} className="text-brand-700" />Harga reseller & titip jual</h2>
             <p className="mb-3 text-caption text-teks-2">Untuk warung, kantin, atau teman yang menjual ulang daganganmu dengan harga ecer.</p>
             <Angka label="Potongan untuk reseller" nilai={diskonRes} ubah={(n) => setDiskonRes(Math.min(n, 90))} akhiran="%" petunjuk={`Paling besar ±${rs.diskonMaks}% supaya kamu masih untung wajar.`} />
             <div className="nota mt-3">
@@ -161,7 +161,7 @@ export default function HargaJual() {
           </section>
 
           <section className="mt-7">
-            <h2 className="flex items-center gap-2 text-lg font-bold"><Package size={20} strokeWidth={1.75} className="text-brand-700" />Paket hemat</h2>
+            <h2 className="flex items-center gap-2 text-lg font-bold"><IkonLabelKemasan size={20} strokeWidth={1.75} className="text-brand-700" />Paket hemat</h2>
             <p className="mb-3 text-caption text-teks-2">Beli banyak lebih murah: menaikkan nilai belanja per pembeli.</p>
             <div className="grid grid-cols-3 gap-3">
               <Angka label="Isi paket" nilai={isi} ubah={(n) => setIsi(Math.min(Math.round(n), 100))} akhiran="pcs" />

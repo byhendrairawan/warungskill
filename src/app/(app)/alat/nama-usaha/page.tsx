@@ -7,7 +7,8 @@ import { TombolSalin } from "@/components/Salin";
 import { useToast } from "@/components/Umpan";
 import { useAuth } from "@/components/AuthProvider";
 import { tanyaAI } from "@/lib/ai";
-import { Store, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { IkonPapanNama } from "@/components/ikon";
 
 type Ide = { nama: string; tagline: string; alasan: string };
 const KESAN = ["Lucu", "Rumahan", "Modern", "Tradisional", "Premium"];
@@ -29,7 +30,7 @@ export default function NamaUsaha() {
     toast(g ?? `Nama usahamu sekarang ${nama}`, { jenis: g ? "galat" : "sukses" });
   };
 
-  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Masuk untuk mencari nama usaha" ikon={Store} manfaat={["6 ide nama dan tagline sekali cari", "Disesuaikan dengan menu dan kotamu", "Nama pilihanmu bisa langsung dipakai di profil usaha"]} /></main>;
+  if (siap && !user) return <main><Header judul="Cari Nama Usaha" kembali="/alat" /><PerluMasuk pesan="Masuk untuk mencari nama usaha" ikon={IkonPapanNama} manfaat={["6 ide nama dan tagline sekali cari", "Disesuaikan dengan menu dan kotamu", "Nama pilihanmu bisa langsung dipakai di profil usaha"]} /></main>;
 
   const buat = async (e: React.FormEvent) => {
     e.preventDefault();
