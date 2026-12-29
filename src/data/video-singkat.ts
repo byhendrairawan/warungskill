@@ -81,7 +81,7 @@ export function videoUntukResep(nama: string, maks = 4): { topik: TopikVideo; vi
   const t = k ? TOPIK_VIDEO.find((x) => x.k === k) : undefined;
   if (!t) return null;
   // Video yang judulnya memuat kata khas dari nama resep (bukan kata topiknya, mis. "pentol") diletakkan paling depan
-  const kata = nama.toLowerCase().split(/\s+/).filter((w) => w.length >= 3 && !KUNCI.some(([re]) => re.test(w)));
+  const kata = nama.toLowerCase().split(/\s+/).filter((w) => w.length >= 3 && w !== "ayam" && !KUNCI.some(([re]) => re.test(w)));
   const skor = (v: VideoSingkat) => kata.filter((w) => v.judul.toLowerCase().includes(w)).length;
   const urut = [...t.video].sort((a, b) => skor(b) - skor(a));
   return { topik: t, video: urut.slice(0, maks) };
