@@ -5,7 +5,7 @@ import { Chat } from "@/components/Chat";
 export default function TanyaResep({ r }: { r: { slug: string; nama: string; satuan: string } | null }) {
   const slug = r?.slug ?? "";
   return (
-    <main>
+    <main className="halaman-sempit">
       <Header judul={r ? `Tanya: ${r.nama}` : "Tanya Resep"} kembali={r ? `/resep/${r.slug}` : "/alat"} />
       <Chat
         mode="tanya-resep"

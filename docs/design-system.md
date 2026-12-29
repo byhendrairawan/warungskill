@@ -88,9 +88,21 @@ Tampilan harus tetap terbaca dengan nama menu panjang, omzet ratusan juta, HP 32
 - **Harga jual = modal + untung** digambar dengan `BilahModal`: cokelat muda untuk modal, hijau untuk untung, merah penuh bila rugi.
 - **Daftar yang bisa panjang** punya kotak cari begitu isinya lebih dari satu layar, dan tampil bertahap ("Tampilkan lagi").
 - **Baris isian yang sudah lengkap** tampil ringkas dan dibuka saat diketuk (bahan di HPP).
-- **Layar lebar**: isi utama di kiri, ringkasan/aksi di kanan (`lg:grid-cols-[minmax(0,1fr)_19rem]`, kolom kanan `lg:sticky`). Di HP kolom kanan tampil lebih dulu.
+- **Layar lebar**: lihat "Tata letak layar lebar" di bawah.
 - **Isian tidak boleh hilang.** Formulir panjang menyimpan draf di perangkat (`lib/draf-hpp.ts`); data dari server tidak menimpa isian yang sedang diketik; simpanan yang ditunda dikirim saat `pagehide`.
 - **Menyembunyikan panel yang harus muncul di layar lebar** pakai kelas `hidden lg:block`, bukan atribut `hidden` (Tailwind memberinya `!important`).
+
+## Tata letak layar lebar
+
+- **Lebar halaman** diatur satu kali di `(app)/layout.tsx`: penuh di 1024, 72rem di 1280, 86rem di 1536, 108rem di 2000 ke atas (juga saat browser diperkecil). Halaman tidak memasang batas lebar sendiri.
+- **Isi utama + ringkasan/isian** memakai kelas `dua-kolom`, dan kolom kanannya `kolom-kanan` (menempel saat digulir). Lebar kolom kanan sama di semua halaman: 19, 21, lalu 24rem. Di HP kolom kanan tampil lebih dulu, jadi taruh lebih dulu di kode.
+- **Formulir dengan pratinjau** (promosi, label, nota, KUR): pratinjau selalu terlihat di samping isian, tidak ditumpuk.
+- **Bacaan, obrolan, dan formulir pendek** memakai `halaman-sempit` pada `<main>`, supaya barisnya tidak terlalu panjang.
+- **Daftar panjang** jadi 2 kolom di 1024 dan 3 kolom di layar lebih lebar. Kartu resep 2, 4, lalu 6 kolom; jumlah yang ditampilkan habis dibagi jumlah kolomnya.
+- **Baris geser** (`gulir-x`) hanya untuk HP. Di layar lebar chip turun ke baris berikutnya dan kartu menjadi grid, karena tetikus tidak bisa menggesernya.
+- Kartu yang bersebelahan dalam satu baris dibuat sama tinggi.
+- Tab usaha dan `Segmen` tidak ditarik selebar layar (maksimal 36rem).
+- Periksa di 2560, 1920, 1440, 1024, 768, 390, dan 360.
 
 ## Ikon
 

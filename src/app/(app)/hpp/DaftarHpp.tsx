@@ -115,7 +115,7 @@ export default function DaftarHpp() {
         ) : tampil.length === 0 ? (
           <p className="py-4 text-center text-sm text-teks-2">Tidak ada hitungan bernama &quot;{cari}&quot;. <button type="button" className="min-h-11 font-bold text-brand-700 underline" onClick={() => setCari("")}>Hapus pencarian</button></p>
         ) : (
-          <ul className="grid gap-2 md:grid-cols-2 md:gap-3">
+          <ul className="grid gap-2 md:grid-cols-2 md:gap-3 xl:grid-cols-3">
             {tampil.map(({ d, hpp, jual, untung, margin, naik: c }) => (
               <li key={d.id} className="min-w-0">
                 <Link href={`/hpp/${d.id}`} className="kartu kartu-tekan flex h-full flex-col gap-2 p-4">

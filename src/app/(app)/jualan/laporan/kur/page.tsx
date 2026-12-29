@@ -103,7 +103,10 @@ export default function LaporanKur() {
       <div className="print:hidden">
         <Header judul="Laporan untuk KUR" kembali="/jualan/laporan" />
         <p className="-mt-2 mb-4 text-sm text-teks-2">Ringkasan keuangan beberapa bulan dari catatan jualan & pengeluaranmu, rapi untuk dibawa ke bank saat mengajukan KUR.</p>
+      </div>
 
+      <div className="dua-kolom lg:grid-rows-[auto_1fr] print:block">
+      <div className="lg:col-start-2 print:hidden">
         <section className="kartu space-y-3 p-4">
           <div>
             <p className="label">Periode laporan</p>
@@ -132,8 +135,10 @@ export default function LaporanKur() {
         )}
         <button className="tombol mt-4 w-full" onClick={() => window.print()} disabled={!data}><Printer size={18} />Simpan PDF / cetak</button>
         <p className="mt-1 text-center text-xs text-teks-3">Di HP: pilih “Simpan sebagai PDF” pada pilihan printer.</p>
-        <h2 className="mt-6 flex items-center gap-2 text-lg font-extrabold"><FileText size={20} className="text-brand-700" />Pratinjau laporan</h2>
       </div>
+
+      <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+        <h2 className="mt-6 flex items-center gap-2 text-lg font-extrabold print:hidden"><FileText size={20} className="text-brand-700" />Pratinjau laporan</h2>
 
       {galat ? (
         <div className="mt-4 print:hidden"><GagalMuat pesan={galat} onUlang={() => setUlang((x) => x + 1)} /></div>
@@ -233,13 +238,15 @@ export default function LaporanKur() {
           <p className="mt-4 border-t border-tinta/20 pt-1 text-caption text-teks-2">Disusun dari catatan penjualan & pengeluaran harian di aplikasi WarungSkill. {kb.bulanAktif < n ? `Ada ${n - kb.bulanAktif} bulan tanpa catatan.` : ""}</p>
         </article>
       )}
+      </div>
 
-      <section className="mt-6 print:hidden">
+      <section className="mt-6 lg:col-start-2 print:hidden">
         <h2 className="flex items-center gap-2 text-lg font-extrabold"><CheckSquare size={20} className="text-brand-700" />Siapkan juga</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{DOKUMEN.map((d) => <li key={d}>{d}</li>)}</ul>
         <p className="mt-2 text-xs text-teks-3">KUR Mikro: bunga 6% per tahun, plafon sampai Rp100 juta, umumnya tanpa agunan tambahan. Ajukan di BRI, BNI, Mandiri, BSI, atau bank penyalur lain; syarat pasti bisa berbeda per bank.</p>
         {data && kb.bulanAktif < 3 && <p className="mt-2 rounded-xl bg-peringatan-50 px-3 py-2 text-sm text-peringatan ring-1 ring-peringatan/20">Catatan baru {kb.bulanAktif} bulan. Bank biasanya ingin melihat usaha berjalan minimal 6 bulan, jadi rajin <Link href="/jualan" className="font-semibold underline">catat jualan</Link> & <Link href="/jualan/pengeluaran" className="font-semibold underline">pengeluaran</Link> tiap hari.</p>}
       </section>
+      </div>
     </main>
   );
 }

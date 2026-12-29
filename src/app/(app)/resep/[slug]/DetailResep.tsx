@@ -160,7 +160,7 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
         <div className="mt-2 grid grid-cols-4 gap-1.5" aria-label="Kelipatan resep">
           {[0.5, 1, 2, 3].map((x) => {
             const n = Math.max(1, Math.round(r.hasil * x));
-            return <button key={x} type="button" aria-pressed={target === n} onClick={() => setTarget(n)} className={`chip h-auto justify-center px-1 text-center leading-tight whitespace-normal ${target === n ? "chip-aktif" : "text-teks-2"}`}>{x === 0.5 ? "½" : x}× resep</button>;
+            return <button key={x} type="button" aria-pressed={target === n} onClick={() => setTarget(n)} className={`chip h-auto justify-center px-1 text-center leading-tight whitespace-normal max-[379px]:text-caption ${target === n ? "chip-aktif" : "text-teks-2"}`}>{x === 0.5 ? "½" : x}× resep</button>;
           })}
         </div>
         {diskala && <p className="mt-2 rounded-2xl bg-peringatan-50 px-3 py-2 text-caption text-peringatan">Takaran sudah diubah untuk {target} {r.satuan} (resep asli {r.hasil} {r.satuan}). Bumbu & pengembang sebaiknya ditambah sedikit-sedikit sambil dicicipi.</p>}

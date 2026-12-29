@@ -144,7 +144,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
   };
 
   // Tampil bertahap: 20 resep dulu, sisanya dimuat saat digulir ke bawah
-  const PER_HALAMAN = 20;
+  const PER_HALAMAN = 24; // habis dibagi 2, 4, dan 6 kolom
   const [batas, setBatas] = useState(PER_HALAMAN);
   useEffect(() => {
     setBatas(PER_HALAMAN);
@@ -164,7 +164,7 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
     () => (Object.keys(KATEGORI) as Kategori[]).map((k) => ({ k, isi: hasil.filter((r) => r.kategori === k) })).filter((g) => g.isi.length > 0),
     [hasil],
   );
-  const PER_KELOMPOK = 4;
+  const PER_KELOMPOK = 6; // layar paling lebar 6 kolom, lainnya 4
 
   const jumlahFilter = f.size + (asal !== "semua" ? 1 : 0);
   const adaFilter = q !== "" || kat !== "semua" || f.size > 0 || asal !== "semua" || !!buku;
@@ -295,21 +295,21 @@ function DaftarResep({ resep: RESEP, ebook = {} }: { resep: ResepKartu[]; ebook?
           <section key={k} aria-labelledby={`jenis-${k}`} className="mt-5 first:mt-3">
             <div className="flex items-center justify-between gap-2">
               <h2 id={`jenis-${k}`} className="text-lg leading-tight">{KATEGORI[k].nama} <span className="text-sm font-semibold text-teks-2">({isi.length})</span></h2>
-              {isi.length > PER_KELOMPOK && (
+              {isi.length > 4 && (
                 <button onClick={() => pilihKat(k)} className="flex min-h-11 shrink-0 items-center gap-0.5 rounded-full pl-2 text-sm font-bold text-brand-700 active:bg-brand-50">
                   Lihat semua<ChevronRight size={16} />
                 </button>
               )}
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4">
-              {isi.slice(0, PER_KELOMPOK).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={gi === 0 && i < 4} />)}
+            <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4 2xl:grid-cols-6">
+              {isi.slice(0, PER_KELOMPOK).map((r, i) => <div key={r.slug} className={i < 4 ? "contents" : "hidden 2xl:contents"}><KartuResep r={r} harga={harga} prioritas={gi === 0 && i < 4} /></div>)}
             </div>
           </section>
         ))
       ) : (
         <>
           <h2 className="sr-only">Daftar resep</h2>
-          <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4 2xl:grid-cols-6">
             {terurut.slice(0, batas).map((r, i) => <KartuResep key={r.slug} r={r} harga={harga} prioritas={i < 4} />)}
             {hasil.length === 0 && (
               <div className="col-span-full">

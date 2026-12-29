@@ -208,14 +208,14 @@ export default function HalamanPesanan() {
       <TabJualan />
       {galat && <div className="mb-3"><Kotak nada="peringatan" role="status">{galat} Yang tampil adalah data terakhir yang dimuat.</Kotak></div>}
 
-      <section className="grid grid-cols-3 gap-2">
+      <section className="grid grid-cols-[2fr_3fr_3fr] gap-2 sm:grid-cols-3">
         <KartuStat label="Aktif" nilai={aktif.length} />
         <KartuStat label="Diambil hari ini" nilai={aktif.filter((p) => p.ambil_tgl === hariIni).length} />
         <KartuStat label="Belum dibayar" nilai={rupiah(piutang)} nada={piutang > 0 ? "bahaya" : undefined} />
       </section>
 
-      <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-6">
-      <section aria-labelledby="judul-rekap" className="kartu p-4 lg:sticky lg:top-6 lg:order-2">
+      <div className="mt-4 dua-kolom">
+      <section aria-labelledby="judul-rekap" className="kartu p-4 kolom-kanan">
         <div className="flex items-center justify-between">
           <h2 id="judul-rekap" className="flex items-center gap-2 font-extrabold"><IkonTopiKoki size={18} className="text-brand-700" />Rekap masak</h2>
           {rekap.length > 0 && <a href={linkWa("", teksRekap(rekap, tglRekap))} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-1 text-sm font-bold text-brand-700"><Share2 size={16} />Kirim</a>}

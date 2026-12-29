@@ -95,7 +95,8 @@ export default function AnalisisMenu() {
             </p>
           )}
 
-          <section aria-label="Peta menu" className="relative">
+          <div className="rata-atas lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
+          <section aria-label="Peta menu" className="relative lg:sticky lg:top-20">
             <div className="grid grid-cols-[1.25rem_minmax(0,1fr)_minmax(0,1fr)] grid-rows-[1fr_1fr_1.25rem] gap-1.5">
               <span className="row-span-2 flex items-center justify-center text-caption font-semibold text-teks-3 [writing-mode:vertical-rl] rotate-180">Untung per porsi →</span>
               {KOTAK.map((k) => {
@@ -118,6 +119,7 @@ export default function AnalisisMenu() {
             </div>
           </section>
 
+          <div>
           <h2 className="mt-6 text-lg font-extrabold">Saran per menu</h2>
           <ul className="mt-2 space-y-2">
             {a.menu.map((m) => {
@@ -159,6 +161,8 @@ export default function AnalisisMenu() {
             <Info size={16} className="shrink-0" aria-hidden />
             Laris = terjual minimal 70% dari rata-rata porsi per menu. Untung besar = untung per porsi di atas rata-rata ({rupiah(a.rataUntungPorsi)}). Untung dihitung dari harga & modal yang tercatat saat jualan.
           </p>
+          </div>
+          </div>
         </>
       )}
     </main>

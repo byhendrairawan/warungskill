@@ -51,6 +51,8 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
       <Header judul="Masak dari bahan di rumah" kembali="/resep" />
       <p className="text-sm text-teks-2">Centang bahan yang ada di dapurmu. Garam, gula, minyak, dan merica dianggap sudah ada.</p>
 
+      <div className="dua-kolom lg:mt-4">
+      <div className="kolom-kanan">
       <label className="relative mt-3 block">
         <span className="sr-only">Cari bahan lain</span>
         <input type="search" className="input rounded-full" placeholder="Cari bahan lain, mis. keju" value={cari} onChange={(e) => setCari(e.target.value)} />
@@ -90,8 +92,9 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
           })}
         </div>
       </details>
+      </div>
 
-      <section aria-live="polite" aria-label="Resep yang bisa dibuat" className="mt-5">
+      <section aria-live="polite" aria-label="Resep yang bisa dibuat" className="mt-5 lg:mt-0">
         {punya.size === 0 ? (
           <div className="kartu flex flex-col items-center gap-2 p-6 text-center">
             <IkonKulkas size={32} className="text-brand-700" aria-hidden />
@@ -102,12 +105,12 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
         ) : (
           <>
             <h2 className="text-lg font-extrabold">{hasil.length} resep bisa dibuat</h2>
-            <ul className="mt-2 space-y-2">
+            <ul className="mt-2 grid grid-cols-1 gap-2 xl:grid-cols-2 xl:gap-3">
               {hasil.map(({ r, kurang, skor }) => {
                 const h = hitungResep(r, harga);
                 return (
                   <li key={r.slug}>
-                    <Link href={`/resep/${r.slug}`} className="kartu kartu-tekan flex gap-3 p-2.5">
+                    <Link href={`/resep/${r.slug}`} className="kartu kartu-tekan flex h-full gap-3 p-2.5">
                       <FotoResep r={r} className="size-20 shrink-0 rounded-2xl" />
                       <span className="min-w-0 flex-1 py-0.5">
                         <span className="line-clamp-2 font-bold leading-snug">{r.nama}</span>
@@ -122,6 +125,7 @@ function DariBahan({ resep }: { resep: ResepKartu[] }) {
           </>
         )}
       </section>
+      </div>
     </main>
   );
 }

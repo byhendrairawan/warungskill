@@ -32,7 +32,8 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
   return (
     <main>
       <Header judul="Ide Usaha dari Modal" kembali="/alat" />
-      <section className="kartu p-4">
+      <div className="dua-kolom">
+      <section className="kolom-kanan kartu p-4">
         <label htmlFor="iu-modal" className="label">Modal yang kamu punya</label>
         <div className="relative">
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-bold text-teks-3">Rp</span>
@@ -55,6 +56,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
         </details>
       </section>
 
+      <div>
       <section aria-live="polite" className="mt-5">
         {ide.length === 0 ? (
           <div className="kartu flex flex-col items-center gap-2 p-6 text-center">
@@ -64,7 +66,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
         ) : (
           <>
             <h2 className="text-lg font-extrabold">{ide.length} ide paling cepat balik modal</h2>
-            <ol className="mt-2 space-y-3">
+            <ol className="mt-2 grid grid-cols-1 gap-3 xl:grid-cols-2">
               {ide.map((x, i) => (
                 <li key={x.r.slug} className="kartu overflow-hidden">
                   <Link href={`/resep/${x.r.slug}`} className="kartu-tekan flex gap-3 p-3">
@@ -92,6 +94,8 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
       </section>
       <p className="mt-4 text-caption text-teks-3">Perkiraan bila semua porsi laku dan dijual 26 hari sebulan, memakai harga bahan di akunmu. Mulailah dari jumlah kecil, lalu naikkan setelah tahu berapa yang benar-benar laku.</p>
       <Link href={`/alat/mentor`} className="tombol-2 mt-4 w-full"><MessagesSquare size={18} />Tanya Mentor AI soal pilihanmu</Link>
+      </div>
+      </div>
     </main>
   );
 }

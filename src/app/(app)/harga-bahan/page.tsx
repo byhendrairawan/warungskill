@@ -72,17 +72,19 @@ export default function HargaBahan() {
           <Link href="/hpp" className="font-bold underline">Cek modal & harga jual barunya</Link>
         </p>
       )}
-      <div className="mt-3 flex gap-2">
+      <div className="lg:mt-3 lg:flex lg:items-center lg:gap-3">
+      <div className="mt-3 flex shrink-0 gap-2 lg:mt-0">
         <button aria-pressed={jenis === "bahan"} className={`chip ${jenis === "bahan" ? "chip-aktif" : ""}`} onClick={() => setJenis("bahan")}>Bahan</button>
         <button aria-pressed={jenis === "kemasan"} className={`chip ${jenis === "kemasan" ? "chip-aktif" : ""}`} onClick={() => setJenis("kemasan")}>Kemasan</button>
       </div>
-      <label className="relative mt-3 block">
+      <label className="relative mt-3 block lg:mt-0 lg:flex-1">
         <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-teks-3" />
         <span className="sr-only">Cari bahan</span>
         <input type="search" className="input pl-10" placeholder="Cari bahan" value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
-      <ul className="mt-3 space-y-2">
-        {list.length === 0 && <li className="py-8 text-center text-sm text-teks-2">Bahan &quot;{q}&quot; tidak ditemukan.</li>}
+      </div>
+      <ul className="mt-3 grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3 2xl:grid-cols-3">
+        {list.length === 0 && <li className="col-span-full py-8 text-center text-sm text-teks-2">Bahan &quot;{q}&quot; tidak ditemukan.</li>}
         {list.map((b) => {
           const ov = hargaSendiri[b.key];
           const nilai = harga[b.key]?.hargaBeli ?? b.hargaBeli;

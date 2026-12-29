@@ -58,8 +58,6 @@ a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, select:focus-
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 /* Gulir horizontal: sembunyikan scrollbar & pudarkan tepi sebagai petunjuk ada isi lain */
-.gulir-x { scrollbar-width: none; padding-top: 3px; /* garis tepi chip tidak terpotong */ -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); }
-.gulir-x::-webkit-scrollbar { display: none; }
 body {
   overflow-wrap: break-word; /* nama/tautan tanpa spasi tidak mendorong halaman melebar */
   background: var(--color-krem);
@@ -87,6 +85,27 @@ button, a, [role="tab"] { -webkit-user-select: none; user-select: none; }
 /* Ikon khas (components/ikon.tsx): garis mengikuti warna teks, satu bidang berwarna kunyit */
 .ikon-isi { fill: var(--ikon-isi, var(--color-kunyit-400)); stroke: none; }
 .ikon-titik { fill: currentColor; stroke: none; }
+
+@layer components {
+  .gulir-x { scrollbar-width: none; padding-top: 3px; /* garis tepi chip tidak terpotong */ -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); }
+  .gulir-x::-webkit-scrollbar { display: none; }
+  /* Layar lebar (docs/design-system.md, "Tata letak layar lebar") */
+  @media (min-width: 64rem) {
+    /* Tetikus tidak bisa menggeser baris chip: di layar lebar chip turun ke baris berikutnya */
+    .gulir-x { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; }
+    /* Isi utama di kiri, ringkasan/isian di kanan */
+    .dua-kolom { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; align-items: start; column-gap: 1.5rem; }
+    .dua-kolom > .kolom-kanan { order: 2; position: sticky; top: 5rem; }
+    /* Bacaan, obrolan, dan formulir pendek: satu kolom di tengah */
+    .halaman-sempit { max-width: 48rem; margin-inline: auto; }
+  }
+  @media (min-width: 80rem) { .dua-kolom { grid-template-columns: minmax(0, 1fr) 21rem; } }
+  @media (min-width: 96rem) { .dua-kolom { grid-template-columns: minmax(0, 1fr) 24rem; column-gap: 2rem; } }
+}
+/* Puncak kedua kolom sejajar */
+@layer utilities {
+  @media (min-width: 64rem) { .dua-kolom > * > :first-child, .rata-atas > * > :first-child { margin-top: 0; } }
+}
 
 @layer components {
   .kartu { @apply rounded-2xl bg-white shadow-lembut; }

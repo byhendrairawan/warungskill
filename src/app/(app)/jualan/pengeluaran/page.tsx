@@ -129,7 +129,8 @@ export default function HalamanPengeluaran() {
       <Header judul="Pengeluaran" />
       <TabJualan />
 
-      <form ref={refForm} onSubmit={simpan} className={`kartu space-y-3 p-4 ${ubahId ? "ring-2 ring-brand-200" : ""}`}>
+      <div className="dua-kolom">
+      <form ref={refForm} onSubmit={simpan} className={`kolom-kanan kartu space-y-3 p-4 ${ubahId ? "ring-2 ring-brand-200" : ""}`}>
         {ubahId && <p role="status" className="text-base font-extrabold">Ubah catatan pengeluaran</p>}
         <fieldset>
           <legend className="label">Untuk apa?</legend>
@@ -139,7 +140,7 @@ export default function HalamanPengeluaran() {
             ))}
           </div>
         </fieldset>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 2xl:grid-cols-2">
           <Kolom label="Jumlah" galat={galatIsi}>
             <RupiahInput id="jumlah-keluar" value={f.jumlah} onChange={(n) => { setF({ ...f, jumlah: n }); if (n > 0) setGalatIsi(""); }} />
           </Kolom>
@@ -161,7 +162,7 @@ export default function HalamanPengeluaran() {
         )}
       </form>
 
-      <section className="mt-6">
+      <section className="mt-6 lg:mt-0">
         <div className="flex items-center justify-between">
           <button onClick={() => setBulan(geserBulan(bulan, -1))} aria-label="Bulan sebelumnya" className="grid size-11 shrink-0 place-items-center rounded-full active:bg-kertas"><ChevronLeft size={20} /></button>
           <div className="text-center">
@@ -199,6 +200,7 @@ export default function HalamanPengeluaran() {
           ))
         )}
       </section>
+      </div>
     </main>
   );
 }

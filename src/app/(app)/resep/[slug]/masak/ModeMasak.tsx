@@ -146,7 +146,7 @@ export default function ModeMasak({ r }: { r: Resep }) {
   const timerLain = Object.entries(waktu).map(([n, w]) => ({ n: Number(n), w })).filter(({ n, w }) => n !== i && (w.selesai !== null || w.sisa === 0));
 
   return (
-    <main className="flex min-h-[80dvh] flex-col">
+    <main className="halaman-sempit flex min-h-[80dvh] flex-col">
       <Header judul={`Masak: ${r.nama}`} kembali={`/resep/${r.slug}`} />
       <div className="flex gap-1">
         {[-1, ...r.langkah.map((_, n) => n)].map((n) => (

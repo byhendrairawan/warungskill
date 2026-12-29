@@ -63,7 +63,8 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
       <Header judul="Belanja Gabungan" kembali="/alat" />
       <p className="-mt-2 mb-4 text-sm text-teks-2">Pilih beberapa menu yang mau dimasak, lalu dapatkan satu daftar belanja. Bahan yang sama dijumlahkan, jadi tidak beli dobel.</p>
 
-      <section className="kartu p-4">
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
+      <section className="kartu p-4 lg:sticky lg:top-20">
         <p className="label">Menu yang mau dimasak</p>
         <div className="relative">
           <Search size={18} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-teks-3" aria-hidden />
@@ -105,9 +106,10 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
         )}
       </section>
 
+      {h.baris.length === 0 && <p className="hidden rounded-2xl bg-kertas p-6 text-center text-sm text-teks-2 lg:block">Daftar belanja muncul di sini setelah menu dipilih.</p>}
       {h.baris.length > 0 && (
-        <>
-          <section className="nota mt-4">
+        <div>
+          <section className="nota mt-4 lg:mt-0">
             <div className="nota-baris"><span className="text-teks-2">Bahan & kemasan</span><span className="font-semibold">{rupiah(h.total - h.gas)}</span></div>
             <div className="nota-baris"><span className="text-teks-2">Gas</span><span className="font-semibold">{rupiah(h.gas)}</span></div>
             <div className="nota-garis" />
@@ -150,8 +152,9 @@ function BelanjaGabungan({ resep }: { resep: ResepKartu[] }) {
             <a className="tombol" href={`https://wa.me/?text=${encodeURIComponent(teksBelanja(h))}`} target="_blank" rel="noreferrer"><Share2 size={18} />Kirim ke WA</a>
           </div>
           <p className="mt-2 text-caption text-teks-3">Harga mengikuti daftar Harga Bahan. Ubah di menu Harga Bahan supaya sesuai pasar di kotamu.</p>
-        </>
+        </div>
       )}
+      </div>
     </main>
   );
 }

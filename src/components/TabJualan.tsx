@@ -24,7 +24,7 @@ export function TabJualan() {
   // Ukuran huruf mengikuti lebar layar, supaya nama tab tetap utuh saat huruf HP diperbesar
   const kelas = (aktif: boolean) => `chip min-h-11 min-w-0 flex-auto justify-center px-[8px] text-[length:clamp(12px,3.6vw,.875rem)] max-[359px]:px-[5px] ${aktif ? "chip-aktif" : "text-teks-2 active:bg-kertas"}`;
   return (
-    <nav aria-label="Usaha harian" className="-mt-1 mb-4 flex gap-[6px] max-[359px]:gap-[4px]">
+    <nav aria-label="Usaha harian" className="-mt-1 mb-4 flex gap-[6px] max-[359px]:gap-[4px] lg:max-w-xl">
       {TAB.map(({ href, t }) => {
         const aktif = !lainAktif && (href === "/jualan" ? path === "/jualan" : cocok(path, href));
         return (

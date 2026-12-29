@@ -92,13 +92,15 @@ export default function Kalender() {
       <Header judul="Kalender Konten" kembali="/alat" />
       <p className="-mt-2 mb-4 text-sm text-teks-2">Satu ide posting per hari selama 30 hari, lengkap dengan caption. Hari besar dan tanggal gajian sudah ikut dihitung.</p>
 
+      <div className="dua-kolom">
+      <div className="kolom-kanan lg:static!">
       <section className="kartu space-y-3 p-4">
         <div>
           <label className="label" htmlFor="kal-menu">Menu yang mau dipromosikan</label>
           <input id="kal-menu" className="input" value={menuTeks} placeholder="mis. Risol mayo, Cireng isi, Es teh jumbo" onChange={(e) => setMenuTeks(e.target.value.slice(0, 300))} />
           <p className="mt-1 text-caption text-teks-3">Pisahkan dengan koma. Menu bergiliran tiap hari.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 2xl:grid-cols-2">
           <div>
             <label className="label" htmlFor="kal-usaha">Nama usaha</label>
             <input id="kal-usaha" className="input" value={usaha} onChange={(e) => setUsaha(e.target.value.slice(0, 60))} />
@@ -116,7 +118,7 @@ export default function Kalender() {
           {terdekat.map((m) => {
             const s = sisaHari(m.tanggal);
             return (
-              <li key={m.k} className="kartu w-56 shrink-0 p-3">
+              <li key={m.k} className="kartu w-56 shrink-0 p-3 lg:w-full">
                 <p className="font-bold">{m.nama}</p>
                 <p className="text-caption text-teks-2">{tglPendek(m.tanggal)}{m.perkiraan ? " (perkiraan)" : ""} · {s === 0 ? "hari ini" : `${s} hari lagi`}</p>
                 <p className="mt-1 line-clamp-2 text-caption">{m.ide}</p>
@@ -165,7 +167,9 @@ export default function Kalender() {
         )}
       </section>
 
-      <section className="mt-7">
+      </div>
+
+      <section className="mt-7 lg:mt-0">
         <div className="flex items-end justify-between">
           <h2 className="text-lg font-extrabold">Rencana 30 hari</h2>
           <span className="text-sm font-bold text-brand-700">{sudah}/30 terposting</span>
@@ -173,7 +177,7 @@ export default function Kalender() {
         {minggu.map((w, i) => (
           <div key={i} className="mt-4">
             <h3 className="mb-1.5 text-sm font-bold text-teks-2">Minggu {i + 1}</h3>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-1 gap-2 2xl:grid-cols-2 2xl:gap-3">
               {w.map((h) => (
                 <li key={h.tanggal} className={`kartu p-3 ${selesai[h.tanggal] ? "opacity-60" : ""}`}>
                   <div className="flex items-start gap-2">
@@ -194,6 +198,7 @@ export default function Kalender() {
         <button className="tombol-2 mt-5 w-full" onClick={unduh}><Download size={18} />Unduh untuk Google Sheets/Excel</button>
         <p className="mt-2 text-caption text-teks-3">Tanggal awal Ramadan adalah perkiraan; ikuti penetapan Kemenag. Hari libur 2027 sesuai SKB 3 Menteri.</p>
       </section>
+      </div>
     </main>
   );
 }

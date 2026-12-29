@@ -31,7 +31,7 @@ export default function KelasVideo() {
             <section key={t.k} id={t.k} className="mt-4 scroll-mt-32">
               <h3 className="font-bold">{t.judul}</h3>
               <p className="text-caption text-teks-2">{t.sub} · {t.video.length} video</p>
-              <ul className="mt-2 grid grid-cols-2 gap-2.5 md:grid-cols-3">
+              <ul className="mt-2 grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
                 {t.video.map((v) => (
                   <li key={v.id}>
                     <Link href={`/kelas/${v.kelas}/${v.id}`} prefetch={false} className="kartu kartu-tekan block h-full overflow-hidden">

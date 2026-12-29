@@ -70,7 +70,7 @@ export default function BuatSandi() {
   };
 
   return (
-    <main>
+    <main className="halaman-sempit">
       <Header judul="Buat kata sandi" />
       <div className="kartu p-5">
         {tahap === "memeriksa" && <p role="status" className="text-sm font-semibold text-teks-2">Memeriksa link…</p>}

@@ -66,7 +66,7 @@ export default function HalamanCari() {
   const saran = SARAN.flatMap((s) => SEMUA_ALAT.find((a) => a.href === s) ?? []);
 
   return (
-    <main>
+    <main className="halaman-sempit">
       <Header judul="Cari" kembali="/" />
       <label className="relative block">
         <span className="sr-only">Cari resep, alat, menu, atau pelanggan</span>
