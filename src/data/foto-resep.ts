@@ -1,3 +1,5 @@
+import { FOTO_KHUSUS } from "./foto-khusus";
+
 // Daftar resep yang sudah punya foto di /public/resep/<slug>.webp
 export const FOTO_RESEP = new Set<string>([
   "banana-roll-cokelat",
@@ -34,4 +36,8 @@ export const FOTO_RESEP = new Set<string>([
   "puding-sirsak",
   "silky-puding-mangga"
 ]);
-export const fotoResep = (slug: string) => (FOTO_RESEP.has(slug) ? `/resep/${slug}.webp` : null);
+
+export function fotoResep(slug: string) {
+  const berkas = FOTO_KHUSUS[slug] ?? (FOTO_RESEP.has(slug) ? slug : null);
+  return berkas && `/resep/${berkas}.webp`;
+}

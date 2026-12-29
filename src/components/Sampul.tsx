@@ -1,15 +1,15 @@
 "use client";
-// Gambar sampul materi dari Google Drive (cuplikan video / halaman depan PDF).
+// Gambar sampul materi dari Google Drive atau YouTube (cuplikan video / halaman depan PDF).
 // Bila Drive tidak punya cuplikan, tampil latar polos berikon supaya kartu tetap rapi.
-import { PlayCircle, FileText, Headphones, File, Check } from "lucide-react";
+import { PlayCircle, FileText, Headphones, File, Check, BookOpenText } from "lucide-react";
 import { urlGambar, type JenisMateri } from "@/data/materi-tipe";
 import { useFotoGagal } from "@/lib/foto-gagal";
 import { useTontonan } from "@/lib/tontonan";
 
-const IKON = { video: PlayCircle, pdf: FileText, audio: Headphones, gambar: File, dokumen: File, zip: File } as const;
+const IKON = { video: PlayCircle, pdf: FileText, audio: Headphones, gambar: File, dokumen: File, zip: File, panduan: BookOpenText } as const;
 
 export function Sampul({ id, jenis, lebar = 320, className = "", prioritas }: { id: string; jenis: JenisMateri; lebar?: number; className?: string; prioritas?: boolean }) {
-  const url = jenis === "audio" || jenis === "zip" ? null : urlGambar(id, lebar);
+  const url = jenis === "audio" || jenis === "zip" || jenis === "panduan" ? null : urlGambar(id, lebar);
   const foto = useFotoGagal(url);
   const Ikon = IKON[jenis];
   return (

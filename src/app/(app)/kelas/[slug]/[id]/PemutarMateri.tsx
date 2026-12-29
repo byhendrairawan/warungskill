@@ -1,16 +1,16 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Header } from "@/components/Nav";
 import { PerluMasuk } from "@/components/ui";
 import { Sampul } from "@/components/Sampul";
 import { useAuth } from "@/components/AuthProvider";
 import { catatTonton } from "@/lib/tontonan";
-import { LABEL_JENIS, urlBuka, urlGambar, urlPratinjau, urlUnduh, type Materi } from "@/data/materi-tipe";
-import { ChevronLeft, ChevronRight, ExternalLink, Download, Loader2, Play, BookOpen, Headphones, List } from "lucide-react";
+import { LABEL_JENIS, dariYoutube, urlBuka, urlGambar, urlPratinjau, urlUnduh, type Materi } from "@/data/materi-tipe";
+import { ChevronLeft, ChevronRight, ExternalLink, Download, Loader2, Play, BookOpen, Headphones, List, BookOpenText } from "lucide-react";
 import { IkonKelas } from "@/components/ikon";
 
-type Props = { kelas: { slug: string; judul: string }; m: Materi; seb?: Materi; ber?: Materi; ke: number; dari: number };
+type Props = { kelas: { slug: string; judul: string }; m: Materi; seb?: Materi; ber?: Materi; ke: number; dari: number; /** Panduan tertulis untuk video ini */ takaran?: Materi; /** Isi panduan tertulis (jenis "panduan") */ children?: ReactNode };
 
 const AJAKAN: Partial<Record<Materi["jenis"], { teks: string; Ikon: typeof Play }>> = {
   video: { teks: "Putar video", Ikon: Play },
@@ -24,9 +24,9 @@ export default function PemutarMateri(p: Props) {
   return <Isi key={p.m.id} {...p} />;
 }
 
-function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
+function Isi({ kelas, m, seb, ber, ke, dari, takaran, children }: Props) {
   const { user, siap } = useAuth();
-  // Pemutar Google Drive berat (beberapa MB skrip). Baru dimuat setelah ditekan.
+  // Pemutar Google Drive dan YouTube berat (beberapa MB skrip). Baru dimuat setelah ditekan.
   const [aktif, setAktif] = useState(false);
   const [muat, setMuat] = useState(true);
   const kembali = `/kelas/${kelas.slug}`;
@@ -45,13 +45,14 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
 
   const tinggi = m.jenis === "video" ? "aspect-video" : m.jenis === "audio" ? "h-28" : "h-[75dvh]";
   const ajakan = AJAKAN[m.jenis];
+  const tempat = dariYoutube(m.id) ? "YouTube" : "Google Drive";
   return (
     <main className="halaman-sempit">
       <Header judul={kelas.judul} kembali={kembali} />
       <p className="text-caption font-semibold text-teks-3">Materi {ke} dari {dari} · {LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
       <h2 className="mb-3 text-xl font-extrabold leading-snug">{m.judul}</h2>
 
-      {m.jenis === "gambar" ? (
+      {m.jenis === "panduan" ? children : m.jenis === "gambar" ? (
         <a href={urlGambar(m.id, 1600)} target="_blank" rel="noopener" className="block">
           <img src={urlGambar(m.id, 1000)} alt={m.judul} referrerPolicy="no-referrer" className="w-full rounded-2xl bg-kertas shadow-lembut" />
         </a>
@@ -75,7 +76,8 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
           <iframe
             src={urlPratinjau(m.id)}
             title={m.judul}
-            allow="autoplay; fullscreen"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
             onLoad={() => setMuat(false)}
             className="relative size-full border-0"
@@ -83,13 +85,21 @@ function Isi({ kelas, m, seb, ber, ke, dari }: Props) {
         </div>
       )}
 
-      {m.jenis !== "zip" && (
+      {m.jenis !== "zip" && m.jenis !== "panduan" && (
         <a href={urlBuka(m.id)} target="_blank" rel="noopener" className="mt-3 flex min-h-11 items-center justify-center gap-1.5 text-sm font-bold text-brand-700">
-          {m.jenis === "video" ? "Video tidak jalan? Buka di Google Drive" : "Buka di Google Drive"} <ExternalLink size={15} />
+          {m.jenis === "video" ? `Video tidak jalan? Buka di ${tempat}` : `Buka di ${tempat}`} <ExternalLink size={15} />
         </a>
       )}
       {(m.jenis === "pdf" || m.jenis === "video") && m.mb > 30 && (
         <p className="text-center text-caption text-teks-3">File cukup besar ({Math.round(m.mb)} MB). Pakai Wi-Fi supaya kuota hemat.</p>
+      )}
+
+      {takaran && (
+        <Link href={`/kelas/${kelas.slug}/${takaran.id}`} prefetch={false} className="kartu kartu-tekan mt-2 flex min-h-14 items-center gap-3 px-4 py-2.5">
+          <BookOpenText size={20} className="shrink-0 text-brand-700" aria-hidden />
+          <span className="min-w-0 flex-1 text-sm"><b className="block">Baca takarannya</b><span className="text-teks-2">{takaran.judul}</span></span>
+          <ChevronRight size={16} className="shrink-0 text-teks-3" aria-hidden />
+        </Link>
       )}
 
       <nav aria-label="Materi lain" className="mt-5 grid grid-cols-2 gap-2.5">

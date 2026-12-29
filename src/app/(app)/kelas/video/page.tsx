@@ -5,7 +5,7 @@ import { Sampul, LencanaTonton } from "@/components/Sampul";
 import { TOPIK_VIDEO } from "@/data/video-singkat";
 import { ChevronRight } from "lucide-react";
 
-export const metadata: Metadata = { title: "Kelas video singkat", description: "Video pilihan per topik: jualan di ojol, rating, promo, sambal, pentol, dimsum." };
+export const metadata: Metadata = { title: "Kelas video singkat", description: "Video pilihan per topik: jualan di ojol, rating, promo, ayam geprek, sambal, pentol, dimsum." };
 
 const GRUP = [
   { k: "bisnis", judul: "Topik bisnis", sub: "Pelajaran singkat untuk mulai & membesarkan usaha" },
@@ -41,7 +41,7 @@ export default function KelasVideo() {
                       </span>
                       <span className="block px-2.5 py-2">
                         <span className="line-clamp-2 text-sm font-bold leading-snug">{bersihkan(v.judul)}</span>
-                        <span className="text-caption text-teks-3">{Math.round(v.mb)} MB</span>
+                        <span className="text-caption text-teks-3">{v.mb >= 1 ? `${Math.round(v.mb)} MB` : "YouTube"}</span>
                       </span>
                     </Link>
                   </li>

@@ -38,7 +38,8 @@ KELAS = [
     ("sop", "SOP Usaha Kuliner", "bisnis", "Rekaman audio tentang standar kerja dapur.", "1sgwVDNFt1jUjPl_5vmfwUa3345088G3U"),
 ]
 
-LEWATI = {"FOOD DELIVERY MASTERY.txt", "CLOSING - Kursus Bisnis Juragan Pentol(1).mp4", "Sertifikat_KulinerLaris.pdf"}
+# Dokumen training geprek: isinya sudah jadi kelas "training-ayam-geprek" (src/data/materi-geprek.ts) dan memuat nomor telepon pihak lain.
+LEWATI = {"Training Online Bisnis Ayam Geprek.docx", "FOOD DELIVERY MASTERY.txt", "CLOSING - Kursus Bisnis Juragan Pentol(1).mp4", "Sertifikat_KulinerLaris.pdf"}
 JUDUL_BAGIAN = {"PART 1": "Bagian 1: Dimsum kukus, rebus & goreng", "PART 2": "Bagian 2: Hakau, kwotie & pangsit", "PART 3": "Bagian 3: Bapao, mantau & charsiew",
                 "SPANDUK BISNIS AYAM GEPREK": "Desain spanduk", "new folder1": "Materi lanjutan"}
 
@@ -136,8 +137,10 @@ def main():
 
     print("// Dibuat otomatis oleh scripts/materi-dari-drive.py dari folder Google Drive \"Materi e-Course\".")
     print("// Jangan diubah manual: ubah skripnya lalu jalankan ulang.")
-    print('import type { Kelas } from "./materi-tipe";\n')
-    print("export const KELAS: Kelas[] = " + json.dumps(hasil, ensure_ascii=False, indent=1) + ";")
+    print('import type { Kelas } from "./materi-tipe";')
+    print('import { KELAS_GEPREK } from "./materi-geprek";\n')
+    print("const DARI_DRIVE: Kelas[] = " + json.dumps(hasil, ensure_ascii=False, indent=1) + ";\n")
+    print("export const KELAS: Kelas[] = [KELAS_GEPREK, ...DARI_DRIVE];")
 
 
 main()
