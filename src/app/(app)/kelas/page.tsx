@@ -6,17 +6,10 @@ import { LanjutkanBelajar } from "@/components/ProgresKelas";
 import { CariMateri } from "./CariMateri";
 import { KELAS } from "@/data/materi";
 import { TOPIK_VIDEO } from "@/data/video-singkat";
-import { KELOMPOK, LABEL_JENIS, hitungJenis, type KelompokKelas, type JenisMateri, type Kelas } from "@/data/materi-tipe";
+import { KELOMPOK, ringkasJenis, type KelompokKelas, type Kelas } from "@/data/materi-tipe";
 import { ChevronRight, PlayCircle } from "lucide-react";
 
 export const metadata: Metadata = { title: "Kelas & Materi", description: "Kursus bisnis kuliner, ebook resep, dan materi pemasaran WarungSkill." };
-
-function ringkasJenis(n: Partial<Record<JenisMateri, number>>) {
-  return (["video", "pdf", "audio", "gambar", "dokumen"] as JenisMateri[])
-    .filter((j) => n[j])
-    .map((j) => `${n[j]} ${LABEL_JENIS[j].toLowerCase()}`)
-    .join(" · ");
-}
 
 /** Materi yang dipakai sebagai sampul kelas: video dulu, lalu gambar/PDF */
 function sampulKelas(k: Kelas) {
@@ -65,7 +58,7 @@ export default function HalamanKelas() {
           <ul className="kartu divide-y divide-garis overflow-hidden lg:grid lg:grid-cols-2 lg:gap-3 lg:divide-y-0 lg:overflow-visible lg:rounded-none lg:bg-transparent lg:shadow-none">
             {KELAS.filter((k) => k.kelompok === g).map((k) => {
               const s = sampulKelas(k);
-              const ringkas = ringkasJenis(hitungJenis(k));
+              const ringkas = ringkasJenis(k);
               return (
                 <li key={k.slug} className="lg:overflow-hidden lg:rounded-2xl lg:bg-white lg:shadow-lembut">
                   <Link href={`/kelas/${k.slug}`} prefetch={false} className="kartu-tekan flex items-center gap-3 px-3 py-3">
@@ -87,7 +80,7 @@ export default function HalamanKelas() {
         </section>
       ))}
       </CariMateri>
-      <p className="flex items-center gap-1.5 text-caption text-teks-3"><PlayCircle size={14} /> Video diputar dari Google Drive. Pakai Wi-Fi supaya kuota hemat.</p>
+      <p className="flex items-center gap-1.5 text-caption text-teks-3"><PlayCircle size={14} /> Video diputar dari Google Drive dan YouTube. Pakai Wi-Fi supaya kuota hemat.</p>
     </main>
   );
 }

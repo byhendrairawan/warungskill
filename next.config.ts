@@ -18,6 +18,10 @@ const VERSI = (process.env.VERCEL_GIT_COMMIT_SHA ?? Date.now().toString(36)).sli
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: { NEXT_PUBLIC_VERSI: VERSI },
+  async redirects() {
+    // Dokumen lama diganti kelas training geprek. Tautan "Lanjutkan belajar" di HP pembeli bisa masih menunjuk ke sini.
+    return [{ source: "/kelas/ayam-geprek/1I5sJKQInaWsfRLT5Le9vOxKWZwhNI_3P", destination: "/kelas/training-ayam-geprek", permanent: false }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: keamanan },
