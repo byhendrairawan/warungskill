@@ -68,6 +68,9 @@ export default function HalamanNota() {
     <main>
       <div className="print:hidden">
         {judul}
+      </div>
+      <div className="dua-kolom print:block">
+      <div className="kolom-kanan print:hidden">
         <Segmen label="Jenis dokumen" pilihan={[{ k: "nota", t: "Nota" }, { k: "penawaran", t: "Penawaran harga" }]} nilai={jenis} ubah={setJenis} />
         <section className="kartu mt-4 space-y-3 p-4">
           <Kolom label="Alamat usaha (opsional)"><input className="input" maxLength={160} value={isian.alamat} onChange={(e) => ubah({ alamat: e.target.value })} /></Kolom>
@@ -78,7 +81,7 @@ export default function HalamanNota() {
         </section>
       </div>
 
-      <article className="mt-4 rounded-2xl bg-white p-5 text-sm leading-relaxed text-tinta shadow-lembut print:mt-0 print:rounded-none print:p-0 print:shadow-none">
+      <article className="mt-4 rounded-2xl bg-white p-5 lg:mt-0 lg:p-8 text-sm leading-relaxed text-tinta shadow-lembut print:mt-0 print:rounded-none print:p-0 print:shadow-none">
         <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 border-b-2 border-tinta pb-3">
           <div className="min-w-0 flex-1 basis-52">
             <p className="text-xl leading-tight font-extrabold [overflow-wrap:anywhere]">{usaha}</p>
@@ -122,6 +125,7 @@ export default function HalamanNota() {
           <div><p>Hormat kami</p><div className="h-14" /><p className="border-t border-tinta/40 pt-1">{profil?.nama || usaha}</p></div>
         </div>
       </article>
+      </div>
     </main>
   );
 }

@@ -121,8 +121,8 @@ export default function HalamanLaporan() {
       ) : (
         <>
           {/* Layar lebar: ringkasan di kiri, tabel menu di kanan */}
-          <div className="lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-x-6">
-          <div className="lg:col-start-1 lg:row-start-1">
+          <div className="xl:grid xl:grid-cols-2 xl:items-start xl:gap-x-6">
+          <div className="xl:col-start-1 xl:row-start-1">
           <section className="nota mt-3" aria-label="Ringkasan untung rugi">
             <div className="nota-baris pt-2"><span className="text-teks-2">Uang masuk</span><span className="font-semibold tabular-nums">{rupiah(r.omzet)}</span></div>
             {banding && (
@@ -160,7 +160,7 @@ export default function HalamanLaporan() {
           </div>
 
           {r.perMenu.length > 0 && (
-            <section className="mt-6 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-3">
+            <section className="mt-6 xl:col-start-2 xl:row-span-4 xl:row-start-1 xl:mt-3">
               <h3 className="text-lg font-bold">Menu terlaris</h3>
               <table className="mt-2 hidden w-full table-fixed text-sm md:table">
                 <thead>
@@ -207,7 +207,7 @@ export default function HalamanLaporan() {
           )}
 
           {perMetode && metodeAda.length > 0 && (
-            <section className="mt-6 lg:col-start-1">
+            <section className="mt-6 xl:col-start-1">
               <h3 className="text-lg font-bold">Cara bayar pembeli</h3>
               <ul className="mt-1 divide-y divide-garis border-y border-garis text-sm">
                 {metodeAda.map((k) => (
@@ -219,7 +219,7 @@ export default function HalamanLaporan() {
           )}
 
           {r.perKategori.length > 0 && (
-            <section className="mt-6 lg:col-start-1">
+            <section className="mt-6 xl:col-start-1">
               <h3 className="text-lg font-bold">Uang keluar untuk</h3>
               <ul className="mt-2 space-y-2.5">
                 {r.perKategori.map((x) => (
@@ -232,7 +232,7 @@ export default function HalamanLaporan() {
             </section>
           )}
 
-          <div className="lg:col-start-1">
+          <div className="xl:col-start-1">
           <Link href="/jualan/laporan/kur" className="kartu kartu-tekan mt-6 flex items-center gap-3 px-4 py-3">
             <Landmark size={22} className="shrink-0 text-brand-700" aria-hidden />
             <span className="flex-1 text-sm"><b className="block">Laporan PDF untuk ajukan KUR</b><span className="text-teks-2">Laba rugi beberapa bulan + perkiraan plafon pinjaman</span></span>

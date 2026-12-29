@@ -206,8 +206,8 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         </Link>
       </header>
 
-      {/* Layar lebar: 2 kolom. Kiri ringkasan & alat, kanan langkah usaha; urutan di HP tidak berubah */}
-      <div className="lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-x-6">
+      {/* Layar lebar: ringkasan di kiri dan langkah usaha di kanan sama tinggi, lalu alat dan kategori selebar halaman; urutan di HP tidak berubah */}
+      <div className="lg:grid lg:grid-cols-2 lg:gap-x-6">
       <div className="lg:col-start-1 lg:row-start-1">
       {user ? (
         <>
@@ -254,12 +254,12 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
       <PasangApp />
       </div>
 
-      <section aria-labelledby="judul-pintasan" className="mt-6 lg:col-start-1 lg:row-start-2">
+      <section aria-labelledby="judul-pintasan" className="mt-6 lg:col-span-2 lg:row-start-2">
         <div className="flex items-center justify-between">
           <h2 id="judul-pintasan" className="text-lg font-extrabold">Alat</h2>
           <Link href="/alat" className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">Semua alat</Link>
         </div>
-        <nav aria-label="Alat" className="kartu grid grid-cols-4 gap-y-1 px-1 py-2">
+        <nav aria-label="Alat" className="kartu grid grid-cols-4 gap-y-1 px-1 py-2 lg:grid-cols-8">
           {PELUNCUR.map(({ href, t, icon: Icon }) => (
             <Link key={href} href={href} className="flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl px-0.5 text-center text-[length:min(.8125rem,3.9vw)] leading-tight font-bold transition-transform active:scale-95 active:bg-kertas">
               <Icon size={32} strokeWidth={1.8} className="shrink-0 text-brand-700" aria-hidden />
@@ -271,17 +271,17 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
 
       <section aria-labelledby="judul-kategori" className="mt-6 lg:col-span-2 lg:row-start-3">
         <h2 id="judul-kategori" className="text-lg font-extrabold">Resep per kategori</h2>
-        <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
+        <nav aria-label="Kategori resep" className="gulir-x -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1 lg:grid lg:auto-cols-fr lg:grid-flow-col">
           {wakil.map(({ k, t, r }) => (
-            <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5 text-center text-caption font-bold leading-tight">
-              <FotoResep r={r!} className="size-[68px] rounded-3xl shadow-lembut" />
+            <Link key={k} href={`/resep?kategori=${k}`} className="flex w-[4.5rem] shrink-0 flex-col lg:w-auto items-center gap-1.5 text-center text-caption font-bold leading-tight">
+              <FotoResep r={r!} className="size-[68px] rounded-3xl shadow-lembut lg:h-24 lg:w-full xl:h-28" />
               {t}
             </Link>
           ))}
         </nav>
       </section>
 
-      <section className="kartu mt-6 px-4 pt-4 pb-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-2">
+      <section className="kartu mt-6 px-4 pt-4 pb-2 lg:col-start-2 lg:row-start-1 lg:mt-2 lg:flex lg:flex-col">
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-extrabold">Langkah mulai usaha</h2>
           <p className="text-sm font-semibold text-teks-2">{selesai} dari {LANGKAH.length}</p>
@@ -291,14 +291,13 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
             <span key={l.k} className={`h-1.5 flex-1 rounded-full ${cek[l.k] ? "bg-brand-600" : "bg-garis"}`} />
           ))}
         </div>
-        {selesai === LANGKAH.length && !semua ? (
-          <p className="mt-3 text-sm font-semibold text-sukses">Semua langkah selesai. Usahamu sudah jalan.</p>
-        ) : (
-          <ol className="mt-2 divide-y divide-garis">
-            {tampil.map((l) => {
+        {selesai === LANGKAH.length && !semua && <p className="mt-3 text-sm font-semibold text-sukses">Semua langkah selesai. Usahamu sudah jalan.</p>}
+          {/* HP: 3 langkah berikutnya. Layar lebar: semua langkah, supaya kartunya setinggi kolom kiri */}
+          <ol className="mt-2 lg:flex lg:flex-1 lg:flex-col">
+            {LANGKAH.map((l) => {
               const i = LANGKAH.indexOf(l);
               return (
-                <li key={l.k} className="flex items-center">
+                <li key={l.k} className={`items-center border-t border-garis lg:flex lg:flex-1 lg:first:border-t-0 ${!tampil.includes(l) ? "hidden" : l === tampil[0] ? "flex max-lg:border-t-0" : "flex"}`}>
                   <button
                     onClick={() => toggle(l.k)}
                     aria-label={`${i + 1}. ${cek[l.k] ? "Batalkan tanda selesai" : "Tandai selesai"}: ${l.t}`}
@@ -317,8 +316,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
               );
             })}
           </ol>
-        )}
-        <button onClick={() => setSemua(!semua)} aria-expanded={semua} className="flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-700">
+        <button onClick={() => setSemua(!semua)} aria-expanded={semua} className="flex min-h-11 lg:hidden items-center gap-1 text-sm font-semibold text-brand-700">
           {semua ? "Tampilkan langkah berikutnya saja" : `Lihat semua ${LANGKAH.length} langkah`}
           <ChevronDown size={16} className={`transition ${semua ? "rotate-180" : ""}`} />
         </button>
@@ -333,13 +331,13 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
           </div>
           <Link href="/resep" className="-mr-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm font-bold text-brand-700 active:bg-brand-50">Semua resep</Link>
         </div>
-        <div className="gulir-x -mx-4 mt-3 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:[-webkit-mask-image:none] lg:[mask-image:none]">
+        <div className="gulir-x -mx-4 mt-3 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-y-5 lg:overflow-visible lg:px-0 xl:grid-cols-6">
           {modalKecil.map(({ r, h }) => {
             return (
               <Link key={r.slug} href={`/resep/${r.slug}`} className="w-52 shrink-0 snap-start lg:w-auto">
                 <span className="relative block h-36 overflow-hidden rounded-2xl shadow-lembut">
                   <FotoResep r={r} className="size-full" />
-                  <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-sukses">+{rupiah(h.untungPerPorsi)}/{r.satuan}</span>
+                  <span className="absolute bottom-2 left-2 rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold whitespace-nowrap text-sukses">+{rupiah(h.untungPerPorsi)}/{r.satuan}</span>
                 </span>
                 <p className="mt-2 line-clamp-2 text-base font-bold leading-tight">{r.nama}</p>
                 <p className="mt-0.5 text-caption text-teks-2">Modal awal {rupiah(h.totalBelanja)}</p>

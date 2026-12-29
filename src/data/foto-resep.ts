@@ -1,3 +1,5 @@
+import { FOTO_KHUSUS } from "./foto-khusus";
+
 // Daftar resep yang sudah punya foto di /public/resep/<slug>.webp
 // Foto ebook asli + foto AI (Gemini) untuk resep lain. Diperbarui dari isi folder public/resep.
 export const FOTO_RESEP = new Set<string>([
@@ -477,4 +479,8 @@ export const FOTO_RESEP = new Set<string>([
   "udang-mayonnaise",
   "warm-party-juice"
 ]);
-export const fotoResep = (slug: string) => (FOTO_RESEP.has(slug) ? `/resep/${slug}.webp` : null);
+
+export function fotoResep(slug: string) {
+  const berkas = FOTO_KHUSUS[slug] ?? (FOTO_RESEP.has(slug) ? slug : null);
+  return berkas && `/resep/${berkas}.webp`;
+}

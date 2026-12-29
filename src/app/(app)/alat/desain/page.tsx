@@ -387,9 +387,9 @@ export default function Desain() {
   return (
     <main className={`${bricolage.variable} ${caveat.variable}`}>
       <Header judul="Studio Promosi" kembali="/alat" kanan={
-        <button type="button" onClick={() => setBukaMerek(true)} className="flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pr-3 pl-1 text-sm font-bold shadow-lembut" aria-label="Profil usaha">
+        <button type="button" onClick={() => setBukaMerek(true)} className="flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pr-3 pl-1 max-[419px]:p-0 text-sm font-bold shadow-lembut" aria-label="Profil usaha">
           {d.logo ? <img src={d.logo} alt="" className="size-9 rounded-full object-cover" /> : <span className="grid size-11 place-items-center rounded-full bg-brand-100 text-brand-700"><Store size={18} /></span>}
-          <span className="max-w-24 truncate">{d.usaha && d.usaha !== "Nama Usahamu" ? d.usaha : "Profil usaha"}</span>
+          <span className="max-w-24 truncate max-[419px]:sr-only">{d.usaha && d.usaha !== "Nama Usahamu" ? d.usaha : "Profil usaha"}</span>
         </button>
       } />
 
@@ -407,8 +407,11 @@ export default function Desain() {
         </div>
       </section>
 
+      {/* Layar lebar: pratinjau dan unduh menempel di kanan, isian di kiri. Template dan warna turun ke bawah tombol (order), supaya Unduh selalu terlihat */}
+      <div className="dua-kolom lg:mt-2">
+      <div className="kolom-kanan lg:flex lg:flex-col">
       {/* 2. Ukuran */}
-      <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-2" role="group" aria-label="Ukuran">
+      <div className="gulir-x -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-2" role="group" aria-label="Ukuran">
         {FORMAT.map((x) => (
           <button key={x.k} type="button" aria-pressed={fmt === x.k} className={`chip ${fmt === x.k ? "chip-aktif" : ""}`} onClick={() => setFmt(x.k)}>{x.n}</button>
         ))}
@@ -426,7 +429,7 @@ export default function Desain() {
 
       {/* 4. Pilihan template (pratinjau mini dengan isi milikmu) */}
       {!tataKhusus && (
-        <section aria-label="Pilih template" className="mt-3">
+        <section aria-label="Pilih template" className="mt-3 lg:order-1">
           <div className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-2">
             {urutTpl.map((k, i) => (
               <button key={k} type="button" aria-pressed={tpl === k} onClick={() => setTpl(k)} className="flex shrink-0 flex-col items-center gap-1 text-caption font-bold">
@@ -441,7 +444,7 @@ export default function Desain() {
       )}
 
       {/* 5. Warna */}
-      <div className="-mx-4 mt-1 flex items-center gap-2 overflow-x-auto px-4 py-1" role="radiogroup" aria-label="Warna">
+      <div className="-mx-4 mt-1 flex items-center gap-2 overflow-x-auto px-4 py-1 lg:order-1 lg:flex-wrap" role="radiogroup" aria-label="Warna">
         {TEMA.map((x, i) => (
           <button key={x.n} type="button" role="radio" aria-checked={tema === i} aria-label={x.n} onClick={() => setTema(i)} className={`size-11 shrink-0 rounded-full ring-offset-2 ${tema === i ? "ring-2 ring-tinta" : ""}`} style={{ background: `linear-gradient(135deg, ${x.bg} 58%, ${x.aksen} 58%)` }} />
         ))}
@@ -449,7 +452,7 @@ export default function Desain() {
 
       {/* Cek cepat */}
       {saran.length > 0 && (
-        <details className="mt-3 rounded-2xl bg-peringatan-50 px-4 py-3 text-sm">
+        <details className="mt-3 rounded-2xl bg-peringatan-50 lg:order-1 px-4 py-3 text-sm">
           <summary className="flex cursor-pointer list-none items-center gap-2 font-bold"><Lightbulb size={16} className="text-peringatan" />{saran.length} hal yang perlu dicek</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-teks-2">{saran.map((s) => <li key={s}>{s}</li>)}</ul>
         </details>
@@ -457,7 +460,7 @@ export default function Desain() {
 
       {/* 6. Aksi */}
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <button type="button" className="tombol" onClick={() => ekspor(false)} disabled={!!proses}><Download size={18} />{proses === "unduh" ? "Membuat..." : "Unduh PNG"}</button>
+        <button type="button" className="tombol px-3" onClick={() => ekspor(false)} disabled={!!proses}><Download size={18} />{proses === "unduh" ? "Membuat..." : "Unduh PNG"}</button>
         <button type="button" className="tombol-2" onClick={() => ekspor(true)} disabled={!!proses}><Share2 size={18} />{proses === "bagikan" ? "Membuat..." : "Bagikan"}</button>
       </div>
       {!f.cetak && !tataKhusus && (
@@ -470,6 +473,9 @@ export default function Desain() {
         {err && <div className="mt-2"><Kotak nada="bahaya">{err}</Kotak></div>}
       </div>
 
+      </div>
+
+      <div>
       {/* 7. Isi desain */}
       <section className="kartu mt-4 space-y-3 p-4" aria-labelledby="judul-isi">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -641,6 +647,9 @@ export default function Desain() {
         <pre tabIndex={0} aria-label="Caption" className="max-h-60 overflow-y-auto rounded-xl bg-kertas p-3 font-sans text-sm whitespace-pre-wrap">{caption}</pre>
         <p className="text-caption text-teks-2">Ikut berubah saat isi desain diubah. Tombol Bagikan juga menyalin caption ini otomatis.</p>
       </section>
+
+      </div>
+      </div>
 
       {/* Render tersembunyi untuk ekspor 3 ukuran sekaligus */}
       {semua && (

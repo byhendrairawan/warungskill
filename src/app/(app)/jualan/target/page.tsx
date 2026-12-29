@@ -70,6 +70,7 @@ export default function HalamanTarget() {
   return (
     <main>
       <Header judul="Target Harian" kembali="/jualan" />
+      <div className="dua-kolom lg:grid-rows-[auto_1fr]">
       <section className="kartu p-4">
         <label htmlFor="tg-untung" className="label">Mau untung bersih berapa per hari?</label>
         <div className="relative">
@@ -89,6 +90,7 @@ export default function HalamanTarget() {
         </details>
       </section>
 
+      <div className="lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1">
       <section aria-live="polite" className="mt-4 rounded-3xl bg-brand-900 p-5 text-center text-white shadow-angkat">
         {h.mustahil ? (
           <p className="text-sm">Semua menu dijual di bawah modal, jadi target tidak akan tercapai. <Link href="/hpp" className="font-bold underline">Cek HPP & harga jual</Link>.</p>
@@ -114,10 +116,13 @@ export default function HalamanTarget() {
         </section>
       )}
 
-      <section className="kartu mt-4 p-4">
+      </div>
+
+      <div>
+      <section className="kartu mt-4 p-4 lg:mt-4!">
         <h2 className="font-extrabold">Menu yang dijual</h2>
         {!user && <p className="text-caption text-teks-2">Isi harga & modal menumu. Masuk supaya menu jualan terisi otomatis.</p>}
-        <ul className="mt-2 space-y-2">
+        <ul className="mt-2 grid grid-cols-1 gap-2 xl:grid-cols-2">
           {menu.map((m, i) => (
             <li key={i} className="rounded-2xl bg-kertas/60 p-2">
               <div className="flex gap-2">
@@ -137,6 +142,8 @@ export default function HalamanTarget() {
       <Istilah kata={["untungBersih", "omzet", "biayaTetap", "hpp"]} className="mt-2" />
       <Tombol penuh className="mt-2" ikon={tersimpan ? Check : Target} onClick={simpan}>{tersimpan ? "Target tersimpan" : "Pasang sebagai target harian"}</Tombol>
       <p className="mt-2 text-center text-caption text-teks-3">Kemajuan target tampil di Beranda dan di mode Kasir.</p>
+      </div>
+      </div>
     </main>
   );
 }

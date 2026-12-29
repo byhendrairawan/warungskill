@@ -113,8 +113,8 @@ export default function HalamanStok() {
       <Header judul="Stok Bahan" kanan={<AksiJudul utama ikon={Plus} onClick={() => setForm({ satuan: "gram" })}>Tambah</AksiJudul>} />
       <TabJualan />
 
-      <div className={daftar.length ? "lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-6" : ""}>
-      <div className="lg:sticky lg:top-6 lg:order-2">
+      <div className={daftar.length ? "dua-kolom" : ""}>
+      <div className="kolom-kanan">
       {perlu.length > 0 && (
         <Kotak nada="peringatan" role="status" judul={`${perlu.length} bahan perlu dibeli`} aksi={<a href={linkWa("", teksBelanjaStok(daftar))} target="_blank" rel="noreferrer" className={kelasTombol({ varian: "kedua", ukuran: "sm", penuh: true })}><Share2 size={16} aria-hidden />Kirim daftar belanja ke WA</a>}>
           {perlu.slice(0, 4).map((s) => s.nama).join(", ")}{perlu.length > 4 ? ", …" : ""}

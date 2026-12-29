@@ -401,7 +401,7 @@ export default function CatatJualan() {
           </section>
 
           {/* Layar lebar: menu di kiri, panel transaksi menempel di kanan */}
-          <div className="lg:mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-5">
+          <div className="dua-kolom lg:mt-5">
           <div>
           <div className="mt-5 flex items-baseline justify-between gap-2 lg:mt-0">
             <h2 className="text-base font-extrabold">Pilih menu</h2>
@@ -415,7 +415,7 @@ export default function CatatJualan() {
             </label>
           )}
           {menuTampil.length === 0 && <p className="mt-4 text-center text-sm text-teks-2">Tidak ada menu bernama &quot;{cari}&quot;.</p>}
-          <ul className="mt-2 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className="mt-2 grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 min-[125rem]:grid-cols-6">
             {menuTampil.map((m) => (
               <UbinMenu key={m.id} m={m} n={keranjang[m.id] ?? 0} terjual={q(m.id)} ubah={(d) => tambahKeranjang(m.id, d)} />
             ))}
@@ -532,7 +532,7 @@ export default function CatatJualan() {
             </label>
           )}
           {menuTampil.length === 0 && <p className="mt-4 text-center text-sm text-teks-2">Tidak ada menu bernama &quot;{cari}&quot;.</p>}
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-4 grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3 2xl:grid-cols-3">
             {menuTampil.map((m) => (
               <li key={m.id} className="kartu flex items-center gap-3 p-3">
                 <FotoMenu m={m} />

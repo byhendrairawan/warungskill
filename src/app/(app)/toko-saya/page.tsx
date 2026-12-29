@@ -89,8 +89,8 @@ export default function TokoSaya() {
   return (
     <main>
       <Header judul="Toko Online" />
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-6">
-      <div className="lg:sticky lg:top-6 lg:order-2">
+      <div className="dua-kolom">
+      <div className="kolom-kanan">
       <PratinjauToko t={t} jumlahMenu={jumlahMenu} />
       {ada && (
         <section className="mb-4 kartu p-4">
@@ -121,7 +121,7 @@ export default function TokoSaya() {
         <Kolom label="Cara pesan & bayar"><textarea className="input" rows={2} maxLength={BATAS.toko.cara_pesan} value={t.cara_pesan ?? ""} onChange={(e) => setT({ ...t, cara_pesan: e.target.value })} /></Kolom>
         <div role="group" aria-labelledby="toko-warna">
           <p id="toko-warna" className="label">Warna toko</p>
-          <div className="flex flex-wrap gap-2.5">{WARNA.map((w) => <button type="button" key={w} aria-label={`Warna ${NAMA_WARNA[w] ?? w}`} aria-pressed={t.warna === w} onClick={() => setT({ ...t, warna: w })} className={`size-11 shrink-0 rounded-full ring-offset-2 ring-offset-white transition active:scale-90 ${t.warna === w ? "ring-[3px] ring-tinta" : ""}`} style={{ background: w }} />)}</div>
+          <div className="grid w-fit grid-cols-4 gap-2.5 sm:grid-cols-7">{WARNA.map((w) => <button type="button" key={w} aria-label={`Warna ${NAMA_WARNA[w] ?? w}`} aria-pressed={t.warna === w} onClick={() => setT({ ...t, warna: w })} className={`size-11 shrink-0 rounded-full ring-offset-2 ring-offset-white transition active:scale-90 ${t.warna === w ? "ring-[3px] ring-tinta" : ""}`} style={{ background: w }} />)}</div>
         </div>
         <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-5 shrink-0 accent-brand-600" checked={t.aktif} onChange={(e) => setT({ ...t, aktif: e.target.checked })} />Toko buka (bisa dilihat pembeli)</label>
         {pesan && <Kotak nada="bahaya">{pesan}</Kotak>}

@@ -179,10 +179,10 @@ export default function KelolaMenu() {
   return (
     <main>
       <Header judul="Menu Jualan" kembali="/jualan" kanan={edit === null && !atur && <AksiJudul utama ikon={Plus} onClick={() => setEdit("baru")}>Tambah</AksiJudul>} />
-      {edit === "baru" && <div className="mb-3"><Form awal={{ urutan: urutanBaru(menu) }} onBatal={() => setEdit(null)} onSelesai={() => { setEdit(null); muat(); }} /></div>}
+      {edit === "baru" && <div className="mb-3 lg:max-w-xl"><Form awal={{ urutan: urutanBaru(menu) }} onBatal={() => setEdit(null)} onSelesai={() => { setEdit(null); muat(); }} /></div>}
       {galat && <div className="mb-3"><Kotak nada="bahaya">{galat}</Kotak></div>}
       {atur ? (
-        <div className="sticky top-[64px] z-10 mb-3 flex items-center gap-2 rounded-2xl bg-white p-2 pl-4 shadow-angkat">
+        <div className="sticky top-[64px] z-10 mb-3 flex lg:max-w-2xl items-center gap-2 rounded-2xl bg-white p-2 pl-4 shadow-angkat">
           <p className="min-w-0 flex-1 text-sm font-semibold">Menu paling atas tampil pertama di kasir</p>
           <Tombol ukuran="sm" varian="hantu" disabled={menyimpan} onClick={() => setAtur(null)}>Batal</Tombol>
           <Tombol ukuran="sm" memuat={menyimpan} onClick={simpanUrutan}>Simpan</Tombol>
@@ -196,7 +196,7 @@ export default function KelolaMenu() {
         )
       )}
       {atur ? (
-        <ul className="space-y-2">
+        <ul className="space-y-2 lg:max-w-2xl">
           {atur.map((m, i) => (
             <li key={m.id} className="kartu flex items-center gap-2 p-3">
               <span className="w-6 shrink-0 text-center text-sm font-bold text-teks-3">{i + 1}</span>
@@ -207,7 +207,7 @@ export default function KelolaMenu() {
           ))}
         </ul>
       ) : (
-        <ul className="space-y-2">
+        <ul className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2 lg:gap-3 2xl:grid-cols-3">
           {menu.map((m) => {
             const untung = m.harga - m.modal;
             return edit === m.id ? (

@@ -1,6 +1,8 @@
 // Kelas video singkat: video pilihan dari materi kelas, dikelompokkan per topik bisnis & praktik resep.
 // Video tetap diputar dari halaman materi kelas (/kelas/<slug>/<id>).
 
+import { KELAS_GEPREK, VIDEO_GEPREK } from "./materi-geprek";
+
 export type VideoSingkat = { kelas: string; id: string; judul: string; mb: number };
 export type TopikVideo = { k: string; judul: string; sub: string; grup: "bisnis" | "praktik"; video: VideoSingkat[] };
 
@@ -38,6 +40,7 @@ export const TOPIK_VIDEO: TopikVideo[] = [
   { k: "produk", judul: "Pilih produk yang laku", sub: "Cara menilai menu sebelum dijual", grup: "bisnis", video: [
     { kelas: "branding", id: "1qNEzJ3SwuNsK5QBjKa1mNv5FW1EE9Vzo", judul: "12. Evaluasi produk yang bagus dan pas untuk dijual", mb: 51.3 },
   ] },
+  { k: "geprek", judul: "Praktik: ayam geprek", sub: "Bumbu, ayam crispy, dan 12 varian sambal", grup: "praktik", video: VIDEO_GEPREK.map((m) => ({ kelas: KELAS_GEPREK.slug, id: m.id, judul: m.judul, mb: m.mb })) },
   { k: "sambal", judul: "Sambal & saus andalan", sub: "Resep sambal & saus yang bikin pelanggan balik", grup: "praktik", video: [
     { kelas: "pentol", id: "1WjmYKGn3r2CEE1IxzH7vEzaVIDfZa3_R", judul: "Sambal Merah", mb: 52.9 },
     { kelas: "pentol", id: "1di4pv_Nwnl855ChwjDXwl8mMd4inRKqh", judul: "Sambel Ijo", mb: 35.3 },
@@ -66,6 +69,7 @@ export const TOPIK_VIDEO: TopikVideo[] = [
 
 /** Kata kunci nama resep → topik praktik yang relevan */
 const KUNCI: [RegExp, string][] = [
+  [/geprek/i, "geprek"],
   [/pentol|bakso|cilok|cimol|baso/i, "pentol"],
   [/dimsum|dim sum|siomay|siomai|hakau|kwotie|kwo tiek|pangsit|bapao|bakpao|mantau|lumpia|ekkado/i, "dimsum"],
   [/sambal|sambel|saus|chili oil/i, "sambal"],
@@ -77,7 +81,7 @@ export function videoUntukResep(nama: string, maks = 4): { topik: TopikVideo; vi
   const t = k ? TOPIK_VIDEO.find((x) => x.k === k) : undefined;
   if (!t) return null;
   // Video yang judulnya memuat kata khas dari nama resep (bukan kata topiknya, mis. "pentol") diletakkan paling depan
-  const kata = nama.toLowerCase().split(/\s+/).filter((w) => w.length >= 4 && !KUNCI.some(([re]) => re.test(w)));
+  const kata = nama.toLowerCase().split(/\s+/).filter((w) => w.length >= 3 && w !== "ayam" && !KUNCI.some(([re]) => re.test(w)));
   const skor = (v: VideoSingkat) => kata.filter((w) => v.judul.toLowerCase().includes(w)).length;
   const urut = [...t.video].sort((a, b) => skor(b) - skor(a));
   return { topik: t, video: urut.slice(0, maks) };
