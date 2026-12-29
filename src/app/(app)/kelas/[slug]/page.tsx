@@ -6,7 +6,7 @@ import { Sampul, LencanaTonton } from "@/components/Sampul";
 import { GambarDrive } from "@/components/GambarDrive";
 import { ProgresKelas } from "@/components/ProgresKelas";
 import { KELAS } from "@/data/materi";
-import { LABEL_JENIS, hitungJenis, urlGambar, type JenisMateri } from "@/data/materi-tipe";
+import { LABEL_JENIS, ringkasJenis, urlGambar } from "@/data/materi-tipe";
 import { ChevronRight } from "lucide-react";
 import { IkonBukuResep } from "@/components/ikon";
 
@@ -28,8 +28,7 @@ export default async function HalamanSatuKelas({ params }: Props) {
   const k = cari((await params).slug);
   if (!k) notFound();
   const semua = k.bagian.flatMap((b) => b.isi);
-  const n = hitungJenis(k);
-  const ringkas = (["video", "pdf", "audio", "gambar", "dokumen"] as JenisMateri[]).filter((j) => n[j]).map((j) => `${n[j]} ${LABEL_JENIS[j].toLowerCase()}`).join(" · ");
+  const ringkas = ringkasJenis(k);
   return (
     <main>
       <Header judul={k.judul} kembali="/kelas" />

@@ -1,8 +1,9 @@
 // Dibuat otomatis oleh scripts/materi-dari-drive.py dari folder Google Drive "Materi e-Course".
 // Jangan diubah manual: ubah skripnya lalu jalankan ulang.
 import type { Kelas } from "./materi-tipe";
+import { KELAS_GEPREK } from "./materi-geprek";
 
-export const KELAS: Kelas[] = [
+const DARI_DRIVE: Kelas[] = [
  {
   "slug": "ayam-geprek",
   "judul": "Kursus Bisnis Ayam Geprek",
@@ -35,12 +36,6 @@ export const KELAS: Kelas[] = [
       "judul": "Tips Berbisnis",
       "jenis": "dokumen",
       "mb": 0.6
-     },
-     {
-      "id": "1I5sJKQInaWsfRLT5Le9vOxKWZwhNI_3P",
-      "judul": "Training Online Bisnis Ayam Geprek",
-      "jenis": "dokumen",
-      "mb": 0.9
      },
      {
       "id": "1I4rsyC4Rln_L6Zq1wuD5toJSqRW8T-B5",
@@ -1774,3 +1769,5 @@ export const KELAS: Kelas[] = [
   ]
  }
 ];
+
+export const KELAS: Kelas[] = [KELAS_GEPREK, ...DARI_DRIVE];

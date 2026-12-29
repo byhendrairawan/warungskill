@@ -45,7 +45,7 @@ export const KELOMPOK_ALAT: { judul: string; isi: Alat[] }[] = [
     judul: "Tanya & belajar",
     isi: [
       { href: "/kelas", t: "Kelas", d: "Materi video dan ebook, dari resep sampai jualan", icon: IkonKelas, kata: "belajar kursus ebook" },
-      { href: "/kelas/video", t: "Video Singkat", d: "Ojol, rating, promo, sambal, pentol, dimsum", icon: IkonVideo },
+      { href: "/kelas/video", t: "Video Singkat", d: "Ojol, promo, ayam geprek, sambal, pentol, dimsum", icon: IkonVideo },
       { href: "/alat/mentor", t: "Mentor Bisnis Kuliner", d: "Tanya soal harga, promosi, atau jualan sepi", icon: IkonMentor, ai: true, kata: "konsultasi chat" },
       { href: "/alat/tanya-resep", t: "Tanya Resep", d: "Ganti bahan, tekan modal, ubah porsi", icon: IkonTopiKoki, ai: true, kata: "chat koki gagal" },
     ],
