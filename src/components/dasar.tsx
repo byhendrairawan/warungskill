@@ -70,7 +70,7 @@ export function RupiahInput({ id, value, onChange, placeholder = "0", label, cla
 /** Pilihan mode di dalam satu halaman (2–4 pilihan), mis. Kasir cepat / Rekap harian. */
 export function Segmen<T extends string>({ label, pilihan, nilai, ubah }: { label: string; pilihan: { k: T; t: string; ikon?: LucideIcon }[]; nilai: T; ubah: (k: T) => void }) {
   return (
-    <div role="tablist" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-full bg-kertas p-1">
+    <div role="tablist" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-full bg-kertas p-1 lg:max-w-xl">
       {pilihan.map(({ k, t, ikon: Ikon }) => (
         <button key={k} type="button" role="tab" aria-selected={nilai === k} onClick={() => ubah(k)} className={`flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold transition-colors ${nilai === k ? "bg-white text-tinta shadow-lembut" : "text-teks-2 hover:text-tinta"}`}>
           {Ikon && <Ikon size={16} aria-hidden />}

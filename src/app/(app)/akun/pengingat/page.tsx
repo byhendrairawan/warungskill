@@ -17,7 +17,7 @@ export default function HalamanPengingat() {
     cek();
     return dengarPasang(cek);
   }, []);
-  if (!s) return <main><Header judul="Pengingat & App" kembali="/akun" /></main>;
+  if (!s) return <main className="halaman-sempit"><Header judul="Pengingat & App" kembali="/akun" /></main>;
 
   const simpan = (baru: SetelanPengingat) => {
     setS(baru);
@@ -46,7 +46,7 @@ export default function HalamanPengingat() {
   };
 
   return (
-    <main>
+    <main className="halaman-sempit">
       <Header judul="Pengingat & App" kembali="/akun" />
 
       <section className="kartu p-4">

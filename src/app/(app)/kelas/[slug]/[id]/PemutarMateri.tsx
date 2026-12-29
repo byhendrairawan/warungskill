@@ -37,7 +37,7 @@ function Isi({ kelas, m, seb, ber, ke, dari, takaran, children }: Props) {
 
   if (siap && !user)
     return (
-      <main>
+      <main className="halaman-sempit">
         <Header judul={kelas.judul} kembali={kembali} />
         <PerluMasuk pesan="Masuk untuk membuka materi kelas" ikon={IkonKelas} manfaat={["Video praktik, ebook resep, dan materi bisnis", "Masuk dengan email yang dipakai saat membeli"]} />
       </main>
@@ -47,7 +47,7 @@ function Isi({ kelas, m, seb, ber, ke, dari, takaran, children }: Props) {
   const ajakan = AJAKAN[m.jenis];
   const tempat = dariYoutube(m.id) ? "YouTube" : "Google Drive";
   return (
-    <main>
+    <main className="halaman-sempit">
       <Header judul={kelas.judul} kembali={kembali} />
       <p className="text-caption font-semibold text-teks-3">Materi {ke} dari {dari} · {LABEL_JENIS[m.jenis]}{m.mb >= 1 ? ` · ${Math.round(m.mb)} MB` : ""}</p>
       <h2 className="mb-3 text-xl font-extrabold leading-snug">{m.judul}</h2>

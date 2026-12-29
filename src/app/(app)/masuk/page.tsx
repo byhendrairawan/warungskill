@@ -59,7 +59,7 @@ export default function Masuk() {
   const beli = LINK_BELI || (WA_ADMIN ? `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent("Halo, saya mau beli akses WarungSkill.")}` : "");
 
   return (
-    <main>
+    <main className="halaman-sempit">
       <Header judul={mode === "lupa" ? "Buat / atur ulang kata sandi" : "Masuk"} />
       <div className="mb-3 flex justify-center"><Logo size={44} /></div>
       <p className="mb-5 text-center text-sm text-teks-2">1.100+ resep siap jual, kalkulator HPP, kasir, dan laporan.</p>

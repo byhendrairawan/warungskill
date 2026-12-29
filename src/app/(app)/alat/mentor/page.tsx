@@ -7,7 +7,7 @@ export default function Mentor() {
   const { profil } = useAuth();
   const konteks = [profil?.nama_usaha && `Nama usaha: ${profil.nama_usaha}`, profil?.kota && `Kota: ${profil.kota}`].filter(Boolean).join(". ");
   return (
-    <main>
+    <main className="halaman-sempit">
       <Header judul="Mentor Bisnis Kuliner" kembali="/alat" />
       <Chat
         mode="mentor"

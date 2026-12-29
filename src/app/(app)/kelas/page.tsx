@@ -36,15 +36,17 @@ export default function HalamanKelas() {
           </div>
           <Link href="/kelas/video" className="flex min-h-11 shrink-0 items-center text-sm font-bold text-brand-700">Semua <ChevronRight size={16} /></Link>
         </div>
-        <ul className="gulir-x -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1">
+        <ul className="gulir-x -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 lg:grid lg:grid-cols-3 xl:grid-cols-5">
           {TOPIK_VIDEO.map((t, i) => (
-            <li key={t.k} className="w-40 shrink-0 snap-start">
-              <Link href={`/kelas/video#${t.k}`} prefetch={false} className="kartu kartu-tekan block overflow-hidden">
+            <li key={t.k} className="w-40 shrink-0 snap-start lg:w-auto">
+              <Link href={`/kelas/video#${t.k}`} prefetch={false} className="kartu kartu-tekan block h-full overflow-hidden">
                 <span className="relative block">
                   <Sampul id={t.video[0].id} jenis="video" lebar={320} prioritas={i < 2} className="aspect-video w-full" />
                   <span className="absolute right-1.5 bottom-1.5 rounded-full bg-black/65 px-2 py-0.5 text-caption font-bold text-white">{t.video.length} video</span>
                 </span>
-                <span className="line-clamp-2 min-h-11 px-2.5 py-2 text-sm font-bold leading-snug">{t.judul.replace(/^Praktik: /, "")}</span>
+                <span className="block min-h-11 px-2.5 py-2">
+                  <span className="line-clamp-2 text-sm font-bold leading-snug">{t.judul.replace(/^Praktik: /, "")}</span>
+                </span>
               </Link>
             </li>
           ))}
@@ -55,13 +57,13 @@ export default function HalamanKelas() {
         <section key={g} className="mb-6">
           <h2 className="text-lg font-extrabold">{KELOMPOK[g].judul}</h2>
           <p className="mb-2 text-caption text-teks-2">{KELOMPOK[g].sub}</p>
-          <ul className="kartu divide-y divide-garis overflow-hidden lg:grid lg:grid-cols-2 lg:gap-3 lg:divide-y-0 lg:overflow-visible lg:rounded-none lg:bg-transparent lg:shadow-none">
+          <ul className="kartu divide-y divide-garis overflow-hidden lg:grid lg:grid-cols-2 lg:gap-3 lg:divide-y-0 lg:overflow-visible lg:rounded-none lg:bg-transparent lg:shadow-none xl:grid-cols-3">
             {KELAS.filter((k) => k.kelompok === g).map((k) => {
               const s = sampulKelas(k);
               const ringkas = ringkasJenis(k);
               return (
                 <li key={k.slug} className="lg:overflow-hidden lg:rounded-2xl lg:bg-white lg:shadow-lembut">
-                  <Link href={`/kelas/${k.slug}`} prefetch={false} className="kartu-tekan flex items-center gap-3 px-3 py-3">
+                  <Link href={`/kelas/${k.slug}`} prefetch={false} className="kartu-tekan flex h-full items-center gap-3 px-3 py-3">
                     {s ? (
                       <Sampul id={s.id} jenis={s.jenis} lebar={160} className={`${s.jenis === "video" ? "w-20 aspect-video" : "w-12 aspect-[4/5]"} shrink-0 rounded-xl`} />
                     ) : (

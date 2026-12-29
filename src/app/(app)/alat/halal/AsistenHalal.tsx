@@ -123,6 +123,8 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
         ))}
       </div>
 
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
+      <div>
       <section className="kartu space-y-3 p-4">
         {sumber === "resep" && (
           <div>
@@ -226,7 +228,10 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
         </>
       )}
 
-      <section className="mt-8">
+      </div>
+
+      <div>
+      <section className="mt-8 lg:mt-0">
         <div className="flex items-end justify-between">
           <h2 className="text-lg font-extrabold">Syarat self-declare</h2>
           <span className="text-sm font-bold text-brand-700">{selesai}/{SEMUA_SYARAT.length}</span>
@@ -273,6 +278,8 @@ export default function AsistenHalal({ resep }: { resep: ResepHalal[] }) {
           ))}
         </ol>
       </section>
+      </div>
+      </div>
 
       <p className="mt-6 flex gap-2 rounded-xl bg-kertas px-3 py-2 text-caption text-teks-2">
         <Info size={16} className="shrink-0" aria-hidden />

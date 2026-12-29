@@ -128,7 +128,8 @@ export default function HargaJual() {
 
       {siap && (
         <>
-          <section className="mt-6">
+          <div className="lg:mt-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 xl:grid-cols-3">
+          <section className="mt-6 lg:mt-0">
             <h2 className="flex items-center gap-2 text-lg font-bold"><IkonOjol size={20} strokeWidth={1.75} className="text-brand-700" />Harga di aplikasi pesan-antar</h2>
             <p className="mb-3 text-caption text-teks-2">GoFood, GrabFood, ShopeeFood memotong komisi dari harga menu. Naikkan harga supaya untungmu tetap sama.</p>
             <div className="grid grid-cols-2 gap-3">
@@ -148,7 +149,7 @@ export default function HargaJual() {
             <p className="mt-1 text-caption text-teks-3">Besar komisi beda per aplikasi, kota, dan program promo. Cek angka pastinya di aplikasi mitra merchant masing-masing.</p>
           </section>
 
-          <section className="mt-7">
+          <section className="mt-7 lg:mt-0">
             <h2 className="flex items-center gap-2 text-lg font-bold"><IkonLangganan size={20} strokeWidth={1.75} className="text-brand-700" />Harga reseller & titip jual</h2>
             <p className="mb-3 text-caption text-teks-2">Untuk warung, kantin, atau teman yang menjual ulang daganganmu dengan harga ecer.</p>
             <Angka label="Potongan untuk reseller" nilai={diskonRes} ubah={(n) => setDiskonRes(Math.min(n, 90))} akhiran="%" petunjuk={`Paling besar ±${rs.diskonMaks}% supaya kamu masih untung wajar.`} />
@@ -160,7 +161,7 @@ export default function HargaJual() {
             {diskonRes > rs.diskonMaks && <p className="mt-2 text-sm font-semibold text-bahaya">Potongan terlalu besar, untungmu hampir habis. Coba kecilkan atau naikkan harga ecer.</p>}
           </section>
 
-          <section className="mt-7">
+          <section className="mt-7 lg:mt-0">
             <h2 className="flex items-center gap-2 text-lg font-bold"><IkonLabelKemasan size={20} strokeWidth={1.75} className="text-brand-700" />Paket hemat</h2>
             <p className="mb-3 text-caption text-teks-2">Beli banyak lebih murah: menaikkan nilai belanja per pembeli.</p>
             <div className="grid grid-cols-3 gap-3">
@@ -176,8 +177,9 @@ export default function HargaJual() {
               <Baris k="Untungmu per paket" v={rupiah(pk.untung)} tebal warna={warnaUntung(pk.untung)} />
             </div>
           </section>
+          </div>
 
-          <a className="tombol-2 mt-6 w-full" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer">
+          <a className="tombol-2 mt-6 w-full lg:mx-auto lg:flex lg:max-w-md" href={`https://wa.me/?text=${encodeURIComponent(teks)}`} target="_blank" rel="noreferrer">
             <Share2 size={18} />Bagikan daftar harga ke WhatsApp
           </a>
         </>

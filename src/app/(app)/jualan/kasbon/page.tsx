@@ -71,11 +71,12 @@ export default function HalamanKasbon() {
       {orang.length === 0 ? (
         <Kosong ikon={IkonBukuKasbon} judul="Tidak ada kasbon" teks={<>Di Kasir cepat, buka pilihan cara bayar lalu tekan &quot;Bayar nanti&quot;. Pesanan yang sudah diambil tapi belum lunas juga masuk ke sini.</>} aksi={<Tombol href="/jualan">Buka kasir</Tombol>} />
       ) : (
-        <>
-          <section className="grid grid-cols-[1.5fr_1fr] gap-2">
+        <div className="dua-kolom">
+          <section className="kolom-kanan grid grid-cols-[1.5fr_1fr] gap-2">
             <KartuStat label="Belum dibayar" nilai={rupiah(total)} nada="bahaya" />
             <KartuStat label={`Lewat ${HARI_TAGIH} hari`} nilai={`${angka(lama)} orang`} />
           </section>
+          <div>
           {orang.length > 6 && (
             <label className="relative mt-4 block">
               <span className="sr-only">Cari nama</span>
@@ -103,7 +104,8 @@ export default function HalamanKasbon() {
             {tampil.length === 0 && <li className="p-4 text-center text-sm text-teks-2">Tidak ada nama yang cocok.</li>}
           </ul>
           <p className="mt-3 text-caption text-teks-3">Uang masuk sudah dihitung di hari barang diambil. Pelunasan tidak dihitung dua kali di laporan.</p>
-        </>
+          </div>
+        </div>
       )}
 
       <LembarBawah buka={!!terpilih} tutup={() => setPilih(null)} judul={terpilih?.nama ?? "Kasbon"}>

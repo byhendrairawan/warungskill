@@ -37,7 +37,7 @@ export function KartuResep({ r, harga, prioritas }: { r: ResepKartu; harga: Harg
       <span className="relative block aspect-[11/10] overflow-hidden rounded-3xl shadow-lembut">
         <FotoResep r={r} prioritas={prioritas} className="size-full transition duration-300 group-active:scale-[1.03]" />
         {r.nonHalal && <span className="absolute left-2 top-2 rounded-lg bg-bahaya px-1.5 py-0.5 text-caption font-bold text-white">NON-HALAL</span>}
-        <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="font-semibold text-teks-3">/{r.satuan}</span></span>
+        <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] rounded-2xl bg-white/95 px-2 py-1 text-sm font-extrabold text-untung shadow-sm">+{rupiah(h.untungPerPorsi)}<span className="text-caption font-semibold whitespace-nowrap text-teks-3">/{r.satuan}</span></span>
       </span>
       <span className="line-clamp-2 text-base font-bold leading-snug">{r.nama}</span>
       <span className="-mt-0.5 text-caption text-teks-2">

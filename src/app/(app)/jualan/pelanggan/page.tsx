@@ -104,8 +104,8 @@ export default function HalamanPelanggan() {
       <Header judul="Pelanggan" kanan={<AksiJudul utama ikon={Plus} onClick={() => setForm({})}>Tambah</AksiJudul>} />
       <TabJualan />
 
-      <div className={setia.length > 0 ? "lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-6" : ""}>
-      <div className="lg:sticky lg:top-6 lg:order-2">
+      <div className={setia.length > 0 ? "dua-kolom" : ""}>
+      <div className="kolom-kanan">
       {daftar.length > 0 && (
         <button type="button" onClick={() => setPromo(true)} className="flex w-full items-center gap-3 rounded-2xl bg-brand-900 p-4 text-left text-white active:scale-[.99]">
           <IkonToa size={22} className="shrink-0 text-kunyit-400" aria-hidden />

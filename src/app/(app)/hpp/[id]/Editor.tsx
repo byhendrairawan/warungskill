@@ -403,7 +403,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         </div>
       )}
 
-      <section aria-live="polite" aria-label="Ringkasan hitungan" className="mb-4 xl:hidden rounded-3xl bg-white p-4 text-center shadow-angkat">
+      <section aria-live="polite" aria-label="Ringkasan hitungan" className="mb-4 lg:hidden rounded-3xl bg-white p-4 text-center shadow-angkat">
         <p className="text-sm font-semibold text-teks-2">Setiap 1 {d.satuan || "porsi"}{d.nama ? ` ${d.nama}` : ""}, kamu {untung >= 0 ? "untung" : "rugi"}</p>
         <p className={`mt-0.5 text-angka-besar font-extrabold leading-tight tracking-tight ${untung > 0 ? "text-untung" : untung < 0 ? "text-bahaya" : "text-teks-3"}`}>{rupiah(Math.abs(untung))}</p>
         <div className="mt-2"><BilahModal modal={h.hpp} jual={jual} tebal /></div>
@@ -414,7 +414,7 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
         </div>
       </section>
 
-      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-start xl:gap-6">
+      <div className="dua-kolom">
       <div className="min-w-0">
       <section className="kartu space-y-3 p-4">
         <Kolom label="Nama menu"><input className="input" value={d.nama} maxLength={BATAS.hpp.nama} placeholder="mis. Risol mayo" onChange={(e) => set({ nama: e.target.value })} /></Kolom>
@@ -462,10 +462,10 @@ export default function Editor({ templat }: { templat: ResepKartu | null }) {
       ))}
 
       </div>
-      <div className="min-w-0 xl:sticky xl:top-6">
-      <section className="nota mt-6 pb-4 xl:mt-0">
+      <div className="kolom-kanan min-w-0">
+      <section className="nota mt-6 pb-4 lg:mt-0">
         <div className="flex items-center justify-between gap-2 pt-1"><h2 className="judul text-lg">Hasil hitungan</h2><Istilah kata={["hpp", "margin", "balikModal", "susut"]} className="mr-0" /></div>
-        <div className="my-2 hidden xl:block"><BilahModal modal={h.hpp} jual={jual} tebal /></div>
+        <div className="my-2 hidden lg:block"><BilahModal modal={h.hpp} jual={jual} tebal /></div>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Stat label="Modal sekali masak" nilai={rupiah(h.total)} />
           <Stat label={`Modal per ${d.satuan} (HPP)`} nilai={rupiah(h.hpp)} />

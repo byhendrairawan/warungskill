@@ -243,6 +243,8 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
       <Header judul="Label Kemasan" kembali="/alat" />
       <p className="-mt-2 mb-4 text-sm text-teks-2">Label siap cetak berisi komposisi, tanggal produksi, kedaluwarsa, dan nomor P-IRT/halal. Cetak di kertas stiker, lalu tempel di kemasan.</p>
 
+      <div className="dua-kolom lg:grid-rows-[auto_1fr]">
+      <div>
       <div className="gulir-x -mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" role="tablist" aria-label="Sumber resep">
         {([["resep", "Resep WarungSkill"], ["hpp", "Resep HPP saya"], ["tulis", "Isi sendiri"]] as const).map(([k, n]) => (
           <button key={k} role="tab" aria-selected={sumber === k} className={`chip ${sumber === k ? "chip-aktif" : ""}`} onClick={() => setSumber(k)}>{n}</button>
@@ -263,7 +265,10 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
         )
       )}
 
-      <div className="-mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pb-1">
+      </div>
+
+      <div className="lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div className="gulir-x -mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pb-1">
         {UKURAN_LABEL.map((x) => <button key={x.k} className={`chip ${ukuran === x.k ? "chip-aktif" : ""}`} onClick={() => setUkuran(x.k)}>{x.n}</button>)}
       </div>
 
@@ -282,12 +287,15 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <button className="tombol" onClick={() => unduh("satu")} disabled={!!proses}><Download size={18} />{proses === "satu" ? "Membuat..." : "Unduh 1 label"}</button>
-        <button className="tombol-2" onClick={() => unduh("a4")} disabled={!!proses}><FileImage size={18} />{proses === "a4" ? "Membuat..." : `Lembar A4 (${a4.total})`}</button>
+        <button className="tombol px-3 text-sm" onClick={() => unduh("satu")} disabled={!!proses}><Download size={18} />{proses === "satu" ? "Membuat..." : "Unduh 1 label"}</button>
+        <button className="tombol-2 px-3 text-sm" onClick={() => unduh("a4")} disabled={!!proses}><FileImage size={18} />{proses === "a4" ? "Membuat..." : `Lembar A4 (${a4.total})`}</button>
       </div>
-      <p className="mt-1 text-center text-caption text-teks-3">Cetak lembar A4 di ukuran asli (100%, tanpa “sesuaikan halaman”) supaya stiker berukuran {uk.n.split(" ").pop()}.</p>
+      <p className="mt-1 text-center text-caption text-teks-3">Cetak lembar A4 di ukuran asli (100%, tanpa “sesuaikan halaman”) supaya stiker berukuran {uk.n.split(" ").slice(1).join(" ")}.</p>
       {err && <div className="mt-2"><Kotak nada="bahaya">{err}</Kotak></div>}
 
+      </div>
+
+      <div className="lg:col-start-1">
       <section className="kartu mt-4 space-y-3 p-4">
         <h2 className="font-extrabold">Isi label</h2>
         {input("produk", "Nama produk", "mis. Cireng Isi Ayam Pedas")}
@@ -339,6 +347,8 @@ export default function LabelKemasan({ resep }: { resep: ResepLabel[] }) {
         <Info size={16} className="shrink-0" aria-hidden />
         Isi label mengikuti unsur wajib label pangan IRT (BPOM No. 22/2018). Tanggal kedaluwarsa adalah perkiraan; kamu yang paling tahu daya tahan produkmu.
       </p>
+      </div>
+      </div>
 
       {/* Lembar A4 untuk dicetak: hanya dirender saat diunduh */}
       {tampilLembar && (

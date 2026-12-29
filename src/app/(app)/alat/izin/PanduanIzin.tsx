@@ -12,7 +12,7 @@ export default function PanduanIzin() {
   const [buka, setBuka] = useState<string | null>("nib");
   const selesai = SEMUA_LANGKAH_IZIN.filter((k) => cek[k]).length;
   return (
-    <main>
+    <main className="halaman-sempit">
       <Header judul="Panduan Izin Usaha" kembali="/alat" />
       <h2 className="text-lg font-extrabold">Urus NIB dulu, lalu PIRT, lalu halal</h2>
       <p className="mt-1 text-sm text-teks-2">Ketiganya diurus online dan bisa dikerjakan sendiri. Tandai langkah yang sudah selesai.</p>
