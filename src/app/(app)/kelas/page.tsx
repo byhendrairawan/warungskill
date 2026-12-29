@@ -36,7 +36,7 @@ export default function HalamanKelas() {
           </div>
           <Link href="/kelas/video" className="flex min-h-11 shrink-0 items-center text-sm font-bold text-brand-700">Semua <ChevronRight size={16} /></Link>
         </div>
-        <ul className="gulir-x -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 lg:grid lg:grid-cols-5">
+        <ul className="gulir-x -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 lg:grid lg:grid-cols-3 xl:grid-cols-5">
           {TOPIK_VIDEO.map((t, i) => (
             <li key={t.k} className="w-40 shrink-0 snap-start lg:w-auto">
               <Link href={`/kelas/video#${t.k}`} prefetch={false} className="kartu kartu-tekan block h-full overflow-hidden">
@@ -44,7 +44,9 @@ export default function HalamanKelas() {
                   <Sampul id={t.video[0].id} jenis="video" lebar={320} prioritas={i < 2} className="aspect-video w-full" />
                   <span className="absolute right-1.5 bottom-1.5 rounded-full bg-black/65 px-2 py-0.5 text-caption font-bold text-white">{t.video.length} video</span>
                 </span>
-                <span className="line-clamp-2 min-h-11 px-2.5 py-2 text-sm font-bold leading-snug">{t.judul.replace(/^Praktik: /, "")}</span>
+                <span className="block min-h-11 px-2.5 py-2">
+                  <span className="line-clamp-2 text-sm font-bold leading-snug">{t.judul.replace(/^Praktik: /, "")}</span>
+                </span>
               </Link>
             </li>
           ))}
