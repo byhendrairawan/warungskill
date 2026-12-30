@@ -11,7 +11,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <PenyediaUmpan>
       <GerbangLisensi nav={<><BottomNav /><SideNav /><LatarApp /></>}>
         <div className="lg:px-2 xl:px-4">
-          <div className="mx-auto min-h-dvh max-w-xl px-4 pb-32 md:max-w-3xl lg:max-w-none lg:pb-16 xl:max-w-6xl 2xl:max-w-[86rem] min-[125rem]:max-w-[108rem]"><GalatAkun />{children}</div>
+          <div className="mx-auto min-h-dvh max-w-xl px-4 pb-32 print:pb-0 md:max-w-3xl lg:max-w-none lg:pb-16 xl:max-w-6xl 2xl:max-w-[86rem] min-[125rem]:max-w-[108rem]"><GalatAkun />{children}</div>
         </div>
       </GerbangLisensi>
       </PenyediaUmpan>

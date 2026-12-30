@@ -159,3 +159,11 @@ Warna bidang diganti dari induknya lewat `--ikon-isi` (menu gelap yang tidak akt
 - **Data akun gagal dimuat** ditampilkan `GalatAkun` dan dicoba lagi otomatis. Jangan mengosongkan data yang sudah tampil.
 - **Isian identitas di localStorage** (KUR, nota) menyimpan `uid`, supaya tidak tampil di akun lain pada HP yang sama.
 - **Laporan KUR**: bulan yang ada jualannya tapi tanpa pengeluaran memakai modal HPP sebagai taksiran, diberi tanda bintang.
+
+## Mentor: rencana, jalur, studi kasus
+
+- Semua hitungan rencana ada di `lib/rencana.ts`, posisi siswa di `lib/jalur.ts`, evaluasi 7 hari di `lib/evaluasi.ts`. Halaman hanya menampilkan.
+- Angka rencana selalu disebut perkiraan dan ditampilkan untuk keadaan sepi, biasa, dan ramai. Tidak ada janji penghasilan.
+- Tugas baru: tambah di `data/jalur-mentor.ts` dengan kunci `m-…` yang tidak pernah diganti, karena centang siswa disimpan memakai kunci itu.
+- Kisah nyata wajib punya tautan sumber, diringkas dengan kalimat sendiri, tanpa nama orang. Kasus rekaan masuk `data/studi-latihan.ts` dan diberi tanda "Contoh, bukan orang sungguhan".
+- Data usaha untuk Mentor AI dirangkai di `lib/konteks-mentor.ts` (paling banyak 2.500 huruf) dan diperlakukan server sebagai data, bukan perintah.

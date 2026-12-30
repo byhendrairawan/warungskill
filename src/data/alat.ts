@@ -1,6 +1,6 @@
 // Daftar alat & halaman: satu sumber untuk halaman Alat, menu "Lainnya" di Jualan, dan pencarian.
 import type { LucideIcon } from "lucide-react";
-import { IkonAndalan, IkonBukuKasbon, IkonBukuResep, IkonCekHalal, IkonDompetKeluar, IkonHitungHpp, IkonIde, IkonIzin, IkonKalenderSobek, IkonKasir, IkonKelas, IkonKeranjangPasar, IkonKulkas, IkonLabelHarga, IkonLabelKemasan, IkonLangganan, IkonLaporan, IkonMentor, IkonNotaPesanan, IkonOjol, IkonPapanMenu, IkonPapanNama, IkonPoster, IkonToa, IkonTokoPonsel, IkonToples, IkonTopiKoki, IkonTumpeng, IkonVideo } from "@/components/ikon";
+import { IkonAndalan, IkonBukuKasbon, IkonBukuResep, IkonCekHalal, IkonDompetKeluar, IkonHitungHpp, IkonIde, IkonIzin, IkonJalur, IkonKalenderSobek, IkonKasir, IkonKelas, IkonKeranjangPasar, IkonKulkas, IkonLabelHarga, IkonLabelKemasan, IkonLangganan, IkonLaporan, IkonMentor, IkonNotaPesanan, IkonOjol, IkonPapanMenu, IkonPapanNama, IkonPoster, IkonRencana, IkonStudiKasus, IkonToa, IkonTokoPonsel, IkonToples, IkonTopiKoki, IkonTumpeng, IkonVideo } from "@/components/ikon";
 
 /** `ai` = memakai kuota AI harian. `kata` = kata lain yang mungkin diketik saat mencari. */
 export type Alat = { href: string; t: string; d: string; icon: LucideIcon; ai?: boolean; kata?: string };
@@ -8,13 +8,22 @@ export type Alat = { href: string; t: string; d: string; icon: LucideIcon; ai?: 
 /** Dikelompokkan menurut pekerjaan pemilik warung, bukan menurut teknologinya. */
 export const KELOMPOK_ALAT: { judul: string; isi: Alat[] }[] = [
   {
+    judul: "Mulai usaha",
+    isi: [
+      { href: "/mentor", t: "Jalur Mentor", d: "Enam tahap, dari memilih menu sampai usaha rapi", icon: IkonJalur, kata: "langkah mulai usaha buka bimbingan panduan pemula tugas" },
+      { href: "/rencana", t: "Rencana Usaha", d: "Modal awal, untung, dan balik modal", icon: IkonRencana, kata: "business plan planning bisnis proposal target bep" },
+      { href: "/alat/ide-usaha", t: "Ide Usaha dari Modal", d: "Punya modal sekian, cocok jualan apa", icon: IkonIde, kata: "mulai jualan apa" },
+      { href: "/studi-kasus", t: "Studi Kasus", d: "Kisah nyata dan latihan mengambil keputusan", icon: IkonStudiKasus, kata: "contoh cerita gagal sukses belajar latihan" },
+      { href: "/alat/mentor", t: "Tanya Mentor", d: "Jawabannya memakai rencana dan catatan jualanmu", icon: IkonMentor, ai: true, kata: "konsultasi chat bisnis" },
+    ],
+  },
+  {
     judul: "Harga & untung",
     isi: [
       { href: "/hpp", t: "Kalkulator HPP", d: "Modal, harga jual, dan balik modal", icon: IkonHitungHpp, kata: "hitung modal harga pokok produksi margin" },
       { href: "/alat/harga-jual", t: "Harga Ojol, Reseller & Paket", d: "Harga GoFood/GrabFood, titip jual, paket hemat", icon: IkonOjol, kata: "shopeefood gojek grab komisi diskon" },
       { href: "/harga-bahan", t: "Harga Bahan", d: "Per wilayah, atau dari struk belanja", icon: IkonLabelHarga, kata: "pasar struk wilayah" },
       { href: "/jualan/target", t: "Target Harian", d: "Mau untung segini, harus jual berapa porsi", icon: IkonTumpeng, kata: "sasaran omzet" },
-      { href: "/alat/ide-usaha", t: "Ide Usaha dari Modal", d: "Punya modal sekian, cocok jualan apa", icon: IkonIde, kata: "mulai jualan apa" },
     ],
   },
   {
@@ -46,7 +55,6 @@ export const KELOMPOK_ALAT: { judul: string; isi: Alat[] }[] = [
     isi: [
       { href: "/kelas", t: "Kelas", d: "Materi video dan ebook, dari resep sampai jualan", icon: IkonKelas, kata: "belajar kursus ebook" },
       { href: "/kelas/video", t: "Video Singkat", d: "Ojol, promo, ayam geprek, sambal, pentol, dimsum", icon: IkonVideo },
-      { href: "/alat/mentor", t: "Mentor Bisnis Kuliner", d: "Tanya soal harga, promosi, atau jualan sepi", icon: IkonMentor, ai: true, kata: "konsultasi chat" },
       { href: "/alat/tanya-resep", t: "Tanya Resep", d: "Ganti bahan, tekan modal, ubah porsi", icon: IkonTopiKoki, ai: true, kata: "chat koki gagal" },
     ],
   },

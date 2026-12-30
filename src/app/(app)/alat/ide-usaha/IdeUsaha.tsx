@@ -86,6 +86,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
                     <span className="py-2"><span className="block text-teks-3">Margin</span><b>{angka(x.margin)}%</b></span>
                   </div>
                   {x.alatBeli.length > 0 && <p className="border-t border-garis px-3 py-2 text-caption text-teks-2">Perlu beli: {x.alatBeli.map((a) => `${a.nama} (${rupiah(a.harga)})`).join(", ")}</p>}
+                  <Link href={`/rencana?resep=${x.r.slug}`} prefetch={false} className="flex min-h-11 items-center justify-center border-t border-garis text-sm font-bold text-brand-700 active:bg-kertas">Buat Rencana Usaha</Link>
                 </li>
               ))}
             </ol>
@@ -93,7 +94,7 @@ function IdeUsaha({ resep }: { resep: ResepKartu[] }) {
         )}
       </section>
       <p className="mt-4 text-caption text-teks-3">Perkiraan bila semua porsi laku dan dijual 26 hari sebulan, memakai harga bahan di akunmu. Mulailah dari jumlah kecil, lalu naikkan setelah tahu berapa yang benar-benar laku.</p>
-      <Link href={`/alat/mentor`} className="tombol-2 mt-4 w-full"><MessagesSquare size={18} />Tanya Mentor AI soal pilihanmu</Link>
+      <Link href={`/alat/mentor`} className="tombol-2 mt-4 w-full"><MessagesSquare size={18} />Tanya mentor soal pilihanmu</Link>
       </div>
       </div>
     </main>

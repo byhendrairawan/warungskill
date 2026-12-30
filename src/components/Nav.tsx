@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { adaHalamanSebelumnya, catatHalaman } from "@/lib/riwayat";
 import { useEffect, useState } from "react";
 import { Heart, Search, ShieldCheck, UserRound, type LucideIcon } from "lucide-react";
-import { IkonBukuResep, IkonCobek, IkonHitungHpp, IkonKasir, IkonKelas, IkonLabelHarga, IkonTokoPonsel, IkonWarung } from "@/components/ikon";
+import { IkonBukuResep, IkonCobek, IkonHitungHpp, IkonJalur, IkonKasir, IkonKelas, IkonLabelHarga, IkonTokoPonsel, IkonWarung } from "@/components/ikon";
 import { useLisensi } from "@/components/GerbangLisensi";
 import { Logo } from "@/components/Logo";
 
@@ -53,6 +53,7 @@ export function BottomNav() {
 
 
 const LAINNYA = [
+  { href: "/mentor", label: "Jalur Mentor", icon: IkonJalur },
   { href: "/cari", label: "Cari", icon: Search },
   { href: "/kelas", label: "Kelas & video", icon: IkonKelas },
   { href: "/toko-saya", label: "Toko online", icon: IkonTokoPonsel },

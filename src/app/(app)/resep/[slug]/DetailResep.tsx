@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Header } from "@/components/Nav";
 import { useToast } from "@/components/Umpan";
-import { IkonCekHalal, IkonLabelKemasan, IkonOjol, IkonVideo } from "@/components/ikon";
+import { IkonRencana, IkonCekHalal, IkonLabelKemasan, IkonOjol, IkonVideo } from "@/components/ikon";
 import { FotoResep, KartuResep, NumInput } from "@/components/ui";
 import { BilahModal } from "@/components/dasar";
 import { catatanResep, catatDilihat, MAKS_CATATAN, simpanCatatanResep } from "@/lib/jejak-resep";
@@ -130,6 +130,7 @@ export default function DetailResep({ r, sumber, mirip = [] }: { r: Resep; mirip
           </Link>
         ))}
       </nav>
+      <Link href={`/rencana?resep=${r.slug}`} className="mt-1 flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-700"><IkonRencana size={18} aria-hidden />Buat Rencana Usaha dari menu ini</Link>
 
       </div>
       <div className="min-w-0">
