@@ -1,25 +1,16 @@
-"use client";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Header } from "@/components/Nav";
-import { Chat } from "@/components/Chat";
-import { useAuth } from "@/components/AuthProvider";
+import { Memuat } from "@/components/ui";
+import { SEMUA_KASUS } from "@/data/studi-latihan";
+import TanyaMentor from "./TanyaMentor";
 
-export default function Mentor() {
-  const { profil } = useAuth();
-  const konteks = [profil?.nama_usaha && `Nama usaha: ${profil.nama_usaha}`, profil?.kota && `Kota: ${profil.kota}`].filter(Boolean).join(". ");
+export const metadata: Metadata = { title: "Tanya Mentor", description: "Tanya soal usahamu. Jawabannya memakai rencana dan catatan jualanmu." };
+
+export default function Halaman() {
   return (
-    <main className="halaman-sempit">
-      <Header judul="Mentor Bisnis Kuliner" kembali="/alat" />
-      <Chat
-        mode="mentor"
-        ekstra={{ konteks }}
-        sapaan="Halo! Aku mentor bisnis kuliner WarungSkill. Ceritakan usahamu atau tanya apa saja soal jualan makanan dari rumah."
-        saran={[
-          "Aku punya modal Rp300 ribu, sebaiknya jualan apa?",
-          "Gimana cara dapat 10 pembeli pertama?",
-          "Cara bikin sistem PO lewat WhatsApp?",
-          "Jualan sepi, apa yang harus aku perbaiki?",
-        ]}
-      />
-    </main>
+    <Suspense fallback={<main className="halaman-sempit"><Header judul="Tanya Mentor" kembali="/mentor" /><Memuat /></main>}>
+      <TanyaMentor kasus={Object.fromEntries(SEMUA_KASUS.map((k) => [k.slug, { judul: k.judul, isi: `${k.ringkas} Pelajaran: ${k.pelajaran.join(" ")}` }]))} />
+    </Suspense>
   );
 }

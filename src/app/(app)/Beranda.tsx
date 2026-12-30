@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useAuth, useChecklist } from "@/components/AuthProvider";
+import { useAuth } from "@/components/AuthProvider";
 import type { Kategori, ResepKartu } from "@/data/kategori";
 import { angka, hitungResep, rupiah } from "@/lib/hitung";
 import { hurufDepan } from "@/lib/nama";
@@ -12,22 +12,12 @@ import { ambilSemua } from "@/lib/db";
 import { ingat, simpanIngatan } from "@/lib/ingat";
 import { laporGalat } from "@/lib/lapor";
 import { tglLokal } from "@/lib/menu";
-import { UserRound, Check, ChevronRight, ChevronDown, Search, TrendingUp, Plus } from "lucide-react";
+import { UserRound, ChevronRight, Search, TrendingUp, Plus } from "lucide-react";
 import { bacaTarget } from "@/lib/target";
+import { JalurBeranda } from "./JalurBeranda";
 import { PerluDikerjakan } from "./PerluDikerjakan";
 import { PasangApp } from "@/components/PasangApp";
 import { Tombol } from "@/components/dasar";
-
-const LANGKAH = [
-  { k: "pilih-menu", t: "Pilih menu andalan", href: "/resep" },
-  { k: "hitung-hpp", t: "Hitung HPP & harga jual", href: "/hpp" },
-  { k: "belanja", t: "Belanja bahan sesuai daftar", href: "/resep" },
-  { k: "masak-coba", t: "Masak percobaan pertama", href: "/resep" },
-  { k: "tes-rasa", t: "Minta 10 orang mencicipi & catat masukan", href: "/alat/mentor" },
-  { k: "promosi", t: "Bikin desain promosi", href: "/alat/desain" },
-  { k: "toko", t: "Buka toko online", href: "/toko-saya" },
-  { k: "pesanan", t: "Terima pesanan pertama & catat jualan", href: "/jualan" },
-];
 
 // Peluncur: alat yang TIDAK ada di menu bawah (Resep, HPP, Jualan, Alat sudah di sana)
 const PELUNCUR = [
@@ -177,10 +167,6 @@ type Wakil = { k: Kategori; t: string; r: ResepKartu };
 export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, jumlah }: { contoh: ResepKartu; modalKecil: ResepKartu[]; wakil: Wakil[]; jumlah: number }) {
   // Resep contoh di hero: angka nyata dari data, bukan janji kosong
   const { user, profil, harga } = useAuth();
-  const { data: cek, toggle } = useChecklist();
-  const selesai = LANGKAH.filter((l) => cek[l.k]).length;
-  const [semua, setSemua] = useState(false);
-  const tampil = semua ? LANGKAH : LANGKAH.filter((l) => !cek[l.k]).slice(0, 3);
   const modalKecil = useMemo(
     () => calon.map((r) => ({ r, h: hitungResep(r, harga) })).sort((a, b) => a.h.totalBelanja - b.h.totalBelanja).slice(0, 6),
     [calon, harga],
@@ -206,7 +192,7 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         </Link>
       </header>
 
-      {/* Layar lebar: ringkasan di kiri dan langkah usaha di kanan sama tinggi, lalu alat dan kategori selebar halaman; urutan di HP tidak berubah */}
+      {/* Layar lebar: ringkasan di kiri dan Jalur Mentor di kanan, lalu alat dan kategori selebar halaman */}
       <div className="lg:grid lg:grid-cols-2 lg:gap-x-6">
       <div className="lg:col-start-1 lg:row-start-1">
       {user ? (
@@ -254,6 +240,8 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
       <PasangApp />
       </div>
 
+      <div className="mt-6 lg:col-start-2 lg:row-start-1 lg:mt-2"><JalurBeranda /></div>
+
       <section aria-labelledby="judul-pintasan" className="mt-6 lg:col-span-2 lg:row-start-2">
         <div className="flex items-center justify-between">
           <h2 id="judul-pintasan" className="text-lg font-extrabold">Alat</h2>
@@ -281,46 +269,6 @@ export default function Beranda({ contoh: CONTOH, modalKecil: calon, wakil, juml
         </nav>
       </section>
 
-      <section className="kartu mt-6 px-4 pt-4 pb-2 lg:col-start-2 lg:row-start-1 lg:mt-2 lg:flex lg:flex-col">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-extrabold">Langkah mulai usaha</h2>
-          <p className="text-sm font-semibold text-teks-2">{selesai} dari {LANGKAH.length}</p>
-        </div>
-        <div role="progressbar" aria-label="Kemajuan langkah mulai usaha" aria-valuemin={0} aria-valuemax={LANGKAH.length} aria-valuenow={selesai} className="mt-2 flex gap-1">
-          {LANGKAH.map((l) => (
-            <span key={l.k} className={`h-1.5 flex-1 rounded-full ${cek[l.k] ? "bg-brand-600" : "bg-garis"}`} />
-          ))}
-        </div>
-        {selesai === LANGKAH.length && !semua && <p className="mt-3 text-sm font-semibold text-sukses">Semua langkah selesai. Usahamu sudah jalan.</p>}
-          {/* HP: 3 langkah berikutnya. Layar lebar: semua langkah, supaya kartunya setinggi kolom kiri */}
-          <ol className="mt-2 lg:flex lg:flex-1 lg:flex-col">
-            {LANGKAH.map((l) => {
-              const i = LANGKAH.indexOf(l);
-              return (
-                <li key={l.k} className={`items-center border-t border-garis lg:flex lg:flex-1 lg:first:border-t-0 ${!tampil.includes(l) ? "hidden" : l === tampil[0] ? "flex max-lg:border-t-0" : "flex"}`}>
-                  <button
-                    onClick={() => toggle(l.k)}
-                    aria-label={`${i + 1}. ${cek[l.k] ? "Batalkan tanda selesai" : "Tandai selesai"}: ${l.t}`}
-                    aria-pressed={!!cek[l.k]}
-                    className="-ml-2.5 grid size-11 shrink-0 place-items-center rounded-full active:bg-kertas"
-                  >
-                    <span className={`grid size-6 place-items-center rounded-full ${cek[l.k] ? "bg-brand-600 text-white" : "ring-[1.5px] ring-tinta/30 text-teks-2"}`}>
-                      {cek[l.k] ? <Check size={14} strokeWidth={3} /> : <span className="text-caption font-bold">{i + 1}</span>}
-                    </span>
-                  </button>
-                  <Link href={l.href} className={`flex min-h-12 flex-1 items-center justify-between text-base ${cek[l.k] ? "text-teks-3 line-through" : "font-medium"}`}>
-                    {l.t}
-                    <ChevronRight size={16} className="text-teks-3" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        <button onClick={() => setSemua(!semua)} aria-expanded={semua} className="flex min-h-11 lg:hidden items-center gap-1 text-sm font-semibold text-brand-700">
-          {semua ? "Tampilkan langkah berikutnya saja" : `Lihat semua ${LANGKAH.length} langkah`}
-          <ChevronDown size={16} className={`transition ${semua ? "rotate-180" : ""}`} />
-        </button>
-      </section>
       </div>
 
       <section className="mt-6">

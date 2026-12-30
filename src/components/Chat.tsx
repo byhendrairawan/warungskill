@@ -33,7 +33,8 @@ export function Chat({ mode, sapaan, saran, ekstra }: { mode: string; sapaan: st
     setTeks("");
     setProses(true);
     try {
-      await obrolanAI({ mode, pesan: baru, ...ekstra }, (t) => setPesan([...baru, { role: "assistant", content: t }]));
+      // Server memakai 12 pesan terakhir, 2.000 huruf per pesan. Kirim sebanyak itu saja supaya obrolan panjang tidak ditolak.
+      await obrolanAI({ mode, pesan: baru.slice(-12).map((p) => ({ ...p, content: p.content.slice(0, 2000) })), ...ekstra }, (t) => setPesan([...baru, { role: "assistant", content: t }]));
     } catch (e) {
       setErr((e as Error).message);
       setPesan(pesan);

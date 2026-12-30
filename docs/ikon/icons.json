@@ -1315,6 +1315,99 @@
      "d": "M10.5 8.5v6l4.5-3z"
     }
    ]
+  },
+  {
+   "name": "jalur",
+   "label": "Jalur Mentor",
+   "note": "Papan penunjuk jalan bertingkat",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M8 5h11l3 3-3 3H8z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7 4h11l3 3-3 3H7z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M17 13H6l-3 2.5 3 2.5h11z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 3v1"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M12 18v3"
+    }
+   ]
+  },
+  {
+   "name": "rencana",
+   "label": "Rencana Usaha",
+   "note": "Papan jepit berisi hitungan yang dicentang",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "path",
+     "d": "M6 6h14v16H6z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 4H6.5A1.5 1.5 0 0 0 5 5.5v14A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-14A1.5 1.5 0 0 0 17.5 4H15"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M9 3h6v3H9z"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M8.5 13.5l2.5 2.5 4.5-5"
+    }
+   ]
+  },
+  {
+   "name": "studi-kasus",
+   "label": "Studi Kasus",
+   "note": "Piring makan di bawah kaca pembesar",
+   "shapes": [
+    {
+     "tone": "isi",
+     "paint": "fill",
+     "type": "circle",
+     "cx": 11.5,
+     "cy": 11.5,
+     "r": 7
+    },
+    {
+     "tone": "line",
+     "type": "circle",
+     "cx": 10.5,
+     "cy": 10.5,
+     "r": 7.5
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M16 16l5 5"
+    },
+    {
+     "tone": "line",
+     "type": "path",
+     "d": "M7.5 12.5l2-2 1.5 1.5 2.5-3.5"
+    }
+   ]
   }
  ]
 }

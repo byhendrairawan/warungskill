@@ -270,3 +270,25 @@ export const IkonVideo = createLucideIcon("ikon-video", [
   ["rect", { x: "5.5", y: "3", width: "13", height: "18", rx: "2.5", key: "1" }],
   ["path", { d: "M10.5 8.5v6l4.5-3z", key: "2" }],
 ]);
+/** Papan penunjuk jalan bertingkat */
+export const IkonJalur = createLucideIcon("ikon-jalur", [
+  ["path", { d: "M8 5h11l3 3-3 3H8z", className: "ikon-isi", key: "0" }],
+  ["path", { d: "M7 4h11l3 3-3 3H7z", key: "1" }],
+  ["path", { d: "M17 13H6l-3 2.5 3 2.5h11z", key: "2" }],
+  ["path", { d: "M12 3v1", key: "3" }],
+  ["path", { d: "M12 18v3", key: "4" }],
+]);
+/** Papan jepit berisi hitungan yang dicentang */
+export const IkonRencana = createLucideIcon("ikon-rencana", [
+  ["path", { d: "M6 6h14v16H6z", className: "ikon-isi", key: "0" }],
+  ["path", { d: "M9 4H6.5A1.5 1.5 0 0 0 5 5.5v14A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-14A1.5 1.5 0 0 0 17.5 4H15", key: "1" }],
+  ["path", { d: "M9 3h6v3H9z", key: "2" }],
+  ["path", { d: "M8.5 13.5l2.5 2.5 4.5-5", key: "3" }],
+]);
+/** Piring makan di bawah kaca pembesar */
+export const IkonStudiKasus = createLucideIcon("ikon-studi-kasus", [
+  ["circle", { cx: "11.5", cy: "11.5", r: "7", className: "ikon-isi", key: "0" }],
+  ["circle", { cx: "10.5", cy: "10.5", r: "7.5", key: "1" }],
+  ["path", { d: "M16 16l5 5", key: "2" }],
+  ["path", { d: "M7.5 12.5l2-2 1.5 1.5 2.5-3.5", key: "3" }],
+]);
